@@ -1,0 +1,80 @@
+
+.container{
+    background-image: url(../../public/images/signin-bckg.png);
+    background-repeat: no-repeat; 
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    
+}
+
+.signin{
+    &--form{
+        background: rgba(251, 251, 251, 0.80)
+    }
+    &--content{
+        height: 90%;   
+    }
+
+}
+
+
+.btn {
+    padding: 10px 40px;
+    margin-top: 10px !important;
+    font-size: 16px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+    border-radius: 40px;
+    color: black;
+    margin: auto;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .btn:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
+  @media only screen and (min-width: 150px) and (max-width: 1200px) {
+    .btn {
+      padding: 15px 55px;
+    }
+  }
+  .btn2 {
+    padding: 10px 40px;
+    margin-top: 10px !important;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #fff;
+    border-radius: 40px;
+    color: black;
+    margin: auto;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .btn2:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
+  @media only screen and (min-width: 150px) and (max-width: 1200px) {
+    .btn2 {
+      padding: 15px 55px;
+    }
+  }
+  @media only screen and (max-width: 900px) {
+    .signin{
+     &--content{
+        flex-wrap: wrap;
+        align-content: center;
+     }
+     &--title{
+        text-align: center;
+        padding-bottom: 30px;
+        h1{
+            font-size: 35px !important;
+        }
+     }
+     &--form{
+        flex-basis: 80%;
+        padding: 35px;
+     }
+    }
+   }

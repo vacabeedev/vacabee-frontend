@@ -1,0 +1,53 @@
+.container{
+    background-repeat: no-repeat; 
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+   
+}
+.web2bckg{
+    background-image: url(../../public/images/signup-bckg.png);
+}
+.web3bckg{
+    background-image: url(../../public/images/web3-bckg.png) ;
+
+}
+.signup{
+    background: rgba(2, 2, 2, 0.732)
+    
+}
+.signup--content{
+    background: rgba(255, 255, 255, 0.576)
+}
+.signup--tabs{
+    background: rgba(211, 210, 210, 0.576)
+}
+// .signup--web2{
+//     display: none;
+// }
+// .signup--web3{
+//     display: none;
+// }
+
+
+
+.btn2 {
+    padding: 17px 40px;
+    margin-top: 10px !important;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #fff;
+    border-radius: 40px;
+    color: black;
+    
+    
+    white-space: nowrap;
+  }
+  .btn2:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
+  @media only screen and (min-width: 150px) and (max-width: 1200px) {
+    .btn2 {
+      padding: 15px 55px;
+    }
+  }

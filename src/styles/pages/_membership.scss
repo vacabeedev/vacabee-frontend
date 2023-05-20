@@ -1,0 +1,43 @@
+.container{
+    background-image: url(../../public/images/membership-bckg-dark.png);
+    background-repeat: no-repeat; 
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+}
+.membership{
+  
+    &--title{
+        color: #fff;
+        font-size: 22px;
+        
+    }
+    &--cardTitle{
+        font-size: 26px;
+        font-weight: 500;
+
+    }
+    &--cardPrice{
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: -30px;
+    }
+    &--passImage{
+        margin-bottom: -30px;
+    }
+    &--standard{
+        background: rgba(251, 251, 251, 0.80)
+    }
+    &--list {
+        p{
+            font-size: 12px !important;
+        }
+    }
+}
+@media only screen and (max-width: 900px) {
+   .membership{
+    &--standard{
+        margin-bottom: 10px !important;
+    }
+   }
+  }

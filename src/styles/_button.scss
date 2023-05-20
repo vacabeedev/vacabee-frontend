@@ -1,0 +1,18 @@
+.btn {
+    padding: 10px 40px;
+    font-size: 16px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+    border-radius: 40px;
+    color: black;
+    margin: auto;
+    white-space: nowrap;
+  }
+  .btn:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
+  @media only screen and (min-width: 150px) and (max-width: 1200px) {
+    .btn {
+      padding: 15px 55px;
+    }
+  }
