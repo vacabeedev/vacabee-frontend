@@ -10,7 +10,7 @@ import Link from 'next/link'
 
 export default function Memebership() {
 	return (
-		<div className="container w-full h-full mx-auto  bg-cover bg-center">
+		<div className="container w-full  mx-auto   bg-cover bg-center">
             <div className='membership  '>
                     <div className="flex pt-6 px-8  justify-between membership--header ">
                     <div className='membership--headerLogo'>
@@ -20,14 +20,15 @@ export default function Memebership() {
                         height={70}
                         alt='Logo Vacabee'/>
                     </div>
-                    <div className='membership--headerBtn'>
+                    <div className='membership--headerBtn '>
                         <Link href='/sign-in' className='btn'>Login</Link>
                     </div>
                     </div>
-                    <div className="membership--title text-center  ">
+                    <div className="membership--title text-center pt-5 pb-5 ">
                         <h4>Choose the best option for you from our offer and start a new experience!</h4>
                     </div>
-                    <div className='membership--cards flex flex-wrap pb-5 gap-x-5 sm:mb-3 justify-center m-4 '>
+                    <div className='membership--cards    flex flex-wrap pb-5 gap-x-5 items-center content-center    justify-center '>
+                  
                     <div className='membership--standard max-w-sm bg-white border    border-gray-300 rounded-3xl shadow dark:bg-gray-300'>
                             <div className="membership--cardTitle pt-4 text-center">
                                <h2>Standard</h2> 
@@ -88,13 +89,13 @@ export default function Memebership() {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500 ">
                                 <p className='font-normal text-gray-500'>River Cruises</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Sailboats and Yachts</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -118,7 +119,7 @@ export default function Memebership() {
                                 </li>
                                 <li className="flex justify-between px-12  line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500 '>Worldwide Tours</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -130,7 +131,7 @@ export default function Memebership() {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Transport and Lounges</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -169,7 +170,7 @@ export default function Memebership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                <button className='btn'>Buy Now</button>
+                                <button className='btn'>Sign up</button>
                              </div>
                             </div>
                             
@@ -235,13 +236,13 @@ export default function Memebership() {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500 ">
                                 <p className='font-normal text-gray-500'>River Cruises</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Sailboats and Yachts</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -266,7 +267,7 @@ export default function Memebership() {
                                 </li>
                                 <li className="flex justify-between px-12  line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500 '>Worldwide Tours</p>
-                                <svg className="h-6 w-5 flex-none text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -317,7 +318,7 @@ export default function Memebership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                <button className='btn'>Buy Now</button>
+                                <button className='btn'>Sign up</button>
                              </div>
                             </div>
                             
@@ -464,7 +465,7 @@ export default function Memebership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                <button className='btn'>Buy Now</button>
+                                <button className='btn'>Sign up</button>
                              </div>
                             </div>
                             

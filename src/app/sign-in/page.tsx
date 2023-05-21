@@ -12,7 +12,7 @@ export default function SignIn() {
 	return (
 		
 		<div className='container w-full h-full mx-auto flex bg-cover bg-center  '>
-			<div className='signin h-screen  '>
+			<div className='signin w-full  h-screen pt-8 justify-center items-center  '>
 				<div className="signin--header flex justify-between p-8 ">
 					<div className="signin--logo">
 					<Image 
@@ -29,9 +29,9 @@ export default function SignIn() {
                         alt='backtolanding'/>
 					</div>
 				</div>
-				<div className="signin--content flex  justify-center mx-20 items-center ">
+				<div className="signin--content flex  justify-center  items-center ">
 					<div className="signin--title">
-						<h1 className='text-white  font-bold text-8xl'>Welcome to <span className='text-amber-400 font-bold '>Vacabee</span> community!</h1>
+						<h1 className='text-white  font-bold text-8xl sm:text-7xl'>Welcome to <span className='text-amber-400 font-bold '>Vacabee</span> community!</h1>
 					</div>
 					<div className="signin--form bg-white  basis-2/3  p-20  rounded-3xl text-left ">
 						<h2>Login with email</h2>

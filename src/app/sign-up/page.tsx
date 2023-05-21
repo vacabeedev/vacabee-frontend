@@ -198,7 +198,7 @@ const Web3 = () =>{
 						alt='connect wallet'/>
 					</button>
 					<div className="signup--cta">
-						<button disabled className='btn w-1/2'> Create Account</button>
+						<button disabled className='btn '> Create Account</button>
 					</div>
 				</div>
 		)
@@ -214,7 +214,7 @@ const Web3 = () =>{
 					alt='connect wallet'/>
 				</button>
 				<div className="signup--cta">
-						<button disabled className='btn w-1/2'> Create Account</button>
+						<button disabled className='btn '> Create Account</button>
 					</div>
 			</div>
 	)
@@ -293,7 +293,7 @@ const Web2 = () =>{
 				<a href='#' >Forgot password?</a>
 			</div>
 			<div className="signup--cta">
-				<button onClick={signUpFunction} className='btn w-1/2' disabled={!signUpEnabled}> Create Account</button>
+				<button onClick={signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
 			</div>
 		</form>
 	</div>
@@ -310,8 +310,8 @@ const Web2 = () =>{
 
 	return (
 		<WagmiConfig config={config}>
-		<div className={activeTab=="web2"?"container web2bckg  mx-auto flex bg-cover bg-center": "container web3bckg  mx-auto flex bg-cover bg-center"}>
-			<div className="signup w-full  h-screen pt-8 justify-center items-center text-center " >
+		<div className={activeTab=="web2"?"container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed": "container web3bckg w-full  mx-auto flex bg-cover bg-center bg-fixed"}>
+			<div className="signup w-full  pt-8 justify-center items-center text-center " >
 				<div className="signup--logo pb-6  ">
 				<Image 
 				className='mx-auto'
@@ -323,7 +323,7 @@ const Web2 = () =>{
 				<div className="signup--title">
 					<h1 className='text-white font-bold text-7xl p-6'>Get Started</h1>
 				</div>
-				<div className="signup--content w-2/3 mx-auto  justify-center pt-5 items-center rounded-3xl ">
+				<div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
 					<h2 className='font-bold m-3'>Create your account now</h2>
 					
 					<div className="signup--tabs mx-auto flex flex-row bg-white w-1/2 rounded-full mb-5">

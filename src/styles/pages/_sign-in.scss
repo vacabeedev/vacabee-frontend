@@ -4,16 +4,22 @@
     background-repeat: no-repeat; 
     max-width: 100%;
     max-height: 100%;
-    overflow: hidden;
+    min-height: 100vh;
     
 }
 
 .signin{
+  min-height: 100vh;
+  max-width: 100%;
+  max-height: 100%;
+  padding-bottom: 150px;
     &--form{
         background: rgba(251, 251, 251, 0.80)
     }
     &--content{
         height: 90%;   
+        margin-left: 80px;
+        margin-right: 80px;
     }
 
 }
@@ -64,6 +70,8 @@
      &--content{
         flex-wrap: wrap;
         align-content: center;
+        margin-left: 5px;
+        margin-right: 5px;
      }
      &--title{
         text-align: center;
@@ -73,6 +81,7 @@
         }
      }
      &--form{
+        width: 100%;
         flex-basis: 80%;
         padding: 35px;
      }
