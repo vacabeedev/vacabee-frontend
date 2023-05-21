@@ -1,0 +1,42 @@
+.container {
+    background-image: url(../../public/images/signup-bckg.png);
+    background-repeat: no-repeat;
+    max-width: 100%;
+    min-height: 100vh;
+    background-position: center center;
+}
+
+.settings {
+    background: linear-gradient(0deg, rgba(2, 2, 2, 0.629), rgba(2, 2, 2, 0.88) 70.71%) !important;
+    min-height: 100vh;
+    background-position: center center;
+    padding-bottom: 50px;
+
+    &--content{
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: 80vh;
+      }
+    &--form{
+        input{
+            width: 70%;
+        }
+        button{
+            width: 70%;
+        }
+    }  
+}
+@media only screen and (max-width: 900px) {
+  .settings{
+    &--form{
+        padding: 40px;
+    }
+    input{
+        width: 100%;
+    }
+    button{
+        width: 100%;
+    }
+  }
+}

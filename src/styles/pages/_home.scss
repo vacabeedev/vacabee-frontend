@@ -1,22 +1,23 @@
-.container{
+.container {
     background-image: url(../../public/images/signup-bckg.png);
-    background-repeat: no-repeat; 
+    background-repeat: no-repeat;
     max-width: 100%;
-    max-height: 100%;
-
+    min-height: 100vh;
+    background-position: center center;
 }
-.home{ 
+img{
+    margin-bottom: -20px;
+}
+.home {
     background: linear-gradient(0deg, rgba(2, 2, 2, 0.629), rgba(2, 2, 2, 0.88) 70.71%);
-    &--card-content{
-        background-image: url(../../public/images/travel.png);
-        background-repeat: no-repeat; 
-        width: 315px;
-        background-size: cover;
-        margin-bottom: -70px;
-    }
-    &--card-cta{
-        
-        width: 285px;
-    }
-  
+    min-height: 100vh;
+    background-position: center center;
+    padding-bottom: 50px;
+  &--cardBox{
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 80vh;
+  }
 }
+ 
