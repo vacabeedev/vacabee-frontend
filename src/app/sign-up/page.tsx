@@ -25,7 +25,11 @@ import { InjectedConnector } from 'wagmi/connectors/injected'
 import { MetaMaskConnector } from 'wagmi/connectors/metaMask'
 import { WalletConnectConnector } from 'wagmi/connectors/walletConnect'
 import axios from 'axios';
- 
+
+import { useRouter } from 'next/navigation';
+
+import Link from 'next/link'
+
 const { chains, publicClient, webSocketPublicClient } = configureChains(
 	[mainnet],
 	[alchemyProvider({ apiKey: 'yourAlchemyApiKey' }), publicProvider()],
@@ -67,7 +71,9 @@ const config = createConfig({
 //   } from "../../util/interact";
 
 //const backend = 'https://minnies-backend.onrender.com';
-const backend = 'http://127.0.0.1:8080';
+
+//const backend = process.env.REACT_APP_BACKEND_URL;
+const backend = "http://127.0.0.1:8080";
 
 const Web3 = () =>{
 	
@@ -85,6 +91,11 @@ const Web3 = () =>{
 	  setEmail(event.target.value);
 	};
 
+	const [fullname, setFullname] = useState("");
+	const handleChangeFullname = (event:any) => {
+		setFullname(event.target.value);
+	};
+
 	const { address, connector, isConnected } = useAccount()
 	const { connect, connectors, error, isLoading, pendingConnector } = useConnect({
 		connector: new InjectedConnector(),
@@ -94,6 +105,8 @@ const Web3 = () =>{
 	const { data: ensAvatar } = useEnsAvatar({ address })
 	const { data: ensName } = useEnsName({ address })
 
+	const router = useRouter();
+	
 	// const createSignature = async (address, message) => {
 	// 	try {
 	// 		return await window.ethereum.request({ method: 'personal_sign', params: [message, address, ""] });
@@ -102,23 +115,35 @@ const Web3 = () =>{
 	// 	}
 	// }
 
-	// const signUpFunction = async () => {
-	// 	console.log(email);
-	// 	console.log(address);
-	// 	const signature = await createSignature(address, email);
-	
-	// 	const requestBody = {
-	// 	  email: email,
-	// 	  address: address,
-	// 	  signature: signature
-	// 	};
-	
-	// 	const response = await axios.post(
-	// 	  `${backend}/user/signup-web3`,
-	// 	  requestBody
-	// 	);
-	// 	console.log(response.status);
-	//   };
+
+	const [signUpEnabled, setSignUpEnabled] = useState(true);
+
+	const signUpFunction = async () => {
+	// 	try{
+			// if(!email || !address || !signature)
+			// {
+			// 	return;
+			// }
+	// 		setSignUpEnabled(false);
+
+	// 		const signature = await createSignature(address, email);			
+	// 		const requestBody = {
+	// 			email: email,
+	// 			address: address,
+	// 			signature: signature
+	// 		};
+
+	// 		const response = await axios.post(
+	// 		`${backend}/user/signup-web3`,
+	// 		requestBody,
+	// 		{
+	// 			timeout: 5000
+	// 		}
+	// 		);
+	// 		router.push('/email-sent');
+	// 	}
+	// 	catch{setSignUpEnabled(true);}
+	};
 
 	const disconnectWallet = () => {
 		disconnect();
@@ -170,18 +195,18 @@ const Web3 = () =>{
 		return(
 			<div className="signup--web3 w-1/2 mx-auto">
 							
-			<form action='#' method='POST'>
+			<div method='POST'>
 				<input  type="text" id='network' name='network' value={connector ? connector.name : "Loading wallet..."} autoComplete='text' required placeholder='Network' className='signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
 				<input  type="text" id='address' name='address' value={address}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
-				<input  type="text" id='full-name' name='fullname' autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 				<input  type="email" id='email-address' name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 				
 				<div className="signup--cta">
 				{address.length > 0 ? (
-					<button className='btn w-1/2'> Create Account</button>
+					<button disabled={!signUpEnabled}  onClick={signUpFunction} className='btn w-1/2'> Create Account</button>
 					  ) : null}
 				</div>
-			</form>
+			</div>
 		</div>
 		)
 	}
@@ -229,76 +254,86 @@ export default function SignUp() {
 		setActiveTab("web3");
 	};
 
-const Web2 = () =>{
-	
-	const [email, setEmail] = useState("");
-	const handleChangeEmail = (event:any) => {
-	  setEmail(event.target.value);
-	};
-	
-	const [fullname, setFullname] = useState("");
-	const handleChangeFullname = (event:any) => {
-		setFullname(event.target.value);
-	};
-	
-	const [password1, setPassword1] = useState("");
-	const handleChangePassword1 = (event:any) => {
-		setPassword1(event.target.value);
-		// if(password1 === password2){
-		// 	setSignUpEnabled(true);
-		// }else{
-		// 	setSignUpEnabled(false);
-		// }
-	};
-	
-	const [password2, setPassword2] = useState("");
-	const handleChangePassword2 = (event:any) => {
-		setPassword2(event.target.value);
-		// if(password1 === password2){
-		// 	setSignUpEnabled(true);
-		// }else{
-		// 	setSignUpEnabled(false);
-		// }
-	};
-	
-	const [signUpEnabled, setSignUpEnabled] = useState(true);
+	const Web2 = () =>{
+		const router = useRouter();
 
-	const signUpFunction = async () => {
-		const requestBody = {
-		  email: email,
-		  fullname: fullname,
-		  password: password1
+		const [email, setEmail] = useState("");
+		const handleChangeEmail = (event:any) => {
+		setEmail(event.target.value);
+		};
+		
+		const [fullname, setFullname] = useState("");
+		const handleChangeFullname = (event:any) => {
+			setFullname(event.target.value);
+		};
+		
+		const [password1, setPassword1] = useState("");
+		const handleChangePassword1 = (event:any) => {
+			setPassword1(event.target.value);
+			// if(password1 === password2){
+			// 	setSignUpEnabled(true);
+			// }else{
+			// 	setSignUpEnabled(false);
+			// }
+		};
+		
+		const [password2, setPassword2] = useState("");
+		const handleChangePassword2 = (event:any) => {
+			setPassword2(event.target.value);
+			// if(password1 === password2){
+			// 	setSignUpEnabled(true);
+			// }else{
+			// 	setSignUpEnabled(false);
+			// }
+		};
+		
+		const [signUpEnabled, setSignUpEnabled] = useState(true);
+
+		const signUpFunction = async () => {
+
+			try{
+				if(!email || !fullname || !password1 || (password1 === password2))
+				{
+					return;
+				}
+
+				setSignUpEnabled(false);
+				const requestBody = {
+				email: email,
+				fullname: fullname,
+				password: password1
+				};
+				const response = await axios.post(
+				`${backend}/user/signup-web2`,
+				requestBody,
+				{
+					timeout: 5000
+				}
+				);
+				router.push('/email-sent');
+			}
+			catch{setSignUpEnabled(true);}
 		};
 
-		console.log(backend);
-		console.log(requestBody);
-	
-		const response = await axios.post(
-		  `${backend}/user/signup-web2`,
-		  requestBody
-		);
-		console.log(response.status);
-	  };
-
-	return(
-		<div className="signup--web2 w-1/2 mx-auto">
-						
-		<form action='#' method='POST'>
-			<input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-			<input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-			<input  type="password" id='password' name='password' onChange={handleChangePassword1} autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-			<input  type="password" id='cpassword' name='cpassword' onChange={handleChangePassword2} autoComplete='password' required placeholder='Confirm Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
-		
-			<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-				<a href='#' >Forgot password?</a>
+		return(
+			<div className="signup--web2 w-1/2 mx-auto">
+							
+			<div>
+				<input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="password" id='password' name='password' onChange={handleChangePassword1} autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="password" id='cpassword' name='cpassword' onChange={handleChangePassword2} autoComplete='password' required placeholder='Confirm Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
+			
+				<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+					<a href='#' >Forgot password?</a>
+				</div>
+				<div className="signup--cta">
+					<button onClick={signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+				</div>
 			</div>
-			<div className="signup--cta">
-				<button onClick={signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
-			</div>
-		</form>
-	</div>
-	)
-  }
+		</div>
+		)
+	}
 
 	const [email, setEmail] = useState("");
 
@@ -334,8 +369,8 @@ const Web2 = () =>{
 					{activeTab === "web2" ? <Web2 /> : <Web3 />}
 
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>
-						Have an account? 
-						<a href='#' className='font-bold text-base'> Login</a>
+						Have an account?
+						<Link href='/sign-in' className='font-bold text-base'> Login</Link>
 						</div>
 				</div>
 				

@@ -1,4 +1,4 @@
-
+'use client';
 import '../../styles/pages/_sign-in.scss'
 import '../../styles/_button.scss'
 import Image from 'next/image'
@@ -6,8 +6,76 @@ import vacabeeLogo from '../../public/images/vacabe-logo-white.png'
 import signBack from '../../public/images/sign-in-back.png'
 import digiWallet from '../../public/icons/digital-wallet.svg'
 import googleIcon from '../../public/icons/google-icon.svg'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
+import { useRouter } from 'next/navigation'
+
+const backend = "http://127.0.0.1:8080";
 
 export default function SignIn() {
+
+    const [currentUser, setCurrentUser] = useState();
+
+	useEffect(() => {
+		if(localStorage && localStorage.getItem('user')){
+			let tmpUser = localStorage.getItem('user');
+			let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
+			setCurrentUser(currentUserTmp);
+			//TODO: validate token
+			router.push('/membership');
+		}
+	  }, []);
+
+	const [email, setEmail] = useState("");
+	const handleChangeEmail = (event:any) => {
+	  setEmail(event.target.value);
+	};
+	
+	const [password, setPassword] = useState("");
+	const handleChangePassword = (event:any) => {
+		setPassword(event.target.value);
+	};
+	
+	const [loginEnabled, setLoginEnabled] = useState(true);
+
+	const router = useRouter();
+
+	const loginFunction = async () => {
+			try{
+				if(!email || !password)
+				{
+					return;
+				}
+				setLoginEnabled(false);
+		
+				const requestBody = {
+					email: email,
+					password: password
+				};
+	
+				const response = await axios.post(
+				`${backend}/user/login-web2`,
+				requestBody,
+				{
+					timeout: 5000
+				}
+				);
+
+				console.log(response.status);
+
+				if(response.status == 200){
+					//console.log(response.data.jwt);	
+					//localStorage.removeItem("user");
+					localStorage.setItem("user", JSON.stringify(response.data));
+					router.push('/membership');
+				}
+			}
+			catch{
+				//console.log('error');
+				setLoginEnabled(true);
+			}
+		};
 
 	return (
 		
@@ -35,11 +103,11 @@ export default function SignIn() {
 					</div>
 					<div className="signin--form bg-white  basis-2/3  p-20  rounded-3xl text-left ">
 						<h2>Login with email</h2>
-						<form action='#' method='POST'>
-							<input  type="email" id='email-address' name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
-							<input  type="password" id='password' name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
-							<button className='btn'>Login</button>
-						</form>
+						<div>
+							<input  type="email" id='email-address' onChange={handleChangeEmail} name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
+							<input  type="password" id='password' onChange={handleChangePassword} name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
+							<button disabled={!loginEnabled} onClick={loginFunction} className='btn'>Login</button>
+						</div>
 						<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
 						<a href='#' >Forgot password?</a>
 						</div>
@@ -63,7 +131,7 @@ export default function SignIn() {
 
 						<div className='text-center  text-gray-800 text-sm mt-5'>
 						Don`t have an account? <br/>
-						<a href='#' className='font-bold text-base'> Sing up</a>
+						<Link href='/sign-up' className='font-bold text-base'>Sign up</Link>
 						</div>
 					</div>
 				</div>

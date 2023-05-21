@@ -1,3 +1,4 @@
+'use client';
 import '../../styles/pages/_membership.scss'
 import '../../styles/_button.scss'
 import Image from 'next/image'
@@ -6,9 +7,23 @@ import standard from '../../public/images/vacabee-standard.png'
 import premium from '../../public/images/vacabee-premium.png'
 import first from '../../public/images/vacabee-first.png'
 import Link from 'next/link'
+import { useEffect, useState } from 'react'
+
+export default function Membership() {
+
+    const [currentUser, setCurrentUser] = useState();
+
+	useEffect(() => {
+		if(localStorage && localStorage.getItem('user')){
+			let tmpUser = localStorage.getItem('user');
+			let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
+			//TODO: validate token
+            setCurrentUser(currentUserTmp);
+		}
+	  }, []);
 
 
-export default function Memebership() {
+
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">
             <div className='membership  '>
@@ -21,7 +36,7 @@ export default function Memebership() {
                         alt='Logo Vacabee'/>
                     </div>
                     <div className='membership--headerBtn '>
-                        <Link href='/sign-in' className='btn'>Login</Link>
+                        {(currentUser) ? null : <Link href='/sign-in' className='btn'>Login</Link>}
                     </div>
                     </div>
                     <div className="membership--title text-center pt-5 pb-5 ">
@@ -170,7 +185,9 @@ export default function Memebership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                <button className='btn'>Sign up</button>
+                                
+                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                                
                              </div>
                             </div>
                             
@@ -318,7 +335,7 @@ export default function Memebership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                <button className='btn'>Sign up</button>
+                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
                              </div>
                             </div>
                             
@@ -465,7 +482,7 @@ export default function Memebership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                <button className='btn'>Sign up</button>
+                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
                              </div>
                             </div>
                             
