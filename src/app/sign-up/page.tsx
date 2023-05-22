@@ -292,7 +292,7 @@ export default function SignUp() {
 		const signUpFunction = async () => {
 
 			try{
-				if(!email || !fullname || !password1 || (password1 === password2))
+				if(!email || !fullname || !password1 || !(password1 === password2))
 				{
 					return;
 				}
