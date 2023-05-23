@@ -75,7 +75,7 @@ const config = createConfig({
 //const backend = process.env.REACT_APP_BACKEND_URL;
 const backend = "http://127.0.0.1:8080";
 
-const Web3 = () =>{
+const Web3 = (params: any) =>{
 	
 	const [show, setShow] = useState(false);
 
@@ -107,6 +107,14 @@ const Web3 = () =>{
 
 	const router = useRouter();
 	
+	const [emailVerificationCode, setEmailVerificationCode] = useState("");
+	const [numberVerificationCode, setNumberVerificationCode] = useState("");
+	
+	const [verificationcode, setVerificationCode] = useState("");
+	const handleChangeVerification = (event:any) => {
+		setVerificationCode(event.target.value);
+	};
+
 	// const createSignature = async (address, message) => {
 	// 	try {
 	// 		return await window.ethereum.request({ method: 'personal_sign', params: [message, address, ""] });
@@ -115,34 +123,81 @@ const Web3 = () =>{
 	// 	}
 	// }
 
+	const [verificationVisible, setVerificationVisible] = useState(false);
 
 	const [signUpEnabled, setSignUpEnabled] = useState(true);
 
 	const signUpFunction = async () => {
-	// 	try{
-			// if(!email || !address || !signature)
-			// {
-			// 	return;
-			// }
-	// 		setSignUpEnabled(false);
 
-	// 		const signature = await createSignature(address, email);			
-	// 		const requestBody = {
-	// 			email: email,
-	// 			address: address,
-	// 			signature: signature
-	// 		};
+		// try{
+		// 	if(!email || !fullname || !address)
+		// 	{
+		// 		return;
+		// 	}
 
-	// 		const response = await axios.post(
-	// 		`${backend}/user/signup-web3`,
-	// 		requestBody,
-	// 		{
-	// 			timeout: 5000
-	// 		}
-	// 		);
-	// 		router.push('/email-sent');
-	// 	}
-	// 	catch{setSignUpEnabled(true);}
+		// 	setSignUpEnabled(false);
+			
+			// const signature = await createSignature(address, email);			
+			// const requestBody = {
+			// 	email: email,
+			// 	address: address,
+			// 	signature: signature
+			// };
+
+		// 	const response = await axios.post(
+		// 	`${backend}/user/signup-web3`,
+		// 	requestBody,
+		// 	{
+		// 		timeout: 5000
+		// 	}
+		// 	);
+
+		// 	setNumberVerificationCode(response.data.verificationCode);
+		// 	setEmailVerificationCode(response.data.emailVerificationCode);
+			
+		// 	setVerificationVisible(true);
+		// 	setSignUpEnabled(true);
+		// }
+		// catch{setSignUpEnabled(true);}
+	};
+	
+	const verifyEmailFunction = async () => {
+
+		try{
+			if(!(verificationcode === numberVerificationCode))
+			{
+				return;
+			}
+
+			setSignUpEnabled(false);
+			
+			const requestBody = {
+				emailVerificationCode: emailVerificationCode
+			};
+		
+			const response = await axios.post(
+			`${backend}/user/verify-email`,
+				requestBody,
+				{
+					timeout: 5000
+				}
+			);
+			
+			if(params && params.searchParams && params.searchParams.tier)
+			{
+				//TODO: go to checkout tier
+				router.push('/membership');
+			}
+			else
+			{
+				//TODO: login and go to membership					
+				if(response.status == 200){
+					localStorage.setItem("user", JSON.stringify(response.data));
+					router.push('/membership');
+				}
+			}
+		}
+		catch{setSignUpEnabled(true);}
 	};
 
 	const disconnectWallet = () => {
@@ -195,15 +250,20 @@ const Web3 = () =>{
 		return(
 			<div className="signup--web3 w-1/2 mx-auto">
 							
-			<div method='POST'>
-				<input  type="text" id='network' name='network' value={connector ? connector.name : "Loading wallet..."} autoComplete='text' required placeholder='Network' className='signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
-				<input  type="text" id='address' name='address' value={address}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
-				<input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-				<input  type="email" id='email-address' name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+			<div>
+				<input  type="text" id='network' disabled={verificationVisible} name='network' value={connector ? connector.name : "Loading wallet..."} autoComplete='text' required placeholder='Network' className='signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
+				<input  type="text" id='address' disabled={verificationVisible} name='address' value={address}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
+				<input  type="text" id='full-name' disabled={verificationVisible} name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="email" id='email-address' disabled={verificationVisible} name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 				
+				{verificationVisible ?
+					<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
+					: null
+				}
+
 				<div className="signup--cta">
 				{address.length > 0 ? (
-					<button disabled={!signUpEnabled}  onClick={signUpFunction} className='btn w-1/2'> Create Account</button>
+					<button onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
 					  ) : null}
 				</div>
 			</div>
@@ -245,7 +305,7 @@ const Web3 = () =>{
 	)
 }
 
-export default function SignUp() {
+export default function SignUp(params:any) {
 	const [activeTab, setActiveTab] = useState("web2");
 	const handleWeb2 = () => {
 		setActiveTab("web2");
@@ -257,6 +317,9 @@ export default function SignUp() {
 	const Web2 = () =>{
 		const router = useRouter();
 
+		const [emailVerificationCode, setEmailVerificationCode] = useState("");
+		const [numberVerificationCode, setNumberVerificationCode] = useState("");
+
 		const [email, setEmail] = useState("");
 		const handleChangeEmail = (event:any) => {
 		setEmail(event.target.value);
@@ -267,32 +330,24 @@ export default function SignUp() {
 			setFullname(event.target.value);
 		};
 		
-		const [password1, setPassword1] = useState("");
-		const handleChangePassword1 = (event:any) => {
-			setPassword1(event.target.value);
-			// if(password1 === password2){
-			// 	setSignUpEnabled(true);
-			// }else{
-			// 	setSignUpEnabled(false);
-			// }
+		const [password, setPassword] = useState("");
+		const handleChangePassword = (event:any) => {
+			setPassword(event.target.value);
 		};
 		
-		const [password2, setPassword2] = useState("");
-		const handleChangePassword2 = (event:any) => {
-			setPassword2(event.target.value);
-			// if(password1 === password2){
-			// 	setSignUpEnabled(true);
-			// }else{
-			// 	setSignUpEnabled(false);
-			// }
+		const [verificationcode, setVerificationCode] = useState("");
+		const handleChangeVerification = (event:any) => {
+			setVerificationCode(event.target.value);
 		};
+		
+		const [verificationVisible, setVerificationVisible] = useState(false);
 		
 		const [signUpEnabled, setSignUpEnabled] = useState(true);
 
 		const signUpFunction = async () => {
 
 			try{
-				if(!email || !fullname || !password1 || !(password1 === password2))
+				if(!email || !fullname || !password)
 				{
 					return;
 				}
@@ -301,7 +356,7 @@ export default function SignUp() {
 				const requestBody = {
 				email: email,
 				fullname: fullname,
-				password: password1
+				password: password
 				};
 				const response = await axios.post(
 				`${backend}/user/signup-web2`,
@@ -310,7 +365,51 @@ export default function SignUp() {
 					timeout: 5000
 				}
 				);
-				router.push('/email-sent');
+
+				setNumberVerificationCode(response.data.verificationCode);
+				setEmailVerificationCode(response.data.emailVerificationCode);
+				
+				setVerificationVisible(true);
+				setSignUpEnabled(true);
+			}
+			catch{setSignUpEnabled(true);}
+		};
+		
+		const verifyEmailFunction = async () => {
+
+			try{
+				if(!(verificationcode === numberVerificationCode))
+				{
+					return;
+				}
+
+				setSignUpEnabled(false);
+				
+                const requestBody = {
+                    emailVerificationCode: emailVerificationCode
+                };
+            
+                const response = await axios.post(
+                `${backend}/user/verify-email`,
+					requestBody,
+					{
+						timeout: 5000
+					}
+                );
+				
+				if(params && params.searchParams && params.searchParams.tier)
+				{
+					//TODO: go to checkout tier
+					router.push('/membership');
+				}
+				else
+				{
+					//TODO: login and go to membership					
+					if(response.status == 200){
+						localStorage.setItem("user", JSON.stringify(response.data));
+						router.push('/membership');
+					}
+				}
 			}
 			catch{setSignUpEnabled(true);}
 		};
@@ -319,16 +418,20 @@ export default function SignUp() {
 			<div className="signup--web2 w-1/2 mx-auto">
 							
 			<div>
-				<input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-				<input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-				<input  type="password" id='password' name='password' onChange={handleChangePassword1} autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-				<input  type="password" id='cpassword' name='cpassword' onChange={handleChangePassword2} autoComplete='password' required placeholder='Confirm Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
-			
+				<input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' disabled={verificationVisible} required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="password" id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				
+				{verificationVisible ?
+					<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
+					: null
+				}
+
 				<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
 					<a href='#' >Forgot password?</a>
 				</div>
 				<div className="signup--cta">
-					<button onClick={signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+					<button onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
 				</div>
 			</div>
 		</div>
