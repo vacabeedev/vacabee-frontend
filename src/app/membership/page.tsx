@@ -8,21 +8,21 @@ import premium from '../../public/images/vacabee-premium.png'
 import first from '../../public/images/vacabee-first.png'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { validateToken, getToken} from '@/util/auth';
 
 export default function Membership() {
 
     const [currentUser, setCurrentUser] = useState();
 
-	useEffect(() => {
-		if(localStorage && localStorage.getItem('user')){
-			let tmpUser = localStorage.getItem('user');
-			let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-			//TODO: validate token
-            setCurrentUser(currentUserTmp);
-		}
-	  }, []);
+    useEffect(() => {
+        const validateTokenTemp = async () => {
+            if(await validateToken()){
+                setCurrentUser(getToken());
+            }
+          }
 
-
+          validateTokenTemp();
+      }, []);
 
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">

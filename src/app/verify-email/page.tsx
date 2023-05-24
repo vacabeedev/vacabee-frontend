@@ -10,9 +10,6 @@ import { useEffect } from 'react';
 
 import Link from 'next/link'
 
-//const backend = process.env.REACT_APP_BACKEND_URL;
-const backend = "http://127.0.0.1:8080";
-
 export default async function VerifyEmail(params:any) {  
 
     if(params && params.searchParams && params.searchParams.emailVerificationCode)
@@ -26,7 +23,7 @@ export default async function VerifyEmail(params:any) {
                 };
             
                 const response = await axios.post(
-                `${backend}/user/verify-email`,
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
                 requestBody,
                 {
                     timeout: 5000

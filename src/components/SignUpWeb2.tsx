@@ -1,0 +1,189 @@
+import { saveToken } from '@/util/auth';
+import axios from 'axios';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+
+import '../styles/pages/_sign-up.scss'
+import '../styles/_button.scss'
+import Image from 'next/image'
+
+export const SignUpWeb2 = (params:any) =>{
+    const router = useRouter();
+
+    const [emailVerificationCode, setEmailVerificationCode] = useState("");
+    const [numberVerificationCode, setNumberVerificationCode] = useState("");
+
+    const [email, setEmail] = useState("");
+    const handleChangeEmail = (event:any) => {
+        setEmail(event.target.value);
+    };
+    
+    const [emailPassword, setEmailPassword] = useState("");
+    const handleChangeEmailPassword = (event:any) => {
+        setEmailPassword(event.target.value);
+    };
+    
+    const [fullname, setFullname] = useState("");
+    const handleChangeFullname = (event:any) => {
+        setFullname(event.target.value);
+    };
+    
+    const [password, setPassword] = useState("");
+    const handleChangePassword = (event:any) => {
+        setPassword(event.target.value);
+    };
+    
+    const [verificationcode, setVerificationCode] = useState("");
+    const handleChangeVerification = (event:any) => {
+        setVerificationCode(event.target.value);
+    };    
+
+    const [forgotPassword, setForgotPassword] = useState(false);
+    const handleForgotPassword = (event:any) => {
+        setForgotPassword(true);
+    };    
+    const handleForgotPasswordOff = (event:any) => {
+        setForgotPassword(false);
+    };    
+
+    const [verificationVisible, setVerificationVisible] = useState(false);
+    
+    const [signUpEnabled, setSignUpEnabled] = useState(true);
+
+    const signUpFunction = async () => {
+
+        try{
+            if(!email || !fullname || !password)
+            {
+                return;
+            }
+
+            setSignUpEnabled(false);
+            const requestBody = {
+            email: email,
+            fullname: fullname,
+            password: password
+            };
+            const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web2`,
+            requestBody,
+            {
+                timeout: 5000
+            }
+            );
+
+            setNumberVerificationCode(response.data.verificationCode);
+            setEmailVerificationCode(response.data.emailVerificationCode);
+            
+            setVerificationVisible(true);
+            setSignUpEnabled(true);
+        }
+        catch{setSignUpEnabled(true);}
+    };
+    
+    const verifyEmailFunction = async () => {
+
+        try{
+            if(!(verificationcode === numberVerificationCode))
+            {
+                return;
+            }
+
+            setSignUpEnabled(false);
+            
+            const requestBody = {
+                emailVerificationCode: emailVerificationCode
+            };
+        
+            const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
+                requestBody,
+                {
+                    timeout: 5000
+                }
+            );
+            
+            if(params && params.searchParams && params.searchParams.tier)
+            {
+                //TODO: go to checkout tier
+                router.push('/membership');
+            }
+            else
+            {
+                //TODO: login and go to membership					
+                if(response.status == 200){
+                    saveToken(JSON.stringify(response.data));
+                    router.push('/membership');
+                }
+            }
+        }
+        catch{setSignUpEnabled(true);}
+    };
+    
+    const resetPasswordFunction = async () => {
+
+        try{
+            if(!emailPassword)
+            {
+                return;
+            }
+
+            setSignUpEnabled(false);
+            const requestBody = {
+                email: emailPassword
+            };
+            const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-request-web2`,
+                requestBody,
+                {
+                    timeout: 5000
+                }
+            );
+            
+            setSignUpEnabled(true);
+            router.push("/sign-in");
+        }
+        catch{setSignUpEnabled(true);}
+    };
+    
+    if(!forgotPassword){
+        return(
+            <div className="signup--web2 w-1/2 mx-auto">                            
+                <div>
+                    <input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' disabled={verificationVisible} required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                    <input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                    <input  type="password" id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                    
+                    {verificationVisible ?
+                        <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
+                        : null
+                    }
+
+                    <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+                        <a onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
+                    </div>
+                    <div className="signup--cta">
+                        <button onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+                    </div>
+                </div>
+            </div>
+        )
+    }else{
+        return(
+            <div className="signup--web2 w-1/2 mx-auto">                            
+                <div>
+                    <input  type="email" id='email-address' name='emailPassword' onChange={handleChangeEmailPassword} autoComplete='email' disabled={verificationVisible} required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+
+                    <div className="signup--cta">
+                        <button onClick={resetPasswordFunction} className='btn ' disabled={!signUpEnabled}>Reset Password</button>
+                    </div>
+                    
+                    <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+                        <a onClick={handleForgotPasswordOff} style={{cursor: 'pointer'}}>Go back</a>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+}
+

@@ -10,23 +10,20 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
-
-const backend = "http://127.0.0.1:8080";
+import { saveToken, validateToken} from '@/util/auth';
 
 export default function SignIn() {
 
-    const [currentUser, setCurrentUser] = useState();
+    useEffect(() => {
+		const validateTokenTemp = async () => {
+				if(await validateToken()){
+					router.push('/membership');
+				}
+			}
 
-	useEffect(() => {
-		if(localStorage && localStorage.getItem('user')){
-			let tmpUser = localStorage.getItem('user');
-			let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-			setCurrentUser(currentUserTmp);
-			//TODO: validate token
-			router.push('/membership');
-		}
-	  }, []);
-
+			validateTokenTemp();
+		}, []);
+	  
 	const [email, setEmail] = useState("");
 	const handleChangeEmail = (event:any) => {
 	  setEmail(event.target.value);
@@ -55,19 +52,15 @@ export default function SignIn() {
 				};
 	
 				const response = await axios.post(
-				`${backend}/user/login-web2`,
-				requestBody,
-				{
-					timeout: 5000
-				}
+					`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web2`,
+					requestBody,
+					{
+						timeout: 5000
+					}
 				);
 
-				//console.log(response.status);
-
 				if(response.status == 200){
-					//console.log(response.data.jwt);	
-					//localStorage.removeItem("user");
-					localStorage.setItem("user", JSON.stringify(response.data));
+					saveToken(JSON.stringify(response.data));
 					router.push('/membership');
 				}
 			}
