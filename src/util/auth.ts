@@ -27,7 +27,7 @@ export const getToken = () => {
     return null;
 };
 
-const removeToken = () => {
+export const removeToken = () => {
     localStorage.removeItem('user');
 };
 

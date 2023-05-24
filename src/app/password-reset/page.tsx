@@ -34,11 +34,12 @@ export default function PasswordReset(params:any) {
         setResetEnabled(false);
         
         const requestBody = {
-            password: password1
+            password: password1,
+            passwordResetCode: params.searchParams.passwordResetCode
         };
     
         const response = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-web2?passwordResetCode=${params.searchParams.passwordResetCode}`,
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-web2`,
             requestBody,
             {
                 timeout: 5000

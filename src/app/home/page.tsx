@@ -1,3 +1,4 @@
+'use client';
 import "../../styles/pages/_home.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
@@ -9,8 +10,33 @@ import experienceImg from "../../public/images/experience-coach.png"
 import settingsImg from "../../public/images/settings.png"
 
 import Link from "next/link";
+import { removeToken, validateToken } from "@/util/auth";
+import { useRouter } from 'next/navigation'
+import { useEffect } from "react";
 
 export default function Home() {
+
+  const router = useRouter();
+  
+  useEffect(() => {
+		const validateTokenTemp = async () => {
+				if(!(await validateToken())){
+          router.push('/sign-in');
+				}
+			}
+			validateTokenTemp();
+		}, []);
+
+	const logoutFunction = async () => {
+		try{
+      removeToken();
+			router.push('/sign-in');
+		}
+		catch{
+		}
+	};
+
+
   return (
     <div className="container w-full   h-full  mx-auto flex bg-cover bg-center ">
       <div className="home w-full">
@@ -26,12 +52,12 @@ export default function Home() {
             </Link>
           </div>
           <div className="home--actions flex gap-x-4">
-          <Link href={"#"} className="hover:scale-110">
-              <Image src={settingsImg} width={40} height={40} alt="Logout" />
+          <Link href='/settings-page' className="hover:scale-110">
+              <Image src={settingsImg} width={40} height={40} alt="Profile" />
             </Link>
-            <Link href={"#"} className="hover:scale-110">
+            <a onClick={logoutFunction} style={{cursor: 'pointer'}} className="hover:scale-110">
               <Image src={logoutVacabee} width={40} height={40} alt="Logout" />
-            </Link>
+            </a>
           </div>
         </div>
         <div className="home--cardBox p-20 w-full flex flex-wrap gap-x-8 ">
