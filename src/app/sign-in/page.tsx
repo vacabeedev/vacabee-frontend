@@ -12,8 +12,6 @@ import axios from 'axios'
 import { useRouter } from 'next/navigation'
 import { saveToken, validateToken} from '@/util/auth';
 
-import { useSession, signIn, signOut } from "next-auth/react"
-
 export default function SignIn() {
 
     useEffect(() => {
@@ -22,12 +20,9 @@ export default function SignIn() {
 					router.push('/membership');
 				}
 			}
-
 			validateTokenTemp();
 		}, []);
-	  
-	const { data: session } = useSession();
-	
+	  	
 	const [email, setEmail] = useState("");
 	const handleChangeEmail = (event:any) => {
 	  setEmail(event.target.value);
@@ -42,7 +37,8 @@ export default function SignIn() {
 
 	const router = useRouter();
 
-	const loginFunction = async () => {
+	const loginFunction = async (e:any) => {
+		e.preventDefault();
 		try{
 			if(!email || !password)
 			{
@@ -73,7 +69,7 @@ export default function SignIn() {
 			setLoginEnabled(true);
 		}
 	};
-
+	
     const [emailPassword, setEmailPassword] = useState("");
     const handleChangeEmailPassword = (event:any) => {
         setEmailPassword(event.target.value);
@@ -87,7 +83,8 @@ export default function SignIn() {
         setForgotPassword(false);
     };    
 
-	const resetPasswordFunction = async () => {
+	const resetPasswordFunction = async (e:any) => {
+        e.preventDefault();
 
 		try{
 			if(!emailPassword)
@@ -141,11 +138,11 @@ export default function SignIn() {
 						{!forgotPassword ?
 							<>
 								<h2>Login with email</h2>
-								<div>
+								<form>
 									<input  type="email" id='email-address' onChange={handleChangeEmail} name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
 									<input  type="password" id='password' onChange={handleChangePassword} name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
-									<button disabled={!loginEnabled} onClick={loginFunction} className='btn'>Login</button>
-								</div>
+									<button type="submit" disabled={!loginEnabled} onClick={loginFunction} className='btn'>Login</button>
+								</form>
 								<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
 									<a onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
 								</div>
@@ -153,10 +150,10 @@ export default function SignIn() {
 						:
 							<>
 								<h2>Enter your email</h2>
-								<div>
+								<form>
 									<input  type="email" id='email-address-password' onChange={handleChangeEmailPassword} name='email-password' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
-									<button disabled={!loginEnabled} onClick={resetPasswordFunction} className='btn'>Reset Password</button>
-								</div>
+									<button type="submit" disabled={!loginEnabled} onClick={resetPasswordFunction} className='btn'>Reset Password</button>
+								</form>
 								<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
 									<a onClick={handleForgotPasswordOff} style={{cursor: 'pointer'}}>Go back</a>
 								</div>

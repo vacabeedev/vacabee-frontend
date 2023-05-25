@@ -60,9 +60,9 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="home--cardBox p-20 w-full flex flex-wrap gap-x-8 ">
+        <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
           <div className=" home--card mt-4 rounded-2xl justify-center   ">
-            <div className="max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+          <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
               <Link href="#">
                 <Image
                   className="rounded-t-lg mx-auto"
@@ -72,12 +72,12 @@ export default function Home() {
                   alt="Travel Vacabee"
                 />
               </Link>
-              <div className="p-5 text-center">
+              <div className="p-4 text-center">
                 <Link href="#">
-                  <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                  <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                     Travel
                   </h5>
-                  <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                  <p className="mb-3 font-normal text-gray-400">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
                   </p>
                 </Link>

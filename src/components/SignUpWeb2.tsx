@@ -50,8 +50,8 @@ export const SignUpWeb2 = (params:any) =>{
     
     const [signUpEnabled, setSignUpEnabled] = useState(true);
 
-    const signUpFunction = async () => {
-
+    const signUpFunction = async (e:any) => {
+        e.preventDefault();
         try{
             if(!email || !fullname || !password)
             {
@@ -81,8 +81,8 @@ export const SignUpWeb2 = (params:any) =>{
         catch{setSignUpEnabled(true);}
     };
     
-    const verifyEmailFunction = async () => {
-
+    const verifyEmailFunction = async (e:any) => {
+        e.preventDefault();
         try{
             if(!(verificationcode === numberVerificationCode))
             {
@@ -102,25 +102,25 @@ export const SignUpWeb2 = (params:any) =>{
                     timeout: 5000
                 }
             );
-            
-            if(params && params.searchParams && params.searchParams.tier)
+            					
+            if(response.status == 200){
+                saveToken(JSON.stringify(response.data));
+            }
+
+            if(params && params.tier)
             {
-                //TODO: go to checkout tier
-                router.push('/membership');
+                router.push(`/checkout-fiat?tier=${params.tier}`);
             }
             else
             {
-                //TODO: login and go to membership					
-                if(response.status == 200){
-                    saveToken(JSON.stringify(response.data));
-                    router.push('/membership');
-                }
+                router.push('/membership');
             }
         }
         catch{setSignUpEnabled(true);}
     };
     
-    const resetPasswordFunction = async () => {
+    const resetPasswordFunction = async (e:any) => {
+        e.preventDefault();
 
         try{
             if(!emailPassword)
@@ -149,7 +149,7 @@ export const SignUpWeb2 = (params:any) =>{
     if(!forgotPassword){
         return(
             <div className="signup--web2 w-1/2 mx-auto">                            
-                <div>
+                <form>
                     <input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' disabled={verificationVisible} required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     <input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     <input  type="password" id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
@@ -163,25 +163,25 @@ export const SignUpWeb2 = (params:any) =>{
                         <a onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
                     </div>
                     <div className="signup--cta">
-                        <button onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+                        <button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
                     </div>
-                </div>
+                </form>
             </div>
         )
     }else{
         return(
             <div className="signup--web2 w-1/2 mx-auto">                            
-                <div>
+                <form>
                     <input  type="email" id='email-address' name='emailPassword' onChange={handleChangeEmailPassword} autoComplete='email' disabled={verificationVisible} required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 
                     <div className="signup--cta">
-                        <button onClick={resetPasswordFunction} className='btn ' disabled={!signUpEnabled}>Reset Password</button>
+                        <button type="submit" onClick={resetPasswordFunction} className='btn ' disabled={!signUpEnabled}>Reset Password</button>
                     </div>
                     
                     <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
                         <a onClick={handleForgotPasswordOff} style={{cursor: 'pointer'}}>Go back</a>
                     </div>
-                </div>
+                </form>
             </div>
         )
     }

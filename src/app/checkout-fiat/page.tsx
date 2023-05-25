@@ -1,0 +1,65 @@
+'use client';
+import '../../styles/pages/_sign-up.scss'
+import '../../styles/_button.scss'
+import Image from 'next/image'
+import vacabeeLogo from '../../public/images/vacabe-logo-white.png'
+import { useEffect, useState } from 'react'
+
+import Link from 'next/link'
+import { CheckoutWeb2 } from '@/components/CheckoutWeb2';
+
+import { StripeElementsOptions, StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
+import { Elements } from "@stripe/react-stripe-js";
+
+const stripePromise = loadStripe("pk_test_51N9tCgDDXgD3r9u0sUr4g5TPlIlrV7LneoBjTQzqPcdLIAHQfvsafoCKAE2ikGB29wzGYGy49sEx3e5IdTe3H4Si00x81p2IZK");
+
+export default function CheckoutFiat(params:any) {
+  
+  const [clientSecret, setClientSecret] = useState("");
+
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: [{ id: "xl-tshirt" }] }),
+    })
+      .then((res) => res.json())
+      .then((data) => setClientSecret(data.clientSecret));
+  }, []);
+  
+  const appearance = {
+    theme: 'stripe',
+  };
+  const options = {
+    clientSecret,
+    appearance,
+  };
+
+  if(clientSecret){
+    return (
+      <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
+        <div className="signup w-full  pt-8 justify-center items-center text-center " >
+          <div className="signup--logo pb-6  ">
+          <Image 
+          className='mx-auto'
+            src={vacabeeLogo}
+            width={200}
+            height={70}
+            alt='Logo Vacabee'/>
+          </div>
+          <div className="signup--title">
+            <h1 className='text-white font-bold text-6xl p-6'>Get Started</h1>
+          </div>
+          <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
+            
+            <Elements options={options as StripeElementsOptions} stripe={stripePromise}>
+              <CheckoutWeb2 {...params.searchParams}/>
+            </Elements>
+          </div>
+        </div>
+      </div>	
+    )
+  }else{
+    return null;
+  }
+}

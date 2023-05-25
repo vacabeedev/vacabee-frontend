@@ -16,6 +16,7 @@ import { MetaMaskConnector } from 'wagmi/connectors/metaMask'
 import { WalletConnectConnector } from 'wagmi/connectors/walletConnect'
 import { alchemyProvider } from 'wagmi/providers/alchemy'
 import { publicProvider } from 'wagmi/providers/public'
+import { CheckoutWeb2 } from '@/components/CheckoutWeb2';
 
 const { chains, publicClient, webSocketPublicClient } = configureChains(
 	[mainnet],
@@ -60,7 +61,6 @@ export default function SignUp(params:any) {
 	const handleWeb3 = () => {
 		setActiveTab("web3");
 	};
-
 	return (
 		<WagmiConfig config={config}>
 		<div className={activeTab=="web2"?"container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed": "container web3bckg w-full  mx-auto flex bg-cover bg-center bg-fixed"}>
@@ -74,7 +74,7 @@ export default function SignUp(params:any) {
 					alt='Logo Vacabee'/>
 				</div>
 				<div className="signup--title">
-					<h1 className='text-white font-bold text-7xl p-6'>Get Started</h1>
+					<h1 className='text-white font-bold text-6xl p-6'>Get Started</h1>
 				</div>
 				<div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
 					<h2 className='font-bold m-3'>Create your account now</h2>
@@ -84,14 +84,13 @@ export default function SignUp(params:any) {
 						<button onClick={handleWeb3} className={activeTab=="web3"?"bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold":" p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"}>Web3</button>
 					</div>
 					
-					{activeTab === "web2" ? <SignUpWeb2 {...params}/> : <SignUpWeb3 {...params}/>}
+					{activeTab === "web2" ? <SignUpWeb2 {...params.searchParams}/> : <SignUpWeb3 {...params.searchParams}/>}
 
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>
 						Have an account?
 						<Link href='/sign-in' className='font-bold text-base'> Login</Link>
-						</div>
+					</div>
 				</div>
-				
 			</div>
 			
 		</div>		

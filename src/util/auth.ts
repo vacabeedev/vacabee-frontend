@@ -8,7 +8,7 @@ export const validateToken = async () => {
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
         let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-        if(currentUserTmp && (await validateTokenOnBackend(currentUserTmp))){
+        if(currentUserTmp && (await validateTokenOnBackend())){
             return true;
         }
         return false;
@@ -31,7 +31,7 @@ export const removeToken = () => {
     localStorage.removeItem('user');
 };
 
-const validateTokenOnBackend = async (token:any) => {
+const validateTokenOnBackend = async () => {
     try{
         if(getToken())
         {
@@ -54,4 +54,30 @@ const validateTokenOnBackend = async (token:any) => {
     
     removeToken();
     return false;
+};
+
+
+export const getTokenEmailOnBackend = async () => {
+    try{
+        if(getToken())
+        {
+            const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
+            {
+                timeout: 5000,
+                headers:{"x-access-token":getToken()}
+            }
+            );
+    
+            if(response.status == 200){
+                return response.data.email;
+            }
+        }
+        return null;
+    }
+    catch{
+    }
+    
+    removeToken();
+    return null;
 };

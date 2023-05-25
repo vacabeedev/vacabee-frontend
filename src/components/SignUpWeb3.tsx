@@ -86,7 +86,8 @@ export const SignUpWeb3 = (params: any) =>{
 
 	const [signUpEnabled, setSignUpEnabled] = useState(true);
 
-	const signUpFunction = async () => {
+	const signUpFunction = async (e:any) => {
+        e.preventDefault();
 
 		// try{
 		// 	if(!email || !fullname || !address)
@@ -120,7 +121,8 @@ export const SignUpWeb3 = (params: any) =>{
 		// catch{setSignUpEnabled(true);}
 	};
 	
-	const verifyEmailFunction = async () => {
+	const verifyEmailFunction = async (e:any) => {
+        e.preventDefault();
 
 		try{
 			if(!(verificationcode === numberVerificationCode))
@@ -209,7 +211,7 @@ export const SignUpWeb3 = (params: any) =>{
 		return(
 			<div className="signup--web3 w-1/2 mx-auto">
 							
-			<div>
+			<form>
 				<input  type="text" id='network' disabled={verificationVisible} name='network' value={connector ? connector.name : "Loading wallet..."} autoComplete='text' required placeholder='Network' className='signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
 				<input  type="text" id='address' disabled={verificationVisible} name='address' value={address}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
 				<input  type="text" id='full-name' disabled={verificationVisible} name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
@@ -222,10 +224,10 @@ export const SignUpWeb3 = (params: any) =>{
 
 				<div className="signup--cta">
 				{(address?.length || 0) > 0 ? (
-					<button onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+					<button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
 					  ) : null}
 				</div>
-			</div>
+			</form>
 		</div>
 		)
 	}
