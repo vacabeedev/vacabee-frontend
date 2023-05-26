@@ -24,11 +24,6 @@ export const CheckoutWeb2 = (params: any) => {
   const stripe = useStripe();
   const elements = useElements();
 
-  const [email, setEmail] = useState('');
-	const handleChangeEmail = (event:any) => {
-	  setEmail(event.target.value);
-	};
-
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -52,8 +47,6 @@ export const CheckoutWeb2 = (params: any) => {
       if (!clientSecret) {
         return;
       }
-
-      setEmail(await getTokenEmailOnBackend());
 
       stripe.retrievePaymentIntent(clientSecret).then(({ paymentIntent }) => {
         switch (paymentIntent?.status) {
@@ -181,10 +174,9 @@ export const CheckoutWeb2 = (params: any) => {
 
     <div className="mx-12">
       <form id="payment-form" onSubmit={handleSubmit} >
-          <LinkAuthenticationElement
+          {/* <LinkAuthenticationElement
             id="link-authentication-element"
-            onChange={handleChangeEmail}
-          />
+          /> */}
           <PaymentElement id="payment-element" options={paymentElementOptions as StripePaymentElementOptions} />
           <button disabled={isLoading || !stripe || !elements} id="submit" className="btn " style={{margin: '10px'}}>
             <span id="button-text">

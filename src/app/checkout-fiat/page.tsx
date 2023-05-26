@@ -8,8 +8,9 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { CheckoutWeb2 } from '@/components/CheckoutWeb2';
 
-import { StripeElementsOptions, StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
+import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
+import { getToken } from '@/util/auth';
 
 const stripePromise = loadStripe("pk_test_51N9tCgDDXgD3r9u0sUr4g5TPlIlrV7LneoBjTQzqPcdLIAHQfvsafoCKAE2ikGB29wzGYGy49sEx3e5IdTe3H4Si00x81p2IZK");
 
@@ -18,18 +19,21 @@ export default function CheckoutFiat(params:any) {
   const [clientSecret, setClientSecret] = useState("");
 
   useEffect(() => {
+    
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: [{ id: "xl-tshirt" }] }),
+      headers: { "Content-Type": "application/json", "x-access-token":getToken() },
+      body: JSON.stringify({tier:{ id: params.searchParams.tier}})
     })
-      .then((res) => res.json())
-      .then((data) => setClientSecret(data.clientSecret));
+      .then((res1) => res1.json())
+      .then((data1) => setClientSecret(data1.clientSecret));
+    
   }, []);
   
   const appearance = {
     theme: 'stripe',
   };
+
   const options = {
     clientSecret,
     appearance,
