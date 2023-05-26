@@ -106,10 +106,10 @@ export const CheckoutWeb2 = (params: any) => {
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Fiat Payment Options
       </h1>
-      { tier == 1 ?
+      { tier == 0 ?
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
-          <h2 className="font-bold">First Boarding Pass</h2>
+          <h2 className="font-bold">Standard Boarding Pass</h2>
           <h2 className="">You`ve to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
             $1.000,00
@@ -128,10 +128,10 @@ export const CheckoutWeb2 = (params: any) => {
       </div>
       : null }
       
-      { tier == 2 ?
+      { tier == 1 ?
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
-          <h2 className="font-bold">First Boarding Pass</h2>
+          <h2 className="font-bold">Premium Boarding Pass</h2>
           <h2 className="">You`ve to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
             $2.000,00
@@ -150,7 +150,7 @@ export const CheckoutWeb2 = (params: any) => {
       </div>
       : null }
       
-      { tier == 3 ?
+      { tier == 2 ?
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
           <h2 className="font-bold">First Boarding Pass</h2>

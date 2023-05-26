@@ -1,0 +1,45 @@
+'use client'
+import { useEffect, useState } from "react";
+import useErc20Contract from "./useErc20Contract";
+import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
+
+const getTokenBalance = () => {
+  const contract = useErc20Contract();
+  const { state } = useWeb3Context() as IWeb3Context;
+  const [tokenBalance, setTokenBalance] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!contract) return;
+    let mounted = true;
+
+    const getTokenBalance = async () => {
+      try {
+        console.log("CALLED GET TOKEN BALANCE");
+        console.log("CONTRACT", await contract.getAddress());
+        console.log("user", state.address);
+        const decimals: bigint = await contract.decimals();
+        const response: bigint = await contract.balanceOf(state.address);
+        
+        const wholeToken = 10n ** decimals;
+        const wholeUnits = response / (wholeToken);
+        // TODO: Set the 2 decimals as well
+        setTokenBalance(wholeUnits.toString());
+        console.log(tokenBalance);
+      } catch (error) {
+        console.log("ERORCINA", error);
+      }
+    };
+
+    if (mounted) {
+      getTokenBalance();
+    }
+
+    return () => {
+      mounted = false;
+    };
+  }, [contract]);
+
+  return { tokenBalance };
+};
+
+export default getTokenBalance;

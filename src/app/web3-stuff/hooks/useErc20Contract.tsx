@@ -1,0 +1,18 @@
+'use client'
+import { Contract } from "ethers";
+import { useMemo } from "react";
+import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
+import ABI from "./../abis/Erc20.json";
+
+const daiAddress = "0x91660a15238A26645DD1a8e23441f32472856d65"; // dai
+
+const useErc20Contract = () => { // TODO: Add address parameter here
+  const { state } = useWeb3Context() as IWeb3Context;
+
+  return useMemo(
+    () => state.signer && new Contract(daiAddress, ABI, state.signer),
+    [state.signer]
+  );
+};
+
+export default useErc20Contract;

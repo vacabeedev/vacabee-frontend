@@ -8,50 +8,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { SignUpWeb2 } from '@/components/SignUpWeb2';
 import { SignUpWeb3 } from '@/components/SignUpWeb3';
-
-import { WagmiConfig, createConfig, configureChains, mainnet } from 'wagmi'
-import { CoinbaseWalletConnector } from 'wagmi/connectors/coinbaseWallet'
-import { InjectedConnector } from 'wagmi/connectors/injected'
-import { MetaMaskConnector } from 'wagmi/connectors/metaMask'
-import { WalletConnectConnector } from 'wagmi/connectors/walletConnect'
-import { alchemyProvider } from 'wagmi/providers/alchemy'
-import { publicProvider } from 'wagmi/providers/public'
-import { CheckoutWeb2 } from '@/components/CheckoutWeb2';
-
-const { chains, publicClient, webSocketPublicClient } = configureChains(
-	[mainnet],
-	[alchemyProvider({ apiKey: 
-		process.env.NEXT_PUBLIC_ALCHEMY_KEY || ""
-	}), publicProvider()],
-  )
-
-const config = createConfig({
-	autoConnect: true,
-	connectors: [
-	  new MetaMaskConnector({ chains }),
-	  new CoinbaseWalletConnector({
-		chains,
-		options: {
-		  appName: 'wagmi',
-		},
-	  }),
-	  new WalletConnectConnector({
-		chains,
-		options: {
-		  projectId: '...',
-		},
-	  }),
-	  new InjectedConnector({
-		chains,
-		options: {
-		  name: 'Injected',
-		  shimDisconnect: true,
-		},
-	  }),
-	],
-	publicClient,
-	webSocketPublicClient,
-  })
+import Web3ContextProvider from '../web3-stuff/context/Web3Context';
 
 export default function SignUp(params:any) {
 	const [activeTab, setActiveTab] = useState("web2");
@@ -62,8 +19,7 @@ export default function SignUp(params:any) {
 		setActiveTab("web3");
 	};
 	return (
-		<WagmiConfig config={config}>
-		<div className={activeTab=="web2"?"container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed": "container web3bckg w-full  mx-auto flex bg-cover bg-center bg-fixed"}>
+		<div className={activeTab==="web2"?"container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed": "container web3bckg w-full  mx-auto flex bg-cover bg-center bg-fixed"}>
 			<div className="signup w-full  pt-8 justify-center items-center text-center " >
 				<div className="signup--logo pb-6  ">
 				<Image 
@@ -83,17 +39,19 @@ export default function SignUp(params:any) {
 						<button onClick={handleWeb2} className={activeTab=="web2"?"bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold":" p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"}>Web2</button>
 						<button onClick={handleWeb3} className={activeTab=="web3"?"bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold":" p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"}>Web3</button>
 					</div>
-					
-					{activeTab === "web2" ? <SignUpWeb2 {...params.searchParams}/> : <SignUpWeb3 {...params.searchParams}/>}
 
+					{activeTab === "web2" ? <SignUpWeb2 {...params.searchParams}/> : 	
+						<Web3ContextProvider>
+							<SignUpWeb3 {...params.searchParams}/>
+						</Web3ContextProvider>
+					}	
+					
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>
 						Have an account?
 						<Link href='/sign-in' className='font-bold text-base'> Login</Link>
 					</div>
 				</div>
 			</div>
-			
 		</div>		
-		</WagmiConfig>
 	)
 }
