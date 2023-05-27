@@ -9,20 +9,29 @@ import first from '../../public/images/vacabee-first.png'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { validateToken, getToken} from '@/util/auth';
+import { useRouter } from 'next/navigation';
 
 export default function Membership() {
 
     const [currentUser, setCurrentUser] = useState();
 
-    useEffect(() => {
-        const validateTokenTemp = async () => {
-            if(await validateToken()){
-                setCurrentUser(getToken());
-            }
-          }
+	const [isWeb3, setIsWeb3] = useState(false);
 
-          validateTokenTemp();
-      }, []);
+    const router = useRouter();
+  
+    useEffect(() => {
+		const validateTokenTemp = async () => {
+            const validateTokenData = await validateToken();
+            if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+                setCurrentUser(getToken());
+                setIsWeb3(validateTokenData.isWeb3);
+            }
+            else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+                router.push('/home');
+            }
+        }
+        validateTokenTemp();
+    }, []);
 
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">
@@ -186,7 +195,10 @@ export default function Membership() {
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
                                 
-                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                                {currentUser ? 
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 0 :  '/checkout-fiat?tier=' + 0} className='btn'>Buy Now</Link>
+                                : 
+                                <Link href={'/sign-up?tier=' + 0} className='btn'>Buy Now</Link>}
                                 
                              </div>
                             </div>
@@ -334,8 +346,11 @@ export default function Membership() {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
-                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                            <div className='membership--buyBtn text-center p-4'>                                
+                                {currentUser ? 
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 1 :  '/checkout-fiat?tier=' + 1} className='btn'>Buy Now</Link>
+                                : 
+                                <Link href={'/sign-up?tier=' + 1} className='btn'>Buy Now</Link>}
                              </div>
                             </div>
                             
@@ -482,7 +497,10 @@ export default function Membership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                                {currentUser ? 
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 2 :  '/checkout-fiat?tier=' + 2} className='btn'>Buy Now</Link>
+                                : 
+                                <Link href={'/sign-up?tier=' + 2} className='btn'>Buy Now</Link>}
                              </div>
                             </div>
                             

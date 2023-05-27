@@ -12,17 +12,25 @@ import settingsImg from "../../public/images/settings.png"
 import Link from "next/link";
 import { removeToken, validateToken } from "@/util/auth";
 import { useRouter } from 'next/navigation'
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
 
   const router = useRouter();
+
+	const [isWeb3, setIsWeb3] = useState(false);
   
   useEffect(() => {
 		const validateTokenTemp = async () => {
-				if(!(await validateToken())){
+        const validateTokenData = await validateToken();
+				if(!(validateTokenData && validateTokenData.tokenValid)){
           router.push('/sign-in');
+				}else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+          router.push('/membership');
 				}
+        else{
+          setIsWeb3(validateTokenData.isWeb3);
+        }
 			}
 			validateTokenTemp();
 		}, []);

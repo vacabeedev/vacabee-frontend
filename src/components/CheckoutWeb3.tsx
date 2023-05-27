@@ -13,7 +13,7 @@ import {
 import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Context";
 import useSignMessage from '../app/web3-stuff/hooks/signMessage';
 import useMint from '../app/web3-stuff/hooks/useMint';
-import { getTokenEmailOnBackend } from '@/util/auth';
+import { validateToken } from '@/util/auth';
 
 import { useRouter } from 'next/navigation'
 
@@ -27,12 +27,33 @@ export const CheckoutWeb3 = (params: any) => {
   } = useWeb3Context() as IWeb3Context;
 
   const router = useRouter();
+  
+	const [isWeb3, setIsWeb3] = useState(false);
 
   useEffect(() => {
-    if(!isAuthenticated){
-      router.push("/sign-up?tier="+tier);
-    }
-  }, []);
+		const validateTokenTemp = async () => {
+            const validateTokenData = await validateToken();
+            if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+                setIsWeb3(validateTokenData.isWeb3);
+
+                if(tier == 0){
+                  setValueWithCurrency('0.001 DAI');
+                }
+                else if(tier == 1){
+                  setValueWithCurrency('0.002 DAI');
+                }
+                else if(tier == 2){
+                  setValueWithCurrency('0.003 DAI');
+                }
+            }
+            else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+                router.push('/home');
+            }else{
+              router.push("/sign-in");
+            }
+        }
+        validateTokenTemp();
+    }, []);
 
   const { getSignature, loading } = useSignMessage();
   const { mint, mintLoading } = useMint(tier);
@@ -51,11 +72,7 @@ export const CheckoutWeb3 = (params: any) => {
   const handleMint = async (e: any) => {
     e.preventDefault();
 
-    const email = await getTokenEmailOnBackend();
-    if (email.trim() === "") return;
-
-    //await getSignature(email);
-
+    if (!isAuthenticated) return;
     await mint();
   }
 
@@ -70,7 +87,7 @@ export const CheckoutWeb3 = (params: any) => {
     else if(tier == 1){
       setValueWithCurrency('0.002 DAI');
     }
-    else if(tier == 3){
+    else if(tier == 2){
       setValueWithCurrency('0.003 DAI');
     }
 	};
@@ -84,7 +101,7 @@ export const CheckoutWeb3 = (params: any) => {
     else if(tier == 1){
       setValueWithCurrency('0.010 USDT');
     }
-    else if(tier == 3){
+    else if(tier == 2){
       setValueWithCurrency('0.015 USDT');
     }
 	};
@@ -142,14 +159,19 @@ export const CheckoutWeb3 = (params: any) => {
           <div className="checkout--price  text-center">
             <h2 className="">You are about to pay.</h2>
 
-            <h1 className="font-bold border my-2 p-2  rounded-xl drop-shadow-xl bg-white text-xl">
-              {valueWithCurrency}
-            </h1>
-           <div className="checkout--buttons flex justify-center">
-           <button onClick={daiClick} className="checkout--btn3 font-bold m-2 drop-shadow-xl border ">DAI</button>
-           <button onClick={usdtClick} className="checkout--btn3 font-bold m-2 drop-shadow-xl border">USDT</button>
-
-           </div>
+            {correctNetwork ?
+                <>
+                  <h1 className="font-bold border my-2 p-2  rounded-xl drop-shadow-xl bg-white text-xl">
+                    {valueWithCurrency}
+                  </h1>
+                <div className="checkout--buttons flex justify-center">
+                  <button onClick={daiClick} className="checkout--btn3 font-bold m-2 drop-shadow-xl border ">DAI</button>
+                  <button onClick={usdtClick} className="checkout--btn3 font-bold m-2 drop-shadow-xl border">USDT</button>
+                </div>
+              </>
+              : null
+            }
+            
             {correctNetwork ?
               <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn  drop-shadow-xl border">Mint NFT</Button>
               : <Text color="red.400">Please switch to Göerli Testnet</Text>

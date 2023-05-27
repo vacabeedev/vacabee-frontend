@@ -115,19 +115,18 @@ export const SignUpWeb3 = (params: any) =>{
 					timeout: 5000
 				}
 			);
+					
+			if(response.status == 200){
+				saveToken(JSON.stringify(response.data));
+			}
 			
-			if(params && params.searchParams && params.searchParams.tier)
+            if(params && params.tier)
 			{
-				//TODO: go to checkout tier
-				router.push('/membership');
+				router.push(`/checkout-crypto?tier=${params.tier}`);
 			}
 			else
-			{
-				//TODO: login and go to membership					
-				if(response.status == 200){
-					saveToken(JSON.stringify(response.data));
-					router.push('/membership');
-				}
+			{	
+				router.push('/membership');
 			}
 		}
 		catch{setSignUpEnabled(true);}
@@ -186,8 +185,15 @@ export const SignUpWeb3 = (params: any) =>{
 				<input  type="email" id='email-address' disabled={verificationVisible} name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 				
 				{verificationVisible ?
-					<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
-					: null
+					<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+					: 
+					<>
+					{isAuthenticated ? 
+						<div className='text-center  text-gray-800 italic text-sm mt-1/2 mb-3'>
+							<a onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
+						</div>
+					: null}
+					</>
 				}
 
 				<div className="signup--cta">

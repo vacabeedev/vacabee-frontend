@@ -8,13 +8,14 @@ export const validateToken = async () => {
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
         let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-        if(currentUserTmp && (await validateTokenOnBackend())){
-            return true;
+        const userDataFromBackend = await validateTokenOnBackend();
+        if(currentUserTmp && (userDataFromBackend && userDataFromBackend.tokenValid)){
+            return userDataFromBackend;
         }
-        return false;
+        return null;
     }
 
-    return false;
+    return null;
 };
 
 export const getToken = () => {
@@ -29,6 +30,7 @@ export const getToken = () => {
 
 export const removeToken = () => {
     localStorage.removeItem('user');
+    //localStorage.removeItem('isAuthenticated');
 };
 
 const validateTokenOnBackend = async () => {
@@ -44,16 +46,16 @@ const validateTokenOnBackend = async () => {
             );
     
             if(response.status == 200){
-                return true;
+                return response.data;
             }
         }
-        return false;
+        return null;
     }
     catch{
     }
     
     removeToken();
-    return false;
+    return null;
 };
 
 

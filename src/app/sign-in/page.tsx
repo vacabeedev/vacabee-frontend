@@ -4,71 +4,43 @@ import '../../styles/_button.scss'
 import Image from 'next/image'
 import vacabeeLogo from '../../public/images/vacabe-logo-white.png'
 import signBack from '../../public/images/sign-in-back.png'
-import digiWallet from '../../public/icons/digital-wallet.svg'
 import googleIcon from '../../public/icons/google-icon.svg'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
-import { saveToken, validateToken} from '@/util/auth';
+import { validateToken} from '@/util/auth';
+import Web3ContextProvider from '../web3-stuff/context/Web3Context';
+import { SignInWeb2 } from '@/components/SignInWeb2';
+import { SignInWeb3 } from '@/components/SignInWeb3';
 
 export default function SignIn() {
-
-    useEffect(() => {
+	
+	const [isWeb3, setIsWeb3] = useState(false);
+  
+  	useEffect(() => {
 		const validateTokenTemp = async () => {
-				if(await validateToken()){
+        const validateTokenData = await validateToken();
+				if(!(validateTokenData && validateTokenData.tokenValid)){
+          			router.push('/sign-in');
+				}
+				else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+					router.push('/home');
+			  	}
+				else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
 					router.push('/membership');
+			  	}
+				else{
+					setIsWeb3(validateTokenData.isWeb3);
 				}
 			}
 			validateTokenTemp();
 		}, []);
-	  	
-	const [email, setEmail] = useState("");
-	const handleChangeEmail = (event:any) => {
-	  setEmail(event.target.value);
-	};
-	
-	const [password, setPassword] = useState("");
-	const handleChangePassword = (event:any) => {
-		setPassword(event.target.value);
-	};
 	
 	const [loginEnabled, setLoginEnabled] = useState(true);
 
 	const router = useRouter();
 
-	const loginFunction = async (e:any) => {
-		e.preventDefault();
-		try{
-			if(!email || !password)
-			{
-				return;
-			}
-			setLoginEnabled(false);
-	
-			const requestBody = {
-				email: email,
-				password: password
-			};
-
-			const response = await axios.post(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web2`,
-				requestBody,
-				{
-					timeout: 5000
-				}
-			);
-
-			if(response.status == 200){
-				saveToken(JSON.stringify(response.data));
-				router.push('/membership');
-			}
-		}
-		catch{
-			//console.log('error');
-			setLoginEnabled(true);
-		}
-	};
 	
     const [emailPassword, setEmailPassword] = useState("");
     const handleChangeEmailPassword = (event:any) => {
@@ -111,23 +83,22 @@ export default function SignIn() {
 	};
 	
 	return (
-		
 		<div className='container w-full h-full mx-auto flex bg-cover bg-center  '>
 			<div className='signin w-full   pt-2 justify-center items-center  '>
 				<div className="signin--header flex justify-between p-8 ">
 					<div className="signin--logo">
 					<Image 
-                        src={vacabeeLogo}
-                        width={200}
-                        height={70}
-                        alt='Logo Vacabee'/>
+						src={vacabeeLogo}
+						width={200}
+						height={70}
+						alt='Logo Vacabee'/>
 					</div>
 					<a className="signinn--back" href='https://www.vacabee.com'>
 					<Image 
-                        src={signBack}
-                        width={40}
-                        height={40}
-                        alt='backtolanding'/>
+						src={signBack}
+						width={40}
+						height={40}
+						alt='backtolanding'/>
 					</a>
 				</div>
 				<div className="signin--content flex  justify-center  items-center ">
@@ -137,12 +108,7 @@ export default function SignIn() {
 					<div className="signin--form bg-white  basis-2/3  p-16  rounded-3xl text-left ">
 						{!forgotPassword ?
 							<>
-								<h2>Login with email</h2>
-								<form>
-									<input  type="email" id='email-address' onChange={handleChangeEmail} name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
-									<input  type="password" id='password' onChange={handleChangePassword} name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
-									<button type="submit" disabled={!loginEnabled} onClick={loginFunction} className='btn'>Login</button>
-								</form>
+								<SignInWeb2/>
 								<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
 									<a onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
 								</div>
@@ -160,22 +126,18 @@ export default function SignIn() {
 							</>
 						}
 						<h2>Other login options</h2>
-						<button className='btn2 inline-flex text-center gap-2 justify-center'>
-							Connect wallet 
-							<Image 
-                        src={digiWallet}
-                        width={25}
-                        height={25}
-                        alt='backtolanding'/>
-						</button>
-						<button className='btn2 inline-flex text-center gap-2 justify-center'>
+
+						<Web3ContextProvider>
+							<SignInWeb3/>
+						</Web3ContextProvider>
+						{/* <button className='btn2 inline-flex text-center gap-2 justify-center'>
 							Login with Google
 							<Image 
 							src={googleIcon}
 							width={20}
 							height={20}
 							alt='backtolanding'/>
-						</button>
+						</button> */}
 
 						<div className='text-center  text-gray-800 text-sm mt-5'>
 						Don`t have an account? <br/>
@@ -185,6 +147,5 @@ export default function SignIn() {
 				</div>
 			</div>
 		</div>
-		
 	)
 }
