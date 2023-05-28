@@ -29,7 +29,7 @@ export default function CheckoutFiat(params:any) {
       {
         setClientSecret(data1.clientSecret);
       });
-  }, []);
+  }, [params]);
   
   const appearance = {
     theme: 'stripe',

@@ -59,7 +59,7 @@ export const CheckoutWeb3 = (params: any) => {
       }
     }
     validateTokenTemp();
-  },[]);
+  },[router]);
 
   const correctNetwork = useMemo(() => {
     return currentChain === GoerliChainId;

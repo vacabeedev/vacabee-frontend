@@ -45,7 +45,7 @@ export const CheckoutWeb2 = (params: any) => {
       }
 
     validateTokenTemp();
-    },[]);
+    },[router]);
 
   // useEffect(() => {
 

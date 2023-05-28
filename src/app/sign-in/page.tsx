@@ -15,7 +15,7 @@ import { SignInWeb2 } from '@/components/SignInWeb2';
 import { SignInWeb3 } from '@/components/SignInWeb3';
 
 export default function SignIn() {
-	
+	const router = useRouter();
 	const [isWeb3, setIsWeb3] = useState(false);
 	useEffect(() => {
 		const validateTokenTemp = async () => {
@@ -34,11 +34,11 @@ export default function SignIn() {
 			}
 		}
 		validateTokenTemp();
-	},[]);
+	},[router]);
 
 	const [loginEnabled, setLoginEnabled] = useState(true);
 
-	const router = useRouter();
+	
 
 	
     const [emailPassword, setEmailPassword] = useState("");

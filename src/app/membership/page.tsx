@@ -30,7 +30,7 @@ export default function Membership() {
             }
         }
         validateTokenTemp();
-    },[]);
+    },[router]);
     
     const logoutFunction = async () => {
 		try{

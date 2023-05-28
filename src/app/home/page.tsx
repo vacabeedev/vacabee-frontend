@@ -32,7 +32,7 @@ export default function Home() {
       }
     }
     validateTokenTemp();
-  },[]);
+  },[router]);
 
 	const logoutFunction = async () => {
 		try{
