@@ -19,19 +19,17 @@ export default function Membership() {
 
     const router = useRouter();
   
-    useEffect(() => {
-		const validateTokenTemp = async () => {
-            const validateTokenData = await validateToken();
-            if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-                setCurrentUser(getToken());
-                setIsWeb3(validateTokenData.isWeb3);
-            }
-            else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-                router.push('/home');
-            }
+    const validateTokenTemp = async () => {
+        const validateTokenData = await validateToken();
+        if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+            setCurrentUser(getToken());
+            setIsWeb3(validateTokenData.isWeb3);
         }
-        validateTokenTemp();
-    }, []);
+        else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+            router.push('/home');
+        }
+    }
+    validateTokenTemp();
 
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">

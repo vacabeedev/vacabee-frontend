@@ -20,20 +20,18 @@ export default function Home() {
 
 	const [isWeb3, setIsWeb3] = useState(false);
   
-  useEffect(() => {
-		const validateTokenTemp = async () => {
-        const validateTokenData = await validateToken();
-				if(!(validateTokenData && validateTokenData.tokenValid)){
-          router.push('/sign-in');
-				}else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-          router.push('/membership');
-				}
-        else{
-          setIsWeb3(validateTokenData.isWeb3);
-        }
-			}
-			validateTokenTemp();
-		}, []);
+  const validateTokenTemp = async () => {
+    const validateTokenData = await validateToken();
+    if(!(validateTokenData && validateTokenData.tokenValid)){
+      router.push('/sign-in');
+    }else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+      router.push('/membership');
+    }
+    else{
+      setIsWeb3(validateTokenData.isWeb3);
+    }
+  }
+  validateTokenTemp();
 
 	const logoutFunction = async () => {
 		try{

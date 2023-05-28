@@ -15,19 +15,36 @@ import {
 
 import axios from "axios";
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
-import { getTokenEmailOnBackend } from "@/util/auth";
+import { getToken, getTokenEmailOnBackend, validateToken } from "@/util/auth";
+import { useRouter } from "next/navigation";
 
 export const CheckoutWeb2 = (params: any) => {
 
   const tier = (params && params.tier) ? params.tier : 0;
   
+  const router = useRouter();
+
   const stripe = useStripe();
   const elements = useElements();
 
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+
+	const validateTokenTemp = async () => {
+    const validateTokenData = await validateToken();
+      if(!(validateTokenData && validateTokenData.tokenValid)){
+        router.push('/sign-in');
+      }
+      else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+        router.push('/home');
+      }
+    }
+
+  validateTokenTemp();
+
   useEffect(() => {
+
     if (!stripe) {
       return;
     }
@@ -37,9 +54,14 @@ export const CheckoutWeb2 = (params: any) => {
       const clientSecret_request = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
         {
-            timeout: 5000
+          tier:{id:tier}
+        },
+        {
+            timeout: 5000,
+            headers:{"x-access-token":getToken()}
         }
       );
+
       const clientSecret = clientSecret_request.data.client_secret;
 
       //console.log(clientSecret_request);
@@ -110,9 +132,9 @@ export const CheckoutWeb2 = (params: any) => {
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
           <h2 className="font-bold">Standard Boarding Pass</h2>
-          <h2 className="">You`ve to pay.</h2>
+          <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $1.000,00
+            $990,00
           </h1>
         </div>
 
@@ -132,9 +154,9 @@ export const CheckoutWeb2 = (params: any) => {
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
           <h2 className="font-bold">Premium Boarding Pass</h2>
-          <h2 className="">You`ve to pay.</h2>
+          <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $2.000,00
+            $1.490,00
           </h1>
         </div>
 
@@ -154,9 +176,9 @@ export const CheckoutWeb2 = (params: any) => {
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
           <h2 className="font-bold">First Boarding Pass</h2>
-          <h2 className="">You`ve to pay.</h2>
+          <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $3.000,00
+            $1.990,00
           </h1>
         </div>
 

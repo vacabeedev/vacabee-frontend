@@ -14,8 +14,33 @@ import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Cont
 import useSignMessage from '../app/web3-stuff/hooks/signMessage';
 import useMint from '../app/web3-stuff/hooks/useMint';
 import { validateToken } from '@/util/auth';
-
 import { useRouter } from 'next/navigation'
+
+// import { ethers, getDefaultProvider } from 'ethers'
+// import { ERC721_ABI } from '../app/erc20-abi';
+
+// const nftAddress = "0x068e750729b8671235d866a8fd38C61BE3eb2C3e";
+
+// async function priceCalculation(tier: number) {
+//   const erc20 = new ethers.Contract(erc20address, erc20, client.getProvider());
+//   const erc721 = new ethers.Contract(nftAddress, ERC721_ABI, client.getProvider());
+
+//   const decimals: BigNumber = await erc20.decimals();
+//   const nftPrice: BigNumber = await erc721.tierPrices(tier);
+//   const finalPrice = nftPrice.div(ethers.constants.WeiPerEther).mul(BigNumber.from(10).pow(decimals));
+//   console.log(finalPrice.toString());
+// }
+
+// async function handleApprove(address: string) {
+//   const provider = getDefaultProvider("goerli");
+//   console.log(provider.network);
+//   const erc721 = new ethers.Contract(nftAddress, ERC721_ABI, client.getProvider());
+//   const erc20 = new ethers.Contract(erc20address, erc20ABI, client.getProvider());
+//   await priceCalculation(0);
+//   // console.log(await erc20.balanceOf(address));
+//   // console.log(await erc20.approve(address, nftAddress, ));
+// }
+
 
 const GoerliChainId = 5;
 
@@ -30,30 +55,28 @@ export const CheckoutWeb3 = (params: any) => {
   
 	const [isWeb3, setIsWeb3] = useState(false);
 
-  useEffect(() => {
-		const validateTokenTemp = async () => {
-            const validateTokenData = await validateToken();
-            if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-                setIsWeb3(validateTokenData.isWeb3);
+  const validateTokenTemp = async () => {
+    const validateTokenData = await validateToken();
+    if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+        setIsWeb3(validateTokenData.isWeb3);
 
-                if(tier == 0){
-                  setValueWithCurrency('0.001 DAI');
-                }
-                else if(tier == 1){
-                  setValueWithCurrency('0.002 DAI');
-                }
-                else if(tier == 2){
-                  setValueWithCurrency('0.003 DAI');
-                }
-            }
-            else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-                router.push('/home');
-            }else{
-              router.push("/sign-in");
-            }
+        if(tier == 0){
+          setValueWithCurrency('0.001 DAI');
         }
-        validateTokenTemp();
-    }, []);
+        else if(tier == 1){
+          setValueWithCurrency('0.002 DAI');
+        }
+        else if(tier == 2){
+          setValueWithCurrency('0.003 DAI');
+        }
+    }
+    else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+        router.push('/home');
+    }else{
+      router.push("/sign-in");
+    }
+  }
+  validateTokenTemp();
 
   const { getSignature, loading } = useSignMessage();
   const { mint, mintLoading } = useMint(tier);
