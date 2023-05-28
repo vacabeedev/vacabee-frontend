@@ -1,7 +1,9 @@
 'use client';
 
 import Image from "next/image";
-import tierFirst from "../public/images/firstPass-500.png";
+import tierStandard from "../public/images/vacabee-standard.png";
+import tierPremium from "../public/images/vacabee-premium.png";
+import tierFirst from "../public/images/vacabee-first.png";
 import "../styles/components/_checkout-web3.scss";
 import "../styles/_button.scss";
 
@@ -17,6 +19,7 @@ import { validateToken } from '@/util/auth';
 import { useRouter } from 'next/navigation'
 
 const GoerliChainId = 5;
+let priceCalculated = false;
 
 export const CheckoutWeb3 = (params: any) => {
   const tier = (params && params.tier) ? params.tier : 0;
@@ -31,12 +34,21 @@ export const CheckoutWeb3 = (params: any) => {
   const { getSignature, loading } = useSignMessage();
   const { mint, mintLoading, mintStatus, calculateFinalPrice } = useMint(tier);
 
+  if(!priceCalculated){
+    try{ 
+      calculateFinalPrice(tier).then((data)=>{
+        setValueWithCurrency(data + ' DAI');
+        priceCalculated = true;
+      });
+    }
+    catch{}
+  }
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
         setIsWeb3(validateTokenData.isWeb3);
-        setValueWithCurrency(calculateFinalPrice(tier) + ' DAI');
       }
       else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
         router.push('/home');
@@ -113,8 +125,8 @@ export const CheckoutWeb3 = (params: any) => {
               <h2 className="font-bold">Standard Boarding Pass</h2>
 
               <Image
-                className="mx-auto rotate-12 hover:scale-110"
-                src={tierFirst}
+                className={mintLoading ? "mx-auto rotate-6   animate-pulse": "mx-auto rotate-6  hover:scale-110"}
+                src={tierStandard}
                 width={300}
                 height={250}
                 alt="Logo Vacabee"
@@ -127,8 +139,8 @@ export const CheckoutWeb3 = (params: any) => {
               <h2 className="font-bold">Premium Boarding Pass</h2>
 
               <Image
-                className="mx-auto rotate-12 hover:scale-110"
-                src={tierFirst}
+                className={mintLoading ? "mx-auto rotate-6   animate-pulse": "mx-auto rotate-6  hover:scale-110"}
+                src={tierPremium}
                 width={300}
                 height={250}
                 alt="Logo Vacabee"
@@ -141,7 +153,7 @@ export const CheckoutWeb3 = (params: any) => {
               <h2 className="font-bold">First Boarding Pass</h2>
 
               <Image
-                className="mx-auto rotate-12 hover:scale-110"
+                className={mintLoading ? "mx-auto rotate-6   animate-pulse": "mx-auto rotate-6  hover:scale-110"}     
                 src={tierFirst}
                 width={300}
                 height={250}

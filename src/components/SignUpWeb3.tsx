@@ -28,10 +28,7 @@ export const SignUpWeb3 = (params: any) =>{
 		  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 		return em.test(event);
 	  }
-	  function isValidPassword(event: any) {
-		let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,16}$/;
-		return pw.test(event);
-	  }
+	
 
 	const [email, setEmail] = useState("");
 	const handleChange = (event:any) => {
@@ -84,7 +81,8 @@ export const SignUpWeb3 = (params: any) =>{
 			const requestBody = {
 				email: email,
 				address: address,
-				signature: signature
+				signature: signature,
+				fullname: fullname
 			};
 
 			const response = await axios.post(
@@ -236,11 +234,16 @@ export const SignUpWeb3 = (params: any) =>{
 					<>
 					{isAuthenticated ? 
 						<div className='text-center  text-gray-800 italic text-sm mt-1/2 mb-3'>
-							<a onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
+							<a className='text-link' onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
 						</div>
 					: null}
 					</>
 				}
+				 {verificationVisible && verificationResendVisible ?
+                    <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+                        <a className='text-link' onClick={resendVerificationFunction} style={{cursor: 'pointer'}}>Resend email</a>
+                    </div>
+                    : null}
  				{error && (
                     <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
                   )}

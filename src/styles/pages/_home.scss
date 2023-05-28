@@ -5,9 +5,7 @@
   min-height: 100vh;
   background-position: center center;
 }
-img{
-  margin-bottom: -20px;
-}
+
 .home {
   background: linear-gradient(0deg, rgba(2, 2, 2, 0.629), rgba(2, 2, 2, 0.88) 70.71%);
   min-height: 100vh;
@@ -19,6 +17,9 @@ img{
   align-items: center;
   text-align: center;
   min-height: 80vh;
+}
+&--actions img{
+  margin-bottom: -20px;
 }
 }
 @media only screen and (min-width: 150px) and (max-width: 950px) {

@@ -225,8 +225,14 @@ export const SignUpWeb2 = (params:any) =>{
                         : null
                     }
 
+                    {verificationVisible && verificationResendVisible ?
                     <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-                        <a onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
+                        <a className='text-link' onClick={resendVerificationFunction} style={{cursor: 'pointer'}}>Resend email</a>
+                    </div>
+                    : null}
+                    
+                    <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+                        <a className='text-link' onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
                     </div>
                     {error && (
                     <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>

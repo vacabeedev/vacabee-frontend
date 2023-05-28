@@ -34,7 +34,7 @@ export default function Membership() {
     
     const logoutFunction = async () => {
 		try{
-      removeToken();
+            removeToken();
 			router.push('/sign-in');
 		}
 		catch{
@@ -69,8 +69,8 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$490</h1>
                             </div>
-                            <div className='membership--passImage mx-auto '>
-                                <a href='#'>
+                            <div className='membership--passImage mx-auto hover:scale-105'>
+                                <a href='#' >
                                     <Image 
                                     src={standard}
                                     width={350}
@@ -221,13 +221,13 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$990</h1>
                             </div>
-                            <div className='membership--passImage mx-auto'>
+                            <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#'>
                                     <Image 
                                     src={premium}
                                     width={350}
                                     height={50}
-                                    alt='Standard Vacabee'/>
+                                    alt='Premium Vacabee'/>
                                 </a>
                             </div>
                             <div className='membership--list '>
@@ -372,13 +372,13 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$1.990</h1>
                             </div>
-                            <div className='membership--passImage mx-auto '>
+                            <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#'>
                                     <Image 
                                     src={first}
                                     width={350}
                                     height={50}
-                                    alt='Standard Vacabee'/>
+                                    alt='First Vacabee'/>
                                 </a>
                             </div>
                             <div className='membership--list '>

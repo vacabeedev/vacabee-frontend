@@ -1,6 +1,8 @@
 'use client';
 import Image from "next/image";
-import tierFirst from "../public/images/firstPass-500.png";
+import tierStandard from "../public/images/vacabee-standard.png";
+import tierPremium from "../public/images/vacabee-premium.png";
+import tierFirst from "../public/images/vacabee-first.png";
 import "../styles/components/_checkout-web2.scss";
 
 import '../styles/_button.scss'
@@ -17,6 +19,7 @@ import axios from "axios";
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import { getToken, getTokenEmailOnBackend, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
+import { Button } from "@chakra-ui/react";
 
 export const CheckoutWeb2 = (params: any) => {
 
@@ -125,7 +128,7 @@ export const CheckoutWeb2 = (params: any) => {
   }
 
   return (
-    <div className="checkout  ">
+    <div className="checkout ">
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Fiat Payment Options
       </h1>
@@ -135,14 +138,14 @@ export const CheckoutWeb2 = (params: any) => {
           <h2 className="font-bold">Standard Boarding Pass</h2>
           <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $990,00
+            $490,00
           </h1>
         </div>
 
         <div className="checkout--tier ">
           <Image
-            className="mx-auto rotate-12 hover:scale-110"
-            src={tierFirst}
+            className="mx-auto  hover:scale-110"
+            src={tierStandard}
             width={300}
             height={250}
             alt="Logo Vacabee"
@@ -157,14 +160,14 @@ export const CheckoutWeb2 = (params: any) => {
           <h2 className="font-bold">Premium Boarding Pass</h2>
           <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $1.490,00
+            $990,00
           </h1>
         </div>
 
         <div className="checkout--tier ">
           <Image
-            className="mx-auto rotate-12 hover:scale-110"
-            src={tierFirst}
+            className="mx-auto  hover:scale-110"
+            src={tierPremium}
             width={300}
             height={250}
             alt="Logo Vacabee"
@@ -185,7 +188,7 @@ export const CheckoutWeb2 = (params: any) => {
 
         <div className="checkout--tier ">
           <Image
-            className="mx-auto rotate-12 hover:scale-110"
+            className="mx-auto  hover:scale-110"
             src={tierFirst}
             width={300}
             height={250}
@@ -195,15 +198,15 @@ export const CheckoutWeb2 = (params: any) => {
       </div>
       : null }
 
-    <div className="mx-12">
+    <div className="mx-12 mt-6">
       <form id="payment-form" onSubmit={handleSubmit} >
           {/* <LinkAuthenticationElement
             id="link-authentication-element"
           /> */}
           <PaymentElement id="payment-element" options={paymentElementOptions as StripePaymentElementOptions} />
-          <button disabled={isLoading || !stripe || !elements} id="submit" className="btn " style={{margin: '10px'}}>
+          <button disabled={isLoading || !stripe || !elements} id="submit" className="btn mt-4" >
             <span id="button-text">
-              {isLoading ? "Loading..." : "Pay now"}
+              {isLoading ? "Processing..." : "Pay now"}
             </span>
           </button>
           {/* Show any error or success messages */}
