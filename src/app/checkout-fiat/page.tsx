@@ -13,21 +13,22 @@ import { Elements } from "@stripe/react-stripe-js";
 import { getToken } from '@/util/auth';
 
 const stripePromise = loadStripe("pk_test_51N9tCgDDXgD3r9u0sUr4g5TPlIlrV7LneoBjTQzqPcdLIAHQfvsafoCKAE2ikGB29wzGYGy49sEx3e5IdTe3H4Si00x81p2IZK");
-
+let firstTime = true;
 export default function CheckoutFiat(params:any) {
   
   const [clientSecret, setClientSecret] = useState("");
 
   useEffect(() => {
-    
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-access-token":getToken() },
       body: JSON.stringify({tier:{ id: params.searchParams.tier}})
     })
       .then((res1) => res1.json())
-      .then((data1) => setClientSecret(data1.clientSecret));
-    
+      .then((data1) => 
+      {
+        setClientSecret(data1.clientSecret);
+      });
   }, []);
   
   const appearance = {
