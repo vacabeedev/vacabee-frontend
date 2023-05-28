@@ -231,9 +231,7 @@ export const SignUpWeb2 = (params:any) =>{
                     </div>
                     : null}
                     
-                    <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-                        <a className='text-link' onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
-                    </div>
+                  
                     {error && (
                     <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
                   )}

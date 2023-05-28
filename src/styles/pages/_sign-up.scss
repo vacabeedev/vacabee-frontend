@@ -30,6 +30,9 @@
 
 .text-link:hover{
   text-decoration: underline;
+} 
+.signup--web3{
+  width: 50% ;
 }
 
 .btn2 {
@@ -48,9 +51,7 @@
     background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
   @media only screen and (min-width: 150px) and (max-width: 1200px) {
-    .btn2 {
-      padding: 15px 55px;
-    }
+ 
     .signup--web2{
       width: 90%;
     }
@@ -66,7 +67,9 @@
     }
   }
   @media only screen and (min-width: 150px) and (max-width: 580px) {
-    
+    .signup--web3{
+      width: 80% ;
+    }
     .signup--title{
       h1{
         font-size: 36px !important;

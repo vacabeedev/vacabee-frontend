@@ -258,8 +258,8 @@ export const SignUpWeb3 = (params: any) =>{
 	}
 
 	return(
-		<div className="signup--web3 w-1/2 mx-auto">
-		<button onClick={connectWallet}  className='btn2 w-1/2 border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center'>
+		<div className="signup--web3  mx-auto">
+		<button onClick={connectWallet}  className='btn2  border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center'>
 				Connect Wallet
 				<Image 
 				src={digiWallet}
