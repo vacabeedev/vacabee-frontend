@@ -74,7 +74,7 @@ const useMint = (tier: number) => {
     }
   };
 
-  return { mint, mintLoading, mintStatus, calculateFinalPrice};
+  return { mint, mintLoading, mintStatus, calculateFinalPrice, erc20Contract, erc721Contract};
 };
 
 export default useMint;

@@ -32,14 +32,16 @@ export const CheckoutWeb3 = (params: any) => {
 	const [isWeb3, setIsWeb3] = useState(false);
 
   const { getSignature, loading } = useSignMessage();
-  const { mint, mintLoading, mintStatus, calculateFinalPrice } = useMint(tier);
+  const { mint, mintLoading, mintStatus, calculateFinalPrice, erc20Contract, erc721Contract } = useMint(tier);
 
   if(!priceCalculated){
     try{ 
-      calculateFinalPrice(tier).then((data)=>{
-        setValueWithCurrency(data + ' DAI');
-        priceCalculated = true;
-      });
+      if (erc20Contract && erc721Contract) {
+        calculateFinalPrice(tier).then((data)=>{
+          setValueWithCurrency(data + ' DAI');
+          priceCalculated = true;
+        });
+      }
     }
     catch{}
   }
