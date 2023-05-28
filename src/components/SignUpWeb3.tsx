@@ -86,11 +86,11 @@ export const SignUpWeb3 = (params: any) =>{
 			};
 
 			const response = await axios.post(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web3`,
-			requestBody,
-			{
-				timeout: 5000
-			}
+				`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web3`,
+				requestBody,
+				{
+					timeout: 5000
+				}
 			);
 
 			setNumberVerificationCode(response.data.verificationCode);
