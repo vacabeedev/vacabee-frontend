@@ -12,6 +12,7 @@ const useMint = (tier: number) => {
   const erc20Contract = useErc20Contract();
   const erc721Contract = useErc721Contract();
   const [mintLoading, setMintLoading] = useState(false);
+  const [mintStatus, setMintStatus] = useState(0);
 
   const calculateFinalPrice = async (tier: number): Promise<bigint> => {
     if (!erc20Contract || !erc721Contract) {
@@ -55,12 +56,17 @@ const useMint = (tier: number) => {
       if (approveReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
       }
+
+      setMintStatus(approveReceipt.status || 0);
       
       const mintTransaction = await erc721Contract.mint(state.address, tier, await erc20Contract.symbol());
       const mintReceipt: TransactionReceipt = await mintTransaction.wait(); // TODO: Add checks for these
       if (mintReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
       }
+      
+      setMintStatus(approveReceipt.status || 0);
+
     } catch (error) {
       console.log("ERORCINA ZA NEKU TX", error);
     } finally {
@@ -68,7 +74,7 @@ const useMint = (tier: number) => {
     }
   };
 
-  return { mint, mintLoading };
+  return { mint, mintLoading, mintStatus, calculateFinalPrice};
 };
 
 export default useMint;

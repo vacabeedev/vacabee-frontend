@@ -30,18 +30,19 @@ export const CheckoutWeb2 = (params: any) => {
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-
-	const validateTokenTemp = async () => {
-    const validateTokenData = await validateToken();
-      if(!(validateTokenData && validateTokenData.tokenValid)){
-        router.push('/sign-in');
+  useEffect(() => {
+    const validateTokenTemp = async () => {
+      const validateTokenData = await validateToken();
+        if(!(validateTokenData && validateTokenData.tokenValid)){
+          router.push('/sign-in');
+        }
+        else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+          router.push('/home');
+        }
       }
-      else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-        router.push('/home');
-      }
-    }
 
-  validateTokenTemp();
+    validateTokenTemp();
+    },[]);
 
   // useEffect(() => {
 

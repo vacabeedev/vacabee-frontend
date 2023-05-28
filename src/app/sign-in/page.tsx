@@ -17,24 +17,25 @@ import { SignInWeb3 } from '@/components/SignInWeb3';
 export default function SignIn() {
 	
 	const [isWeb3, setIsWeb3] = useState(false);
-  
-	const validateTokenTemp = async () => {
-	const validateTokenData = await validateToken();
-		if(!(validateTokenData && validateTokenData.tokenValid)){
-			router.push('/sign-in');
+	useEffect(() => {
+		const validateTokenTemp = async () => {
+		const validateTokenData = await validateToken();
+			if(!(validateTokenData && validateTokenData.tokenValid)){
+				router.push('/sign-in');
+			}
+			else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+				router.push('/home');
+			}
+			else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+				router.push('/membership');
+			}
+			else{
+				setIsWeb3(validateTokenData.isWeb3);
+			}
 		}
-		else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-			router.push('/home');
-		}
-		else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-			router.push('/membership');
-		}
-		else{
-			setIsWeb3(validateTokenData.isWeb3);
-		}
-	}
-	validateTokenTemp();
-	
+		validateTokenTemp();
+	},[]);
+
 	const [loginEnabled, setLoginEnabled] = useState(true);
 
 	const router = useRouter();
