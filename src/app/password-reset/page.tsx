@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 export default function PasswordReset(params:any) {
 
   const router = useRouter();
-
+  const [error, setError] = useState("");	
   const [password1, setPassword1] = useState("");
   const handleChangePassword1 = (event:any) => {
       setPassword1(event.target.value);
@@ -21,13 +21,23 @@ export default function PasswordReset(params:any) {
       setPassword2(event.target.value);
   };
   
+  function isValidPassword(event: any) {
+		let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,16}$/;
+		return pw.test(event);
+	  }
   const [resetEnabled, setResetEnabled] = useState(true);
 
   const resetPasswordFunction = async () => {
+    if (!isValidPassword(password2)) {
+			setError("Password must contain at least 8 characters, one uppercase and one lowercase letter, at least one number, at least one character.");
+			return;
+		  }
+		  setError("");
 
     try{
         if(!(password1 === password2))
         {
+            setError("Passwords do not match");
             return;
         }
 
@@ -93,6 +103,10 @@ export default function PasswordReset(params:any) {
               placeholder="Confirm New Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+            <div className="error-info pb-4 w-2/3 text-center justify-center mx-auto">	{error && (
+                    <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+                  )}</div>
+            
             <button className="btn mx-auto  " onClick={resetPasswordFunction} disabled={!resetEnabled}>Save changes</button>
           </div>
         </div>

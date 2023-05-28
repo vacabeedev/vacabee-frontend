@@ -9,9 +9,21 @@ import Image from 'next/image'
 
 export const SignUpWeb2 = (params:any) =>{
     const router = useRouter();
+    const [error, setError] =useState('');
 
     const [emailVerificationCode, setEmailVerificationCode] = useState("");
     const [numberVerificationCode, setNumberVerificationCode] = useState("");
+
+    function isValidEmail(event: any) {
+        let em =
+          /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return em.test(event);
+      }
+    function isValidPassword(event: any) {
+        let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,16}$/;
+        return pw.test(event);
+    }
+
 
     const [email, setEmail] = useState("");
     const handleChangeEmail = (event:any) => {
@@ -52,6 +64,23 @@ export const SignUpWeb2 = (params:any) =>{
 
     const signUpFunction = async (e:any) => {
         e.preventDefault();
+        if(fullname === ''){
+            setError("Full name is required");
+            return;
+        }
+        if (!isValidEmail(email)) {
+            setError("Email is invalid");
+            return;
+          }
+      
+          if (!isValidPassword(password)) {
+            setError("Password must contain at least 8 characters, one uppercase and one lowercase letter, at least one number, at least one character.");
+            
+            return;
+          }
+          setError("");
+        
+
         try{
             if(!email || !fullname || !password)
             {
@@ -162,11 +191,14 @@ export const SignUpWeb2 = (params:any) =>{
                     <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
                         <a onClick={handleForgotPassword} style={{cursor: 'pointer'}}>Forgot password?</a>
                     </div>
+                    {error && (
+                    <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
+                  )}
                     <div className="signup--cta">
-                        <button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+                        <button  type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
                     </div>
                 </form>
-            </div>
+            </div> 
         )
     }else{
         return(

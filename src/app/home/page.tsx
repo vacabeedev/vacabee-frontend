@@ -92,7 +92,7 @@ export default function Home() {
             </div>
           </div>
           <div className="home--card  mt-4">
-          <div className="max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+          <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
               <Link href="#">
                 <Image
                   className="rounded-t-lg mx-auto"
@@ -116,7 +116,7 @@ export default function Home() {
             </div>
           </div>
           <div className="home--card mt-4">
-          <div className="max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+          <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
               <Link href="#">
                 <Image
                   className="rounded-t-lg mx-auto"

@@ -4,12 +4,12 @@ import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-import '../styles/pages/_sign-up.scss'
+import '../styles/pages/_sign-in.scss'
 import '../styles/_button.scss'
 
 
 export const SignInWeb2 = () =>{	
-		
+	const [error, setError] = useState("");	
 	const [email, setEmail] = useState("");
 	const handleChangeEmail = (event:any) => {
 	  setEmail(event.target.value);
@@ -19,9 +19,33 @@ export const SignInWeb2 = () =>{
 	const handleChangePassword = (event:any) => {
 		setPassword(event.target.value);
 	};
+
+	function isValidEmail(event: any) {
+		let em =
+		  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+		return em.test(event);
+	  }
+	  function isValidPassword(event: any) {
+		let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,16}$/;
+		return pw.test(event);
+	  }
+
 	
 	const loginFunction = async (e:any) => {
 		e.preventDefault();
+
+
+		if (!isValidEmail(email)) {
+			setError("Email is invalid");
+			return;
+		  }
+	  
+		  if (!isValidPassword(password)) {
+			setError("Password is invalid");
+			return;
+		  }
+		  setError("");
+
 		try{
 			if(!email || !password)
 			{
@@ -67,7 +91,10 @@ export const SignInWeb2 = () =>{
 			<form>
 				<input  type="email" id='email-address' onChange={handleChangeEmail} name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
 				<input  type="password" id='password' onChange={handleChangePassword} name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
-				<button type="submit" disabled={!loginEnabled} onClick={loginFunction} className='btn'>Login</button>
+				{error && (
+                    <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+                  )}
+				<button type="submit" disabled={!loginEnabled} onClick={loginFunction} className='btn '>Login</button>
 			</form>
 		</>
 	);

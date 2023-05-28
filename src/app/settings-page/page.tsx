@@ -13,6 +13,13 @@ import { useRouter } from 'next/navigation'
 export default function SettingsPage() {
 
   const router = useRouter();
+  const [error, setError] =useState('');
+
+  function isValidPassword(event: any) {
+      let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,16}$/;
+      return pw.test(event);
+  }
+
 
   const [password, setPassword] = useState("");
   const handleChangePassword = (event:any) => {
@@ -33,10 +40,20 @@ export default function SettingsPage() {
 
 
   const resetPasswordFunction = async () => {
-
+    
+    if (!isValidPassword(password)) {
+      setError("Old password is invalid.");
+      return;
+    }
+    if (!isValidPassword(password1)) {
+      setError("Password must contain at least 8 characters, one uppercase and one lowercase letter, at least one number, at least one character.");
+      return;
+    }
+    setError("");
     try{
         if(!password || (!(password1 === password2)))
         {
+            setError("Passwords do not match");
             return;
         }
 
@@ -114,6 +131,10 @@ export default function SettingsPage() {
               placeholder="Confirm New Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+            <div className="error-info pb-4 w-2/3 text-center justify-center mx-auto">	{error && (
+                  <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+                )}
+            </div>
             <button disabled={!saveEnabled} onClick={resetPasswordFunction} className="btn mx-auto  ">Save changes</button>
           </div>
         </div>

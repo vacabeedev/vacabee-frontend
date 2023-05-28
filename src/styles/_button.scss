@@ -11,6 +11,12 @@
   .btn:hover{
     background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
+  .btn:disabled, .btn[disabled]{
+    background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
+    color: #fff;
+  }
+  
+
   @media only screen and (min-width: 150px) and (max-width: 1200px) {
     .btn {
       padding: 15px 55px;

@@ -8,7 +8,7 @@ import premium from '../../public/images/vacabee-premium.png'
 import first from '../../public/images/vacabee-first.png'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { validateToken, getToken} from '@/util/auth';
+import { validateToken, getToken, removeToken} from '@/util/auth';
 import { useRouter } from 'next/navigation';
 
 export default function Membership() {
@@ -30,6 +30,14 @@ export default function Membership() {
         }
     }
     validateTokenTemp();
+    const logoutFunction = async () => {
+		try{
+      removeToken();
+			router.push('/sign-in');
+		}
+		catch{
+		}
+	};
 
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">
@@ -38,12 +46,13 @@ export default function Membership() {
                     <div className='membership--headerLogo'>
                         <Image 
                         src={vacabeeLogo}
-                        width={200}
+                        width={180}
                         height={70}
                         alt='Logo Vacabee'/>
                     </div>
                     <div className='membership--headerBtn '>
                         {(currentUser) ? null : <Link href='/sign-in' className='btn'>Login</Link>}
+                        {(!currentUser) ? null : <button onClick={logoutFunction} className='btn'>Logout</button>}
                     </div>
                     </div>
                     <div className="membership--title text-center pt-5 pb-5 ">
@@ -58,7 +67,7 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$490</h1>
                             </div>
-                            <div className='membership--passImage '>
+                            <div className='membership--passImage mx-auto '>
                                 <a href='#'>
                                     <Image 
                                     src={standard}
@@ -210,7 +219,7 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$990</h1>
                             </div>
-                            <div className='membership--passImage '>
+                            <div className='membership--passImage mx-auto'>
                                 <a href='#'>
                                     <Image 
                                     src={premium}
@@ -361,7 +370,7 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$1.990</h1>
                             </div>
-                            <div className='membership--passImage '>
+                            <div className='membership--passImage mx-auto '>
                                 <a href='#'>
                                     <Image 
                                     src={first}

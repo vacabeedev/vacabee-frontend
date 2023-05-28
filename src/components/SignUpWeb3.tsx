@@ -22,14 +22,19 @@ export const SignUpWeb3 = (params: any) =>{
 		state: { isAuthenticated, address, currentChain, provider },
 		} = useWeb3Context() as IWeb3Context;
 	  
-	const [show, setShow] = useState(false);
 
-	const openModal = () => {
-		setShow(true);
-	};
-	const closeModal = () => {
-		setShow(false);
-	};
+
+	const [error, setError] = useState("");	
+	function isValidEmail(event: any) {
+		let em =
+		  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+		return em.test(event);
+	  }
+	  function isValidPassword(event: any) {
+		let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,16}$/;
+		return pw.test(event);
+	  }
+
 
 	const [email, setEmail] = useState("");
 	const handleChange = (event:any) => {
@@ -60,7 +65,16 @@ export const SignUpWeb3 = (params: any) =>{
 
 	const signUpFunction = async (e:any) => {
         e.preventDefault();
-
+		if(fullname === ''){
+            setError("Full name is required");
+            return;
+        }
+        if (!isValidEmail(email)) {
+            setError("Email is invalid");
+            return;
+          }
+    
+          setError("");
 		try{
 			if(!email || !fullname || !address)
 			{
@@ -195,7 +209,9 @@ export const SignUpWeb3 = (params: any) =>{
 					: null}
 					</>
 				}
-
+ 				{error && (
+                    <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
+                  )}
 				<div className="signup--cta">
 				{(address?.length || 0) > 0 ? (
 					<button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
@@ -207,7 +223,7 @@ export const SignUpWeb3 = (params: any) =>{
 	}
 
 	return(
-		<div className="signup--web3 ">
+		<div className="signup--web3 w-1/2 mx-auto">
 		<button onClick={connectWallet}  className='btn2 w-1/2 border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center'>
 				Connect Wallet
 				<Image 
