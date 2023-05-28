@@ -18,18 +18,20 @@ export default function Membership() {
 	const [isWeb3, setIsWeb3] = useState(false);
 
     const router = useRouter();
-  
-    const validateTokenTemp = async () => {
-        const validateTokenData = await validateToken();
-        if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-            setCurrentUser(getToken());
-            setIsWeb3(validateTokenData.isWeb3);
+    useEffect(() => {
+        const validateTokenTemp = async () => {
+            const validateTokenData = await validateToken();
+            if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+                setCurrentUser(getToken());
+                setIsWeb3(validateTokenData.isWeb3);
+            }
+            else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+                router.push('/home');
+            }
         }
-        else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-            router.push('/home');
-        }
-    }
-    validateTokenTemp();
+        validateTokenTemp();
+    },[]);
+    
     const logoutFunction = async () => {
 		try{
       removeToken();

@@ -22,8 +22,6 @@ export const SignUpWeb3 = (params: any) =>{
 		state: { isAuthenticated, address, currentChain, provider },
 		} = useWeb3Context() as IWeb3Context;
 	  
-
-
 	const [error, setError] = useState("");	
 	function isValidEmail(event: any) {
 		let em =
@@ -35,7 +33,6 @@ export const SignUpWeb3 = (params: any) =>{
 		return pw.test(event);
 	  }
 
-
 	const [email, setEmail] = useState("");
 	const handleChange = (event:any) => {
 	  setEmail(event.target.value);
@@ -45,7 +42,6 @@ export const SignUpWeb3 = (params: any) =>{
 	const handleChangeFullname = (event:any) => {
 		setFullname(event.target.value);
 	};
-
 
 	const { getSignature, loading } = useSignMessage();
 
@@ -60,6 +56,7 @@ export const SignUpWeb3 = (params: any) =>{
 	};
 
 	const [verificationVisible, setVerificationVisible] = useState(false);
+	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
 
 	const [signUpEnabled, setSignUpEnabled] = useState(true);
 
@@ -106,6 +103,41 @@ export const SignUpWeb3 = (params: any) =>{
 		}
 		catch{setSignUpEnabled(true);}
 	};
+	
+    const resendVerificationFunction = async (e:any) => {
+        e.preventDefault();
+
+        if (!isValidEmail(email)) {
+            setError("Email is invalid");
+            return;
+        }
+
+        setError("");
+        
+        try{
+            setSignUpEnabled(false);
+            setVerificationVisible(false);
+			setVerificationResendVisible(false);
+            
+            const requestBody = {
+                email: email
+            };
+            const response = await axios.post(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
+				requestBody,
+				{
+					timeout: 5000
+				}
+            );
+
+            setNumberVerificationCode(response.data.verificationCode);
+            setEmailVerificationCode(response.data.emailVerificationCode);
+            
+            setVerificationVisible(true);
+            setSignUpEnabled(true);
+        }
+        catch{setSignUpEnabled(true);}
+    };
 	
 	const verifyEmailFunction = async (e:any) => {
         e.preventDefault();
