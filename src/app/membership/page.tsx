@@ -10,12 +10,15 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { validateToken, getToken, removeToken} from '@/util/auth';
 import { useRouter } from 'next/navigation';
+import { Loading } from '@/components/Loading';
 
 export default function Membership() {
 
     const [currentUser, setCurrentUser] = useState();
 
 	const [isWeb3, setIsWeb3] = useState(false);
+    
+	const [validated, setValidated] = useState(false);  
 
     const router = useRouter();
     useEffect(() => {
@@ -28,6 +31,7 @@ export default function Membership() {
             else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
                 router.push('/home');
             }
+            setValidated(true);
         }
         validateTokenTemp();
     },[router]);
@@ -40,6 +44,10 @@ export default function Membership() {
 		catch{
 		}
 	};
+
+    if(!validated){
+        return (<Loading/>)
+    }
 
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">

@@ -13,24 +13,24 @@ import { validateToken} from '@/util/auth';
 import Web3ContextProvider from '../web3-stuff/context/Web3Context';
 import { SignInWeb2 } from '@/components/SignInWeb2';
 import { SignInWeb3 } from '@/components/SignInWeb3';
+import { Loading } from '@/components/Loading';
 
 export default function SignIn() {
 	const router = useRouter();
-	const [isWeb3, setIsWeb3] = useState(false);
+
+	const [validated, setValidated] = useState(false);  
+
 	useEffect(() => {
 		const validateTokenTemp = async () => {
-		const validateTokenData = await validateToken();
-			if(!(validateTokenData && validateTokenData.tokenValid)){
-				router.push('/sign-in');
-			}
-			else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+			const validateTokenData = await validateToken();
+			if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
 				router.push('/home');
 			}
 			else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
 				router.push('/membership');
 			}
 			else{
-				setIsWeb3(validateTokenData.isWeb3);
+				setValidated(true);
 			}
 		}
 		validateTokenTemp();
@@ -38,10 +38,7 @@ export default function SignIn() {
 
 	const [loginEnabled, setLoginEnabled] = useState(true);
 
-	
-
-	
-    const [emailPassword, setEmailPassword] = useState("");
+	const [emailPassword, setEmailPassword] = useState("");
     const handleChangeEmailPassword = (event:any) => {
         setEmailPassword(event.target.value);
     };
@@ -81,6 +78,11 @@ export default function SignIn() {
 		catch{setLoginEnabled(true);}
 	};
 	
+
+    if(!validated){
+        return (<Loading/>)
+    }
+
 	return (
 		<div className='container w-full h-full mx-auto flex bg-cover bg-center  '>
 			<div className='signin w-full   pt-2 justify-center items-center  '>

@@ -7,7 +7,7 @@ import tierFirst from "../public/images/vacabee-first.png";
 import "../styles/components/_checkout-web3.scss";
 import "../styles/_button.scss";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Button,
   Text,
@@ -15,7 +15,6 @@ import {
 import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Context";
 import useSignMessage from '../app/web3-stuff/hooks/signMessage';
 import useMint from '../app/web3-stuff/hooks/useMint';
-import { validateToken } from '@/util/auth';
 import { useRouter } from 'next/navigation'
 
 const GoerliChainId = 5;
@@ -29,15 +28,14 @@ export const CheckoutWeb3 = (params: any) => {
   } = useWeb3Context() as IWeb3Context;
 
   const router = useRouter();  
-	const [isWeb3, setIsWeb3] = useState(false);
 
   const { getSignature, loading } = useSignMessage();
-  const { mint, mintLoading, mintStatus, calculateFinalPrice, erc20Contract, erc721Contract } = useMint(tier);
+  const { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, erc20Contract, erc721Contract } = useMint(tier);
 
   if(!priceCalculated){
     try{ 
       if (erc20Contract && erc721Contract) {
-        calculateFinalPrice(tier).then((data)=>{
+        calculateFinalPriceForDisplay(tier).then((data)=>{
           setValueWithCurrency(data + ' DAI');
           priceCalculated = true;
         });
@@ -45,22 +43,7 @@ export const CheckoutWeb3 = (params: any) => {
     }
     catch{}
   }
-
-  useEffect(() => {
-    const validateTokenTemp = async () => {
-      const validateTokenData = await validateToken();
-      if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-        setIsWeb3(validateTokenData.isWeb3);
-      }
-      else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-        router.push('/home');
-      }else{
-        router.push("/sign-in");
-      }
-    }
-    validateTokenTemp();
-  },[router]);
-
+  
   const correctNetwork = useMemo(() => {
     return currentChain === GoerliChainId;
   }, [currentChain]);

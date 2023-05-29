@@ -13,12 +13,15 @@ import Link from "next/link";
 import { removeToken, validateToken } from "@/util/auth";
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from "react";
+import { Loading } from "@/components/Loading";
 
 export default function Home() {
 
   const router = useRouter();
 
+	const [validated, setValidated] = useState(false);  
 	const [isWeb3, setIsWeb3] = useState(false);
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -29,6 +32,7 @@ export default function Home() {
       }
       else{
         setIsWeb3(validateTokenData.isWeb3);
+        setValidated(true);
       }
     }
     validateTokenTemp();
@@ -43,6 +47,9 @@ export default function Home() {
 		}
 	};
 
+  if(!validated){
+    return (<Loading/>)
+  }
 
   return (
     <div className="container w-full   h-full  mx-auto flex bg-cover bg-center ">

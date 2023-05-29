@@ -7,45 +7,24 @@ import "../styles/components/_checkout-web2.scss";
 
 import '../styles/_button.scss'
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   PaymentElement,
-  LinkAuthenticationElement,
   useStripe,
   useElements
 } from "@stripe/react-stripe-js";
 
-import axios from "axios";
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
-import { getToken, getTokenEmailOnBackend, validateToken } from "@/util/auth";
-import { useRouter } from "next/navigation";
-import { Button } from "@chakra-ui/react";
 
 export const CheckoutWeb2 = (params: any) => {
 
   const tier = (params && params.tier) ? params.tier : 0;
   
-  const router = useRouter();
-
   const stripe = useStripe();
   const elements = useElements();
 
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    const validateTokenTemp = async () => {
-      const validateTokenData = await validateToken();
-        if(!(validateTokenData && validateTokenData.tokenValid)){
-          router.push('/sign-in');
-        }
-        else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-          router.push('/home');
-        }
-      }
-
-    validateTokenTemp();
-    },[router]);
 
   // useEffect(() => {
 

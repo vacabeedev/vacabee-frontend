@@ -7,11 +7,35 @@ import { useEffect, useState } from 'react'
 
 import { CheckoutWeb3 } from '@/components/CheckoutWeb3';
 
-import { getToken } from '@/util/auth';
+import { getToken, validateToken } from '@/util/auth';
 import Web3ContextProvider from '../web3-stuff/context/Web3Context';
+import { useRouter } from 'next/navigation';
+import { Loading } from '@/components/Loading';
 
 export default function CheckoutCrypto(params:any) {
   
+  const router = useRouter();
+	const [validated, setValidated] = useState(false);  
+
+  useEffect(() => {
+    const validateTokenTemp = async () => {
+      const validateTokenData = await validateToken();
+      if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+        setValidated(true);
+      }
+      else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+        router.push('/home');
+      }else{
+        router.push("/sign-in");
+      }
+    }
+    validateTokenTemp();
+  },[router]);
+  
+  if(!validated){
+    return (<Loading/>)
+  }
+
   return (
     <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
       <div className="signup w-full  pt-8 justify-center items-center text-center " >

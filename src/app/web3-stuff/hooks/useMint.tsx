@@ -14,6 +14,18 @@ const useMint = (tier: number) => {
   const [mintLoading, setMintLoading] = useState(false);
   const [mintStatus, setMintStatus] = useState(0);
 
+  const calculateFinalPriceForDisplay = async (tier: number): Promise<bigint> => {
+      if (!erc20Contract || !erc721Contract) {
+        throw new Error("Contracts not set");
+      };
+
+      console.log("BALANCE OF NFTs", await erc721Contract.balanceOf(state.address));
+      const tierPrice: bigint = await erc721Contract.tierPrices(BigInt(tier));
+      const price: bigint = (tierPrice / (10n ** 18n));  
+
+      return price;
+  }
+
   const calculateFinalPrice = async (tier: number): Promise<bigint> => {
     if (!erc20Contract || !erc721Contract) {
       console.log(erc20Contract);
@@ -74,7 +86,7 @@ const useMint = (tier: number) => {
     }
   };
 
-  return { mint, mintLoading, mintStatus, calculateFinalPrice, erc20Contract, erc721Contract};
+  return { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, erc20Contract, erc721Contract};
 };
 
 export default useMint;
