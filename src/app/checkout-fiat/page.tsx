@@ -14,7 +14,9 @@ import { getToken, validateToken } from '@/util/auth';
 import { useRouter } from 'next/navigation';
 import { Loading } from '@/components/Loading';
 
-const stripePromise = loadStripe("pk_test_51N9tCgDDXgD3r9u0sUr4g5TPlIlrV7LneoBjTQzqPcdLIAHQfvsafoCKAE2ikGB29wzGYGy49sEx3e5IdTe3H4Si00x81p2IZK");
+const stripeKey = process.env["STRIPE_KEY"] as string; // TODO: Put in config
+// "pk_test_51N9tCgDDXgD3r9u0sUr4g5TPlIlrV7LneoBjTQzqPcdLIAHQfvsafoCKAE2ikGB29wzGYGy49sEx3e5IdTe3H4Si00x81p2IZK";
+const stripePromise = loadStripe(stripeKey);
 let firstTime = true;
 export default function CheckoutFiat(params:any) {
   
