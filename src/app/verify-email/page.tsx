@@ -12,35 +12,38 @@ import Link from 'next/link'
 
 export default async function VerifyEmail(params:any) {  
 
-    if(params && params.searchParams && params.searchParams.emailVerificationCode)
+    const verifyFunction = async () => {
+        try{
+            const requestBody = {
+                emailVerificationCode: params.searchParams.emailVerificationCode
+            };
+        
+            const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
+            requestBody,
+            {
+                timeout: 5000
+            }
+            );
+        }
+        catch{}
+    };
+
+    useEffect(() => {
+        if(params && params.searchParams && params.searchParams.emailVerificationCode)
     {
+        const verifyTemp = async () => {
+            await verifyFunction();
+          }
+
+          verifyTemp();
+        }
+      }, []);
+
+    
         //console.log(params.searchParams.emailVerificationCode);
 
-        const verifyFunction = async () => {
-            try{
-                const requestBody = {
-                    emailVerificationCode: params.searchParams.emailVerificationCode
-                };
-            
-                const response = await axios.post(
-                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
-                requestBody,
-                {
-                    timeout: 5000
-                }
-                );
-            }
-            catch{}
-        };
-
-        useEffect(() => {
-            const verifyTemp = async () => {
-                await verifyFunction();
-              }
-
-              verifyTemp();
-          }, []);
-    }
+        
   return (
     <div>
         <div className="container w-full h-full   bg-cover bg-center">

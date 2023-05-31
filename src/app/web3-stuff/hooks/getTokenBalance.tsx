@@ -1,10 +1,10 @@
 'use client'
 import { useEffect, useState } from "react";
-import useErc20Contract from "./useErc20Contract";
+import useGetErc20Contract from "./useErc20Contract";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
 
-const getTokenBalance = () => {
-  const contract = useErc20Contract();
+const useGetTokenBalance = () => { // TODO: Fix hook dependencies
+  const contract = useGetErc20Contract();
   const { state } = useWeb3Context() as IWeb3Context;
   const [tokenBalance, setTokenBalance] = useState<string | null>(null);
 
@@ -42,4 +42,4 @@ const getTokenBalance = () => {
   return { tokenBalance };
 };
 
-export default getTokenBalance;
+export default useGetTokenBalance;

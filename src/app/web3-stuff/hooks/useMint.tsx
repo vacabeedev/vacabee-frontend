@@ -1,6 +1,6 @@
 'use client'
 import { useState } from "react";
-import useErc20Contract from "./useErc20Contract";
+import useGetErc20Contract from "./useErc20Contract";
 import useErc721Contract from "./useErc721Contract";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
 import { TransactionReceipt } from "ethers";
@@ -9,7 +9,7 @@ const TRANSACTION_SUCCESS_STATUS_CODE = 1;
 
 const useMint = (tier: number) => {
   const { state } = useWeb3Context() as IWeb3Context;
-  const erc20Contract = useErc20Contract();
+  const erc20Contract = useGetErc20Contract();
   const erc721Contract = useErc721Contract();
   const [mintLoading, setMintLoading] = useState(false);
   const [mintStatus, setMintStatus] = useState(0);

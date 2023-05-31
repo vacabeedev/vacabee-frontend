@@ -38,7 +38,7 @@ import {
   VStack,
 } from "@chakra-ui/react";
 import { IWeb3Context, useWeb3Context } from "./web3-stuff/context/Web3Context";
-import getTokenBalance from './web3-stuff/hooks/getTokenBalance';
+import useGetTokenBalance from './web3-stuff/hooks/getTokenBalance';
 import useSignMessage from './web3-stuff/hooks/signMessage';
 import useMint from './web3-stuff/hooks/useMint';
 

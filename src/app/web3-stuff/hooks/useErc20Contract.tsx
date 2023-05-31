@@ -6,7 +6,7 @@ import ABI from "./../abis/Erc20.json";
 
 const daiAddress = "0x91660a15238A26645DD1a8e23441f32472856d65"; // dai
 
-const useErc20Contract = () => { // TODO: Add address parameter here
+const useGetErc20Contract = () => { // TODO: Add address parameter here
   const { state } = useWeb3Context() as IWeb3Context;
 
   return useMemo(
@@ -15,4 +15,4 @@ const useErc20Contract = () => { // TODO: Add address parameter here
   );
 };
 
-export default useErc20Contract;
+export default useGetErc20Contract;
