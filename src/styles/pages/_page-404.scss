@@ -1,0 +1,32 @@
+.container{
+    background-image: url(../../public/images/404-bckg.png);
+    background-repeat: no-repeat; 
+    min-width: 100%;
+    min-height: 100vh;
+    
+    background-position: center center;
+   
+}
+
+.page404{
+
+    &--text{
+        text-align: center;
+        color:#fff;
+        
+    }
+}
+
+@media only screen and (min-width: 150px) and (max-width: 580px) {
+    .page404{
+        &--title{
+            font-size: 40px;
+            padding: 10px 20px;
+
+        }
+        &--subtitle{
+            font-size: 26px;
+            padding: 10px 20px;
+        }
+    }
+}
