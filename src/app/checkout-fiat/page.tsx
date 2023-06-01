@@ -41,7 +41,7 @@ export default function CheckoutFiat(params:any) {
     validateTokenTemp();
 
     
-    const tier = (params && params.searchParams  &&params.searchParams.tier) ? params.searchParams.tier : 0;
+    const tier = (params && params.searchParams  &&params.searchParams.tier) ? params.searchParams.tier : 1;
     console.log("CHOSEN TIER", tier);
     console.log("params", params);
     console.log("search params", params.searchParams);
