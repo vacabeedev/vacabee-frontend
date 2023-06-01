@@ -43,7 +43,7 @@ export default function CheckoutFiat(params:any) {
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-access-token":getToken() },
-      body: JSON.stringify({tier:{ id: params.searchParams.tier}})
+      body: JSON.stringify({ tier: params.searchParams.tier })
     })
       .then((res1) => res1.json())
       .then((data1) => 
