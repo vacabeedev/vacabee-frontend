@@ -40,12 +40,14 @@ export default function CheckoutFiat(params:any) {
     }
     validateTokenTemp();
 
-    console.log("CHOSEN TIER", params.searchParams.tier);
+    
+    const tier = (params && params.searchParams  &&params.searchParams.tier) ? params.searchParams.tier : 0;
+    console.log("CHOSEN TIER", tier);
 
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-access-token":getToken() },
-      body: JSON.stringify({ tier: params.searchParams.tier })
+      body: JSON.stringify({ tier })
     })
       .then((res1) => res1.json())
       .then((data1) => 
