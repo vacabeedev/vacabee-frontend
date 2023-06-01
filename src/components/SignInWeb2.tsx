@@ -68,10 +68,15 @@ export const SignInWeb2 = () =>{
 
 			if(response.status == 200){
 				saveToken(JSON.stringify(response.data));
-				//TODO: if has NFT
-				//router.push('/home');
-				//else
-				router.push('/membership');
+				
+				if(response.data.hasNft)
+				{
+					router.push('/home');
+				}
+				else
+				{
+					router.push('/membership');
+				}
 			}
 		}
 		catch{

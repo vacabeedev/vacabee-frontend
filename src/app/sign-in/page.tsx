@@ -24,8 +24,8 @@ export default function SignIn() {
 		const validateTokenTemp = async () => {
 			const validateTokenData = await validateToken();
 			if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-				router.push('/home');
-			}
+                router.push('/home');
+            }
 			else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
 				router.push('/membership');
 			}
