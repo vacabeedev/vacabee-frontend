@@ -44,6 +44,8 @@ export default function CheckoutFiat(params:any) {
     const tier = (params && params.searchParams  &&params.searchParams.tier) ? params.searchParams.tier : 0;
     console.log("CHOSEN TIER", tier);
     console.log("params", params);
+    console.log("search params", params.searchParams);
+    console.log("params.searchParams.tier", params.searchParams.tier);
 
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
       method: "POST",
