@@ -232,14 +232,14 @@ const verifyCodeFunction = async (e:any) => {
                 </Link>
                 <div className="p-5 text-center">
                   <Link href="#">
-                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Education
                     </h5>
-                    <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                    <p className="mb-3 font-normal text-gray-400">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
                     </p>
                   </Link>
-                  <button className="btn mt-5">Open</button>
+                  <button className="btn mt-5 ">Open</button>
                 </div>
               </div>
             </div>
@@ -256,14 +256,14 @@ const verifyCodeFunction = async (e:any) => {
                 </Link>
                 <div className="p-5 text-center">
                   <Link href="#">
-                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                    Experience coach
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
+                      Experience coach
                     </h5>
-                    <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                    <p className="mb-3 font-normal text-gray-400">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
                     </p>
                   </Link>
-                  <button className="btn mt-5">Open</button>
+                  <button className="btn mt-5 ">Open</button>
                 </div>
               </div>
             
