@@ -10,16 +10,18 @@ import experienceImg from "../../public/images/experience-coach.png"
 import settingsImg from "../../public/images/settings.png"
 
 import Link from "next/link";
-import { removeToken, validateToken } from "@/util/auth";
+import { getToken, removeToken, validateToken } from "@/util/auth";
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
+import axios from "axios";
 
 export default function Home() {
 
   const router = useRouter();
 
 	const [validated, setValidated] = useState(false);  
+	const [showModalPhone, setShowModalPhone] = useState(false);  
 	const [isWeb3, setIsWeb3] = useState(false);
 
   useEffect(() => {
@@ -33,6 +35,7 @@ export default function Home() {
       else{
         setIsWeb3(validateTokenData.isWeb3);
         setValidated(true);
+        setShowModalPhone(!validateTokenData.phoneNumberVerified);
       }
     }
     validateTokenTemp();
@@ -47,110 +50,285 @@ export default function Home() {
 		}
 	};
 
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const handleChangePhoneNumber = (event:any) => {
+      setPhoneNumber(event.target.value);
+  };
+  
+  const [verificationCode, setVerificationCode] = useState("");
+  const handleChangeVerification = (event:any) => {
+      setVerificationCode(event.target.value);
+  };    
+
+  const [verificationVisible, setVerificationVisible] = useState(false);
+	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
+    
+  const [verificationEnabled, setVerificationEnabled] = useState(true);
+
+	const [error, setError] = useState("");	
+  
+  function isValidPhoneNumber(event: any) {
+    let em =
+      /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
+    return em.test(event);
+  }
+
+  const sendSmsFunction = async (e:any) => {
+    e.preventDefault();
+    if (!isValidPhoneNumber(phoneNumber)) {
+      setError("Phone number is invalid");
+      return;
+    }
+    setError("");
+    
+
+    try{
+        setVerificationEnabled(false);
+        const requestBody = {
+            phoneNumber: phoneNumber
+        };
+        const response = await axios.put(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
+            requestBody,
+            {
+                timeout: 5000,
+                headers:{"x-access-token":getToken()}
+            }
+        );
+        
+        setVerificationVisible(true);
+        setVerificationEnabled(true);
+    }
+    catch{setVerificationEnabled(true);}
+};
+
+const resendVerificationFunction = async (e:any) => {
+  e.preventDefault();
+  if (!isValidPhoneNumber(phoneNumber)) {
+    setError("Phone number is invalid");
+    return;
+  }
+  setError("");
+  
+
+  try{
+      setVerificationEnabled(false);
+      setVerificationVisible(false);
+      setVerificationResendVisible(false);
+      const requestBody = {
+        phoneNumber: phoneNumber
+      };
+      const response = await axios.put(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
+          requestBody,
+          {
+              timeout: 5000,
+              headers:{"x-access-token":getToken()}
+          }
+      );
+
+      setVerificationVisible(true);
+      setVerificationEnabled(true);
+  }
+  catch{setVerificationEnabled(true);}
+};
+
+const verifyCodeFunction = async (e:any) => {
+  e.preventDefault();
+  try{
+      if(!(verificationCode))
+      {
+          return;
+      }
+
+      setVerificationEnabled(false);
+      
+      const requestBody = {
+          phoneNumberVerificationCode: verificationCode
+      };
+  
+      const response = await axios.put(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-phone-number`,
+          requestBody,
+          {
+              timeout: 5000,
+              headers:{"x-access-token":getToken()}
+          }
+      );
+                
+      if(response.status == 200){
+        setShowModalPhone(false);
+      }
+      
+      setVerificationEnabled(true);
+  }
+  catch{setVerificationEnabled(true);}
+};
+
+
   if(!validated){
     return (<Loading/>)
   }
 
   return (
-    <div className="container w-full   h-full  mx-auto flex bg-cover bg-center ">
-      <div className="home w-full">
-        <div className="home--header pt-5 mx-12 flex justify-between">
-          <div className="home--logo pt-5">
-            <Link href={"/"}>
-              <Image
-                src={vacabeeLogo}
-                width={180}
-                height={90}
-                alt="Logo Vacabee"
-              />
-            </Link>
-          </div>
-          <div className="home--actions flex gap-x-4">
-          <Link href='/settings-page' className="hover:scale-110">
-              <Image src={settingsImg} width={40} height={40} alt="Profile" />
-            </Link>
-            <a onClick={logoutFunction} style={{cursor: 'pointer'}} className="hover:scale-110">
-              <Image src={logoutVacabee} width={40} height={40} alt="Logout" />
-            </a>
-          </div>
-        </div>
-        <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
-          <div className=" home--card mt-4 rounded-2xl justify-center   ">
-          <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
-              <Link href="#">
+    <>
+      <div className="container w-full   h-full  mx-auto flex bg-cover bg-center ">
+        <div className="home w-full">
+          <div className="home--header pt-5 mx-12 flex justify-between">
+            <div className="home--logo pt-5">
+              <Link href={"/"}>
                 <Image
-                  className="rounded-t-lg mx-auto"
-                  src={travelImg}
-                  width={400}
-                  height={400}
-                  alt="Travel Vacabee"
+                  src={vacabeeLogo}
+                  width={180}
+                  height={90}
+                  alt="Logo Vacabee"
                 />
               </Link>
-              <div className="p-4 text-center">
-                <Link href="#">
-                  <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
-                    Travel
-                  </h5>
-                  <p className="mb-3 font-normal text-gray-400">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
-                  </p>
-                </Link>
-                <button className="btn mt-5 ">Open</button>
-              </div>
+            </div>
+            <div className="home--actions flex gap-x-4">
+            <Link href='/settings-page' className="hover:scale-110">
+                <Image src={settingsImg} width={40} height={40} alt="Profile" />
+              </Link>
+              <a onClick={logoutFunction} style={{cursor: 'pointer'}} className="hover:scale-110">
+                <Image src={logoutVacabee} width={40} height={40} alt="Logout" />
+              </a>
             </div>
           </div>
-          <div className="home--card  mt-4">
-          <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-              <Link href="#">
-                <Image
-                  className="rounded-t-lg mx-auto"
-                  src={educationImg}
-                  width={400}
-                  height={400}
-                  alt="Travel Vacabee"
-                />
-              </Link>
-              <div className="p-5 text-center">
+          <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
+            <div className=" home--card mt-4 rounded-2xl justify-center   ">
+            <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
                 <Link href="#">
-                  <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                    Education
-                  </h5>
-                  <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
-                  </p>
+                  <Image
+                    className="rounded-t-lg mx-auto"
+                    src={travelImg}
+                    width={400}
+                    height={400}
+                    alt="Travel Vacabee"
+                  />
                 </Link>
-                <button className="btn mt-5">Open</button>
+                <div className="p-4 text-center">
+                  <Link href="#">
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
+                      Travel
+                    </h5>
+                    <p className="mb-3 font-normal text-gray-400">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
+                    </p>
+                  </Link>
+                  <button className="btn mt-5 ">Open</button>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="home--card mt-4">
-          <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-              <Link href="#">
-                <Image
-                  className="rounded-t-lg mx-auto"
-                  src={experienceImg}
-                  width={400}
-                  height={400}
-                  alt="Travel Vacabee"
-                />
-              </Link>
-              <div className="p-5 text-center">
+            <div className="home--card  mt-4">
+            <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
                 <Link href="#">
-                  <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  Experience coach
-                  </h5>
-                  <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
-                  </p>
+                  <Image
+                    className="rounded-t-lg mx-auto"
+                    src={educationImg}
+                    width={400}
+                    height={400}
+                    alt="Travel Vacabee"
+                  />
                 </Link>
-                <button className="btn mt-5">Open</button>
+                <div className="p-5 text-center">
+                  <Link href="#">
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                      Education
+                    </h5>
+                    <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
+                    </p>
+                  </Link>
+                  <button className="btn mt-5">Open</button>
+                </div>
               </div>
             </div>
+            <div className="home--card mt-4">
+            <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+                <Link href="#">
+                  <Image
+                    className="rounded-t-lg mx-auto"
+                    src={experienceImg}
+                    width={400}
+                    height={400}
+                    alt="Travel Vacabee"
+                  />
+                </Link>
+                <div className="p-5 text-center">
+                  <Link href="#">
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                    Experience coach
+                    </h5>
+                    <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
+                    </p>
+                  </Link>
+                  <button className="btn mt-5">Open</button>
+                </div>
+              </div>
+            
           
-        
+            </div>
           </div>
         </div>
       </div>
-    </div>
+      {showModalPhone ? (
+        <>
+          <div
+            className="justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
+          >
+            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+              {/*content*/}
+              <div className="border-0 rounded-lg shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+                {/*header*/}
+                <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+                  <h3 className="text-3xl font-semibold">
+                    Please verify your phone number
+                  </h3>
+                </div>
+                {/*body*/}               
+                <form>
+                  <div className="relative p-6 flex-auto">
+                    <p className="my-4 text-slate-500 text-lg leading-relaxed">
+                      In order to proceed, you have to verify phone number.
+                    </p>  
+                    <div className="signup--web2 w-1/2 mx-auto">     
+                      <input  type="text" id='phone-number' name='phonenumber' onChange={handleChangePhoneNumber} disabled={verificationVisible} required placeholder='Phone Number' className='p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                      
+                      {verificationVisible ?
+                          <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='SMS Verification Code' className='p-2 text-center border  rounded-full w-full placeholder-gray-500' />
+                          : null
+                      }
+
+                      {verificationVisible && verificationResendVisible ?
+                      <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+                          <a className='text-link' onClick={resendVerificationFunction} style={{cursor: 'pointer'}}>Resend SMS</a>
+                      </div>
+                      : null}
+                      
+                    
+                      {error && (
+                      <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
+                      )}
+                    </div> 
+                  </div>
+                  {/*footer*/}
+                  <div className="flex items-center justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <button
+                      className="btn background-transparent font-bold uppercase px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                      type="submit"
+                      onClick={verificationVisible ? verifyCodeFunction : sendSmsFunction} disabled={!verificationEnabled}
+                    >
+                      Verify phone number
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
+    </>
   );
 }

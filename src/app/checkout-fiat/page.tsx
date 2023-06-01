@@ -18,16 +18,18 @@ const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string; // TODO: Put 
 console.log("STRIPE KEY", stripeKey);
 // "pk_test_51N9tCgDDXgD3r9u0sUr4g5TPlIlrV7LneoBjTQzqPcdLIAHQfvsafoCKAE2ikGB29wzGYGy49sEx3e5IdTe3H4Si00x81p2IZK";
 const stripePromise = loadStripe(stripeKey);
-let firstTime = true;
+
 export default function CheckoutFiat(params:any) {
   
   const router = useRouter();
-
   const [clientSecret, setClientSecret] = useState("");
-
 	const [validated, setValidated] = useState(false);  
+
+  const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
   
   useEffect(() => {
+    console.log("CHOSEN TIER", tier);
+
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if(!(validateTokenData && validateTokenData.tokenValid)){
@@ -39,13 +41,6 @@ export default function CheckoutFiat(params:any) {
       setValidated(true);
     }
     validateTokenTemp();
-
-    
-    const tier = (params && params.searchParams  &&params.searchParams.tier) ? params.searchParams.tier : 1;
-    console.log("CHOSEN TIER", tier);
-    console.log("params", params);
-    console.log("search params", params.searchParams);
-    console.log("params.searchParams.tier", params.searchParams.tier);
 
     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`, {
       method: "POST",

@@ -26,57 +26,6 @@ export const CheckoutWeb2 = (params: any) => {
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // useEffect(() => {
-
-  //   if (!stripe) {
-  //     return;
-  //   }
-    
-	// 	const asyncStripeTemp = async () => 
-  //   {        
-  //     const clientSecret_request = await axios.post(
-  //       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-  //       {
-  //         tier:{id:tier}
-  //       },
-  //       {
-  //           timeout: 5000,
-  //           headers:{"x-access-token":getToken()}
-  //       }
-  //     );
-
-  //     const clientSecret = clientSecret_request.data.client_secret;
-
-  //     //console.log(clientSecret_request);
-
-  //     if (!clientSecret) {
-  //       return;
-  //     }
-
-  //     stripe.retrievePaymentIntent(clientSecret).then(({ paymentIntent }) => {
-  //       switch (paymentIntent?.status) {
-  //         case "succeeded":
-  //           setMessage("Payment succeeded!");
-  //           break;
-  //         case "processing":
-  //           setMessage("Your payment is processing.");
-  //           break;
-  //         case "requires_payment_method":
-  //           setMessage("Your payment was not successful, please try again.");
-  //           break;
-  //         default:
-  //           setMessage("Something went wrong.");
-  //           break;
-  //       }
-  //     });
-
-  //   }
-
-  //   asyncStripeTemp();
-
-  // }, [stripe]);
-
-
   const handleSubmit = async (e:any) => {
     e.preventDefault();
 
