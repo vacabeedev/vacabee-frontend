@@ -215,7 +215,7 @@ const verifyCodeFunction = async (e:any) => {
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.
                     </p>
                   </Link>
-                  <button className="btn mt-5 ">Open</button>
+                  <a href="https://travel.vacabee.com" className="btn mt-5 ">Open</a>
                 </div>
               </div>
             </div>

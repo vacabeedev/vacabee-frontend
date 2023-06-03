@@ -18,6 +18,17 @@
   text-align: center;
   min-height: 80vh;
 }
+.PhoneNumberInput{
+  padding: 0.5rem;
+  text-align: center;
+  border-width:1px ;
+  width: 100%;
+  border-radius: 9999px;
+  --tw-placeholder-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-placeholder-opacity));
+  margin-bottom: 0.75rem;
+  
+}
 &--actions img{
   margin-bottom: -20px;
 }
