@@ -18,6 +18,12 @@
   text-align: center;
   min-height: 80vh;
 }
+
+
+&--actions img{
+  margin-bottom: -20px;
+}
+}
 .PhoneInputInput{
   padding: 0.5rem;
   text-align: center;
@@ -29,26 +35,15 @@
   margin-bottom: 0.75rem;
   
 }
-.sign-up--phone{
-  padding: 0.5rem;
-  text-align: center;
-  border-width:1px ;
-  width: 100%;
-  border-radius: 20px;
-  --tw-placeholder-opacity: 1;
-  color: rgb(107 114 128 / var(--tw-placeholder-opacity));
-  margin-bottom: 0.75rem;
+.PhoneInputCountry{
+  border-right: 1px solid #bab7b7;
+  padding-right: 5px;
 }
 
 .PhoneInput{
-  border: 1px solid black;
   padding: 10px;
+  background-color: #fff;
   border-radius: 20px;
-}
-
-&--actions img{
-  margin-bottom: -20px;
-}
 }
 @media only screen and (min-width: 150px) and (max-width: 950px) {
 .home{
