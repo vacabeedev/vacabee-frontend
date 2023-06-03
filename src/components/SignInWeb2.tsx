@@ -77,11 +77,15 @@ export const SignInWeb2 = () =>{
 				{
 					router.push('/membership');
 				}
+			} else{
+				setError('An error occured. Please check credentials and try again.')
+				setLoginEnabled(true);
 			}
 		}
 		catch{
 			//console.log('error');
 			setLoginEnabled(true);
+			setError('An error occured. Please check credentials and try again.')
 		}
 	};
 	
