@@ -82,7 +82,6 @@ export default function Home() {
       return;
     }
     setError("");
-    
 
     try{
         setVerificationEnabled(false);
