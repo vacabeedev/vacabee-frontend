@@ -62,7 +62,7 @@ export default function Home() {
       setVerificationCode(event.target.value);
   };    
 
-  const [verificationVisible, setVerificationVisible] = useState(false);
+  const [verificationVisible, setVerificationVisible] = useState(true);
 	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
     
   const [verificationEnabled, setVerificationEnabled] = useState(true);
@@ -303,6 +303,7 @@ const verifyCodeFunction = async (e:any) => {
                     defaultCountry="US"
                     placeholder='Phone Number'
                     disabled={verificationVisible}
+                    
                     onChange={(ev) => {
                       setPhoneNumber(ev?.toString()? ev?.toString(): '');
                     }}
@@ -328,7 +329,7 @@ const verifyCodeFunction = async (e:any) => {
                   {/*footer*/}
                   <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
                     <button
-                      className="btn background-transparent font-bold uppercase px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                       type="submit"
                       onClick={verificationVisible ? verifyCodeFunction : sendSmsFunction} disabled={!verificationEnabled}
                     >
