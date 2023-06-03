@@ -15,6 +15,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
 import axios from "axios";
+import  PhoneInput  from 'react-phone-number-input'
+import 'react-phone-number-input/style.css'
 
 export default function Home() {
 
@@ -293,8 +295,19 @@ const verifyCodeFunction = async (e:any) => {
                       In order to proceed, you have to verify phone number.
                     </p>  
                     <div className="signup--web2 w-2/3 mx-auto pt-4">     
-                      <input  type="text" id='phone-number' name='phonenumber' onChange={handleChangePhoneNumber} disabled={verificationVisible} required placeholder='Phone Number' className='p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                      {/* <input  type="text" id='phone-number' name='phonenumber'  disabled={verificationVisible} required placeholder='Phone Number' className='p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
                       
+                      <PhoneInput
+                    className='sign-up--phone'
+                    international
+                    defaultCountry="US"
+                    placeholder='Phone Number'
+                    disabled={verificationVisible}
+                    onChange={(ev) => {
+                      setPhoneNumber(ev?.toString()? ev?.toString(): '');
+                    }}
+                    />
+
                       {verificationVisible ?
                           <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='SMS Verification Code' className='p-2 text-center border  rounded-full w-full placeholder-gray-500' />
                           : null
