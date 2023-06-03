@@ -23,12 +23,29 @@
   text-align: center;
   border-width:1px ;
   width: 100%;
-  border-radius: 9999px;
+  border-radius: 20px;
   --tw-placeholder-opacity: 1;
   color: rgb(107 114 128 / var(--tw-placeholder-opacity));
   margin-bottom: 0.75rem;
   
 }
+.sign-up--phone{
+  padding: 0.5rem;
+  text-align: center;
+  border-width:1px ;
+  width: 100%;
+  border-radius: 20px;
+  --tw-placeholder-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-placeholder-opacity));
+  margin-bottom: 0.75rem;
+}
+
+.PhoneInput{
+  border: 1px solid black;
+  padding: 10px;
+  border-radius: 20px;
+}
+
 &--actions img{
   margin-bottom: -20px;
 }
