@@ -30,13 +30,18 @@ export const CheckoutWeb3 = (params: any) => {
   const router = useRouter();  
 
   const { getSignature, loading } = useSignMessage();
-  const { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, erc20Contract, erc721Contract } = useMint(tier);
+  const { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, 
+    erc20ContractDai, erc20ContractUsdt, erc721Contract } = useMint(tier);
+
+  let priceForDisplay : bigint = 0n;
+  let daiChosen = true;
 
   if(!priceCalculated){
     try{ 
-      if (erc20Contract && erc721Contract) {
-        calculateFinalPriceForDisplay(tier).then((data)=>{
-          setValueWithCurrency(data + ' DAI');
+      if (erc20ContractDai && erc721Contract) {
+        calculateFinalPriceForDisplay(tier, 'dai').then((data)=>{
+          priceForDisplay = data;
+          setValueWithCurrency(priceForDisplay + ' DAI');
           priceCalculated = true;
         });
       }
@@ -59,7 +64,7 @@ export const CheckoutWeb3 = (params: any) => {
     e.preventDefault();
 
     if (!isAuthenticated) return;
-    await mint();
+    await mint(daiChosen ? 'dai' : 'usdt');
     if(mintStatus != 1){
 
     }else{
@@ -72,29 +77,31 @@ export const CheckoutWeb3 = (params: any) => {
 
 	const daiClick = async (e:any) => {
 		e.preventDefault();
-    if(tier == 0){
-      setValueWithCurrency('0.001 DAI');
+    
+    try{ 
+      if (erc20ContractDai && erc721Contract) {
+        calculateFinalPriceForDisplay(tier, 'dai').then((data)=>{
+          setValueWithCurrency(data + ' DAI');
+        });
+      }
     }
-    else if(tier == 1){
-      setValueWithCurrency('0.002 DAI');
-    }
-    else if(tier == 2){
-      setValueWithCurrency('0.003 DAI');
-    }
+    catch{}
+    daiChosen = true;
 	};
 
   
 	const usdtClick = async (e:any) => {
 		e.preventDefault();
-    if(tier == 0){
-      setValueWithCurrency('0.005 USDT');
+    
+    try{ 
+      if (erc20ContractDai && erc721Contract) {
+        calculateFinalPriceForDisplay(tier, 'usdt').then((data)=>{
+          setValueWithCurrency(data + ' USDT');
+        });
+      }
     }
-    else if(tier == 1){
-      setValueWithCurrency('0.010 USDT');
-    }
-    else if(tier == 2){
-      setValueWithCurrency('0.015 USDT');
-    }
+    catch{}
+    daiChosen = false;
 	};
 
   return (

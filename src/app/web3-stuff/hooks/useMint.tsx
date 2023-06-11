@@ -9,13 +9,14 @@ const TRANSACTION_SUCCESS_STATUS_CODE = 1;
 
 const useMint = (tier: number) => {
   const { state } = useWeb3Context() as IWeb3Context;
-  const erc20Contract = useGetErc20Contract();
+  const erc20ContractUsdt = useGetErc20Contract('usdt');
+  const erc20ContractDai = useGetErc20Contract('dai');
   const erc721Contract = useErc721Contract();
   const [mintLoading, setMintLoading] = useState(false);
   const [mintStatus, setMintStatus] = useState(0);
 
-  const calculateFinalPriceForDisplay = async (tier: number): Promise<bigint> => {
-      if (!erc20Contract || !erc721Contract) {
+  const calculateFinalPriceForDisplay = async (tier: number, payment_token_address:string): Promise<bigint> => {
+      if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
         throw new Error("Contracts not set");
       };
 
@@ -26,15 +27,16 @@ const useMint = (tier: number) => {
       return price;
   }
 
-  const calculateFinalPrice = async (tier: number): Promise<bigint> => {
-    if (!erc20Contract || !erc721Contract) {
-      console.log(erc20Contract);
+  const calculateFinalPrice = async (tier: number, payment_token_address:string): Promise<bigint> => {
+    if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
+      //console.log(erc20Contract);
       console.log(erc721Contract);
       throw new Error("Contracts not set");
     };
 
+      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai);
       // Price calculation
-      const decimals: bigint = await erc20Contract.decimals();
+      const decimals: bigint = await erc20Contract?.decimals();
       console.log("Decimals:", decimals);
 
       console.log("TIER:", tier);
@@ -49,9 +51,9 @@ const useMint = (tier: number) => {
       return price;
   }
 
-  const mint = async () => {
-    if (!erc20Contract || !erc721Contract) {
-      console.log(erc20Contract);
+  const mint = async (payment_token_address:string) => {
+    if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
+      //console.log(erc20Contract);
       console.log(erc721Contract);
       return
     };
@@ -61,9 +63,10 @@ const useMint = (tier: number) => {
     setMintLoading(true);
 
     try {
-      const price = await calculateFinalPrice(tier);
+      const price = await calculateFinalPrice(tier, payment_token_address);
       
-      const approveTransaction = await erc20Contract.approve(await erc721Contract.getAddress(), price);
+      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai);
+      const approveTransaction = await erc20Contract?.approve(await erc721Contract.getAddress(), price);
       const approveReceipt: TransactionReceipt = await approveTransaction.wait(); // TODO: Add checks for these
       if (approveReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
@@ -71,7 +74,7 @@ const useMint = (tier: number) => {
 
       setMintStatus(approveReceipt.status || 0);
       
-      const mintTransaction = await erc721Contract.mint(state.address, tier, await erc20Contract.symbol());
+      const mintTransaction = await erc721Contract.mint(state.address, tier, await erc20Contract?.symbol());
       const mintReceipt: TransactionReceipt = await mintTransaction.wait(); // TODO: Add checks for these
       if (mintReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
@@ -86,7 +89,7 @@ const useMint = (tier: number) => {
     }
   };
 
-  return { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, erc20Contract, erc721Contract};
+  return { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, erc20ContractDai, erc20ContractUsdt, erc721Contract};
 };
 
 export default useMint;
