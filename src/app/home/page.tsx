@@ -62,7 +62,7 @@ export default function Home() {
       setVerificationCode(event.target.value);
   };    
 
-  const [verificationVisible, setVerificationVisible] = useState(true);
+  const [verificationVisible, setVerificationVisible] = useState(false);
 	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
     
   const [verificationEnabled, setVerificationEnabled] = useState(true);
@@ -302,15 +302,15 @@ const verifyCodeFunction = async (e:any) => {
                       {/* <input  type="text" id='phone-number' name='phonenumber'  disabled={verificationVisible} required placeholder='Phone Number' className='p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
                       
                       <PhoneInput
-                    className='sign-up--phone'
-                    international
-                    defaultCountry="US"
-                    placeholder='Phone Number'
-                    disabled={verificationVisible}
-                    
-                    onChange={(ev) => {
-                      setPhoneNumber(ev?.toString()? ev?.toString(): '');
-                    }}
+                        className='sign-up--phone'
+                        international
+                        defaultCountry="US"
+                        placeholder='Phone Number'
+                        disabled={verificationVisible}
+                        
+                        onChange={(ev) => {
+                          setPhoneNumber(ev?.toString()? ev?.toString(): '');
+                        }}
                     />
 
                       {verificationVisible ?
