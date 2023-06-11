@@ -78,7 +78,7 @@ const useMint = (tier: number) => {
         // TODO: Handle failure
       }
       
-      setMintStatus(approveReceipt.status || 0);
+      setMintStatus(mintReceipt.status || 0);
 
     } catch (error) {
       console.log("ERORCINA ZA NEKU TX", error);

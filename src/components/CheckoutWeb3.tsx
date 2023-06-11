@@ -67,6 +67,7 @@ export const CheckoutWeb3 = (params: any) => {
 
     if (!isAuthenticated) return;
     await mint(daiChosen ? 'dai' : 'usdt');
+    console.log('MINT STATUS: ' + mintStatus);
     if(mintStatus != 1){
 
     }else{
