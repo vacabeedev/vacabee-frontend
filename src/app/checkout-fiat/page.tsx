@@ -24,12 +24,10 @@ export default function CheckoutFiat(params:any) {
   const router = useRouter();
   const [clientSecret, setClientSecret] = useState("");
 	const [validated, setValidated] = useState(false);  
-
-  const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
   
-  useEffect(() => {
-    console.log("CHOSEN TIER", tier);
+  let tier:any;  
 
+  useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if(!(validateTokenData && validateTokenData.tokenValid)){
@@ -39,6 +37,7 @@ export default function CheckoutFiat(params:any) {
         router.push('/home');
       }
       setValidated(true);
+      tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : null;
     }
     validateTokenTemp();
 
@@ -84,7 +83,7 @@ export default function CheckoutFiat(params:any) {
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
           
           <Elements options={options as StripeElementsOptions} stripe={stripePromise}>
-            <CheckoutWeb2 {...params}/>
+            <CheckoutWeb2 {...tier}/>
           </Elements>
         </div>
       </div>

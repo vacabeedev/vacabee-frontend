@@ -74,8 +74,10 @@ const useMint = (tier: number) => {
       
       const mintTransaction = await erc721Contract.mint(state.address, tier, await erc20Contract?.symbol());
       const mintReceipt: TransactionReceipt = await mintTransaction.wait(); // TODO: Add checks for these
+      
       if (mintReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
+        console.log("MINT STATUS:" + mintReceipt.status);
       }
       
       setMintStatus(mintReceipt.status || 0);

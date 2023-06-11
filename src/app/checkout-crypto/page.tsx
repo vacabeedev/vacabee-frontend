@@ -12,16 +12,20 @@ import Web3ContextProvider from '../web3-stuff/context/Web3Context';
 import { useRouter } from 'next/navigation';
 import { Loading } from '@/components/Loading';
 
+
 export default function CheckoutCrypto(params:any) {
   
   const router = useRouter();
 	const [validated, setValidated] = useState(false);  
+
+  let tier:any;  
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
         setValidated(true);
+        tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : null;
       }
       else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
         router.push('/home');
@@ -52,7 +56,7 @@ export default function CheckoutCrypto(params:any) {
         </div>
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl pb-10">
 						<Web3ContextProvider>
-              <CheckoutWeb3 {...params}/>
+              <CheckoutWeb3 {...tier}/>
             </Web3ContextProvider>
         </div>
       </div>
