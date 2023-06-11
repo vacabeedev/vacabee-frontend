@@ -18,7 +18,7 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 
 export const CheckoutWeb2 = (params: any) => {
 
-  const tier = (params && params.tier) ? params.tier : 0;
+  const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
   
   const stripe = useStripe();
   const elements = useElements();

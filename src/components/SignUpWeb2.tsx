@@ -173,9 +173,9 @@ export const SignUpWeb2 = (params:any) =>{
                 saveToken(JSON.stringify(response.data));
             }
 
-            if(params && params.tier)
+            if(params && params.searchParams && params.searchParams.tier)
             {
-                router.push(`/checkout-fiat?tier=${params.tier}`);
+                router.push(`/checkout-fiat?tier=${params.searchParams.tier}`);
             }
             else
             {

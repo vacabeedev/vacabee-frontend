@@ -164,9 +164,10 @@ export const SignUpWeb3 = (params: any) =>{
 				saveToken(JSON.stringify(response.data));
 			}
 			
-            if(params && params.tier)
+			
+            if(params && params.searchParams && params.searchParams.tier)
 			{
-				router.push(`/checkout-crypto?tier=${params.tier}`);
+				router.push(`/checkout-crypto?tier=${params.searchParams.tier}`);
 			}
 			else
 			{	

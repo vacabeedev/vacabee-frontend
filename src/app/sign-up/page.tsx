@@ -40,9 +40,9 @@ export default function SignUp(params:any) {
 						<button onClick={handleWeb3} className={activeTab=="web3"?"bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold":" p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"}>Web3</button>
 					</div>
 
-					{activeTab === "web2" ? <SignUpWeb2 {...params.searchParams}/> : 	
+					{activeTab === "web2" ? <SignUpWeb2 {...params}/> : 	
 						<Web3ContextProvider>
-							<SignUpWeb3 {...params.searchParams}/>
+							<SignUpWeb3 {...params}/>
 						</Web3ContextProvider>
 					}	
 					

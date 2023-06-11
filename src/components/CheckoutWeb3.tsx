@@ -21,7 +21,7 @@ const GoerliChainId = 5;
 let priceCalculated = false;
 
 export const CheckoutWeb3 = (params: any) => {
-  const tier = (params && params.tier) ? params.tier : 0;
+  const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
 
   const {
     state: { isAuthenticated, address, currentChain },

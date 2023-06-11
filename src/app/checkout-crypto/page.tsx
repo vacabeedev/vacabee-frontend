@@ -52,7 +52,7 @@ export default function CheckoutCrypto(params:any) {
         </div>
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl pb-10">
 						<Web3ContextProvider>
-              <CheckoutWeb3 {...params.searchParams}/>
+              <CheckoutWeb3 {...params}/>
             </Web3ContextProvider>
         </div>
       </div>

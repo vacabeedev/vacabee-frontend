@@ -84,7 +84,7 @@ export default function CheckoutFiat(params:any) {
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
           
           <Elements options={options as StripeElementsOptions} stripe={stripePromise}>
-            <CheckoutWeb2 {...params.searchParams}/>
+            <CheckoutWeb2 {...params}/>
           </Elements>
         </div>
       </div>
