@@ -77,10 +77,11 @@ const useMint = (tier: number) => {
       
       if (mintReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
-        console.log("MINT STATUS:" + mintReceipt.status);
+        console.log("MINT STATUS IN MINT:" + mintReceipt.status);
       }
       
       setMintStatus(mintReceipt.status || 0);
+      console.log("MINT STATUS IN MINT 1:" + mintReceipt.status);
 
     } catch (error) {
       console.log("ERORCINA ZA NEKU TX", error);

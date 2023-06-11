@@ -22,7 +22,7 @@ let priceCalculated = false;
 
 export const CheckoutWeb3 = (tierIn: any) => {
   const tier = tierIn[0]; //TODO:
-  
+
   const {
     state: { isAuthenticated, address, currentChain },
   } = useWeb3Context() as IWeb3Context;
@@ -33,15 +33,13 @@ export const CheckoutWeb3 = (tierIn: any) => {
   const { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, 
     erc20ContractDai, erc20ContractUsdt, erc721Contract } = useMint(tier);
 
-  let priceForDisplay : bigint = 0n;
-  let daiChosen = true;
+  const [chosenToken, setChosenToken] = useState('dai');
 
   if(!priceCalculated){
     try{ 
       if (erc20ContractDai && erc721Contract) {
-        calculateFinalPriceForDisplay(tier, 'dai').then((data)=>{
-          priceForDisplay = data;
-          setValueWithCurrency(priceForDisplay + ' DAI');
+        calculateFinalPriceForDisplay(tier, chosenToken).then((data)=>{
+          setValueWithCurrency(data + ' DAI');
           priceCalculated = true;
         });
       }
@@ -64,8 +62,7 @@ export const CheckoutWeb3 = (tierIn: any) => {
     e.preventDefault();
 
     if (!isAuthenticated) return;
-    await mint(daiChosen ? 'dai' : 'usdt');
-    console.log('MINT STATUS: ' + mintStatus);
+    await mint(chosenToken);
     if(mintStatus != 1){
 
     }else{
@@ -78,31 +75,30 @@ export const CheckoutWeb3 = (tierIn: any) => {
 
 	const daiClick = async (e:any) => {
 		e.preventDefault();
-    
+    setChosenToken('dai');
     try{ 
       if (erc20ContractDai && erc721Contract) {
-        calculateFinalPriceForDisplay(tier, 'dai').then((data)=>{
+        calculateFinalPriceForDisplay(tier, chosenToken).then((data)=>{
           setValueWithCurrency(data + ' DAI');
         });
       }
     }
     catch{}
-    daiChosen = true;
 	};
 
   
 	const usdtClick = async (e:any) => {
 		e.preventDefault();
     
+    setChosenToken('usdt');
     try{ 
       if (erc20ContractDai && erc721Contract) {
-        calculateFinalPriceForDisplay(tier, 'usdt').then((data)=>{
+        calculateFinalPriceForDisplay(tier, chosenToken).then((data)=>{
           setValueWithCurrency(data + ' USDT');
         });
       }
     }
     catch{}
-    daiChosen = false;
 	};
 
   return (
