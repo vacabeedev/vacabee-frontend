@@ -38,7 +38,7 @@ export const CheckoutWeb2 = (params: any) => {
     const { error } = await stripe.confirmPayment({
       elements,
       confirmParams: {
-        return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/payment-done` || "",
+        return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
       },
     });
 
