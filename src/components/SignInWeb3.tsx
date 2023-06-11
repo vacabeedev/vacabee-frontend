@@ -27,6 +27,8 @@ export const SignInWeb3 = () =>{
 	const [loginEnabled, setLoginEnabled] = useState(true);
 
 	const router = useRouter();
+	
+	const [error, setError] = useState("");	
 
 	const loginFunctionWeb3 = async (e:any) => {
 		e.preventDefault();
@@ -71,6 +73,7 @@ export const SignInWeb3 = () =>{
 		}
 		catch{
 			//console.log('error');
+			setError('An error occured. You should create an account first.');
 			setLoginEnabled(true);
 		}
 	};
@@ -85,7 +88,9 @@ export const SignInWeb3 = () =>{
 						height={25}
 						alt='backtolanding'/>
 						</button>
-
+			{error && (
+				<p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+				)}
 			{isAuthenticated ? 
 					<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
 					<a onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
