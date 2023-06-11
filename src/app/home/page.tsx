@@ -188,7 +188,8 @@ const verifyCodeFunction = async (e:any) => {
             </div>
             <div className="home--actions flex gap-x-4">
               {isWeb3 ? 
-                <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5' 
+                <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
+                  target="_blank" 
                   className="hover:scale-110 text-white">
                   Buy reward points
                 </a> 

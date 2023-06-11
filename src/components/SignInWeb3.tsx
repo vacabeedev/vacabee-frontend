@@ -33,6 +33,7 @@ export const SignInWeb3 = () =>{
 	const loginFunctionWeb3 = async (e:any) => {
 		e.preventDefault();
 		try{
+			setError('');
 			if(!isAuthenticated)
 			{
 				await connectWallet();
