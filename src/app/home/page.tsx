@@ -187,7 +187,12 @@ const verifyCodeFunction = async (e:any) => {
               </Link>
             </div>
             <div className="home--actions flex gap-x-4">
-            <Link href='/settings-page' className="hover:scale-110">
+              {isWeb3 ? 
+                <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5' className="hover:scale-110">
+                  Buy reward points
+                </a> 
+              : null}
+              <Link href='/settings-page' className="hover:scale-110">
                 <Image src={settingsImg} width={40} height={40} alt="Profile" />
               </Link>
               <a onClick={logoutFunction} style={{cursor: 'pointer'}} className="hover:scale-110">
