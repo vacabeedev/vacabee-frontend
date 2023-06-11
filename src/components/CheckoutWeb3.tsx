@@ -20,7 +20,9 @@ import { useRouter } from 'next/navigation'
 const GoerliChainId = 5;
 let priceCalculated = false;
 
-export const CheckoutWeb3 = (tier: any) => {
+export const CheckoutWeb3 = (tierIn: any) => {
+  const tier = tierIn[0]; //TODO:
+  
   const {
     state: { isAuthenticated, address, currentChain },
   } = useWeb3Context() as IWeb3Context;

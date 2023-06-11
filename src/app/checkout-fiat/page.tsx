@@ -25,7 +25,7 @@ export default function CheckoutFiat(params:any) {
   const [clientSecret, setClientSecret] = useState("");
 	const [validated, setValidated] = useState(false);  
   
-  let tier:any;  
+  let tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -37,7 +37,6 @@ export default function CheckoutFiat(params:any) {
         router.push('/home');
       }
       setValidated(true);
-      tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : null;
     }
     validateTokenTemp();
 

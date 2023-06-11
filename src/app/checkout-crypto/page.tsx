@@ -18,14 +18,13 @@ export default function CheckoutCrypto(params:any) {
   const router = useRouter();
 	const [validated, setValidated] = useState(false);  
 
-  let tier:any;  
-
+  let tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
+  
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
         setValidated(true);
-        tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : null;
       }
       else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
         router.push('/home');
