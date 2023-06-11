@@ -65,14 +65,17 @@ export const SignInWeb3 = () =>{
 
 			if(response.status == 200){
 				saveToken(JSON.stringify(response.data));
-				//TODO: if has NFT
-				//router.push('/home');
-				//else
-				router.push('/membership');
+				if(response.data.hasNft)
+				{
+					router.push('/home');
+				}
+				else
+				{
+					router.push('/membership');
+				}
 			}
 		}
 		catch{
-			//console.log('error');
 			setError('An error occured. You should create an account first.');
 			setLoginEnabled(true);
 		}
