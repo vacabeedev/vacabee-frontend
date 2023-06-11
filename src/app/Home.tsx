@@ -27,22 +27,22 @@ const nftAddress = "0x068e750729b8671235d866a8fd38C61BE3eb2C3e";
 // }
 
 // import "../styles/globals.css";
-import { useMemo, useState } from "react";
-import Head from "next/head";
-import {
-  Box,
-  Button,
-  HStack,
-  Input,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
-import { IWeb3Context, useWeb3Context } from "./web3-stuff/context/Web3Context";
-import useGetTokenBalance from './web3-stuff/hooks/getTokenBalance';
-import useSignMessage from './web3-stuff/hooks/signMessage';
-import useMint from './web3-stuff/hooks/useMint';
+// import { useMemo, useState } from "react";
+// import Head from "next/head";
+// import {
+//   Box,
+//   Button,
+//   HStack,
+//   Input,
+//   Text,
+//   VStack,
+// } from "@chakra-ui/react";
+// import { IWeb3Context, useWeb3Context } from "./web3-stuff/context/Web3Context";
+// import useGetTokenBalance from './web3-stuff/hooks/getTokenBalance';
+// import useSignMessage from './web3-stuff/hooks/signMessage';
+// import useMint from './web3-stuff/hooks/useMint';
 
-const GoerliChainId = 5;
+// const GoerliChainId = 5;
 
 export default function Home() {
   // const {

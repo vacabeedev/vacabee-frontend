@@ -4,7 +4,7 @@ import useGetErc20Contract from "./useErc20Contract";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
 
 const useGetTokenBalance = () => { // TODO: Fix hook dependencies
-  const contract = useGetErc20Contract();
+  const contract = useGetErc20Contract('dai');
   const { state } = useWeb3Context() as IWeb3Context;
   const [tokenBalance, setTokenBalance] = useState<string | null>(null);
 
