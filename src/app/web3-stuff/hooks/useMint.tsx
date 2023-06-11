@@ -13,7 +13,6 @@ const useMint = (tier: number) => {
   const erc20ContractDai = useGetErc20Contract('dai');
   const erc721Contract = useErc721Contract();
   const [mintLoading, setMintLoading] = useState(false);
-  const [mintStatus, setMintStatus] = useState(0);
 
   const calculateFinalPriceForDisplay = async (tier: number, payment_token_address:string): Promise<bigint> => {
       if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
@@ -52,10 +51,11 @@ const useMint = (tier: number) => {
   }
 
   const mint = async (payment_token_address:string) => {
+    let mint_status_to_ret = 0;
     if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
       //console.log(erc20Contract);
       console.log(erc721Contract);
-      return
+      return mint_status_to_ret;
     };
 
     console.log("CONTRACTS SET");
@@ -80,17 +80,18 @@ const useMint = (tier: number) => {
         console.log("MINT STATUS IN MINT:" + mintReceipt.status);
       }
       
-      setMintStatus(mintReceipt.status || 0);
-      console.log("MINT STATUS IN MINT 1:" + mintReceipt.status);
+      mint_status_to_ret = mintReceipt.status ? mintReceipt.status : 0;
 
     } catch (error) {
       console.log("ERORCINA ZA NEKU TX", error);
     } finally {
       setMintLoading(false);
     }
+    
+    return mint_status_to_ret;
   };
 
-  return { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, erc20ContractDai, erc20ContractUsdt, erc721Contract};
+  return { mint, mintLoading, calculateFinalPriceForDisplay, erc20ContractDai, erc20ContractUsdt, erc721Contract};
 };
 
 export default useMint;

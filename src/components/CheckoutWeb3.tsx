@@ -30,7 +30,7 @@ export const CheckoutWeb3 = (tierIn: any) => {
   const router = useRouter();  
 
   const { getSignature, loading } = useSignMessage();
-  const { mint, mintLoading, mintStatus, calculateFinalPriceForDisplay, 
+  const { mint, mintLoading, calculateFinalPriceForDisplay, 
     erc20ContractDai, erc20ContractUsdt, erc721Contract } = useMint(tier);
 
   const [chosenToken, setChosenToken] = useState('dai');
@@ -62,8 +62,7 @@ export const CheckoutWeb3 = (tierIn: any) => {
     e.preventDefault();
 
     if (!isAuthenticated) return;
-    await mint(chosenToken);
-    if(mintStatus != 1){
+    if((await mint(chosenToken)) != 1){
 
     }else{
       router.push('/home');
