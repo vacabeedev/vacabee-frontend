@@ -78,6 +78,7 @@ export const SignInWeb3 = () =>{
 		}
 		catch{
 			setError('An error occured. You should create an account first.');
+			disconnect();
 			setLoginEnabled(true);
 		}
 	};
