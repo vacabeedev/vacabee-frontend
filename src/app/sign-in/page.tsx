@@ -50,6 +50,8 @@ export default function SignIn() {
     const handleForgotPasswordOff = (event:any) => {
         setForgotPassword(false);
     };    
+	
+	const [error, setError] = useState("");	
 
 	const resetPasswordFunction = async (e:any) => {
         e.preventDefault();
@@ -59,6 +61,8 @@ export default function SignIn() {
 			{
 				return;
 			}
+
+			setError('');
 
 			setLoginEnabled(false);
 			const requestBody = {
@@ -75,7 +79,14 @@ export default function SignIn() {
 			setLoginEnabled(true);
 			setForgotPassword(false);
 		}
-		catch{setLoginEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+			setLoginEnabled(true);
+        }
 	};
 	
 
@@ -119,6 +130,9 @@ export default function SignIn() {
 								<h2>Enter your email</h2>
 								<form>
 									<input  type="email" id='email-address-password' onChange={handleChangeEmailPassword} name='email-password' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
+									{error && (
+										<p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+										)}
 									<button type="submit" disabled={!loginEnabled} onClick={resetPasswordFunction} className='btn'>Reset Password</button>
 								</form>
 								<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
