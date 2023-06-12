@@ -82,11 +82,14 @@ export const SignInWeb2 = () =>{
 				setLoginEnabled(true);
 			}
 		}
-		catch{
-			//console.log('error');
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
 			setLoginEnabled(true);
-			setError('An error occured. Please check credentials and try again.');
-		}
+        }
 	};
 	
 	  	

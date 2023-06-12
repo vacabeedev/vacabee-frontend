@@ -11,9 +11,6 @@ export const SignUpWeb2 = (params:any) =>{
     const router = useRouter();
     const [error, setError] =useState('');
 
-    const [emailVerificationCode, setEmailVerificationCode] = useState("");
-    const [numberVerificationCode, setNumberVerificationCode] = useState("");
-
     function isValidEmail(event: any) {
         let em =
           /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -102,13 +99,17 @@ export const SignUpWeb2 = (params:any) =>{
                 }
             );
 
-            setNumberVerificationCode(response.data.verificationCode);
-            setEmailVerificationCode(response.data.emailVerificationCode);
-            
             setVerificationVisible(true);
             setSignUpEnabled(true);
         }
-        catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
     };
     
     const resendVerificationFunction = async (e:any) => {
@@ -137,28 +138,28 @@ export const SignUpWeb2 = (params:any) =>{
                 timeout: 5000
             }
             );
-
-            setNumberVerificationCode(response.data.verificationCode);
-            setEmailVerificationCode(response.data.emailVerificationCode);
             
             setVerificationVisible(true);
             setSignUpEnabled(true);
         }
-        catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
     };
     
     const verifyEmailFunction = async (e:any) => {
         e.preventDefault();
         try{
-            if(!(verificationcode === numberVerificationCode))
-            {
-                return;
-            }
-
             setSignUpEnabled(false);
             
             const requestBody = {
-                emailVerificationCode: emailVerificationCode
+                email: email,
+                emailVerificationCode: verificationcode
             };
         
             const response = await axios.post(
@@ -182,7 +183,14 @@ export const SignUpWeb2 = (params:any) =>{
                 router.push('/membership');
             }
         }
-        catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
     };
     
     const resetPasswordFunction = async (e:any) => {
@@ -209,7 +217,14 @@ export const SignUpWeb2 = (params:any) =>{
             setSignUpEnabled(true);
             router.push("/sign-in");
         }
-        catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
     };
     
     if(!forgotPassword){

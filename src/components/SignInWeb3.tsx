@@ -76,11 +76,15 @@ export const SignInWeb3 = () =>{
 				}
 			}
 		}
-		catch{
-			setError('An error occured. You should create an account first.');
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
 			disconnect();
 			setLoginEnabled(true);
-		}
+        }
 	};
 
 	return(

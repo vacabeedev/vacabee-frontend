@@ -43,10 +43,7 @@ export const SignUpWeb3 = (params: any) =>{
 	const { getSignature, loading } = useSignMessage();
 
 	const router = useRouter();
-	
-	const [emailVerificationCode, setEmailVerificationCode] = useState("");
-	const [numberVerificationCode, setNumberVerificationCode] = useState("");
-	
+		
 	const [verificationcode, setVerificationCode] = useState("");
 	const handleChangeVerification = (event:any) => {
 		setVerificationCode(event.target.value);
@@ -92,14 +89,18 @@ export const SignUpWeb3 = (params: any) =>{
 					timeout: 5000
 				}
 			);
-
-			setNumberVerificationCode(response.data.verificationCode);
-			setEmailVerificationCode(response.data.emailVerificationCode);
 			
 			setVerificationVisible(true);
 			setSignUpEnabled(true);
 		}
-		catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
 	};
 	
     const resendVerificationFunction = async (e:any) => {
@@ -127,29 +128,29 @@ export const SignUpWeb3 = (params: any) =>{
 					timeout: 5000
 				}
             );
-
-            setNumberVerificationCode(response.data.verificationCode);
-            setEmailVerificationCode(response.data.emailVerificationCode);
             
             setVerificationVisible(true);
             setSignUpEnabled(true);
         }
-        catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
     };
 	
 	const verifyEmailFunction = async (e:any) => {
         e.preventDefault();
 
 		try{
-			if(!(verificationcode === numberVerificationCode))
-			{
-				return;
-			}
-
 			setSignUpEnabled(false);
 			
 			const requestBody = {
-				emailVerificationCode: emailVerificationCode
+				email: email,
+				emailVerificationCode: verificationcode
 			};
 		
 			const response = await axios.post(
@@ -174,7 +175,14 @@ export const SignUpWeb3 = (params: any) =>{
 				router.push('/membership');
 			}
 		}
-		catch{setSignUpEnabled(true);}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
 	};
 
 	// if(show && !isAuthenticated){
