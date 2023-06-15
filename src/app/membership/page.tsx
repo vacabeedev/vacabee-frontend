@@ -12,7 +12,7 @@ import { validateToken, getToken, removeToken} from '@/util/auth';
 import { useRouter } from 'next/navigation';
 import { Loading } from '@/components/Loading';
 
-export default function Membership() {
+export default function Membership(params:any) {
 
     const [currentUser, setCurrentUser] = useState();
 
@@ -211,11 +211,19 @@ export default function Membership() {
                                 </li>
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
-                                
                                 {currentUser ? 
-                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 0 :  '/checkout-fiat?tier=' + 0} className='btn'>Buy Now</Link>
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 0 +
+                                    ((params && params.searchParams && params.searchParams.ref) ?
+                                        `&ref=${params.searchParams.ref}` : '') 
+                                    :  '/checkout-fiat?tier=' + 0 +
+                                    ((params && params.searchParams && params.searchParams.ref) ?
+                                        `&ref=${params.searchParams.ref}` : '')} 
+                                        className='btn'>Buy Now</Link>
                                 : 
-                                <Link href={'/sign-up?tier=' + 0} className='btn'>Buy Now</Link>}
+                                <Link href={'/sign-up?tier=' + 0 +
+                                ((params && params.searchParams && params.searchParams.ref) ?
+                                    `&ref=${params.searchParams.ref}` : '') } 
+                                        className='btn'>Buy Now</Link>}
                                 
                              </div>
                             </div>
@@ -363,11 +371,20 @@ export default function Membership() {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>                                
+                            <div className='membership--buyBtn text-center p-4'>
                                 {currentUser ? 
-                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 1 :  '/checkout-fiat?tier=' + 1} className='btn'>Buy Now</Link>
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 1 +
+                                    ((params && params.searchParams && params.searchParams.ref) ?
+                                        `&ref=${params.searchParams.ref}` : '') 
+                                    :  '/checkout-fiat?tier=' + 1 +
+                                    ((params && params.searchParams && params.searchParams.ref) ?
+                                        `&ref=${params.searchParams.ref}` : '')} 
+                                        className='btn'>Buy Now</Link>
                                 : 
-                                <Link href={'/sign-up?tier=' + 1} className='btn'>Buy Now</Link>}
+                                <Link href={'/sign-up?tier=' + 1 +
+                                ((params && params.searchParams && params.searchParams.ref) ?
+                                    `&ref=${params.searchParams.ref}` : '') } 
+                                        className='btn'>Buy Now</Link>}
                              </div>
                             </div>
                             
@@ -515,9 +532,18 @@ export default function Membership() {
                             </ul>
                             <div className='membership--buyBtn text-center p-4'>
                                 {currentUser ? 
-                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 2 :  '/checkout-fiat?tier=' + 2} className='btn'>Buy Now</Link>
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 2 +
+                                    ((params && params.searchParams && params.searchParams.ref) ?
+                                        `&ref=${params.searchParams.ref}` : '') 
+                                    :  '/checkout-fiat?tier=' + 2 +
+                                    ((params && params.searchParams && params.searchParams.ref) ?
+                                        `&ref=${params.searchParams.ref}` : '')} 
+                                        className='btn'>Buy Now</Link>
                                 : 
-                                <Link href={'/sign-up?tier=' + 2} className='btn'>Buy Now</Link>}
+                                <Link href={'/sign-up?tier=' + 2 +
+                                ((params && params.searchParams && params.searchParams.ref) ?
+                                    `&ref=${params.searchParams.ref}` : '') } 
+                                        className='btn'>Buy Now</Link>}
                              </div>
                             </div>
                             

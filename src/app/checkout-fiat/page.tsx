@@ -26,6 +26,7 @@ export default function CheckoutFiat(params:any) {
 	const [validated, setValidated] = useState(false);  
   
   let tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
+  let referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -82,7 +83,7 @@ export default function CheckoutFiat(params:any) {
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
           
           <Elements options={options as StripeElementsOptions} stripe={stripePromise}>
-            <CheckoutWeb2 {...tier}/>
+            <CheckoutWeb2 {...{tier:tier,ref:referralId}}/>
           </Elements>
         </div>
       </div>

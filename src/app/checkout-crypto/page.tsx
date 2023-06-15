@@ -19,6 +19,7 @@ export default function CheckoutCrypto(params:any) {
 	const [validated, setValidated] = useState(false);  
 
   let tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
+  let referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
   
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -55,7 +56,7 @@ export default function CheckoutCrypto(params:any) {
         </div>
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl pb-10">
 						<Web3ContextProvider>
-              <CheckoutWeb3 {...tier}/>
+              <CheckoutWeb3 {...{tier:tier,ref:referralId}}/>
             </Web3ContextProvider>
         </div>
       </div>

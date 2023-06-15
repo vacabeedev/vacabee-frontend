@@ -16,12 +16,17 @@ import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Cont
 import useSignMessage from '../app/web3-stuff/hooks/signMessage';
 import useMint from '../app/web3-stuff/hooks/useMint';
 import { useRouter } from 'next/navigation'
+import axios from "axios";
+import { getToken } from '@/util/auth';
 
 const GoerliChainId = 5;
 let priceCalculated = false;
 
-export const CheckoutWeb3 = (tierIn: any) => {
-  const tier = tierIn[0]; //TODO:
+export const CheckoutWeb3 = (objectIn: any) => {
+  const tier = objectIn.tier[0]; //TODO:
+  const referralId = objectIn.ref[0]; //TODO:
+
+  console.log(objectIn);
 
   const {
     state: { isAuthenticated, address, currentChain },
@@ -64,7 +69,24 @@ export const CheckoutWeb3 = (tierIn: any) => {
     if (!isAuthenticated) return;
     if((await mint(chosenToken)) != 1){
 
-    }else{
+    }else{      
+      try{
+        if(referralId){
+          const requestBody = {
+            referral: referralId
+          };
+          const response = await axios.put(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+              requestBody,
+              {
+                  timeout: 5000,
+                  headers:{"x-access-token":getToken()}
+              }
+          );
+        }
+      }
+      catch{}
+      
       router.push('/home');
     }
   }

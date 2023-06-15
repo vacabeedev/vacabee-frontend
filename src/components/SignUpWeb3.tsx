@@ -165,14 +165,17 @@ export const SignUpWeb3 = (params: any) =>{
 				saveToken(JSON.stringify(response.data));
 			}
 			
+			const referralId = (params && params.searchParams && params.searchParams.ref) ?
+				`&ref=${params.searchParams.ref}`
+				: '';
 			
             if(params && params.searchParams && params.searchParams.tier)
 			{
-				router.push(`/checkout-crypto?tier=${params.searchParams.tier}`);
+				router.push(`/checkout-crypto?tier=${params.searchParams.tier}${referralId}`);
 			}
 			else
 			{	
-				router.push('/membership');
+				router.push(`/membership?${referralId}`);
 			}
 		}
         catch(err:any){

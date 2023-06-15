@@ -15,10 +15,15 @@ import {
 } from "@stripe/react-stripe-js";
 
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
+import axios from "axios";
+import { getToken } from '@/util/auth';
 
-export const CheckoutWeb2 = (tierIn: any) => {
-  const tier = tierIn[0]; //TODO:
+export const CheckoutWeb2 = (objectIn: any) => {
+  const tier = objectIn.tier[0]; //TODO:
+  const referralId = objectIn.ref[0]; //TODO:
 
+  console.log(objectIn);
+  
   const stripe = useStripe();
   const elements = useElements();
 
@@ -33,6 +38,23 @@ export const CheckoutWeb2 = (tierIn: any) => {
     }
 
     setIsLoading(true);
+
+    try{
+      if(referralId){
+        const requestBody = {
+          referral: referralId
+        };
+        const response = await axios.put(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+            requestBody,
+            {
+                timeout: 5000,
+                headers:{"x-access-token":getToken()}
+            }
+        );
+      }
+    }
+    catch{}
 
     const { error } = await stripe.confirmPayment({
       elements,
