@@ -12,10 +12,11 @@ import Link from 'next/link'
 
 export default async function VerifyEmail(params:any) {  
 
+    const emailVerificationCode = params.searchParams.emailVerificationCode;
     const verifyFunction = async () => {
         try{
             const requestBody = {
-                emailVerificationCode: params.searchParams.emailVerificationCode
+                emailVerificationCode: emailVerificationCode
             };
         
             const response = await axios.post(
@@ -30,15 +31,13 @@ export default async function VerifyEmail(params:any) {
     };
 
     useEffect(() => {
-        if(params && params.searchParams && params.searchParams.emailVerificationCode)
-    {
         const verifyTemp = async () => {
             await verifyFunction();
           }
 
           verifyTemp();
         }
-      }, []);
+      , []);
 
     
         //console.log(params.searchParams.emailVerificationCode);
