@@ -17,6 +17,9 @@ import Link from 'next/link';
 
 
 export const SignUpWeb3 = (params: any) =>{
+	
+    const paramsIn = params;
+
 	const {
 		connectWallet,
 		disconnect,
@@ -172,13 +175,13 @@ export const SignUpWeb3 = (params: any) =>{
 				saveToken(JSON.stringify(response.data));
 			}
 			
-			const referralId = (params && params.searchParams && params.searchParams.ref) ?
-				`&ref=${params.searchParams.ref}`
+			const referralId = (paramsIn && paramsIn.searchParams && paramsIn.searchParams.ref) ?
+				`&ref=${paramsIn.searchParams.ref}`
 				: '';
 			
-            if(params && params.searchParams && params.searchParams.tier)
+            if(paramsIn && paramsIn.searchParams && paramsIn.searchParams.tier)
 			{
-				router.push(`/checkout-crypto?tier=${params.searchParams.tier}${referralId}`);
+				router.push(`/checkout-crypto?tier=${paramsIn.searchParams.tier}${referralId}`);
 			}
 			else
 			{	

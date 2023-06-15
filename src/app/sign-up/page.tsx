@@ -11,6 +11,8 @@ import { SignUpWeb3 } from '@/components/SignUpWeb3';
 import Web3ContextProvider from '../web3-stuff/context/Web3Context';
 
 export default function SignUp(params:any) {
+	const paramsIn = params;
+
 	const [activeTab, setActiveTab] = useState("web2");
 	const handleWeb2 = () => {
 		setActiveTab("web2");
@@ -40,9 +42,9 @@ export default function SignUp(params:any) {
 						<button onClick={handleWeb3} className={activeTab=="web3"?"bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold":" p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"}>Web3</button>
 					</div>
 
-					{activeTab === "web2" ? <SignUpWeb2 {...params}/> : 	
+					{activeTab === "web2" ? <SignUpWeb2 {...paramsIn}/> : 	
 						<Web3ContextProvider>
-							<SignUpWeb3 {...params}/>
+							<SignUpWeb3 {...paramsIn}/>
 						</Web3ContextProvider>
 					}	
 					
