@@ -16,9 +16,10 @@ import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
 import Link from 'next/link';
 
 
-export const SignUpWeb3 = (params: any) =>{
-	
-    const paramsIn = params;
+export const SignUpWeb3 = (objectIn:any) =>{
+
+    const tier = objectIn.obj1.tier; //TODO:
+    const referralIdIn = objectIn.obj1.referralId; //TODO:
 
 	const {
 		connectWallet,
@@ -175,13 +176,13 @@ export const SignUpWeb3 = (params: any) =>{
 				saveToken(JSON.stringify(response.data));
 			}
 			
-			const referralId = (paramsIn && paramsIn.searchParams && paramsIn.searchParams.ref) ?
-				`&ref=${paramsIn.searchParams.ref}`
+			const referralId = (referralIdIn) ?
+				`&ref=${referralIdIn}`
 				: '';
 			
-            if(paramsIn && paramsIn.searchParams && paramsIn.searchParams.tier)
+            if(tier)
 			{
-				router.push(`/checkout-crypto?tier=${paramsIn.searchParams.tier}${referralId}`);
+				router.push(`/checkout-crypto?tier=${tier}${referralId}`);
 			}
 			else
 			{	

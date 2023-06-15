@@ -7,9 +7,10 @@ import Link from 'next/link';
 import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
 
-export const SignUpWeb2 = (params:any) =>{
+export const SignUpWeb2 = (objectIn:any) =>{
 
-    const paramsIn = params;
+    const tier = objectIn.obj1.tier; //TODO:
+    const referralIdIn = objectIn.obj1.referralId; //TODO:
 
     const router = useRouter();
     const [error, setError] =useState('');
@@ -183,13 +184,13 @@ export const SignUpWeb2 = (params:any) =>{
                 saveToken(JSON.stringify(response.data));
             }
 
-			const referralId = (paramsIn && paramsIn.searchParams && paramsIn.searchParams.ref) ?
-				`&ref=${paramsIn.searchParams.ref}`
+			const referralId = (referralIdIn) ?
+				`&ref=${referralIdIn}`
 				: '';
 			
-            if(paramsIn && paramsIn.searchParams && paramsIn.searchParams.tier)
+            if(tier)
 			{
-				router.push(`/checkout-fiat?tier=${paramsIn.searchParams.tier}${referralId}`);
+				router.push(`/checkout-fiat?tier=${tier}${referralId}`);
 			}
 			else
 			{	
