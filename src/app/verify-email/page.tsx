@@ -19,7 +19,7 @@ export default async function VerifyEmail(params:any) {
             };
         
             const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
             requestBody,
             {
                 timeout: 5000
