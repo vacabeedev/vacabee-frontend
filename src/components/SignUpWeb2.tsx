@@ -185,12 +185,12 @@ export const SignUpWeb2 = (objectIn:any) =>{
             }
 
 			const referralId = (referralIdIn) ?
-				`&ref=${referralIdIn}`
+				`ref=${referralIdIn}`
 				: '';
 			
             if(tier)
 			{
-				router.push(`/checkout-fiat?tier=${tier}${referralId}`);
+				router.push(`/checkout-fiat?tier=${tier}&${referralId}`);
 			}
 			else
 			{	

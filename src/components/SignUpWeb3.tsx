@@ -177,12 +177,12 @@ export const SignUpWeb3 = (objectIn:any) =>{
 			}
 			
 			const referralId = (referralIdIn) ?
-				`&ref=${referralIdIn}`
+				`ref=${referralIdIn}`
 				: '';
 			
             if(tier)
 			{
-				router.push(`/checkout-crypto?tier=${tier}${referralId}`);
+				router.push(`/checkout-crypto?tier=${tier}&${referralId}`);
 			}
 			else
 			{	
