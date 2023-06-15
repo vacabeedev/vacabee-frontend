@@ -30,7 +30,7 @@ export default function SignUp(params:any) {
 					alt='Logo Vacabee'/>
 				</div>
 				<div className="signup--title">
-					<h1 className='text-white font-bold text-6xl p-6'>Get Started</h1>
+					<h1 className='text-white font-bold text-5xl p-6'>Get Started</h1>
 				</div>
 				<div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
 					<h2 className='font-bold m-3'>Create your account now</h2>

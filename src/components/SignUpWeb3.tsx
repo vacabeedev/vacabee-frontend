@@ -13,6 +13,7 @@ import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
 import Image from 'next/image'
 import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
+import Link from 'next/link';
 
 
 export const SignUpWeb3 = (params: any) =>{
@@ -53,6 +54,12 @@ export const SignUpWeb3 = (params: any) =>{
 	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
 
 	const [signUpEnabled, setSignUpEnabled] = useState(true);
+
+	const [isChecked, setCheckbox] = useState(false);
+  
+    const handleCheckboxChange = () => {
+      setCheckbox(!isChecked);
+    };
 
 	const signUpFunction = async (e:any) => {
         e.preventDefault();
@@ -249,6 +256,10 @@ export const SignUpWeb3 = (params: any) =>{
 							<a className='text-link' onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
 						</div>
 					: null}
+					<div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+                        <input type='checkbox' defaultChecked={isChecked} onClick={handleCheckboxChange} id='privacy-check' name='privacy-check' className='h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400'  />
+                        <label htmlFor='privacy-check' className='font-light text-xs  '>I accept <Link href='/privacy-policy' className='underline font-semibold hover:text-amber-400' target='_blank'>Terms & Conditions</Link></label>
+                        </div>
 					</>
 				}
 				 {verificationVisible && verificationResendVisible ?
@@ -261,7 +272,7 @@ export const SignUpWeb3 = (params: any) =>{
                   )}
 				<div className="signup--cta">
 				{(address?.length || 0) > 0 ? (
-					<button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+					<button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!(signUpEnabled && isChecked)}>Create Account</button>
 					  ) : null}
 				</div>
 			</form>

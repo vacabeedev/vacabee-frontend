@@ -2,10 +2,10 @@ import { saveToken } from '@/util/auth';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import Link from 'next/link';
 
 import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
-import Image from 'next/image'
 
 export const SignUpWeb2 = (params:any) =>{
     const router = useRouter();
@@ -54,6 +54,12 @@ export const SignUpWeb2 = (params:any) =>{
     const handleForgotPasswordOff = (event:any) => {
         setForgotPassword(false);
     };    
+    
+    const [isChecked, setCheckbox] = useState(false);
+  
+    const handleCheckboxChange = () => {
+      setCheckbox(!isChecked);
+    };
 
     const [verificationVisible, setVerificationVisible] = useState(false);
 	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
@@ -240,8 +246,12 @@ export const SignUpWeb2 = (params:any) =>{
                     <input  type="password" id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     
                     {verificationVisible ?
-                        <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500' />
-                        : null
+                        <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border mb-4 rounded-full w-full placeholder-gray-500' />
+                        : 
+                        <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+                        <input type='checkbox' defaultChecked={isChecked} onClick={handleCheckboxChange} id='privacy-check' name='privacy-check' className='h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400'  />
+                        <label htmlFor='privacy-check' className='font-light text-xs  '>I accept <Link href='/privacy-policy' className='underline font-semibold hover:text-amber-400' target='_blank'>Terms & Conditions</Link></label>
+                        </div>
                     }
 
                     {verificationVisible && verificationResendVisible ?
@@ -255,7 +265,7 @@ export const SignUpWeb2 = (params:any) =>{
                     <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
                   )}
                     <div className="signup--cta">
-                        <button  type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!signUpEnabled}>Create Account</button>
+                        <button  type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!(signUpEnabled && isChecked)}>Create Account</button>
                     </div>
                 </form>
             </div> 

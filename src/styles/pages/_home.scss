@@ -19,11 +19,8 @@
   min-height: 80vh;
 }
 
+}
 
-&--actions img{
-  margin-bottom: -20px;
-}
-}
 .PhoneInputInput{
   border-radius: 20px;
   padding: 5px;
@@ -47,13 +44,42 @@
   background-color: #fff;
   border-radius: 9999px;
 }
-@media only screen and (min-width: 150px) and (max-width: 950px) {
+
+.description{
+  margin-top: -20px;
+}
+
+@media only screen and (min-width: 150px) and (max-width: 900px) {
 .home{
+    &--header{
+      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content:center;
+      align-items: center;
+      text-align: center;
+      padding-top: 10px;
+    }
+    &--logo{
+      padding-top: 20px;
+    }
+    &--actions{
+      padding: 10px 0px 0px 0px;
+      align-items: center;
+      justify-content: center;
+      column-gap: 1.1rem/* 4px */;
+
+    }
+    &--card{
+      margin-top: 25px;
+    }
+
+   
     &--cardBox{
         flex-wrap: wrap;
-        margin-top: 90px;
+        margin-top: 15px;
     }
-  
 
+ 
 }
+
 }

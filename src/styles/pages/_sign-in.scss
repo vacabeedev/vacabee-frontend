@@ -60,28 +60,49 @@
   .btn2:hover{
     background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
-  @media only screen and (min-width: 150px) and (max-width: 1200px) {
-    .signin--logo{
-      img{
-        width: 150px;
+  @media only screen and (min-width: 900px) and (max-width: 2200px) {
+  .signin{
+      &--title{
+      width: 50%;
+        padding-left: 5px;
+        padding-right: 5px;
+
       }
-    }
+  }  
+
+            
+
+  }
+  @media only screen and (min-width: 150px) and (max-width: 650px) {
     .signinn--back{
-      img{
-        width: 25px;
-      }
+     padding-top: 5px;
+     padding-right: 0px;
+     font-size: 14px;
     }
-    .btn2 {
-      padding: 15px 55px;
+   
+    .signin{
+       &--title{
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+     &--content{
+        margin-top: -20px;
+    }
     }
   }
   @media only screen and (max-width: 900px) {
     .signin{
+      &--logo{
+      img{
+        width: 150px;
+      }
+    }
      &--content{
         flex-wrap: wrap;
-        align-content: center;
+        align-content:center;
         margin-left: 5px;
         margin-right: 5px;
+        
      }
      &--title{
         text-align: center;

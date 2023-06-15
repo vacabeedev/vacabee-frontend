@@ -105,19 +105,15 @@ export default function SignIn() {
 						height={70}
 						alt='Logo Vacabee'/>
 					</div>
-					<a className="signinn--back" href='https://www.vacabee.com'>
-					<Image 
-						src={signBack}
-						width={40}
-						height={40}
-						alt='backtolanding'/>
+					<a className="signinn--back hover:text-amber-300 pr-6  pt-1 text-white" href='https://www.vacabee.com'>
+					Landing Page
 					</a>
 				</div>
 				<div className="signin--content flex  justify-center  items-center ">
 					<div className="signin--title">
-						<h1 className='text-white  font-bold text-7xl sm:text-7xl'>Welcome to <span className='text-amber-400 font-bold '>Vacabee</span> community!</h1>
+						<h1 className='text-white text-center  font-bold text-6xl sm:text-6xl'>Welcome to <span className='text-amber-400 font-bold '>Vacabee</span> community!</h1>
 					</div>
-					<div className="signin--form bg-white  basis-2/3  p-16  rounded-3xl text-left ">
+					<div className="signin--form bg-white    p-12  rounded-3xl text-left ">
 						{!forgotPassword ?
 							<>
 								<SignInWeb2/>

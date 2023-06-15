@@ -3,11 +3,9 @@ import "../../styles/pages/_home.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import logoutVacabee from "../../public/images/logout-vacabee.png";
 import travelImg from "../../public/images/travel.png";
 import educationImg from "../../public/images/education.png"
 import experienceImg from "../../public/images/experience-coach.png"
-import settingsImg from "../../public/images/settings.png"
 
 import Link from "next/link";
 import { getToken, removeToken, validateToken } from "@/util/auth";
@@ -175,7 +173,7 @@ const verifyCodeFunction = async (e:any) => {
     <>
       <div className="container w-full   h-full  mx-auto flex bg-cover bg-center ">
         <div className="home w-full">
-          <div className="home--header pt-5 mx-12 flex justify-between">
+          <div className="home--header  pt-5 mx-12 flex justify-between">
             <div className="home--logo pt-5">
               <Link href={"/"}>
                 <Image
@@ -186,19 +184,19 @@ const verifyCodeFunction = async (e:any) => {
                 />
               </Link>
             </div>
-            <div className="home--actions flex gap-x-4">
+            <div className="home--actions mt-2 flex gap-x-6 ">
               {isWeb3 ? 
                 <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
                   target="_blank" 
-                  className="hover:scale-110 text-white">
+                  className="hover:text-amber-300  pt-4 text-white">
                   Buy reward points
                 </a> 
               : null}
-              <Link href='/settings-page' className="hover:scale-110">
-                <Image src={settingsImg} width={40} height={40} alt="Profile" />
+              <Link href='/settings-page'>
+                <p className="text-white pt-4  hover:text-amber-300">Settings</p>
               </Link>
-              <a onClick={logoutFunction} style={{cursor: 'pointer'}} className="hover:scale-110">
-                <Image src={logoutVacabee} width={40} height={40} alt="Logout" />
+              <a onClick={logoutFunction} style={{cursor: 'pointer'}} >
+              <p className="text-white pt-4  hover:text-amber-300">Logout</p>
               </a>
             </div>
           </div>
@@ -214,16 +212,16 @@ const verifyCodeFunction = async (e:any) => {
                     alt="Travel Vacabee"
                   />
                 </Link>
-                <div className="p-4 text-center">
+                <div className="px-5 description pb-5 mb-2 text-center">
                   <Link href="#">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Travel
                     </h5>
-                    <p className="mb-3 font-normal text-gray-400">
-                    Step into the world of  stunning destinations.
+                    <p className=" mb-4 font-normal text-gray-400">
+                    Step into the world of  stunning destinations. Step into the world of  stunning destinations. Step into the world of  stunning destinations.
                     </p>
                   </Link>
-                  <a href="https://travel.vacabee.com" className="btn mt-5 ">Open</a>
+                  <a href="https://travel.vacabee.com" className="btn mt-5  ">Open</a>
                 </div>
               </div>
             </div>
@@ -238,12 +236,12 @@ const verifyCodeFunction = async (e:any) => {
                     alt="Travel Vacabee"
                   />
                 </Link>
-                <div className="p-5 text-center">
+                <div className="px-5 description pb-5 mb-2 text-center">
                   <Link href="#">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Education
                     </h5>
-                    <p className="mb-3 font-normal text-gray-400">
+                    <p className="mb-4  font-normal text-gray-400">
                     Join our learning journey to unlock a lifestyle where travel and earning seamlessly blend together.
                     </p>
                   </Link>
@@ -262,16 +260,16 @@ const verifyCodeFunction = async (e:any) => {
                     alt="Travel Vacabee"
                   />
                 </Link>
-                <div className="p-5 text-center">
+                <div className="px-5 description pb-5 mb-2 text-center">
                   <Link href="#">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Experience coach
                     </h5>
-                    <p className="mb-3 font-normal text-gray-400">
-                    Experience hassle-free travel planning with Mr. Bee, your AI Travel.
+                    <p className="mb-4  font-normal text-gray-400">
+                    Step into the world of  stunning destinations. Experience hassle-free travel planning with Mr. Bee, your AI Travel.
                     </p>
                   </Link>
-                  <a href="#" className="btn mt-5 ">Open</a>
+                  <a href="#" className="btn mt-5 mb-10 ">Open</a>
                 </div>
               </div>
             

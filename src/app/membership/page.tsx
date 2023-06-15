@@ -130,13 +130,13 @@ export default function Membership(params:any) {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500 ">
                                 <p className='font-normal text-gray-500'>River Cruises</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Sailboats and Yachts</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -160,7 +160,7 @@ export default function Membership(params:any) {
                                 </li>
                                 <li className="flex justify-between px-12  line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500 '>Worldwide Tours</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -172,7 +172,7 @@ export default function Membership(params:any) {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Transport and Lounges</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -210,7 +210,8 @@ export default function Membership(params:any) {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
+                            <div className='membership--buyBtn text-center mb-2 p-4'>
+                                
                                 {currentUser ? 
                                 <Link href={isWeb3 ? '/checkout-crypto?tier=' + 0 +
                                     ((params && params.searchParams && params.searchParams.ref) ?
@@ -290,13 +291,13 @@ export default function Membership(params:any) {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500 ">
                                 <p className='font-normal text-gray-500'>River Cruises</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Sailboats and Yachts</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -321,7 +322,7 @@ export default function Membership(params:any) {
                                 </li>
                                 <li className="flex justify-between px-12  line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500 '>Worldwide Tours</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -371,7 +372,7 @@ export default function Membership(params:any) {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
+                            <div className='membership--buyBtn text-center mb-2 p-4'>                                
                                 {currentUser ? 
                                 <Link href={isWeb3 ? '/checkout-crypto?tier=' + 1 +
                                     ((params && params.searchParams && params.searchParams.ref) ?
@@ -530,7 +531,7 @@ export default function Membership(params:any) {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
+                            <div className='membership--buyBtn text-center mb-2 p-4'>
                                 {currentUser ? 
                                 <Link href={isWeb3 ? '/checkout-crypto?tier=' + 2 +
                                     ((params && params.searchParams && params.searchParams.ref) ?

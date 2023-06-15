@@ -91,9 +91,9 @@ export default function SettingsPage() {
               />
             </Link>
           </div>
-          <div className="settings--actions flex gap-x-4 pt-4">
-            <Link href='/home' className="hover:scale-110">
-              <Image src={signBack} width={40} height={40} alt="Back" />
+          <div className="settings--actions flex gap-x-4 pt-3">
+            <Link href='/home'>
+            <p className="text-white pt-2 pl-4 hover:text-amber-300">Back</p>
             </Link>
           </div>
         </div>
