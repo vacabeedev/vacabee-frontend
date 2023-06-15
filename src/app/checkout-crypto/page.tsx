@@ -18,9 +18,11 @@ export default function CheckoutCrypto(params:any) {
   const router = useRouter();
 	const [validated, setValidated] = useState(false);  
 
-  let tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
-  let referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
-  
+  const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
+  const referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
+  const obj1 = {tier:tier, referralId: referralId};
+
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -56,7 +58,7 @@ export default function CheckoutCrypto(params:any) {
         </div>
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl pb-10">
 						<Web3ContextProvider>
-              <CheckoutWeb3 {...{tier:tier,ref:referralId}}/>
+              <CheckoutWeb3 {...{obj1}}/>
             </Web3ContextProvider>
         </div>
       </div>

@@ -23,11 +23,10 @@ const GoerliChainId = 5;
 let priceCalculated = false;
 
 export const CheckoutWeb3 = (objectIn: any) => {
-  const tier = objectIn.tier[0]; //TODO:
-  const referralId = objectIn.ref[0]; //TODO:
+  const tier = objectIn.obj1.tier; //TODO:
+  const referralId = objectIn.obj1.referralId; //TODO:
 
-  console.log(objectIn);
-
+  
   const {
     state: { isAuthenticated, address, currentChain },
   } = useWeb3Context() as IWeb3Context;

@@ -25,8 +25,9 @@ export default function CheckoutFiat(params:any) {
   const [clientSecret, setClientSecret] = useState("");
 	const [validated, setValidated] = useState(false);  
   
-  let tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
-  let referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
+  const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
+  const referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
+  const obj1 = {tier:tier, referralId: referralId};
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -51,7 +52,7 @@ export default function CheckoutFiat(params:any) {
       {
         setClientSecret(data1.clientSecret);
       });
-  }, [params, router]);
+  }, [tier, router]);
   
   const appearance = {
     theme: 'stripe',
@@ -83,7 +84,7 @@ export default function CheckoutFiat(params:any) {
         <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
           
           <Elements options={options as StripeElementsOptions} stripe={stripePromise}>
-            <CheckoutWeb2 {...{tier:tier,ref:referralId}}/>
+            <CheckoutWeb2 {...{obj1}}/>
           </Elements>
         </div>
       </div>

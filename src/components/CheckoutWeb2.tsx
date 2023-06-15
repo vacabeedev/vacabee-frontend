@@ -19,10 +19,9 @@ import axios from "axios";
 import { getToken } from '@/util/auth';
 
 export const CheckoutWeb2 = (objectIn: any) => {
-  const tier = objectIn.tier[0]; //TODO:
-  const referralId = objectIn.ref[0]; //TODO:
-
-  console.log(objectIn);
+  const tier = objectIn.obj1.tier; //TODO:
+  const referralId = objectIn.obj1.referralId; //TODO:
+  
   
   const stripe = useStripe();
   const elements = useElements();
@@ -81,7 +80,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Fiat Payment Options
       </h1>
-      { tier == 0 ?
+      { tier == '0' ?
       <div className="checkout--head justify-around p-5   rounded-3xl mx-12 bg-gradient-to-l from-yellow-100 via-yellow-300 to-yellow-500 flex  align-middle items-center  ">
         <div className="checkout--price  text-center">
           <h2 className="font-bold">Standard Boarding Pass</h2>
