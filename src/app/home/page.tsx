@@ -198,9 +198,12 @@ const verifyCodeFunction = async (e:any) => {
                   Buy reward points
                 </a> 
               : null}
-              <Link href='/settings-page'>
-                <p className="text-white pt-4  hover:text-amber-300">Settings</p>
-              </Link>
+              
+              {!isWeb3 ?                 
+                <Link href='/settings-page'>
+                  <p className="text-white pt-4  hover:text-amber-300">Settings</p>
+                </Link>
+              : null}
               <a onClick={logoutFunction} style={{cursor: 'pointer'}} >
               <p className="text-white pt-4  hover:text-amber-300">Logout</p>
               </a>
