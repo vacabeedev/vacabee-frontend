@@ -36,7 +36,10 @@ export const SignInWeb3 = () =>{
 			setError('');
 			if(!isAuthenticated)
 			{
-				await connectWallet();
+				const errorReturned = await connectWallet();
+				if(errorReturned){
+					setError(errorReturned);
+				}
 			}
 
 			if(!isAuthenticated)

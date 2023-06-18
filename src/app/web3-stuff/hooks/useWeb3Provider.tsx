@@ -1,5 +1,5 @@
 import { BrowserProvider, ethers, JsonRpcSigner } from "ethers";
-import { useToast } from "@chakra-ui/react";
+//import { useToast } from "@chakra-ui/react";
 import { useCallback, useEffect, useState } from "react";
 
 export interface IWeb3State {
@@ -19,7 +19,7 @@ const useWeb3Provider = () => {
     isAuthenticated: false,
   };
 
-  const toast = useToast();
+  //const toast = useToast();
   const [state, setState] = useState<IWeb3State>(initialWeb3State);
 
   const connectWallet = useCallback(async () => {
@@ -29,12 +29,14 @@ const useWeb3Provider = () => {
       const { ethereum } = window;
 
       if (!ethereum) {
-        return toast({
-          status: "error",
-          position: "top-right",
-          title: "Error",
-          description: "No ethereum wallet found",
-        });
+        return "Wallet extension not found.";
+        // console.log("No ethereum wallet found.");
+        // return toast({
+        //   status: "error",
+        //   position: "top-right",
+        //   title: "Error",
+        //   description: "No ethereum wallet found",
+        // });
       }
       const provider = new ethers.BrowserProvider(ethereum);
 
@@ -55,8 +57,17 @@ const useWeb3Provider = () => {
 
         localStorage.setItem("isAuthenticated", "true");
       }
-    } catch {}
-  }, [state, toast]);
+    } catch (error){
+      return error;
+      // console.log("Please check that you have installed wallet extension or opened website in correct browser.");
+      // return toast({
+      //   status: "error",
+      //   position: "top-right",
+      //   title: "Error",
+      //   description: "Please check that you have installed wallet extension or opened website in correct browser.",
+      // });
+    }
+  }, [state]);
 
   const disconnect = () => {
     setState(initialWeb3State);

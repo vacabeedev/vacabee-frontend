@@ -28,6 +28,8 @@ export const SignUpWeb3 = (objectIn:any) =>{
 		} = useWeb3Context() as IWeb3Context;
 	  
 	const [error, setError] = useState("");	
+	const [errorWallet, setErrorWallet] = useState("");	
+
 	function isValidEmail(event: any) {
 		let em =
 		  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -199,6 +201,23 @@ export const SignUpWeb3 = (objectIn:any) =>{
         }
 	};
 
+	const connectWalletLocal = async (e:any) => {
+		e.preventDefault();
+		try{
+			setErrorWallet('');
+			if(!isAuthenticated)
+			{
+				const errorReturned = await connectWallet();
+				if(errorReturned){
+					setErrorWallet(errorReturned);
+				}
+			}
+		}
+        catch{
+			disconnect();
+        }
+	};
+
 	// if(show && !isAuthenticated){
 	// 	return(
 	// 		<div id="crypto-modal"  className=" z-50 flex justify-center w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
@@ -286,7 +305,7 @@ export const SignUpWeb3 = (objectIn:any) =>{
 
 	return(
 		<div className="signup--web3  mx-auto">
-		<button onClick={connectWallet}  className='btn2  border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center'>
+		<button onClick={connectWalletLocal}  className='btn2  border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center'>
 				Connect Wallet
 				<Image 
 				src={digiWallet}
@@ -294,6 +313,9 @@ export const SignUpWeb3 = (objectIn:any) =>{
 				height={25}
 				alt='connect wallet'/>
 			</button>
+			{errorWallet && (
+				<p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>
+				)}
 			<div className="signup--cta">
 					<button disabled className='btn '> Create Account</button>
 				</div>
