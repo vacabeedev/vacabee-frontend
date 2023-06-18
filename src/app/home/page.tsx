@@ -370,35 +370,35 @@ const verifyCodeFunction = async (e:any) => {
                 {/*body*/}          
                   <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank" 
+                        target="_blank" style={{padding: '10px 20px !important'}} 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 1 - 1000 Reward Points
                     </a>
                   </div>          
                   <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank" 
+                        target="_blank" style={{padding: '10px 20px !important'}} 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 2 - 2000 Reward Points
                     </a>
                   </div>          
                   <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank" 
+                        target="_blank" style={{padding: '10px 20px !important'}} 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 3 - 3000 Reward Points
                     </a>
                   </div>          
                   <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank" 
+                        target="_blank" style={{padding: '10px 20px !important'}} 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 4 - 4000 Reward Points
                     </a>
                   </div>          
                   <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank" 
+                        target="_blank" style={{padding: '10px 20px !important'}} 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 5 - 5000 Reward Points
                     </a>
