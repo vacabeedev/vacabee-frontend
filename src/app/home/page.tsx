@@ -224,7 +224,7 @@ const verifyCodeFunction = async (e:any) => {
                       Travel
                     </h5>
                     <p className=" mb-4 font-normal text-gray-400">
-                      Step to a world filled with awe-inspiring and utterly breathtaking destinations. <br/>
+                      Step to a world filled with awe-inspiring and utterly breathtaking <br/>destinations.
                     </p>
                   </Link>
                   <a href="https://travel.vacabee.com" className="btn mt-5  ">Open</a>
@@ -272,7 +272,7 @@ const verifyCodeFunction = async (e:any) => {
                       Experience coach
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
-                      Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel companion. <br/>
+                      Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel<br/>companion. 
                     </p>
                   </Link>
                   <a href="#" className="btn mt-5 mb-10 ">Open</a>
