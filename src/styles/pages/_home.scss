@@ -49,6 +49,22 @@
   margin-top: -20px;
 }
 
+.btn2 {
+  padding: 10px 40px;
+  margin-top: 10px !important;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #fff;
+  border-radius: 40px;
+  color: black;
+  margin: auto;
+  width: 100%;
+  white-space: nowrap;
+}
+.btn2:hover{
+  background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+}
+
 @media only screen and (min-width: 150px) and (max-width: 900px) {
 .home{
     &--header{
