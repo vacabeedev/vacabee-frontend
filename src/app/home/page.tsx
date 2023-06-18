@@ -21,7 +21,14 @@ export default function Home() {
   const router = useRouter();
 
 	const [validated, setValidated] = useState(false);  
-	const [showModalPhone, setShowModalPhone] = useState(false);  
+	const [showModalPhone, setShowModalPhone] = useState(false); 
+	const [showModalRewardPoints, setShowModalRewardPoints] = useState(false);  
+  const hideModalRewardPoints = () => {
+    setShowModalRewardPoints(false);
+  };
+  const showShowModalRewardPoints = () => {
+    setShowModalRewardPoints(true);
+  };
 	const [isWeb3, setIsWeb3] = useState(false);
 
   useEffect(() => {
@@ -186,8 +193,7 @@ const verifyCodeFunction = async (e:any) => {
             </div>
             <div className="home--actions mt-2 flex gap-x-6 ">
               {isWeb3 ? 
-                <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                  target="_blank" 
+                <a onClick={showShowModalRewardPoints}
                   className="hover:text-amber-300  pt-4 text-white">
                   Buy reward points
                 </a> 
@@ -218,7 +224,7 @@ const verifyCodeFunction = async (e:any) => {
                       Travel
                     </h5>
                     <p className=" mb-4 font-normal text-gray-400">
-                    Step into the world of  stunning destinations. Step into the world of  stunning destinations. Step into the world of  stunning destinations.
+                      Step to a world filled with awe-inspiring and utterly breathtaking destinations.
                     </p>
                   </Link>
                   <a href="https://travel.vacabee.com" className="btn mt-5  ">Open</a>
@@ -242,7 +248,7 @@ const verifyCodeFunction = async (e:any) => {
                       Education
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
-                    Join our learning journey to unlock a lifestyle where travel and earning seamlessly blend together.
+                      Join our learning journey to unlock a lifestyle where travel and earning seamlessly blend together.
                     </p>
                   </Link>
                   <a href="#" className="btn mt-5 ">Open</a>
@@ -266,7 +272,7 @@ const verifyCodeFunction = async (e:any) => {
                       Experience coach
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
-                    Step into the world of  stunning destinations. Experience hassle-free travel planning with Mr. Bee, your AI Travel.
+                      Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel companion.
                     </p>
                   </Link>
                   <a href="#" className="btn mt-5 mb-10 ">Open</a>
@@ -341,6 +347,69 @@ const verifyCodeFunction = async (e:any) => {
                     </button>
                   </div>
                 </form>
+              </div>
+            </div>
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
+      {showModalRewardPoints ? (
+        <>
+          <div
+            className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
+          >
+            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+              {/*content*/}
+              <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+                {/*header*/}
+                <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+                  <h3 className="text-xl text-center font-semibold">
+                    Please choose Reward Points package
+                  </h3>
+                </div>
+                {/*body*/}          
+                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
+                        target="_blank" 
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+                      Package 1 - 1000 Reward Points
+                    </a>
+                  </div>          
+                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
+                        target="_blank" 
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+                      Package 2 - 2000 Reward Points
+                    </a>
+                  </div>          
+                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
+                        target="_blank" 
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+                      Package 3 - 3000 Reward Points
+                    </a>
+                  </div>          
+                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
+                        target="_blank" 
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+                      Package 4 - 4000 Reward Points
+                    </a>
+                  </div>          
+                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
+                        target="_blank" 
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+                      Package 5 - 5000 Reward Points
+                    </a>
+                  </div>   
+                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                    <button
+                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                      onClick={hideModalRewardPoints}>
+                      Close dialog
+                    </button>
+                  </div>
               </div>
             </div>
           </div>
