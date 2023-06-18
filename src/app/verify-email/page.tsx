@@ -13,31 +13,32 @@ import Link from 'next/link'
 export default async function VerifyEmail(params:any) {  
 
     const emailVerificationCode = params.searchParams.emailVerificationCode;
-    const verifyFunction = async () => {
-        try{
-            const requestBody = {
-                emailVerificationCode: emailVerificationCode
-            };
-        
-            const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
-            requestBody,
-            {
-                timeout: 5000
-            }
-            );
-        }
-        catch{}
-    };
 
     useEffect(() => {
+        const verifyFunction = async () => {
+            try{
+                const requestBody = {
+                    emailVerificationCode: emailVerificationCode
+                };
+            
+                const response = await axios.post(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
+                requestBody,
+                {
+                    timeout: 5000
+                }
+                );
+            }
+            catch{}
+        };
+
         const verifyTemp = async () => {
             await verifyFunction();
           }
 
           verifyTemp();
         }
-      , [verifyFunction]);
+      , [emailVerificationCode]);
 
     
         //console.log(params.searchParams.emailVerificationCode);
