@@ -224,7 +224,7 @@ const verifyCodeFunction = async (e:any) => {
                       Travel
                     </h5>
                     <p className=" mb-4 font-normal text-gray-400">
-                      Step to a world filled with awe-inspiring and utterly breathtaking destinations.
+                      Step to a world filled with awe-inspiring and utterly breathtaking destinations. <br/>
                     </p>
                   </Link>
                   <a href="https://travel.vacabee.com" className="btn mt-5  ">Open</a>
@@ -272,7 +272,7 @@ const verifyCodeFunction = async (e:any) => {
                       Experience coach
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
-                      Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel companion.
+                      Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel companion. <br/>
                     </p>
                   </Link>
                   <a href="#" className="btn mt-5 mb-10 ">Open</a>
@@ -368,35 +368,35 @@ const verifyCodeFunction = async (e:any) => {
                   </h3>
                 </div>
                 {/*body*/}          
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
                         target="_blank" 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 1 - 1000 Reward Points
                     </a>
                   </div>          
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
                         target="_blank" 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 2 - 2000 Reward Points
                     </a>
                   </div>          
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
                         target="_blank" 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 3 - 3000 Reward Points
                     </a>
                   </div>          
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
                         target="_blank" 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
                       Package 4 - 4000 Reward Points
                     </a>
                   </div>          
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
                     <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
                         target="_blank" 
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
