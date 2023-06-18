@@ -212,7 +212,7 @@ const verifyCodeFunction = async (e:any) => {
           <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
             <div className=" home--card mt-4 rounded-2xl justify-center   ">
             <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
-                <Link href="#">
+                <a href="https://travel.vacabee.com">
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={travelImg}
@@ -220,23 +220,23 @@ const verifyCodeFunction = async (e:any) => {
                     height={400}
                     alt="Travel Vacabee"
                   />
-                </Link>
+                </a>
                 <div className="px-5 description pb-5 mb-2 text-center">
-                  <Link href="#">
+                  <a href="https://travel.vacabee.com">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Travel
                     </h5>
                     <p className=" mb-4 font-normal text-gray-400">
                       Step to a world filled with awe-inspiring and utterly breathtaking <br/>destinations.
                     </p>
-                  </Link>
+                  </a>
                   <a href="https://travel.vacabee.com" className="btn mt-5  ">Open</a>
                 </div>
               </div>
             </div>
             <div className="home--card  mt-4">
             <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <Link href="#">
+                <a href="#">
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={educationImg}
@@ -244,23 +244,23 @@ const verifyCodeFunction = async (e:any) => {
                     height={400}
                     alt="Travel Vacabee"
                   />
-                </Link>
+                </a>
                 <div className="px-5 description pb-5 mb-2 text-center">
-                  <Link href="#">
+                  <a href="#">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Education
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
                       Join our learning journey to unlock a lifestyle where travel and earning seamlessly blend together.
                     </p>
-                  </Link>
+                  </a>
                   <a href="#" className="btn mt-5 ">Open</a>
                 </div>
               </div>
             </div>
             <div className="home--card mt-4">
             <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <Link href="#">
+                <a href="#">
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={experienceImg}
@@ -268,16 +268,16 @@ const verifyCodeFunction = async (e:any) => {
                     height={400}
                     alt="Travel Vacabee"
                   />
-                </Link>
+                </a>
                 <div className="px-5 description pb-5 mb-2 text-center">
-                  <Link href="#">
+                  <a href="#">
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Experience coach
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
                       Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel<br/>companion. 
                     </p>
-                  </Link>
+                  </a>
                   <a href="#" className="btn mt-5 mb-10 ">Open</a>
                 </div>
               </div>
