@@ -37,7 +37,7 @@ export default async function VerifyEmail(params:any) {
 
           verifyTemp();
         }
-      , []);
+      , [verifyFunction]);
 
     
         //console.log(params.searchParams.emailVerificationCode);

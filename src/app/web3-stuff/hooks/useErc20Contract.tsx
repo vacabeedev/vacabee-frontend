@@ -12,7 +12,7 @@ const useGetErc20Contract = (address:string) => { // TODO: Add address parameter
 
   return useMemo(
     () => state.signer && new Contract(address == 'usdt' ? usdtAddress : daiAddress, ABI, state.signer),
-    [state.signer]
+    [state.signer, address]
   );
 };
 

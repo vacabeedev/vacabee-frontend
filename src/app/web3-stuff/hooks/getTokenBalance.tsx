@@ -37,7 +37,7 @@ const useGetTokenBalance = () => { // TODO: Fix hook dependencies
     return () => {
       mounted = false;
     };
-  }, [contract]);
+  }, [contract, state, tokenBalance]);
 
   return { tokenBalance };
 };
