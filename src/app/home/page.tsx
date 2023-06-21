@@ -252,7 +252,7 @@ const loginToAriviaFunction = async (e:any) => {
                       Step to a world filled with awe-inspiring and utterly breathtaking <br/>destinations.
                     </p>
                   </div>
-                  <button disabled={!ariviaEnabled} onClick={loginToAriviaFunction}  className="mt-5">Open</button>
+                  <button disabled={!ariviaEnabled} onClick={loginToAriviaFunction}  className="btn mt-5">Open</button>
                 </div>
               </div>
             </div>
@@ -276,7 +276,7 @@ const loginToAriviaFunction = async (e:any) => {
                       Join our learning journey to unlock a lifestyle where travel and earning seamlessly blend together.
                     </p>
                   </a>
-                  <a href="#" className="btn mt-5 ">Open</a>
+                  <button className="btn mt-5 mb-10 ">Open</button>
                 </div>
               </div>
             </div>
@@ -300,7 +300,7 @@ const loginToAriviaFunction = async (e:any) => {
                       Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel<br/>companion. 
                     </p>
                   </a>
-                  <a href="#" className="btn mt-5 mb-10 ">Open</a>
+                  <button className="btn mt-5 mb-10 ">Open</button>
                 </div>
               </div>
             
