@@ -71,6 +71,7 @@ export default function Home() {
 	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
     
   const [verificationEnabled, setVerificationEnabled] = useState(true);
+  const [ariviaEnabled, setAriviaEnabled] = useState(true);
 
 	const [error, setError] = useState("");	
   
@@ -171,6 +172,32 @@ const verifyCodeFunction = async (e:any) => {
   catch{setVerificationEnabled(true);}
 };
 
+const loginToAriviaFunction = async (e:any) => {
+  e.preventDefault();
+  try{
+    setAriviaEnabled(false);
+    
+    const requestBody = {
+        phoneNumberVerificationCode: verificationCode
+    };
+
+    const response = await axios.put(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
+        requestBody,
+        {
+            timeout: 5000,
+            headers:{"x-access-token":getToken()}
+        }
+    );
+              
+    if(response.status == 200){
+      window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;      
+    }
+    
+    setAriviaEnabled(true);
+  }
+  catch{setAriviaEnabled(true);}
+};
 
   if(!validated){
     return (<Loading/>)
@@ -212,7 +239,7 @@ const verifyCodeFunction = async (e:any) => {
           <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
             <div className=" home--card mt-4 rounded-2xl justify-center   ">
             <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
-                <a href="https://travel.vacabee.com">
+                <div>
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={travelImg}
@@ -220,17 +247,17 @@ const verifyCodeFunction = async (e:any) => {
                     height={400}
                     alt="Travel Vacabee"
                   />
-                </a>
+                </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
-                  <a href="https://travel.vacabee.com">
+                  <div>
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Travel
                     </h5>
                     <p className=" mb-4 font-normal text-gray-400">
                       Step to a world filled with awe-inspiring and utterly breathtaking <br/>destinations.
                     </p>
-                  </a>
-                  <a href="https://travel.vacabee.com" className="btn mt-5  ">Open</a>
+                  </div>
+                  <button disabled={!ariviaEnabled} onClick={loginToAriviaFunction}  className="mt-5">Open</button>
                 </div>
               </div>
             </div>
