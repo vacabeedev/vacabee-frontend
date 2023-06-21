@@ -176,14 +176,9 @@ const loginToAriviaFunction = async (e:any) => {
   e.preventDefault();
   try{
     setAriviaEnabled(false);
-    
-    const requestBody = {
-        phoneNumberVerificationCode: verificationCode
-    };
 
-    const response = await axios.put(
+    const response = await axios.get(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
-        requestBody,
         {
             timeout: 5000,
             headers:{"x-access-token":getToken()}
