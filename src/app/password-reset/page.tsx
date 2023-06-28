@@ -10,6 +10,8 @@ import { useRouter } from 'next/navigation';
 
 export default function PasswordReset(params:any) {
 
+  const passwordResetCode = (params && params.searchParams && params.searchParams.passwordResetCode) ? params.searchParams.passwordResetCode : "";
+	
   const router = useRouter();
   const [error, setError] = useState("");	
   const [password1, setPassword1] = useState("");
@@ -45,7 +47,7 @@ export default function PasswordReset(params:any) {
         
         const requestBody = {
             password: password1,
-            passwordResetCode: params.searchParams.passwordResetCode
+            passwordResetCode: passwordResetCode
         };
     
         const response = await axios.post(
@@ -60,7 +62,14 @@ export default function PasswordReset(params:any) {
             router.push('/sign-in');
         }
     }
-    catch{setResetEnabled(true);}
+    catch(err:any){
+        if(err.response?.data?.errors){
+            setError(err.response?.data?.errors[0]);
+        }else{
+            setError("Unknown error occured.");
+        }
+        setResetEnabled(true);
+    }
 };
 
 
