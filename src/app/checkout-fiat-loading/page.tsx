@@ -19,7 +19,7 @@ export default function CheckoutFiatLoading() {
         router.push('/sign-in');
       }
       else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-        //router.push('/home');
+        router.push('/home');
       }
     }
     validateTokenTemp();
@@ -38,7 +38,7 @@ export default function CheckoutFiatLoading() {
         switch(response.data.payment_status)
         {
           case 'succeeded': router.push('/home'); break;
-          case 'refund_needed': break; //TODO:
+          case 'refund_needed': router.push('/checkout-error'); break;
         }
 
       }catch{}
@@ -46,8 +46,7 @@ export default function CheckoutFiatLoading() {
       setTimeout(makePaymentStatusFetch, 2000); 
     };
     
-    // setTimeout(makePaymentStatusFetch, 100); 
-    setTimeout(makePaymentStatusFetch, 5000); 
+    setTimeout(makePaymentStatusFetch, 100); 
   }, [router]);
 
   return (<Loading/>)
