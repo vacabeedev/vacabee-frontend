@@ -106,7 +106,14 @@ export default function Home() {
         setVerificationVisible(true);
         setVerificationEnabled(true);
     }
-    catch{setVerificationEnabled(true);}
+    catch(err:any){
+        if(err.response?.data?.errors){
+            setError(err.response?.data?.errors[0]);
+        }else{
+            setError("Unknown error occured.");
+        }
+        setVerificationEnabled(true);
+    }
 };
 
 const resendVerificationFunction = async (e:any) => {
@@ -137,7 +144,14 @@ const resendVerificationFunction = async (e:any) => {
       setVerificationVisible(true);
       setVerificationEnabled(true);
   }
-  catch{setVerificationEnabled(true);}
+  catch(err:any){
+      if(err.response?.data?.errors){
+          setError(err.response?.data?.errors[0]);
+      }else{
+          setError("Unknown error occured.");
+      }
+      setVerificationEnabled(true);
+  }
 };
 
 const verifyCodeFunction = async (e:any) => {
@@ -169,7 +183,14 @@ const verifyCodeFunction = async (e:any) => {
       
       setVerificationEnabled(true);
   }
-  catch{setVerificationEnabled(true);}
+  catch(err:any){
+      if(err.response?.data?.errors){
+          setError(err.response?.data?.errors[0]);
+      }else{
+          setError("Unknown error occured.");
+      }
+      setVerificationEnabled(true);
+  }
 };
 
 const loginToAriviaFunction = async (e:any) => {
