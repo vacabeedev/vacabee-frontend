@@ -7,6 +7,9 @@ import { useState } from 'react';
 import '../styles/pages/_sign-in.scss'
 import '../styles/_button.scss'
 
+import Image from 'next/image'
+import eyeIcon from '../public/icons/password_eye.svg'
+import eyeCrossedIcon from '../public/icons/password_eye_crossed.svg'
 
 export const SignInWeb2 = () =>{	
 	const [error, setError] = useState("");	
@@ -18,6 +21,10 @@ export const SignInWeb2 = () =>{
 	const [password, setPassword] = useState("");
 	const handleChangePassword = (event:any) => {
 		setPassword(event.target.value);
+	};
+	const [passwordVisible, setPasswordVisible] = useState(false);
+	const handleOnClickPassword = (event:any) => {
+		setPasswordVisible(!passwordVisible);
 	};
 
 	function isValidEmail(event: any) {
@@ -102,7 +109,20 @@ export const SignInWeb2 = () =>{
 			<h2>Login with email</h2>
 			<form>
 				<input  type="email" id='email-address' onChange={handleChangeEmail} name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
-				<input  type="password" id='password' onChange={handleChangePassword} name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
+				<input  type={passwordVisible ? "text" : "password"} id='password' onChange={handleChangePassword}
+					name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
+				
+				<i style={{cursor: 'pointer', marginLeft: '-35px'}}
+					onClick={handleOnClickPassword}>
+					<Image 
+						className='mx-auto'
+						style={{display: 'inline-block'}}
+						src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+						width={23}
+						height={20}
+						alt='eye'/>
+				</i>
+
 				{error && (
                     <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
                   )}

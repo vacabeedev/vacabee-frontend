@@ -1,7 +1,6 @@
 'use client';
 import "../../styles/pages/_settings-page.scss";
 import "../../styles/_button.scss";
-import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import signBack from '../../public/images/sign-in-back.png'
 import Link from "next/link";
@@ -9,6 +8,10 @@ import { useState } from "react";
 import axios from "axios";
 import { getToken } from "@/util/auth";
 import { useRouter } from 'next/navigation'
+
+import Image from "next/image";
+import eyeIcon from '../../public/icons/password_eye.svg'
+import eyeCrossedIcon from '../../public/icons/password_eye_crossed.svg'
 
 export default function SettingsPage() {
 
@@ -30,6 +33,10 @@ export default function SettingsPage() {
   const handleChangePassword1 = (event:any) => {
       setPassword1(event.target.value);
   };
+	const [passwordVisible, setPasswordVisible] = useState(false);
+	const handleOnClickPassword = (event:any) => {
+		setPasswordVisible(!passwordVisible);
+	};
   
   const [password2, setPassword2] = useState("");
   const handleChangePassword2 = (event:any) => {
@@ -112,7 +119,7 @@ export default function SettingsPage() {
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
             <input
-              type="password"
+              type={passwordVisible ? "text" : "password"}
               id="password"
               name="password"
               autoComplete="password"
@@ -121,6 +128,17 @@ export default function SettingsPage() {
               placeholder="New Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+
+            <i style={{cursor: 'pointer', marginLeft: '-35px'}}
+              onClick={handleOnClickPassword}>
+              <Image 
+                className='mx-auto'
+                style={{display: 'inline-block'}}
+                src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+                width={23}
+                height={20}
+                alt='eye'/>
+            </i>
             <input
               type="password"
               id="password"

@@ -93,7 +93,7 @@ export default function PasswordReset(params:any) {
           <div className="settings--form bg-white/20 p-20  mx-2 rounded-3xl ">
           <h2 className="text-white text-2xl pb-4">Reset Password</h2>
             <input
-              type="password"
+              type={passwordVisible ? "text" : "password"} 
               id="password1"
               name="password1"
               autoComplete="password"
@@ -102,6 +102,17 @@ export default function PasswordReset(params:any) {
               placeholder="New Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+            <i style={{cursor: 'pointer', marginLeft: '-35px'}}
+              onClick={handleOnClickPassword}>
+              <Image 
+                className='mx-auto'
+                style={{display: 'inline-block'}}
+                src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+                width={23}
+                height={20}
+                alt='eye'/>
+            </i>
+
             <input
               type="password"
               id="password2"

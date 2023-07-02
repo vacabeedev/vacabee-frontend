@@ -7,6 +7,10 @@ import Link from 'next/link';
 import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
 
+import Image from 'next/image'
+import eyeIcon from '../public/icons/password_eye.svg'
+import eyeCrossedIcon from '../public/icons/password_eye_crossed.svg'
+
 export const SignUpWeb2 = (objectIn:any) =>{
 
     const tier = objectIn.obj1.tier; //TODO:
@@ -35,6 +39,10 @@ export const SignUpWeb2 = (objectIn:any) =>{
     const handleChangeEmailPassword = (event:any) => {
         setEmailPassword(event.target.value);
     };
+	const [passwordVisible, setPasswordVisible] = useState(false);
+	const handleOnClickPassword = (event:any) => {
+		setPasswordVisible(!passwordVisible);
+	};
     
     const [fullname, setFullname] = useState("");
     const handleChangeFullname = (event:any) => {
@@ -247,8 +255,19 @@ export const SignUpWeb2 = (objectIn:any) =>{
                 <form>
                     <input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' disabled={verificationVisible} required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     <input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-                    <input  type="password" id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                    <input type={passwordVisible ? "text" : "password"} id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     
+                    <i style={{cursor: 'pointer', marginLeft: '-35px'}}
+                        onMouseDown={handleOnClickPassword}>
+                        <Image 
+                            className='mx-auto'
+                            style={{display: 'inline-block'}}
+                            src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+                            width={23}
+                            height={20}
+                            alt='eye'/>
+                    </i>
+
                     {verificationVisible ?
                         <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputPassword p-2 text-center border mb-4 rounded-full w-full placeholder-gray-500' />
                         : 
