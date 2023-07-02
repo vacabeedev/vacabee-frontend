@@ -19,7 +19,7 @@ export default function CheckoutFiatLoading() {
         router.push('/sign-in');
       }
       else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
-        router.push('/home');
+        //router.push('/home');
       }
     }
     validateTokenTemp();
@@ -46,7 +46,8 @@ export default function CheckoutFiatLoading() {
       setTimeout(makePaymentStatusFetch, 2000); 
     };
     
-    setTimeout(makePaymentStatusFetch, 100); 
+    // setTimeout(makePaymentStatusFetch, 100); 
+    setTimeout(makePaymentStatusFetch, 5000); 
   }, [router]);
 
   return (<Loading/>)
