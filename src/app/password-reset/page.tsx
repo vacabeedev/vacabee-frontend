@@ -1,12 +1,15 @@
 'use client';
 import "../../styles/pages/_settings-page.scss";
 import "../../styles/_button.scss";
-import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import Link from "next/link";
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from 'next/navigation';
+
+import Image from "next/image";
+import eyeIcon from '../../public/icons/password_eye.svg'
+import eyeCrossedIcon from '../../public/icons/password_eye_crossed.svg'
 
 export default function PasswordReset(params:any) {
 
@@ -18,6 +21,10 @@ export default function PasswordReset(params:any) {
   const handleChangePassword1 = (event:any) => {
       setPassword1(event.target.value);
   };
+	const [passwordVisible, setPasswordVisible] = useState(false);
+	const handleOnClickPassword = (event:any) => {
+		setPasswordVisible(!passwordVisible);
+	};
   const [password2, setPassword2] = useState("");
   const handleChangePassword2 = (event:any) => {
       setPassword2(event.target.value);
