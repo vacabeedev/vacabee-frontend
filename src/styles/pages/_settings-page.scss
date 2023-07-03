@@ -11,14 +11,19 @@
     min-height: 100vh;
     background-position: center center;
     padding-bottom: 50px;
-
+    
+    &--eye{
+        right: 18% !important;
+    }
     &--content{
         justify-content: center;
         align-items: center;
         text-align: center;
         min-height: 80vh;
+        ;
       }
     &--form{
+        width: 60%;
         input{
             width: 70%;
         }
@@ -29,14 +34,19 @@
 }
 @media only screen and (max-width: 900px) {
   .settings{
+    &--logo{
+        margin: auto;
+        
+    }
     &--form{
-        padding: 40px;
+        width: 90%;
+        padding: 20px;
     }
     input{
-        width: 100%;
+        width: 70%;
     }
     button{
-        width: 100%;
+        width: 70%;
     }
   }
 }

@@ -340,7 +340,7 @@ const loginToAriviaFunction = async (e:any) => {
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                 {/*header*/}
                 <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                  <h3 className="text-xl text-center font-semibold">
+                  <h3 className="home--verifyHeading text-xl text-center font-semibold">
                     Please verify your phone number
                   </h3>
                 </div>
@@ -350,7 +350,7 @@ const loginToAriviaFunction = async (e:any) => {
                     <p className="my-4 text-slate-500 text-lg text-center leading-relaxed">
                       In order to proceed, you have to verify phone number.
                     </p>  
-                    <div className="signup--web2 w-2/3 mx-auto pt-4">     
+                    <div className="home--web2 w-2/3 mx-auto pt-4">     
                       {/* <input  type="text" id='phone-number' name='phonenumber'  disabled={verificationVisible} required placeholder='Phone Number' className='p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
                       
                       <PhoneInput
@@ -383,10 +383,10 @@ const loginToAriviaFunction = async (e:any) => {
                     </div> 
                   </div>
                   {/*footer*/}
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
+                  <div className="home--verifyBtn flex  mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
                     <button
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                      type="submit" style={{minWidth:'225px !important'}}
+                      type="submit"
                       onClick={verificationVisible ? verifyCodeFunction : sendSmsFunction} disabled={!verificationEnabled}>
                       Verify phone number
                     </button>

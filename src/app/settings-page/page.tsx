@@ -118,6 +118,7 @@ export default function SettingsPage() {
               placeholder="Old Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+            <div className="w-full relative">
             <input
               type={passwordVisible ? "text" : "password"}
               id="password"
@@ -129,7 +130,7 @@ export default function SettingsPage() {
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
 
-            <i style={{cursor: 'pointer', marginLeft: '-50px', display: 'ruby-base'}}
+            <i className="settings--eye absolute p-2"
               onClick={handleOnClickPassword}>
               <Image 
                 className='mx-auto'
@@ -139,6 +140,8 @@ export default function SettingsPage() {
                 height={20}
                 alt='eye'/>
             </i>
+
+            </div>
             <input
               type="password"
               id="password"
