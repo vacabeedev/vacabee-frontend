@@ -129,7 +129,7 @@ export default function SettingsPage() {
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
 
-            <i style={{cursor: 'pointer', marginLeft: '-35px'}}
+            <i style={{cursor: 'pointer', marginLeft: '-50px', display: 'ruby-base'}}
               onClick={handleOnClickPassword}>
               <Image 
                 className='mx-auto'
