@@ -83,8 +83,8 @@ export default function PasswordReset(params:any) {
   return (
     <div className="container w-full   h-full  mx-auto flex bg-cover  ">
       <div className="settings   w-full">
-        <div className="settings--header pt-5 mx-12 flex justify-between">
-          <div className="home--logo pt-5">
+        <div className="settings--header pt-5 mx-12 flex justify-center">
+          <div className="settings--logo pt-5">
             <Link href={"/"}>
               <Image
                 src={vacabeeLogo}
@@ -99,6 +99,7 @@ export default function PasswordReset(params:any) {
            
           <div className="settings--form bg-white/20 p-20  mx-2 rounded-3xl ">
           <h2 className="text-white text-2xl pb-4">Reset Password</h2>
+          <div className="w-full relative">
             <input
               type={passwordVisible ? "text" : "password"} 
               id="password1"
@@ -107,19 +108,20 @@ export default function PasswordReset(params:any) {
               onChange={handleChangePassword1}
               required
               placeholder="New Password"
-              className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
+              className="signin--inputPassword p-2 w-full mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
-            <i style={{cursor: 'pointer', marginLeft: '-50px', display: 'ruby-base'}}
+            <i 
+              className="settings--eye absolute p-2"
               onClick={handleOnClickPassword}>
               <Image 
-                className='mx-auto'
+               
                 style={{display: 'inline-block'}}
                 src={passwordVisible ? eyeIcon : eyeCrossedIcon}
                 width={23}
                 height={20}
                 alt='eye'/>
             </i>
-
+            </div>
             <input
               type="password"
               id="password2"
