@@ -1,5 +1,5 @@
 import React from 'react'
-
+import { isMobile } from "react-device-detect";
 import { ConnectionType, getHasMetaMaskExtensionInstalled } from '../connections'
 import { METAMASK_URL } from '../constants'
 import { Option } from './Option'
@@ -58,11 +58,16 @@ export const ConnectionOptions = ({
 
     return (
       <>
-        {metaMaskOption}
-        {coinbaseWalletOption}
-        {walletConnectOption}
+        {!isMobile && (
+          <>
+            {metaMaskOption}
+            {coinbaseWalletOption}
+            {walletConnectOption}
+          </>
+        )}
+        {isMobile && (walletConnectOption)}
       </>
-    )
+    );
   }
 
   return <div className="connectors">{getOptions(isConnectionActive)}</div>
