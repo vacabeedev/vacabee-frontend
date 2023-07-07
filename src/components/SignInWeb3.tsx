@@ -13,7 +13,6 @@ import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
 import Image from 'next/image'
 import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
-import Modal from '@/app/web3-stuff/libs/components/ChooseWalletModal';
 
 export const SignInWeb3 = () => {
 
@@ -107,10 +106,6 @@ export const SignInWeb3 = () => {
 
 	return (
 		<>
-			<div>
-				<button onClick={openModal}>Open Modal</button>
-				<Modal isOpen={isModalOpen} onClose={closeModal} />
-			</div>
 			<button onClick={loginFunctionWeb3} disabled={!loginEnabled} className='btn2 inline-flex text-center gap-2 justify-center'>
 				{!isAuthenticated ? <>Connect wallet</> : <>Login using wallet</>}
 				<Image
