@@ -31,7 +31,7 @@ export const WalletChoice = () => {
 
     return (
         <>
-            <h3>{`Block Number: ${blockNumber + 1}`}</h3>
+            {/* <h3>{`Block Number: ${blockNumber + 1}`}</h3> */}
             <ConnectionOptions
                 activeConnectionType={connectionType}
                 isConnectionActive={isActive}

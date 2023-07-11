@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { SignUpWeb2 } from '@/components/SignUpWeb2';
 import { SignUpWeb3 } from '@/components/SignUpWeb3';
 import Web3ContextProvider from '../web3-stuff/context/Web3Context';
+import { Web3ContextProviderNsfw } from '../web3-stuff/libs/components/Web3ContextProviderNsfw';
 
 export default function SignUp(params:any) {
 
@@ -46,9 +47,13 @@ export default function SignUp(params:any) {
 					</div>
 
 					{activeTab === "web2" ? <SignUpWeb2 {...{obj1}}/> : 	
-						<Web3ContextProvider>
+						// <Web3ContextProvider>
+						// 	<SignUpWeb3 {...{obj1}}/>
+						// </Web3ContextProvider>
+						
+						<Web3ContextProviderNsfw>
 							<SignUpWeb3 {...{obj1}}/>
-						</Web3ContextProvider>
+						</Web3ContextProviderNsfw>
 					}	
 					
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>

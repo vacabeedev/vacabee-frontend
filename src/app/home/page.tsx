@@ -448,11 +448,11 @@ const loginToAriviaFunction = async (e:any) => {
                       5000 Reward Points
                     </a>
                   </div>   
-                  <div className="flex items-center w-2/3 mx-auto justify-end p-6 border-t border-solid border-slate-200 rounded-b">
-                    <button
+                  <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
+						      <button
                       className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                       onClick={hideModalRewardPoints}>
-                      Close dialog
+                        Close
                     </button>
                   </div>
               </div>
