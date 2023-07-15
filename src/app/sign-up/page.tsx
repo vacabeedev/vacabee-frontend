@@ -51,9 +51,9 @@ export default function SignUp(params:any) {
 						// 	<SignUpWeb3 {...{obj1}}/>
 						// </Web3ContextProvider>
 						
-						<Web3ContextProviderNsfw>
+						// <Web3ContextProviderNsfw>
 							<SignUpWeb3 {...{obj1}}/>
-						</Web3ContextProviderNsfw>
+						// </Web3ContextProviderNsfw>
 					}	
 					
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>

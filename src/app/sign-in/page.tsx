@@ -143,9 +143,9 @@ export default function SignIn() {
 								<SignInWeb3 />
 							</Web3ContextProvider> */}
 
-							<Web3ContextProviderNsfw>
+							{/* <Web3ContextProviderNsfw> */}
 								<SignInWeb3 />
-							</Web3ContextProviderNsfw>
+							{/* </Web3ContextProviderNsfw> */}
 
 							<div className='text-center  text-gray-800 text-sm mt-5'>
 								Don`t have an account? <br />

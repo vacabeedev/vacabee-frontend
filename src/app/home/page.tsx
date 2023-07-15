@@ -15,6 +15,7 @@ import { Loading } from "@/components/Loading";
 import axios from "axios";
 import  PhoneInput  from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
+import { WalletChoice } from "../web3-stuff/libs/components/WalletChoice";
 
 export default function Home() {
 
@@ -29,7 +30,25 @@ export default function Home() {
   const showShowModalRewardPoints = () => {
     setShowModalRewardPoints(true);
   };
+  
+	const [showModalExtractNft, setShowModalExtractNft] = useState(false);   
+  const hideModalExtractNft = () => {
+    setShowModalExtractNft(false);
+  };
+  const showShowModalExtractNft = () => {
+    setShowModalExtractNft(true);
+  }; 
+  
+  const [isChecked, setCheckbox] = useState(false);
+  
+  const handleCheckboxChange = () => {
+    setCheckbox(!isChecked);
+  };
+  
+  const [walletConnected, setWalletConnected] = useState(false);
+
 	const [isWeb3, setIsWeb3] = useState(false);
+	const [walletAttached, setWalletAttached] = useState(false);
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -41,6 +60,7 @@ export default function Home() {
       }
       else{
         setIsWeb3(validateTokenData.isWeb3);
+        setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
       }
@@ -74,6 +94,7 @@ export default function Home() {
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
 
 	const [error, setError] = useState("");	
+	const [errorWallet, setErrorWallet] = useState("");	
   
   function isValidPhoneNumber(event: any) {
     let em =
@@ -235,10 +256,18 @@ const loginToAriviaFunction = async (e:any) => {
               </Link>
             </div>
             <div className="home--actions mt-2 flex gap-x-6 ">
+
               {isWeb3 ? 
-                <a onClick={showShowModalRewardPoints}
+                <a onClick={showShowModalRewardPoints} style={{cursor: 'pointer'}} 
                   className="hover:text-amber-300  pt-4 text-white">
                   Buy reward points
+                </a> 
+              : null}
+              
+              {!walletAttached ? 
+                <a onClick={showShowModalExtractNft} style={{cursor: 'pointer'}} 
+                  className="hover:text-amber-300  pt-4 text-white">
+                  Extract NFT
                 </a> 
               : null}
               
@@ -330,6 +359,7 @@ const loginToAriviaFunction = async (e:any) => {
           </div>
         </div>
       </div>
+
       {showModalPhone ? (
         <>
           <div
@@ -398,6 +428,7 @@ const loginToAriviaFunction = async (e:any) => {
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
+
       {showModalRewardPoints ? (
         <>
           <div
@@ -461,6 +492,61 @@ const loginToAriviaFunction = async (e:any) => {
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
+
+			{showModalExtractNft ? (
+				<>
+				<div
+					className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
+				>
+					<div className="relative w-auto my-6 mx-auto max-w-3xl">
+					{/*content*/}
+					<div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+						{/*header*/}
+						<div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+						<h3 className="text-xl text-center font-semibold">
+							Please choose desired Wallet
+						</h3>
+						</div>
+						{/*body*/}       
+						<div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+							<WalletChoice/>
+						</div>  
+   
+						<div className="flex items-center w-2/3 mx-auto justify-center items-center border-t border-solid border-slate-200 rounded-b">
+							<div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+                <input type='checkbox' defaultChecked={isChecked} onClick={handleCheckboxChange} id='privacy-check' name='privacy-check' className='h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400'  />
+                <label htmlFor='privacy-check' className='font-light text-xs  '>I accept <Link href='/privacy-policy' className='underline font-semibold hover:text-amber-400' target='_blank'>Terms & Conditions</Link></label>
+              </div>
+						</div>
+            
+						
+              {errorWallet && (
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
+                    <p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>                    
+						    </div>
+                  )}
+            
+						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
+							<button
+              disabled={!(walletConnected && isChecked)}
+							className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+							onClick={hideModalExtractNft}>
+								Extract NFT
+							</button>
+						</div>
+            <div className="flex items-center w-2/3 mx-auto justify-center items-center p-1 pb-3 rounded-b">
+              <button
+                className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                onClick={hideModalExtractNft}>
+                  Close
+              </button>
+            </div>
+					</div>
+					</div>
+				</div>
+				<div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+				</>
+			) : null}
     </>
   );
 }
