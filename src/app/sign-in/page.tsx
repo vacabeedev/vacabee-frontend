@@ -15,13 +15,6 @@ import { Web3ContextProviderNsfw } from '../web3-stuff/libs/components/Web3Conte
 import { SignInWeb2 } from '@/components/SignInWeb2';
 import { SignInWeb3 } from '@/components/SignInWeb3';
 import { Loading } from '@/components/Loading';
-import { WalletChoice } from '../web3-stuff/libs/components/WalletChoice';
-import { ExternalProvider, JsonRpcFetchFunc, Web3Provider } from "@ethersproject/providers";
-
-function getLibrary(provider: ExternalProvider | JsonRpcFetchFunc, connector: any) {
-  return new Web3Provider(provider);
-}
-
 
 export default function SignIn() {
 	const router = useRouter();
@@ -103,11 +96,6 @@ export default function SignIn() {
 
 	return (
 		<div>
-			<div>
-				<Web3ContextProviderNsfw>
-					<WalletChoice/>
-				</Web3ContextProviderNsfw>
-			</div>
 			<div className='container w-full h-full mx-auto flex bg-cover bg-center  '>
 				<div className='signin w-full   pt-2 justify-center items-center  '>
 					<div className="signin--header flex justify-between p-8 ">
@@ -151,9 +139,13 @@ export default function SignIn() {
 							}
 							<h2>Other login options</h2>
 
-							<Web3ContextProvider>
+							{/* <Web3ContextProvider>
 								<SignInWeb3 />
-							</Web3ContextProvider>
+							</Web3ContextProvider> */}
+
+							{/* <Web3ContextProviderNsfw> */}
+								<SignInWeb3 />
+							{/* </Web3ContextProviderNsfw> */}
 
 							<div className='text-center  text-gray-800 text-sm mt-5'>
 								Don`t have an account? <br />

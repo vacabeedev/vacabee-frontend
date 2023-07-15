@@ -30,11 +30,14 @@ export const WalletChoice = () => {
     const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
 
     return (
-        <ConnectionOptions
-            activeConnectionType={connectionType}
-            isConnectionActive={isActive}
-            onActivate={setConnectionType}
-            onDeactivate={setConnectionType}
-        />
+        <>
+            {/* <h3>{`Block Number: ${blockNumber + 1}`}</h3> */}
+            <ConnectionOptions
+                activeConnectionType={connectionType}
+                isConnectionActive={isActive}
+                onActivate={setConnectionType}
+                onDeactivate={setConnectionType}
+            />
+        </>
     )
 }
