@@ -12,12 +12,14 @@ import {
   Button,
   Text,
 } from "@chakra-ui/react";
-import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Context";
-import useSignMessage from '../app/web3-stuff/hooks/signMessage';
-import useMint from '../app/web3-stuff/hooks/useMint';
+//import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Context";
+//import useSignMessage from '../app/web3-stuff/hooks/signMessage';
+import useSignMessage from '../app/web3-stuff/hooks/web3react/signMessageWeb3React';
+import useMint from '../app/web3-stuff/hooks/web3react/useMintWeb3React';
 import { useRouter } from 'next/navigation'
 import axios from "axios";
 import { getToken } from '@/util/auth';
+import { useWeb3React } from "@web3-react/core";
 
 const GoerliChainId = 5;
 let priceCalculated = false;
@@ -26,10 +28,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
 
-  
   const {
-    state: { isAuthenticated, address, currentChain },
-  } = useWeb3Context() as IWeb3Context;
+    isActive, account, chainId 
+  } = useWeb3React();
 
   const router = useRouter();  
 
@@ -52,8 +53,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
   }
   
   const correctNetwork = useMemo(() => {
-    return currentChain === GoerliChainId;
-  }, [currentChain]);
+    return chainId === GoerliChainId;
+  }, [chainId]);
 
   // const handleSubmit = async (e: any) => {
   //   e.preventDefault();
@@ -65,7 +66,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const handleMint = async (e: any) => {
     e.preventDefault();
 
-    if (!isAuthenticated) return;
+    if (!isActive) return;
     if((await mint(chosenToken)) != 1){
 
     }else{      

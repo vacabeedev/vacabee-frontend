@@ -16,6 +16,8 @@ import axios from "axios";
 import  PhoneInput  from 'react-phone-number-input'
 import 'react-phone-number-input/style.css'
 import { WalletChoice } from "../web3-stuff/libs/components/WalletChoice";
+import { ConnectionType } from "../web3-stuff/libs/connections";
+import { useWeb3React } from "@web3-react/core";
 
 export default function Home() {
 
@@ -45,8 +47,6 @@ export default function Home() {
     setCheckbox(!isChecked);
   };
   
-  const [walletConnected, setWalletConnected] = useState(false);
-
 	const [isWeb3, setIsWeb3] = useState(false);
 	const [walletAttached, setWalletAttached] = useState(false);
 
@@ -92,6 +92,8 @@ export default function Home() {
     
   const [verificationEnabled, setVerificationEnabled] = useState(true);
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
+  
+  const [extractEnabled, setExtractEnabled] = useState(true);
 
 	const [error, setError] = useState("");	
 	const [errorWallet, setErrorWallet] = useState("");	
@@ -137,41 +139,55 @@ export default function Home() {
     }
 };
 
-const resendVerificationFunction = async (e:any) => {
+const extractNftFunction = async (e:any) => {
   e.preventDefault();
-  if (!isValidPhoneNumber(phoneNumber)) {
-    setError("Phone number is invalid");
+  if (!account) {
+    setErrorWallet("Wallet not connected.");
     return;
   }
-  setError("");
+  setErrorWallet("");
   
 
   try{
-      setVerificationEnabled(false);
-      setVerificationVisible(false);
-      setVerificationResendVisible(false);
+      setExtractEnabled(false);
       const requestBody = {
-        phoneNumber: phoneNumber
+        address: account
       };
       const response = await axios.put(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
           requestBody,
           {
               timeout: 5000,
               headers:{"x-access-token":getToken()}
           }
       );
+      console.log(response);
 
-      setVerificationVisible(true);
-      setVerificationEnabled(true);
+      //TODO: ???? gde handlovati kad je zavrsen custody??
+
+      const validateTokenData = await validateToken();
+      if(!(validateTokenData && validateTokenData.tokenValid)){
+        router.push('/sign-in');
+      }else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+        router.push('/membership');
+      }
+      else{
+        setIsWeb3(validateTokenData.isWeb3);
+        setWalletAttached(validateTokenData.walletAttached);
+        setValidated(true);
+        setShowModalPhone(!validateTokenData.phoneNumberVerified);
+      }
+
+      hideModalExtractNft();
+      setExtractEnabled(true);
   }
   catch(err:any){
       if(err.response?.data?.errors){
-          setError(err.response?.data?.errors[0]);
+        setErrorWallet(err.response?.data?.errors[0]);
       }else{
-          setError("Unknown error occured.");
+        setErrorWallet("Unknown error occured.");
       }
-      setVerificationEnabled(true);
+      setExtractEnabled(true);
   }
 };
 
@@ -235,6 +251,47 @@ const loginToAriviaFunction = async (e:any) => {
   }
   catch{setAriviaEnabled(true);}
 };
+
+const resendVerificationFunction = async (e:any) => {
+  e.preventDefault();
+  if (!isValidPhoneNumber(phoneNumber)) {
+    setError("Phone number is invalid");
+    return;
+  }
+  setError("");
+  
+
+  try{
+      setVerificationEnabled(false);
+      setVerificationVisible(false);
+      setVerificationResendVisible(false);
+      const requestBody = {
+        phoneNumber: phoneNumber
+      };
+      const response = await axios.put(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
+          requestBody,
+          {
+              timeout: 5000,
+              headers:{"x-access-token":getToken()}
+          }
+      );
+
+      setVerificationVisible(true);
+      setVerificationEnabled(true);
+  }
+  catch(err:any){
+      if(err.response?.data?.errors){
+          setError(err.response?.data?.errors[0]);
+      }else{
+          setError("Unknown error occured.");
+      }
+      setVerificationEnabled(true);
+  }
+};
+
+const { chainId, account, isActive} = useWeb3React();
+const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
 
   if(!validated){
     return (<Loading/>)
@@ -509,7 +566,7 @@ const loginToAriviaFunction = async (e:any) => {
 						</div>
 						{/*body*/}       
 						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
-							<WalletChoice/>
+              <WalletChoice connectionType={connectionType} setConnectionType={setConnectionType}/>
 						</div>  
    
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center border-t border-solid border-slate-200 rounded-b">
@@ -528,7 +585,7 @@ const loginToAriviaFunction = async (e:any) => {
             
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
 							<button
-              disabled={!(walletConnected && isChecked)}
+              disabled={!(isActive && isChecked)}
 							className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
 							onClick={hideModalExtractNft}>
 								Extract NFT

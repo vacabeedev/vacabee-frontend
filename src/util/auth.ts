@@ -1,8 +1,25 @@
+import { ConnectionType } from '@/app/web3-stuff/libs/connections';
 import axios from 'axios'
 
 export const saveToken = (token:string) => {
     localStorage.setItem("user", token);
 };
+
+export const saveWalletConnectionType = (connectionType:ConnectionType | null) => {
+    if(connectionType)
+    {
+        localStorage.setItem("connectionType", connectionType);
+    }
+};
+
+export const getWalletConnectionType = () => {
+    if(localStorage && localStorage.getItem('connectionType')){
+        return (localStorage.getItem('connectionType') as ConnectionType);
+    }
+    return null;
+};
+
+
 
 export const validateToken = async () => {    
     if(localStorage && localStorage.getItem('user')){

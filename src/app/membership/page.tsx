@@ -24,6 +24,7 @@ export default function Membership(params:any) {
     useEffect(() => {
         const validateTokenTemp = async () => {
             const validateTokenData = await validateToken();
+            console.log(validateTokenData);
             if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
                 setCurrentUser(getToken());
                 setIsWeb3(validateTokenData.isWeb3);

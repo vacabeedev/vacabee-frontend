@@ -4,8 +4,13 @@ import { useEffect, useState } from "react"
 import { ConnectionType } from "../connections"
 import { ConnectionOptions } from "./ConnectionOptions"
 
-
-export const WalletChoice = () => {
+export const WalletChoice =({
+    connectionType,
+    setConnectionType
+  }: {
+    connectionType: ConnectionType | null
+    setConnectionType: (connectionType: ConnectionType | null) => void
+  }) => {
     // Listen for new blocks and update the wallet
     const useOnBlockUpdated = (callback: (blockNumber: number) => void) => {
         const { provider } = useWeb3React()
@@ -27,7 +32,7 @@ export const WalletChoice = () => {
 
     const { chainId, account, isActive } = useWeb3React()
     const [blockNumber, setBlockNumber] = useState<number>(0)
-    const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
+    
 
     return (
         <>

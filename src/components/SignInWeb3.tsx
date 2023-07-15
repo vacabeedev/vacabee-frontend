@@ -1,5 +1,5 @@
 'use client';
-import { saveToken } from '@/util/auth';
+import { getWalletConnectionType, saveToken, saveWalletConnectionType } from '@/util/auth';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import {  useEffect, useMemo, useState } from 'react';
@@ -12,19 +12,18 @@ import digiWallet from '../public/icons/digital-wallet.svg'
 import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
 import Image from 'next/image'
-// import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
+//import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
+import useSignMessage from '@/app/web3-stuff/hooks/web3react/signMessageWeb3React';
 
 import {WalletChoice} from  '@/app/web3-stuff/libs/components/WalletChoice'
+import { useWeb3React } from '@web3-react/core';
+import { ConnectionType } from '@/app/web3-stuff/libs/connections';
+
+let isWalletDataLoaded = false;
 
 export const SignInWeb3 = () =>{	
 		
-	// const {
-	// 	connectWallet,
-	// 	disconnect,
-	// 	state: { isAuthenticated, address, currentChain, provider },
-	// 	} = useWeb3Context() as IWeb3Context;
-
-	// const { getSignature, loading } = useSignMessage();
+	const { getSignature, loading } = useSignMessage();
 	  	
 	const [loginEnabled, setLoginEnabled] = useState(true);
 
@@ -33,63 +32,56 @@ export const SignInWeb3 = () =>{
 	const [error, setError] = useState("");	
 
 	const loginFunctionWeb3 = async (e:any) => {
-		// e.preventDefault();
-		// try{
-		// 	setError('');
-		// 	if(!isAuthenticated)
-		// 	{
-		// 		const errorReturned = await connectWallet();
-		// 		if(errorReturned){
-		// 			setError(errorReturned);
-		// 		}
-		// 	}
+		e.preventDefault();
+		try{
+			setError('');
+			if(!isActive)
+			{
+				setError('No wallet connected.');
+			}
 
-		// 	if(!isAuthenticated)
-		// 	{
-		// 		return;
-		// 	}
+			setLoginEnabled(false);
 
-		// 	setLoginEnabled(false);
+			const responseNonce = await axios.get(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nonce/${account}`
+			  );
 
-		// 	const responseNonce = await axios.get(
-		// 		`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nonce/${address}`
-		// 	  );
+			const signature = await getSignature(`Nonce: ${responseNonce.data.nonce}`);			
+			const requestBody1 = {
+				signature: signature,
+				nonce: responseNonce.data.nonce,
+			};
 
-		// 	const signature = await getSignature(`Nonce: ${responseNonce.data.nonce}`);			
-		// 	const requestBody1 = {
-		// 		signature: signature,
-		// 		nonce: responseNonce.data.nonce,
-		// 	};
+			const response = await axios.post(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web3`,
+			requestBody1,
+			{
+				timeout: 5000
+			}
+			);
 
-		// 	const response = await axios.post(
-		// 	`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web3`,
-		// 	requestBody1,
-		// 	{
-		// 		timeout: 5000
-		// 	}
-		// 	);
-
-		// 	if(response.status == 200){
-		// 		saveToken(JSON.stringify(response.data));
-		// 		if(response.data.hasNft)
-		// 		{
-		// 			router.push('/home');
-		// 		}
-		// 		else
-		// 		{
-		// 			router.push('/membership');
-		// 		}
-		// 	}
-		// }
-        // catch(err:any){
-        //     if(err.response?.data?.errors){
-        //         setError(err.response?.data?.errors[0]);
-        //     }else{
-        //         setError("Unknown error occured.");
-        //     }
-		// 	disconnect();
-		// 	setLoginEnabled(true);
-        // }
+			if(response.status == 200){
+				saveToken(JSON.stringify(response.data));
+				saveWalletConnectionType(connectionType);
+				if(response.data.hasNft)
+				{
+					router.push('/home');
+				}
+				else
+				{
+					router.push('/membership');
+				}
+			}
+		}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+			//disconnect();
+			setLoginEnabled(true);
+        }
 	};
 	
 	const [showModalWallets, setShowModalWallets] = useState(false);  
@@ -97,14 +89,22 @@ export const SignInWeb3 = () =>{
 		setShowModalWallets(false);
 	};
 	const showShowModalWallets = () => {
+		setError('');
 		setShowModalWallets(true);
 	};
+	
+	const { chainId, account, isActive} = useWeb3React();
+	const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
+
+	if(!isWalletDataLoaded){
+		setConnectionType(getWalletConnectionType());
+		isWalletDataLoaded = true;
+	}
 
 	return(
 		<>
-		<button onClick={showShowModalWallets} disabled={!loginEnabled} className='btn2 inline-flex text-center gap-2 justify-center'>
-							{/* {!isAuthenticated ? <>Connect wallet</> : <>Login using wallet</>} */}
-							{!false ? <>Connect wallet</> : <>Login using wallet</>}
+		<button onClick={!isActive ? showShowModalWallets : loginFunctionWeb3} disabled={!loginEnabled} className='btn2 inline-flex text-center gap-2 justify-center'>
+							{!isActive ? <>Connect wallet</> : <>Login using wallet</>}
 							<Image 
 							src={digiWallet}
 							width={25}
@@ -114,11 +114,11 @@ export const SignInWeb3 = () =>{
 			{error && (
 				<p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
 				)}
-			{/* {isAuthenticated ? 
+			{isActive ? 
 					<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-					<a onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
+					<a onClick={showShowModalWallets} style={{cursor: 'pointer'}}>Change wallet</a>
 				</div>
-			: null} */}
+			: null}
 
 			{showModalWallets ? (
 				<>
@@ -136,7 +136,7 @@ export const SignInWeb3 = () =>{
 						</div>
 						{/*body*/}       
 						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
-							<WalletChoice/>
+							<WalletChoice connectionType={connectionType} setConnectionType={setConnectionType}/>
 						</div>  
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
 							<button

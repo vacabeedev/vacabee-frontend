@@ -12,10 +12,13 @@ import digiWallet from '../public/icons/digital-wallet.svg'
 import '../styles/pages/_sign-up.scss'
 import '../styles/_button.scss'
 import Image from 'next/image'
-import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
+//import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
+import useSignMessage from '@/app/web3-stuff/hooks/web3react/signMessageWeb3React';
 import Link from 'next/link';
 
 import {WalletChoice} from  '@/app/web3-stuff/libs/components/WalletChoice'
+import { ConnectionType } from '@/app/web3-stuff/libs/connections';
+import { useWeb3React } from '@web3-react/core';
 
 export const SignUpWeb3 = (objectIn:any) =>{
 
@@ -48,7 +51,7 @@ export const SignUpWeb3 = (objectIn:any) =>{
 		setFullname(event.target.value);
 	};
 
-	// const { getSignature, loading } = useSignMessage();
+	const { getSignature, loading } = useSignMessage();
 
 	const router = useRouter();
 		
@@ -80,41 +83,41 @@ export const SignUpWeb3 = (objectIn:any) =>{
           }
     
           setError("");
-		// try{
-		// 	if(!email || !fullname || !address)
-		// 	{
-		// 		return;
-		// 	}
+		try{
+			if(!email || !fullname || !account)
+			{
+				return;
+			}
 
-		// 	setSignUpEnabled(false);
+			setSignUpEnabled(false);
 			
-		// 	const signature = await getSignature(email);			
-		// 	const requestBody = {
-		// 		email: email,
-		// 		address: address,
-		// 		signature: signature,
-		// 		fullname: fullname
-		// 	};
+			const signature = await getSignature(email);			
+			const requestBody = {
+				email: email,
+				address: account,
+				signature: signature,
+				fullname: fullname
+			};
 
-		// 	const response = await axios.post(
-		// 		`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web3`,
-		// 		requestBody,
-		// 		{
-		// 			timeout: 5000
-		// 		}
-		// 	);
+			const response = await axios.post(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web3`,
+				requestBody,
+				{
+					timeout: 5000
+				}
+			);
 			
-		// 	setVerificationVisible(true);
-		// 	setSignUpEnabled(true);
-		// }
-        // catch(err:any){
-        //     if(err.response?.data?.errors){
-        //         setError(err.response?.data?.errors[0]);
-        //     }else{
-        //         setError("Unknown error occured.");
-        //     }
-        //     setSignUpEnabled(true);
-        // }
+			setVerificationVisible(true);
+			setSignUpEnabled(true);
+		}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setError(err.response?.data?.errors[0]);
+            }else{
+                setError("Unknown error occured.");
+            }
+            setSignUpEnabled(true);
+        }
 	};
 	
     const resendVerificationFunction = async (e:any) => {
@@ -225,50 +228,53 @@ export const SignUpWeb3 = (objectIn:any) =>{
 	};
 	const showShowModalWallets = () => {
 		setShowModalWallets(true);
-	};
+	};	
+	const { chainId, account, isActive, provider} = useWeb3React();
+	
+	const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
 
-	//   if(isAuthenticated){
-	// 	return(
-	// 		<div className="signup--web3 w-1/2 mx-auto">
+	  if(isActive){
+		return(
+			<div className="signup--web3 w-1/2 mx-auto">
 							
-	// 		<form>
-	// 			<input  type="text" id='network' disabled={verificationVisible} name='network' value={provider?._network.name ? provider?._network.name : "Loading wallet..."} autoComplete='text' required placeholder='Network' className='signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
-	// 			<input  type="text" id='address' disabled={verificationVisible} name='address' value={address ? address : ""}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
-	// 			<input  type="text" id='full-name' disabled={verificationVisible} name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-	// 			<input  type="email" id='email-address' disabled={verificationVisible} name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+			<form>
+				<input  type="text" id='network' disabled={verificationVisible} name='network' value={provider?._network?.name ? provider?._network?.name : "Loading wallet..."} autoComplete='text' required placeholder='Network' className='signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
+				<input  type="text" id='address' disabled={verificationVisible} name='address' value={account ? account : ""}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
+				<input  type="text" id='full-name' disabled={verificationVisible} name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="email" id='email-address' disabled={verificationVisible} name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 				
-	// 			{verificationVisible ?
-	// 				<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-	// 				: 
-	// 				<>
-	// 				{isAuthenticated ? 
-	// 					<div className='text-center  text-gray-800 italic text-sm mt-1/2 mb-3'>
-	// 						<a className='text-link' onClick={disconnect} style={{cursor: 'pointer'}}>Disconnect wallet</a>
-	// 					</div>
-	// 				: null}
-	// 				<div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
-    //                     <input type='checkbox' defaultChecked={isChecked} onClick={handleCheckboxChange} id='privacy-check' name='privacy-check' className='h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400'  />
-    //                     <label htmlFor='privacy-check' className='font-light text-xs  '>I accept <Link href='/privacy-policy' className='underline font-semibold hover:text-amber-400' target='_blank'>Terms & Conditions</Link></label>
-    //                     </div>
-	// 				</>
-	// 			}
-	// 			 {verificationVisible && verificationResendVisible ?
-    //                 <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-    //                     <a className='text-link' onClick={resendVerificationFunction} style={{cursor: 'pointer'}}>Resend email</a>
-    //                 </div>
-    //                 : null}
- 	// 			{error && (
-    //                 <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
-    //               )}
-	// 			<div className="signup--cta">
-	// 			{(address?.length || 0) > 0 ? (
-	// 				<button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!(signUpEnabled && isChecked)}>Create Account</button>
-	// 				  ) : null}
-	// 			</div>
-	// 		</form>
-	// 	</div>
-	// 	)
-	// }
+				{verificationVisible ?
+					<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+					: 
+					<>
+					{isActive ? 
+						<div className='text-center  text-gray-800 italic text-sm mt-1/2 mb-3'>
+							<a className='text-link' onClick={showShowModalWallets} style={{cursor: 'pointer'}}>Change wallet</a>
+						</div>
+					: null}
+					<div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+                        <input type='checkbox' defaultChecked={isChecked} onClick={handleCheckboxChange} id='privacy-check' name='privacy-check' className='h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400'  />
+                        <label htmlFor='privacy-check' className='font-light text-xs  '>I accept <Link href='/privacy-policy' className='underline font-semibold hover:text-amber-400' target='_blank'>Terms & Conditions</Link></label>
+                        </div>
+					</>
+				}
+				 {verificationVisible && verificationResendVisible ?
+                    <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+                        <a className='text-link' onClick={resendVerificationFunction} style={{cursor: 'pointer'}}>Resend email</a>
+                    </div>
+                    : null}
+ 				{error && (
+                    <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
+                  )}
+				<div className="signup--cta">
+				{(account?.length || 0) > 0 ? (
+					<button type="submit" onClick={verificationVisible ? verifyEmailFunction : signUpFunction} className='btn ' disabled={!(signUpEnabled && isChecked)}>Create Account</button>
+					  ) : null}
+				</div>
+			</form>
+		</div>
+		)
+	}
 
 	return(
 		<>
@@ -304,7 +310,7 @@ export const SignUpWeb3 = (objectIn:any) =>{
 						</div>
 						{/*body*/}       
 						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
-							<WalletChoice/>
+							<WalletChoice connectionType={connectionType} setConnectionType={setConnectionType}/>
 						</div>  
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
 							<button

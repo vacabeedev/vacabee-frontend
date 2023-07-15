@@ -89,7 +89,6 @@ export default function SignIn() {
 		}
 	};
 
-
 	if (!validated) {
 		return (<Loading />)
 	}
