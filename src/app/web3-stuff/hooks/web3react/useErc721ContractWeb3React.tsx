@@ -11,7 +11,7 @@ const useErc20Contract = () => { // TODO: Add address parameter here
 
   return useMemo(
     () => provider?.getSigner?.() && new Contract(erc721Address, ABI, provider?.getSigner?.()),
-    [provider?.getSigner?.()]
+    [provider]
   );
 };
 

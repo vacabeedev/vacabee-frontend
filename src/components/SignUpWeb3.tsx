@@ -1,5 +1,5 @@
 'use client';
-import { saveToken } from '@/util/auth';
+import { saveToken, saveWalletConnectionType } from '@/util/auth';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import {  useEffect, useMemo, useState } from 'react';
@@ -180,6 +180,7 @@ export const SignUpWeb3 = (objectIn:any) =>{
 					
 			if(response.status == 200){
 				saveToken(JSON.stringify(response.data));
+				saveWalletConnectionType(connectionType);
 			}
 			
 			const referralId = (referralIdIn) ?
@@ -221,6 +222,14 @@ export const SignUpWeb3 = (objectIn:any) =>{
 		// 	disconnect();
         // }
 	};
+	
+	const disconnectWalletLocal = async (e:any) => {
+		e.preventDefault();
+		setErrorWallet('');
+		setConnectionType(null);
+		await connector?.resetState();
+		showShowModalWallets();
+	};
 
 	const [showModalWallets, setShowModalWallets] = useState(false);  
 	const hideModalWallets = () => {
@@ -229,7 +238,7 @@ export const SignUpWeb3 = (objectIn:any) =>{
 	const showShowModalWallets = () => {
 		setShowModalWallets(true);
 	};	
-	const { chainId, account, isActive, provider} = useWeb3React();
+	const { chainId, account, isActive, provider, connector} = useWeb3React();
 	
 	const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
 
@@ -249,7 +258,7 @@ export const SignUpWeb3 = (objectIn:any) =>{
 					<>
 					{isActive ? 
 						<div className='text-center  text-gray-800 italic text-sm mt-1/2 mb-3'>
-							<a className='text-link' onClick={showShowModalWallets} style={{cursor: 'pointer'}}>Change wallet</a>
+							<a className='text-link' onClick={disconnectWalletLocal} style={{cursor: 'pointer'}}>Change wallet</a>
 						</div>
 					: null}
 					<div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
