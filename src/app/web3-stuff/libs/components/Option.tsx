@@ -43,7 +43,9 @@ export const Option = ({
 
   return (
     <div>
-      <button className='btn3 rounded-lg px-5 py-2.5 text-center inline-flex items-center mr-2 mb-2 disabled:text-white' onClick={onClick} disabled={!isEnabled}>
+      <button className='btn3 rounded-lg px-5 py-2.5 text-center inline-flex items-center mr-2 mb-2 disabled:text-white' 
+        style={connectionType === 'WALLET_CONNECT' ? {marginBottom:'10px'} : {}}
+        onClick={onClick} disabled={!isEnabled}>
         <Image 
 							src={connectionType === 'INJECTED' ? metamaskIcon :  (
                   connectionType === 'COINBASE_WALLET' ? coinbaseIcon : walletconnectIcon

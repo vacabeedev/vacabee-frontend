@@ -508,7 +508,7 @@ const loginToAriviaFunction = async (e:any) => {
 						</h3>
 						</div>
 						{/*body*/}       
-						<div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
 							<WalletChoice/>
 						</div>  
    
