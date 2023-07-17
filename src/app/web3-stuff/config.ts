@@ -20,6 +20,6 @@ export const CurrentConfig: ExampleConfig = {
     chain: Chain.MAINNET,
     rpc: {
         polygon: '',
-        mainnet: 'https://mainnet.infura.io/v3/4bf032f2d38a4ed6bb975b80d6340847',
+        mainnet: 'https://mainnet.infura.io/v3/35d77d61fcc64b2a90f3ffcc4a2b2b3c',
     },
 }

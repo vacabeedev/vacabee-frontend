@@ -4,6 +4,7 @@ import { Connector } from '@web3-react/types'
 import React, { ReactNode, useEffect } from 'react'
 
 import { ConnectionType, getConnection, PRIORITIZED_CONNECTORS } from '../connections'
+import { getWalletConnectionType } from '@/util/auth'
 
 async function connect(connector: Connector) {
   try {
@@ -18,8 +19,12 @@ async function connect(connector: Connector) {
 }
 
 const connectEagerly = async () => {
-  await connect(getConnection(ConnectionType.NETWORK).connector)
-  await connect(getConnection(ConnectionType.GNOSIS_SAFE).connector)
+  // await connect(getConnection(ConnectionType.INJECTED).connector)
+  const connectionTypeTmp = getWalletConnectionType();
+  if(connectionTypeTmp){
+    await connect(getConnection(connectionTypeTmp).connector)
+    //await connect(getConnection(ConnectionType.GNOSIS_SAFE).connector)
+  }
 }
 
 export const Web3ContextProviderNsfw = ({ children }: { children: ReactNode }) => {

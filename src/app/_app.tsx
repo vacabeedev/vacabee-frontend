@@ -1,15 +1,10 @@
-// 'use client'
-
 // import type { AppProps } from "next/app";
-// import { ChakraProvider } from "@chakra-ui/react";
-// import Web3ContextProvider from "./web3-stuff/context/Web3Context";
+// import { Web3ContextProviderNsfw } from "./web3-stuff/libs/components/Web3ContextProviderNsfw";
 
 // export default function App({ Component, pageProps }: AppProps) {
 //   return (
-//     <ChakraProvider>
-//       <Web3ContextProvider>
+//       <Web3ContextProviderNsfw>
 //         <Component {...pageProps} />
-//       </Web3ContextProvider>
-//     </ChakraProvider>
+//       </Web3ContextProviderNsfw>
 //   );
 // }
