@@ -11,7 +11,7 @@ const useGetErc20Contract = (address:string) => { // TODO: Add address parameter
   const { provider } = useWeb3React();
 
   return useMemo(
-    () => provider?.getSigner?.() && new Contract(address == 'usdt' ? usdtAddress : daiAddress, ABI, provider?.getSigner?.()),
+    () => provider?.getSigner?.() && new Contract(address == 'usdt' ? usdtAddress : daiAddress, ABI, provider),
     [provider]
   );
 };
