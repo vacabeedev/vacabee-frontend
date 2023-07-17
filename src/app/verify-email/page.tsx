@@ -10,40 +10,27 @@ import { useEffect } from 'react';
 
 import Link from 'next/link'
 
-export default async function VerifyEmail(params:any) {  
+export default function VerifyEmail(params:any) {  
 
     const emailVerificationCode = params.searchParams.emailVerificationCode;
-
-    useEffect(() => {
-        const verifyFunction = async () => {
-            try{
-                const requestBody = {
-                    emailVerificationCode: emailVerificationCode
-                };
-            
-                const response = await axios.post(
-                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
-                requestBody,
-                {
-                    timeout: 5000
-                }
-                );
-            }
-            catch{}
-        };
-
-        const verifyTemp = async () => {
-            await verifyFunction();
-          }
-
-          verifyTemp();
-        }
-      , [emailVerificationCode]);
-
     
-        //console.log(params.searchParams.emailVerificationCode);
+  useEffect(() => {
+    const verifyTemp = async () => {
+        const requestBody = {
+            emailVerificationCode: emailVerificationCode
+        };
+    
+        const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
+            requestBody,
+            {
+                timeout: 5000
+            }
+        );
+    }
+    verifyTemp();
+  }, [emailVerificationCode]);
 
-        
   return (
     <div>
         <div className="container w-full h-full   bg-cover bg-center">

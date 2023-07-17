@@ -92,6 +92,7 @@ export default function Home() {
     
   const [verificationEnabled, setVerificationEnabled] = useState(true);
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
+  const [ariviaLoading, setAriviaLoading] = useState(false);
   
   const [extractEnabled, setExtractEnabled] = useState(true);
 
@@ -234,6 +235,7 @@ const loginToAriviaFunction = async (e:any) => {
   e.preventDefault();
   try{
     setAriviaEnabled(false);
+    setAriviaLoading(true);
 
     const response = await axios.get(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
@@ -249,7 +251,7 @@ const loginToAriviaFunction = async (e:any) => {
     
     setAriviaEnabled(true);
   }
-  catch{setAriviaEnabled(true);}
+  catch{setAriviaEnabled(true); setAriviaLoading(false);}
 };
 
 const resendVerificationFunction = async (e:any) => {
@@ -293,7 +295,7 @@ const resendVerificationFunction = async (e:any) => {
 const { chainId, account, isActive} = useWeb3React();
 const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
 
-  if(!validated){
+  if(!validated || ariviaLoading){
     return (<Loading/>)
   }
 
