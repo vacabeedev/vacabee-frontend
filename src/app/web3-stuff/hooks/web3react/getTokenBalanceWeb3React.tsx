@@ -16,7 +16,7 @@ const useGetTokenBalance = () => { // TODO: Fix hook dependencies
     const getTokenBalance = async () => {
       try {
         console.log("CALLED GET TOKEN BALANCE");
-        console.log("CONTRACT", await contract.getAddress());
+        console.log("CONTRACT", contract.address);
         console.log("user", account);
         const decimals: BigNumber = await contract.decimals();
         const response: BigNumber = await contract.balanceOf(account);
