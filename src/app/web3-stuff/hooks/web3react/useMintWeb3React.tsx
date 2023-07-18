@@ -65,8 +65,10 @@ const useMint = (tier: number) => {
     try {
       const price = await calculateFinalPrice(tier, payment_token_address);
       
-      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai);
+      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) as ethers.Contract;
       console.log("ERC712 CONTRACT:", erc721Contract.address);
+      console.log("ERC20 CONTRACT", erc20Contract.address);
+      console.log("SIGNER ADDRESS", erc20Contract.signer.getAddress());
       const approveTransaction = await erc20Contract?.approve(erc721Contract.address, price);
       const approveReceipt: ethers.providers.TransactionReceipt = await approveTransaction.wait(); // TODO: Add checks for these
       if (approveReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
