@@ -1,0 +1,91 @@
+.mrbeehome{
+    background-image: url('../../public/images/mrbee-home-bckg2.png');
+    background-repeat: no-repeat;
+    max-width: 100%;
+    min-height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center center;
+    
+    &--header{
+        padding: 40px 70px;
+    }
+    &--card{
+        min-width: 100px;
+        min-height: 300px;
+        flex: wrap;
+        background-color: rgb(46 45 45 / 48%);
+        border-radius: 40px;
+        --tw-backdrop-blur: blur(16px);
+        backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+        --tw-drop-shadow: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
+        filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+    
+    }
+    &--cardsub{
+        color: #fff;
+        font-size: 18px;
+        text-transform: uppercase;
+        padding-left: 40px;
+    }
+    &--cardtitle{
+        color: #fff;
+        font-size: 32px;
+        padding-left: 40px;
+    }
+    &--cardbtn{
+       margin-top:54px;
+        
+    }
+
+    &--menu{
+
+        position: fixed;
+        bottom: 0px;
+        width: 100%;
+       
+
+    }
+  
+    
+}
+
+
+.btnCard {
+    padding: 7px 40px;
+    font-size: 16px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+    border-radius: 40px;
+    color: black;
+    white-space: nowrap;
+  }
+  .btnCard:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
+  .btnCard:disabled, .btnCard[disabled]{
+    background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
+    color: #fff;
+  }
+  
+
+
+  @media only screen and (min-width: 150px) and (max-width: 900px) {
+    .mrbeehome{
+        &--first{
+            flex-direction: column;
+        }
+        &--second{
+            flex-direction: column;
+        }
+    }
+    }
+  @media only screen and (min-width: 900px) and (max-width: 1243px) {
+    .mrbeehome{   
+         &--cardbtn{
+        margin-top:26px;
+         
+     }
+     
+ }
+  }

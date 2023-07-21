@@ -1,0 +1,21 @@
+.mrbee{
+    background-image: url('../../public/images/mrbee-home-bckg2.png');
+    background-repeat: no-repeat;
+    max-width: 100%;
+    min-height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center center;
+
+    &-header{
+        padding: 30px 60px;
+    }
+
+    &-menu{
+
+        position: fixed;
+        bottom: 0px;
+        width: 100%;
+       
+    }
+}

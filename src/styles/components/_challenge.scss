@@ -1,0 +1,50 @@
+.challenge{
+    margin: 0px auto;
+    width: 90%;
+
+    &--headerLeft{
+        p{
+            color: #919191;
+        }
+        h1{
+            color: #fff;
+            font-size: 36px;
+        }
+    }
+    &--headerRight{
+        text-align: center;
+        
+        p{
+            color: #fff;
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+    }
+
+    &-content{
+        min-height: 550px;
+        background-color: #00000042;
+        border-radius: 50px;
+    }
+    &--contentOut{
+        overflow-y: auto;
+        margin: 0px 30px;
+        p{
+            color: #fff;
+        }
+    }
+    &--contentIn{
+       
+    }
+    &--inputLocation{
+        background-color: transparent;
+        border-color: #919191;
+        color: #fff;
+        padding-right: 40px;
+        width: 90%;
+        margin: auto;
+    
+
+    }
+ 
+}
