@@ -1,10 +1,8 @@
 'use client'
 import { createContext, FC, ReactNode, useContext } from "react";
 import useWeb3Provider, { IWeb3State } from "./../hooks/useWeb3Provider";
-import { ToastId } from "@chakra-ui/react";
 
 export interface IWeb3Context {
-  //connectWallet: () => Promise<ToastId | undefined>;
   connectWallet: () => Promise<string | undefined>;
   disconnect: () => void;
   state: IWeb3State;
@@ -17,6 +15,9 @@ type Props = {
 };
 
 const Web3ContextProvider: FC<Props> = ({ children }) => {
+  console.log("ETHEREUM INJECTED");
+  console.log(window.ethereum);
+  console.log(window.ethereum?.isMetaMask)
   const { connectWallet, disconnect, state } = useWeb3Provider();
 
   return (

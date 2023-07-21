@@ -1,12 +1,12 @@
-import { BrowserProvider, ethers, JsonRpcSigner } from "ethers";
+import { ethers } from "ethers";
 //import { useToast } from "@chakra-ui/react";
 import { useCallback, useEffect, useState } from "react";
 
 export interface IWeb3State {
   address: string | null;
   currentChain: number | null;
-  signer: JsonRpcSigner | null;
-  provider: BrowserProvider | null;
+  signer: ethers.providers.JsonRpcSigner | null;
+  provider: ethers.providers.Web3Provider | null;
   isAuthenticated: boolean;
 }
 
@@ -30,15 +30,8 @@ const useWeb3Provider = () => {
 
       if (!ethereum) {
         return "Wallet extension not found.";
-        // console.log("No ethereum wallet found.");
-        // return toast({
-        //   status: "error",
-        //   position: "top-right",
-        //   title: "Error",
-        //   description: "No ethereum wallet found",
-        // });
       }
-      const provider = new ethers.BrowserProvider(ethereum);
+      const provider = new ethers.providers.Web3Provider(ethereum);
 
       const accounts: string[] = await provider.send("eth_requestAccounts", []);
 

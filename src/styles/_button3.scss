@@ -1,0 +1,35 @@
+.btn3 {
+    padding: 10px 40px;
+    margin-top: 10px !important;
+    font-size: 16px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+    border-radius: 40px;
+    color: black;
+    margin: auto;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .btn3:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
+  @media only screen and (min-width: 150px) and (max-width: 1200px) {
+    .btn3 {
+      padding: 15px 55px;
+    }
+  }
+  .btn4 {
+    padding: 10px 40px;
+    margin-top: 10px !important;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #fff;
+    border-radius: 40px;
+    color: black;
+    margin: auto;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .btn4:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }

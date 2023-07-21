@@ -1,7 +1,7 @@
 'use client'
 import { useState } from "react";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
-import { JsonRpcSigner } from "ethers";
+import { ethers } from "ethers";
 
 const useSignMessage = () => {
   const { state } = useWeb3Context() as IWeb3Context;
@@ -22,7 +22,7 @@ const useSignMessage = () => {
     setLoading(true);
 
     try {
-      const signerNotNull = state.signer as any as JsonRpcSigner;
+      const signerNotNull = state.signer as any as ethers.providers.JsonRpcSigner;
       console.log("SIGNER ADDR", await signerNotNull.getAddress());
       console.log(message);
       const signature = await signerNotNull.signMessage(message);
