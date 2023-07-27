@@ -8,7 +8,8 @@ import twIcon from '../public/images/share-twitter.png'
 import chatBotIcon from '../public/images/chat-icon-face.png'
 import sendIcon from '../public/images/send-message-icon.png'
 
-export const Chat = () =>{
+export const Chat = (objectIn:any) =>{
+    const data = objectIn.data; //TODO:
     return(
         <div className="chat">
             <div className="chat-header flex justify-between">

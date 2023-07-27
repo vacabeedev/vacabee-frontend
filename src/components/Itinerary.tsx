@@ -1,3 +1,4 @@
+'use client';
 import '../styles/components/_itinerary.scss'
 import '../styles/_button.scss'
 import Image from 'next/image'
@@ -5,9 +6,78 @@ import Link from 'next/link'
 import waIcon from '../public/images/share-whatsapp.png'
 import saveIcon from '../public/images/save-icon.png'
 import twIcon from '../public/images/share-twitter.png'
+import { useEffect, useState } from 'react'
+import { chatWithAI } from '@/util/mrbeeAI';
 
 
-export const Itinerary = () =>{
+export const Itinerary = (objectIn:any) =>{
+    const data = objectIn.data; //TODO:
+    
+	const [location, setLocation] = useState("");
+	const handleChangeLocation = (event:any) => {
+        setLocation(event.target.value);
+	};
+    
+	const [output, setOutput] = useState("");	
+
+    
+    const [messages, setMessages] = useState<any[]>([]);
+    const [aiResponse, setAiResponse] = useState<any[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [showOutput, setShowOutput] = useState(false); // Track the visibility of the output
+
+
+	const submitFunction = async (e:any) => {
+		e.preventDefault();
+
+
+		if (!location) {
+			setOutput("Please enter desired location.");
+			return;
+        }
+
+        setOutput("Loading...");
+
+		try{
+			setSubmitEnabled(false);
+            
+            setLoading(true);
+            setShowOutput(false); // Hide the output before loading new content
+        
+            const newMessages = [...messages, { role: 'user', content: location }];
+            setMessages(newMessages as []);
+
+            setAiResponse([]);        
+            const aiResponse = await chatWithAI(newMessages);
+            setAiResponse(aiResponse ? aiResponse.split('\n') : []);  // split the aiResponse into an array by newline
+            setOutput(aiResponse? aiResponse : '');  // split the aiResponse into an array by newline
+        
+            setLoading(false);
+            setShowOutput(true); // Show the output after loading is complete
+	
+            setSubmitEnabled(true);
+		}
+        catch(err:any){
+            if(err.response?.data?.errors){
+                setOutput(err.response?.data?.errors[0]);
+            }else{
+                setOutput("Unknown error occured.");
+            }
+			setSubmitEnabled(true);
+        }
+	};
+		  	
+	const [submitEnabled, setSubmitEnabled] = useState(true);
+
+    useEffect(() => {
+        setMessages([
+          {
+            role: 'system',
+            content: 'The assistant should generate a travel itinerary for the given location. The itinerary should include suggestions for attractions, restaurants, hotels, and experiences. The assistant should direct users to find hotels at Vacabee.com and should not suggest other websites.',
+          },
+        ]);
+      }, []);
+
     return(
         <div className="itinerary">
                <div className="itinerary-header flex justify-between">
@@ -67,19 +137,30 @@ export const Itinerary = () =>{
                 </div>
             </div>
 
-            <div className="itinerary-content mt-6   flex flex-col justify-between ">
-                <div className="itinerary--contentOut p-10">
-                    <p>Output </p>
+            <form>
+                <div className="itinerary-content mt-6   flex flex-col justify-between ">
+                    <div className="itinerary--contentOut p-10">
+                        <p>{(aiResponse && aiResponse.length > 0) ?
+                            <>
+                                {/* <h3>Your Itinerary for {location}</h3> */}
+                                {aiResponse.map((response, index) => (
+                                    <p key={index}>{response}</p>
+                                ))}
+                            </> : output
+                            }</p>
+                    </div>
+                <div className="itinerary--contentIn pb-6 ">
+                    <div className='itinerary--input text-center pb-2'>
+                        <input  type="text" id='itinerary-location' name='input-location' 
+                        onChange={handleChangeLocation}
+                        required placeholder='Enter a location here' className='itinerary--inputLocation p-2 pl-4  border  rounded-3xl  placeholder-gray-500 mb-2' />
+                    </div>
+                    <div className='itinerary--btn flex justify-center mx-auto'>
+                        <button type="submit" disabled={!submitEnabled} onClick={submitFunction}  className='btn'>Create an Itinerary</button>
+                    </div>
                 </div>
-               <div className="itinerary--contentIn pb-6 ">
-                <div className='itinerary--input text-center pb-2'>
-                    <input  type="text" id='itinerary-location' name='input-location' required placeholder='Enter a location here' className='itinerary--inputLocation p-2 pl-4  border  rounded-3xl  placeholder-gray-500 mb-2' />
                 </div>
-                <div className='itinerary--btn flex justify-center mx-auto'>
-                    <button className='btn'>Create an Itinerary</button>
-                </div>
-               </div>
-            </div>
+            </form>
 
         </div>
     )
