@@ -11,36 +11,47 @@ import quizIcon from '../../public/icons/quiz-icon.svg'
 export const MrbeeMenu = () => {
     return(
        <div className="mrbeemenu p-4">
-        <div className="mrbeemenu--box flex justify-center gap-x-6 p-6">
+        <div className="mrbeemenu--box flex justify-center gap-x-6 p-4">
            <div className="mrbeemenu--item1 basis-1/5">
-                <Link href={'/'}>
-                   
+                <div className="group relative  flex justify-center">
+                <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">✨ Travel Challenge!</span>
+                    <Link href={'/'}>
+                        <Image 
+                        className='mx-auto '
+                        src={challengeIcon}
+                        width={40}
+                        height={40}
+                        alt='Arrow back'/>
+                    </Link> 
+                </div>
+
+                {/* <Link href={'/'}>
                     <Image 
                     className='mx-auto pr-6'
                     src={challengeIcon}
                     width={60}
                     height={60}
                     alt='Arrow back'/>
-
-                </Link>
+                </Link> */}
+               
            </div>
            <div className="mrbeemenu--item2 basis-1/5">
                 <Link href={'/'}>
                     <Image 
-                    className='mx-auto pr-6'
+                    className='mx-auto '
                     src={iteneraryIcon}
-                    width={60}
-                    height={60}
+                    width={40}
+                    height={40}
                     alt='Arrow back'/>
                 </Link>
            </div>
            <div className="mrbeemenu--item3 basis-1/5">
                 <Link href={'/'}>
                     <Image 
-                    className='mx-auto pr-6'
+                    className='mx-auto '
                     src={chatIcon}
-                    width={60}
-                    height={60}
+                    width={40}
+                    height={40}
                     alt='Arrow back'/>
                 </Link>
            </div>
@@ -50,10 +61,10 @@ export const MrbeeMenu = () => {
                 <Link href={'/'}>
                 
                     <Image 
-                    className='mx-auto pr-6'
+                    className='mx-auto '
                     src={vibesIcon}
-                    width={60}
-                    height={60}
+                    width={40}
+                    height={40}
                     alt='Arrow back'/>
                    
                 </Link>
@@ -63,10 +74,10 @@ export const MrbeeMenu = () => {
            <div className="mrbeemenu--item5 basis-1/5">
                 <Link href={'/'}>
                     <Image 
-                    className='mx-auto pr-6'
+                    className='mx-auto'
                     src={quizIcon}
-                    width={60}
-                    height={60}
+                    width={40}
+                    height={40}
                     alt='Arrow back'/>
                 </Link>
            </div>

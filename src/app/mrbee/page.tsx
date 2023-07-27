@@ -8,6 +8,8 @@ import mrbeeHomeIcon from '../../public/images/home-icon.png'
 import Link from 'next/link'
 import { MrbeeMenu } from '@/components/layout/mrbeeMenu'
 import { Challenge } from '@/components/Challenge'
+import { Itinerary } from '@/components/Itinerary'
+import { Chat } from '@/components/Chat'
 
 
 
@@ -47,7 +49,9 @@ export default function MrBee (){
                 </div>
             </div>
             <div className="mrbee-content">
-                <Challenge></Challenge>
+                {/* <Challenge></Challenge> */}
+                {/* <Itinerary></Itinerary> */}
+                <Chat></Chat>
             </div>
 
             <div className="mrbee-menu  mt-6 flex justify-center">

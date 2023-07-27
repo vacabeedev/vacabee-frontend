@@ -48,3 +48,37 @@
     }
  
 }
+
+@media only screen and (min-width: 900px) and (max-width: 1150px) {
+    .challenge{
+     
+        &--headerLeft{
+            p{
+                color: #919191;
+            }
+            h1{
+                color: #fff;
+                font-size: 26px;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: 150px) and (max-width: 900px) {
+    .challenge{
+        &--headerRight{
+            display: none;
+        }
+        &--headerLeft{
+            
+            align-items: center;
+            p{
+                color: #919191;
+            }
+            h1{
+                color: #fff;
+                font-size: 26px;
+            }
+        }
+    }
+}

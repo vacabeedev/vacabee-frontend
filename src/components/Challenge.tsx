@@ -45,7 +45,7 @@ export const Challenge = () =>{
                     </div>
                 </div>
             </div>
-            <div className="challenge-content    flex flex-col justify-between ">
+            <div className="challenge-content mt-6   flex flex-col justify-between ">
                 <div className="challenge--contentOut p-10">
                     <p>Output </p>
                 </div>
