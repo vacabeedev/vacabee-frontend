@@ -7,7 +7,9 @@ import waIcon from '../public/images/share-whatsapp.png'
 import saveIcon from '../public/images/save-icon.png'
 import twIcon from '../public/images/share-twitter.png'
 import { useEffect, useState } from 'react'
-import { chatWithAI } from '@/util/mrbeeAI';
+//TODO: change to mrbeeAI
+// import { chatWithAI } from '@/util/mrbeeAI'
+import { chatWithAI } from '@/util/mrbeeAI-on-front'
 
 
 export const Itinerary = (objectIn:any) =>{
