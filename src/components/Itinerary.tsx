@@ -140,8 +140,8 @@ export const Itinerary = (objectIn:any) =>{
             </div>
 
             <form>
-                <div className="itinerary-content mt-6   flex flex-col justify-between ">
-                    <div className="itinerary--contentOut p-10">
+                <div className="itinerary-content mt-6   flex flex-col justify-between">
+                    <div className="itinerary--contentOut p-10  overflow-auto">
                         <p>{(aiResponse && aiResponse.length > 0) ?
                             <>
                                 {/* <h3>Your Itinerary for {location}</h3> */}

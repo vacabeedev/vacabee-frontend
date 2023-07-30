@@ -25,10 +25,12 @@
     &-content{
         min-height: 550px;
         background-color: #00000042;
-        border-radius: 50px;
+        border-radius: 30px;
+
     }
     &--contentOut{
-        overflow-y: auto;
+        overflow: auto;
+        max-height: 400px;
         margin: 0px 30px;
         
         

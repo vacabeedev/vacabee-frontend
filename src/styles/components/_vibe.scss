@@ -1,0 +1,128 @@
+.vibe{
+    margin: 0px auto;
+    width: 90%;
+
+    &-header{
+        p{
+            color: #919191;
+        }
+        h1{
+            color: #fff;
+            font-size: 36px;
+        }
+    }
+    
+    
+    &--sendBtn{
+        
+        padding: 10px 30px;
+        font-size: 14px;
+        font-weight: 600;
+        background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+        border-radius: 10px;
+        color: black;
+        margin: auto;
+        white-space: nowrap;
+    }
+
+
+    &-content{
+        min-height: 560px;
+        background-color: #00000042;
+        border-radius: 30px;
+
+    }
+    &--contentOut{
+        overflow: auto;
+        max-height: 500px;
+        margin: 0px 30px;
+        h1{
+            color:#FFB800;
+            font-weight: 500;
+            font-size: 22px;
+        }
+        
+        p{
+            color: #fff;
+        }
+    }
+
+    &--input{
+
+        background-color: #1b1b1b69;
+        border: 1px solid #fff;
+        border-radius: 8px;
+        color: #fff;
+
+        &::placeholder{
+            font-style: italic;
+            padding-left: 10px;
+        }
+        
+    }
+    &--action{
+        padding-bottom: 20px;
+        padding-left: 30px;
+        margin-right: 30px;
+    }
+    &--feel{
+        padding: 0px 5px;
+        margin-bottom: 15px;
+      }
+    
+ 
+}
+
+
+@media only screen and (min-width: 150px) and (max-width: 500px) {
+    .vibe{
+        &-content{
+            min-height: 500px;
+            background-color: #00000042;
+            border-radius: 30px;
+        }
+        &-header{
+            button{
+                display: none;
+            }
+            align-items: center;
+            p{
+                color: #919191;
+            }
+            h1{
+                color: #fff;
+                font-size: 22px;
+            }
+        }
+        &--action{
+            padding-bottom: 20px;
+            padding-left: 10px;
+            margin-right: 10px;
+        }
+        &--feel{
+            padding: 0px 5px;
+            margin-bottom: 15px;
+          }
+        &--sendBtn{
+            padding: 7px 20px;
+        }  
+    }
+}
+@media only screen and (min-width: 500px) and (max-width: 900px) {
+    .vibe{
+        &-header{
+            
+            align-items: center;
+            p{
+                color: #919191;
+            }
+            h1{
+                color: #fff;
+                font-size: 26px;
+            }
+        }
+        &--feel{
+          padding: 0px 5px;
+        }
+    }
+}
