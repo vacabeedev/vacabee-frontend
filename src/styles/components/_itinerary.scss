@@ -23,14 +23,14 @@
 
 
     &-content{
-        min-height: 550px;
+        min-height: 64vh;
         background-color: #00000042;
         border-radius: 30px;
 
     }
     &--contentOut{
         overflow: auto;
-        max-height: 400px;
+        max-height: 420px;
         margin: 0px 30px;
         
         
@@ -76,9 +76,20 @@
 }
 @media only screen and (min-width: 150px) and (max-width: 500px) {
     .itinerary{
+        &--contentOut{
+            padding: 15px 5px;
+        }
         &--headerRight{
             display: none;
         }
+        &--contentIn{
+            padding-bottom: 14px;
+         }
+         &--input{
+             input{
+             text-align: center;
+         }
+         }
         &--headerLeft{
             button{
                 display: none;
@@ -91,6 +102,9 @@
                 color: #fff;
                 font-size: 22px;
             }
+        }
+        .btn{
+            padding: 7px 20px !important;
         }
     }
 }

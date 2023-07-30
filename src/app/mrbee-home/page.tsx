@@ -280,7 +280,7 @@ export default function MrbeeHome(params: any) {
         </div>
         <div className="mrbeehome--menu  mt-6 flex justify-center">
           <div className="mrbeemenu p-2">
-            <div className="mrbeemenu--box flex justify-center gap-x-6 p-2">
+            <div className="mrbeemenu--box flex justify-center gap-x-6 p-2 items-center align-middle">
               <div className="mrbeemenu--item1 basis-1/5">
                 <div className="group relative  flex justify-center">
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
@@ -328,7 +328,7 @@ export default function MrbeeHome(params: any) {
                   />
                 </Link>
               </div>
-              <div className="mrbeemenu--item4  flex align-middle text-center justify-center items-center basis-1/5">
+              <div className="mrbeemenu--item4   basis-1/5">
                 <div>
                   <Link href={`/mrbee?option=vibes&data=${data}`}>
                     <Image

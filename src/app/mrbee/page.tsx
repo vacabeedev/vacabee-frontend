@@ -155,10 +155,10 @@ export default function MrBee(params: any) {
         {activeOption === "quiz" ? <Quiz {...{ data }}></Quiz> : null}
       </div>
 
-      <div className="mrbee-menu  mt-6 flex justify-center">
+      <div className="mrbee-menu  mt-6 flex justify-center ">
         <div className="mrbeemenu p-2">
-          <div className="mrbeemenu--box flex justify-center gap-x-6 p-2">
-            <div className="mrbeemenu--item1 basis-1/5">
+          <div className="mrbeemenu--box flex justify-center gap-x-6 p-2 items-center align-middle">
+            <div className="mrbeemenu--item1 basis-1/5 text-center">
               <div className="group relative  flex justify-center">
                 <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                   ✨ Travel Challenge!
@@ -183,7 +183,7 @@ export default function MrBee(params: any) {
                                 alt='Arrow back'/>
                             </Link> */}
             </div>
-            <div className="mrbeemenu--item2 basis-1/5">
+            <div className="mrbeemenu--item2 basis-1/5 text-center">
               <button onClick={handleOptionItenerary}>
                 <Image
                   className="mx-auto "
@@ -194,7 +194,7 @@ export default function MrBee(params: any) {
                 />
               </button>
             </div>
-            <div className="mrbeemenu--item3 basis-1/5">
+            <div className="mrbeemenu--item3 basis-1/5 text-center">
               <button onClick={handleOptionChat}>
                 <Image
                   className="mx-auto "
@@ -205,7 +205,7 @@ export default function MrBee(params: any) {
                 />
               </button>
             </div>
-            <div className="mrbeemenu--item4  flex align-middle text-center justify-center items-center basis-1/5">
+            <div className="mrbeemenu--item4   basis-1/5 text-center">
               <div>
                 <button onClick={handleOptionVibes}>
                   <Image
@@ -219,7 +219,7 @@ export default function MrBee(params: any) {
               </div>
               {/* <div className='text-white'>Vibe</div> */}
             </div>
-            <div className="mrbeemenu--item5 basis-1/5">
+            <div className="mrbeemenu--item5 basis-1/5 text-center">
               <button onClick={handleOptionQuiz}>
                 <Image
                   className="mx-auto"
