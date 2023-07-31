@@ -31,7 +31,7 @@ import {
   setUserPreferencesBackend,
 } from "@/util/mrbeeHelpers";
 import { Quiz } from "@/components/Quiz";
-import { Vibe } from "@/components/vibe";
+import { Vibe } from "@/components/Vibe";
 
 export default function MrBee(params: any) {
   const option =

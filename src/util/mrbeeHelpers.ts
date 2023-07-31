@@ -4,7 +4,7 @@ import { getToken } from './auth';
 export async function getUserPreferencesBackend() {
   try{
       const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-preferences`,
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/getProfileData`,
       {
           timeout: 5000,
           headers:{"x-access-token": getToken()}
@@ -29,7 +29,7 @@ export async function setUserPreferencesBackend(preferences?:any) {
       }      
 
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/set-preferences`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postProfileData`,
         {preferences:pref},
         {
             timeout: 5000,
@@ -45,30 +45,35 @@ export async function setUserPreferencesBackend(preferences?:any) {
   return [];
 }
   
-export const postQuestion = async (question:any, questionType:any, questionValue:any, questionSys:any, questionOptions:any) => {
-  // const { data, error } = await supabase
-  //   .from('questions_and_answers')
-  //   .insert([
-  //     { question, questionType, questionValue, questionSys, questionOptions }
-  //   ]);
-  
-  // if (error) {
-  //   console.error(error);
-  //   return null;
-  // }
-
-  // return data;
-};
-
 export const getQuestions = async () => {
-  // const { data, error } = await supabase
-  //   .from('questions_and_answers')
-  //   .select('*');
+  try{
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/getQuestions`,
+      {
+          timeout: 5000,
+          headers:{"x-access-token": getToken()}
+      }
+    );
 
-  // if (error) {
-  //   console.error(error);
-  //   return [];
-  // }
-
-  // return data;
+    return JSON.parse(response.data);
+  }
+  catch(error:any){
+    //throw new Error(error);
+  }
+  return [];
 };
+
+export const postQuestion = async (question:any, questionType:any, questionValue:any, questionSys:any, questionOptions:any) => {
+  
+  const response = await axios.post(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postQuestion`,
+    {question:question, questionType:questionType, questionValue:questionValue, questionSys:questionSys, questionOptions:questionOptions},
+    {
+        timeout: 5000,
+        headers:{"x-access-token": getToken()}
+    }
+  );
+
+  return response.status;
+};
+
