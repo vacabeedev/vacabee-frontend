@@ -16,7 +16,6 @@ import { setUserPreferencesBackend } from '@/util/mrbeeHelpers'
 
 export const Chat = (objectIn:any) =>{
     const data = objectIn.data; //TODO:
-
     
     const [messages, setMessages] = useState<any[]>([]);
     const messagesEndRef = useRef<HTMLDivElement | null>();
@@ -113,6 +112,8 @@ export const Chat = (objectIn:any) =>{
 
             setLoading(false);	
             setSubmitEnabled(true);
+
+            console.log(messages);
 		}
         catch(err:any){
             if(err.response?.data?.errors){

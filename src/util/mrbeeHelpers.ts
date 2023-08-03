@@ -55,19 +55,20 @@ export const getQuestions = async () => {
       }
     );
 
-    return JSON.parse(response.data);
+    return response.data;
   }
   catch(error:any){
+    console.log(error);
     //throw new Error(error);
   }
   return [];
 };
 
-export const postQuestion = async (question:any, questionType:any, questionValue:any, questionSys:any, questionOptions:any) => {
+export const postQuestion = async (question:any, questionType:any, questionValue:any, questionSys:any, questionOptions:any, questionAnswers:any) => {
   
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postQuestion`,
-    {question:question, questionType:questionType, questionValue:questionValue, questionSys:questionSys, questionOptions:questionOptions},
+    {question:question, questionType:questionType, questionValue:questionValue, questionSys:questionSys, questionOptions:questionOptions, questionAnswers:questionAnswers},
     {
         timeout: 5000,
         headers:{"x-access-token": getToken()}
