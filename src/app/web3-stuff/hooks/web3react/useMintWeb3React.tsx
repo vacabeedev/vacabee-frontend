@@ -3,12 +3,13 @@ import { useState } from "react";
 import useGetErc20Contract from "./useErc20ContractWeb3React";
 import useErc721Contract from "./useErc721ContractWeb3React";
 import { BigNumber, ethers } from "ethers";
+import type { Web3Provider } from "@ethersproject/providers"
 import { useWeb3React } from "@web3-react/core";
 
 const TRANSACTION_SUCCESS_STATUS_CODE = 1;
 
 const useMint = (tier: number) => {
-  const { account, provider  } = useWeb3React();
+  const { account, provider  } = useWeb3React<Web3Provider>();
   const erc20ContractUsdt = useGetErc20Contract('usdt');
   const erc20ContractDai = useGetErc20Contract('dai');
   const erc721Contract = useErc721Contract();
@@ -28,24 +29,16 @@ const useMint = (tier: number) => {
 
   const calculateFinalPrice = async (tier: number, payment_token_address:string): Promise<BigNumber> => {
     if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
-      //console.log(erc20Contract);
-      console.log(erc721Contract);
       throw new Error("Contracts not set");
-    };
+    }
 
       const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai);
       // Price calculation
       const decimals: BigNumber = await erc20Contract?.decimals();
-      console.log("Decimals:", decimals);
-
-      console.log("TIER:", tier);
-      console.log("BALANCE OF NFTs", await erc721Contract.balanceOf(account));
 
       const tierPrice: BigNumber = await erc721Contract.tierPrices(tier);
-      console.log("PRICE:", tierPrice);
       
       const price: BigNumber = (tierPrice.div(ethers.constants.WeiPerEther)).mul(BigNumber.from(10).pow(decimals));  
-      console.log("Final PRICE:", price);
 
       return price;
   }
@@ -53,29 +46,29 @@ const useMint = (tier: number) => {
   const mint = async (payment_token_address:string) => {
     let mint_status_to_ret = 0;
     if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
-      //console.log(erc20Contract);
-      console.log(erc721Contract);
       return mint_status_to_ret;
     };
-
-    console.log("CONTRACTS SET");
 
     setMintLoading(true);
 
     try {
+      if (!provider || !provider.getSigner()) {
+        throw new Error("NO PROVIDER");
+      }
+
+      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai)?.connect(provider.getSigner());
+      if (!erc20Contract) {
+        return; // TODO: Handle failure
+      }
+
       const price = await calculateFinalPrice(tier, payment_token_address);
-      
-      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) as ethers.Contract;
-      console.log("ERC712 CONTRACT:", erc721Contract.address);
-      console.log("ERC20 CONTRACT", erc20Contract.address);
-      console.log("SIGNER ADDRESS", erc20Contract.signer.getAddress());
-      const approveTransaction = await erc20Contract?.approve(erc721Contract.address, price);
+      const approveTransaction = await erc20Contract.approve(erc721Contract.address, price);
       const approveReceipt: ethers.providers.TransactionReceipt = await approveTransaction.wait(); // TODO: Add checks for these
       if (approveReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
       }
       
-      const mintTransaction = await erc721Contract.mint(account, tier, await erc20Contract?.symbol());
+      const mintTransaction = await erc721Contract.mint(account, tier, await erc20Contract.symbol());
       const mintReceipt: ethers.providers.TransactionReceipt = await mintTransaction.wait(); // TODO: Add checks for these
       
       if (mintReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
