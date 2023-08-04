@@ -85,7 +85,7 @@ export const Chat = (objectIn:any) =>{
                 const updatedMessages2 = [...updatedMessages, assistantMessage];
                 setMessages(updatedMessages2);
             } else if (responseObj.action === 'update_preferences') {
-                console.log(responseObj);
+                // console.log(responseObj);
 
                 setUserPreferences(responseObj.action_content);
                 await setUserPreferencesBackend(responseObj.action_content);
@@ -113,7 +113,7 @@ export const Chat = (objectIn:any) =>{
             setLoading(false);	
             setSubmitEnabled(true);
 
-            console.log(messages);
+            // console.log(messages);
 		}
         catch(err:any){
             if(err.response?.data?.errors){

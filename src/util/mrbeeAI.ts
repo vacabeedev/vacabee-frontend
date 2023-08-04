@@ -65,7 +65,7 @@ export const chatWithAI4k = async (messages:any) => {
         }
       );
 
-      console.log(response);
+      // console.log(response);
       if(response.status == 200){
         return response.data.messageContent;
       }
