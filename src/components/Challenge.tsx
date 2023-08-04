@@ -7,8 +7,8 @@ import saveIcon from "../public/images/save-icon.png";
 import twIcon from "../public/images/share-twitter.png";
 import { useEffect, useState } from "react";
 //TODO: change to mrbeeAI
-// import { chatWithAI4k } from '@/util/mrbeeAI'
-import { chatWithAI4k } from "@/util/mrbeeAI-on-front";
+import { chatWithAI4k } from '@/util/mrbeeAI'
+// import { chatWithAI4k } from "@/util/mrbeeAI-on-front";
 
 export const Challenge = (objectIn: any) => {
   const data = objectIn.data; //TODO:

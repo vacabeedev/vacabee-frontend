@@ -217,7 +217,7 @@ export default function MrbeeHome(params: any) {
                 />
               </div>
               <div className="mrbeehome--cardarrow">
-                <Link href={`/mrbee?option=vibes&data=${data}`}>
+                <Link href={`/mrbee?option=vibe&data=${data}`}>
                   <Image
                     className="mx-auto pr-6"
                     src={arrowBack}
@@ -234,7 +234,7 @@ export default function MrbeeHome(params: any) {
             </div>
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
-                href={`/mrbee?option=vibes&data=${data}`}
+                href={`/mrbee?option=vibe&data=${data}`}
                 className="btnCard"
               >
                 Get vibe suggestions
@@ -330,7 +330,7 @@ export default function MrbeeHome(params: any) {
               </div>
               <div className="mrbeemenu--item4   basis-1/5">
                 <div>
-                  <Link href={`/mrbee?option=vibes&data=${data}`}>
+                  <Link href={`/mrbee?option=vibe&data=${data}`}>
                     <Image
                       className="mx-auto "
                       src={vibesIcon}

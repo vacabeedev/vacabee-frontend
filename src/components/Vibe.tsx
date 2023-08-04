@@ -12,7 +12,8 @@ import smile6 from "../public/images/smile-6.png";
 import smile7 from "../public/images/smile-7.png";
 import smile8 from "../public/images/smile-8.png";
 import { useEffect, useRef, useState } from "react";
-import { chatWithAI } from "@/util/mrbeeAI-on-front";
+// import { chatWithAI } from "@/util/mrbeeAI-on-front";
+import { chatWithAI } from "@/util/mrbeeAI";
 
 export const Vibe = (objectIn: any) => {
   const data = objectIn.data;

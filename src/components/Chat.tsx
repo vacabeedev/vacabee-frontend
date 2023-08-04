@@ -10,8 +10,8 @@ import sendIcon from '../public/images/send-message-icon.png'
 import { useEffect, useRef, useState } from 'react'
 import { IUserPreferencesContext, useUserPreferencesContext } from '@/util/mrbeeContext'
 //TODO: change to mrbeeAI
-// import { chatWithBee } from '@/util/mrbeeAI'
-import { chatWithBee } from '@/util/mrbeeAI-on-front'
+import { chatWithBee } from '@/util/mrbeeAI'
+// import { chatWithBee } from '@/util/mrbeeAI-on-front'
 import { setUserPreferencesBackend } from '@/util/mrbeeHelpers'
 
 export const Chat = (objectIn:any) =>{
