@@ -201,6 +201,8 @@ const extractNftFunction = async (event: any) => {
         setErrorWallet("Unknown error occured.");
       }
       setExtractEnabled(true);
+  } finally {
+    hideModalExtractNft();
   }
 };
 
@@ -601,7 +603,7 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
 							<button
               disabled={!(isActive && isChecked)}
 							className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-							onClick={hideModalExtractNft}>
+							onClick={extractNftFunction}>
 								Extract NFT
 							</button>
 						</div>
