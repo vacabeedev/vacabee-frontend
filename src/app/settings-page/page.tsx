@@ -1,12 +1,89 @@
+'use client';
 import "../../styles/pages/_settings-page.scss";
 import "../../styles/_button.scss";
-import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import logoutVacabee from "../../public/images/logout-vacabee.png";
+import signBack from '../../public/images/sign-in-back.png'
 import Link from "next/link";
-import settingsImg from "../../public/images/settings.png";
+import { useState } from "react";
+import axios from "axios";
+import { getToken } from "@/util/auth";
+import { useRouter } from 'next/navigation'
+
+import Image from "next/image";
+import eyeIcon from '../../public/icons/password_eye.svg'
+import eyeCrossedIcon from '../../public/icons/password_eye_crossed.svg'
 
 export default function SettingsPage() {
+
+  const router = useRouter();
+  const [error, setError] =useState('');
+
+  function isValidPassword(event: any) {
+      let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,16}$/;
+      return pw.test(event);
+  }
+
+
+  const [password, setPassword] = useState("");
+  const handleChangePassword = (event:any) => {
+      setPassword(event.target.value);
+  };
+  
+  const [password1, setPassword1] = useState("");
+  const handleChangePassword1 = (event:any) => {
+      setPassword1(event.target.value);
+  };
+	const [passwordVisible, setPasswordVisible] = useState(false);
+	const handleOnClickPassword = (event:any) => {
+		setPasswordVisible(!passwordVisible);
+	};
+  
+  const [password2, setPassword2] = useState("");
+  const handleChangePassword2 = (event:any) => {
+      setPassword2(event.target.value);
+  };
+  
+	const [saveEnabled, setSaveEnabled] = useState(true);
+
+
+  const resetPasswordFunction = async () => {
+    
+    if (!isValidPassword(password)) {
+      setError("Old password is invalid.");
+      return;
+    }
+    if (!isValidPassword(password1)) {
+      setError("Password must contain at least 8 characters, one uppercase and one lowercase letter, at least one number, at least one character.");
+      return;
+    }
+    setError("");
+    try{
+        if(!password || (!(password1 === password2)))
+        {
+            setError("Passwords do not match");
+            return;
+        }
+
+        setSaveEnabled(false);
+        const requestBody = {
+            oldPassword: password,
+            newPassword: password1
+        };
+        const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-user-web2`,
+            requestBody,
+            {
+                timeout: 5000,
+                headers:{"x-access-token":getToken()}
+            }
+        );
+        
+        setSaveEnabled(true);
+        router.push("/home");
+    }
+    catch{setSaveEnabled(true);}
+};
+
   return (
     <div className="container w-full   h-full  mx-auto flex bg-cover  ">
       <div className="settings   w-full">
@@ -21,12 +98,9 @@ export default function SettingsPage() {
               />
             </Link>
           </div>
-          <div className="settings--actions flex gap-x-4 pt-4">
-            <Link href={"#"} className="hover:scale-110">
-              <Image src={settingsImg} width={40} height={40} alt="Logout" />
-            </Link>
-            <Link href={"#"} className="hover:scale-110">
-              <Image src={logoutVacabee} width={40} height={40} alt="Logout" />
+          <div className="settings--actions flex gap-x-4 pt-3">
+            <Link href='/home'>
+            <p className="text-white pt-2 pl-4 hover:text-amber-300">Back</p>
             </Link>
           </div>
         </div>
@@ -39,29 +113,50 @@ export default function SettingsPage() {
               id="password"
               name="password"
               autoComplete="password"
+              onChange={handleChangePassword}
               required
               placeholder="Old Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+            <div className="w-full relative">
             <input
-              type="password"
+              type={passwordVisible ? "text" : "password"}
               id="password"
               name="password"
               autoComplete="password"
+              onChange={handleChangePassword1}
               required
               placeholder="New Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
+
+            <i className="settings--eye absolute p-2"
+              onClick={handleOnClickPassword}>
+              <Image 
+                className='mx-auto'
+                style={{display: 'inline-block'}}
+                src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+                width={23}
+                height={20}
+                alt='eye'/>
+            </i>
+
+            </div>
             <input
               type="password"
               id="password"
               name="password"
               autoComplete="password"
+              onChange={handleChangePassword2}
               required
               placeholder="Confirm New Password"
               className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
             />
-            <button className="btn mx-auto  ">Save changes</button>
+            <div className="error-info pb-4 w-2/3 text-center justify-center mx-auto">	{error && (
+                  <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+                )}
+            </div>
+            <button disabled={!saveEnabled} onClick={resetPasswordFunction} className="btn mx-auto  ">Save changes</button>
           </div>
         </div>
       </div>

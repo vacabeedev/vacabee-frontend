@@ -4,139 +4,156 @@ import '../../styles/_button.scss'
 import Image from 'next/image'
 import vacabeeLogo from '../../public/images/vacabe-logo-white.png'
 import signBack from '../../public/images/sign-in-back.png'
-import digiWallet from '../../public/icons/digital-wallet.svg'
 import googleIcon from '../../public/icons/google-icon.svg'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
-
-const backend = "http://127.0.0.1:8080";
+import { validateToken } from '@/util/auth';
+import Web3ContextProvider from '../web3-stuff/context/Web3Context';
+import { Web3ContextProviderNsfw } from '../web3-stuff/libs/components/Web3ContextProviderNsfw';
+import { SignInWeb2 } from '@/components/SignInWeb2';
+import { SignInWeb3 } from '@/components/SignInWeb3';
+import { Loading } from '@/components/Loading';
 
 export default function SignIn() {
-
-    const [currentUser, setCurrentUser] = useState();
-
-	useEffect(() => {
-		if(localStorage && localStorage.getItem('user')){
-			let tmpUser = localStorage.getItem('user');
-			let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-			setCurrentUser(currentUserTmp);
-			//TODO: validate token
-			router.push('/membership');
-		}
-	  }, []);
-
-	const [email, setEmail] = useState("");
-	const handleChangeEmail = (event:any) => {
-	  setEmail(event.target.value);
-	};
-	
-	const [password, setPassword] = useState("");
-	const handleChangePassword = (event:any) => {
-		setPassword(event.target.value);
-	};
-	
-	const [loginEnabled, setLoginEnabled] = useState(true);
-
 	const router = useRouter();
 
-	const loginFunction = async () => {
-			try{
-				if(!email || !password)
-				{
-					return;
-				}
-				setLoginEnabled(false);
-		
-				const requestBody = {
-					email: email,
-					password: password
-				};
-	
-				const response = await axios.post(
-				`${backend}/user/login-web2`,
+	const [validated, setValidated] = useState(false);
+
+	useEffect(() => {
+		const validateTokenTemp = async () => {
+			const validateTokenData = await validateToken();
+			if (validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft) {
+				router.push('/home');
+			}
+			else if (validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft) {
+				router.push('/membership');
+			}
+			else {
+				setValidated(true);
+			}
+		}
+		validateTokenTemp();
+	}, [router]);
+
+	const [loginEnabled, setLoginEnabled] = useState(true);
+
+	const [emailPassword, setEmailPassword] = useState("");
+	const handleChangeEmailPassword = (event: any) => {
+		setEmailPassword(event.target.value);
+	};
+
+	const [forgotPassword, setForgotPassword] = useState(false);
+	const handleForgotPassword = (event: any) => {
+		setForgotPassword(true);
+	};
+	const handleForgotPasswordOff = (event: any) => {
+		setForgotPassword(false);
+	};
+
+	const [error, setError] = useState("");
+
+	const resetPasswordFunction = async (e: any) => {
+		e.preventDefault();
+
+		try {
+			if (!emailPassword) {
+				return;
+			}
+
+			setError('');
+
+			setLoginEnabled(false);
+			const requestBody = {
+				email: emailPassword
+			};
+			const response = await axios.post(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-request-web2`,
 				requestBody,
 				{
 					timeout: 5000
 				}
-				);
+			);
 
-				//console.log(response.status);
+			setLoginEnabled(true);
+			setForgotPassword(false);
+		}
+		catch (err: any) {
+			if (err.response?.data?.errors) {
+				setError(err.response?.data?.errors[0]);
+			} else {
+				setError("Unknown error occured.");
+			}
+			setLoginEnabled(true);
+		}
+	};
 
-				if(response.status == 200){
-					//console.log(response.data.jwt);	
-					//localStorage.removeItem("user");
-					localStorage.setItem("user", JSON.stringify(response.data));
-					router.push('/membership');
-				}
-			}
-			catch{
-				//console.log('error');
-				setLoginEnabled(true);
-			}
-		};
+	if (!validated) {
+		return (<Loading />)
+	}
 
 	return (
-		
-		<div className='container w-full h-full mx-auto flex bg-cover bg-center  '>
-			<div className='signin w-full   pt-2 justify-center items-center  '>
-				<div className="signin--header flex justify-between p-8 ">
-					<div className="signin--logo">
-					<Image 
-                        src={vacabeeLogo}
-                        width={200}
-                        height={70}
-                        alt='Logo Vacabee'/>
-					</div>
-					<div className="signinn--back">
-					<Image 
-                        src={signBack}
-                        width={40}
-                        height={40}
-                        alt='backtolanding'/>
-					</div>
-				</div>
-				<div className="signin--content flex  justify-center  items-center ">
-					<div className="signin--title">
-						<h1 className='text-white  font-bold text-7xl sm:text-7xl'>Welcome to <span className='text-amber-400 font-bold '>Vacabee</span> community!</h1>
-					</div>
-					<div className="signin--form bg-white  basis-2/3  p-16  rounded-3xl text-left ">
-						<h2>Login with email</h2>
-						<div>
-							<input  type="email" id='email-address' onChange={handleChangeEmail} name='email' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
-							<input  type="password" id='password' onChange={handleChangePassword} name='password' autoComplete='password' required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500' />
-							<button disabled={!loginEnabled} onClick={loginFunction} className='btn'>Login</button>
+		<div>
+			<div className='container w-full h-full mx-auto flex bg-cover bg-center  '>
+				<div className='signin w-full   pt-2 justify-center items-center  '>
+					<div className="signin--header flex justify-between p-8 ">
+						<div className="signin--logo">
+							<Image
+								src={vacabeeLogo}
+								width={200}
+								height={70}
+								alt='Logo Vacabee' />
 						</div>
-						<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-						<a href='#' >Forgot password?</a>
+						<a className="signinn--back hover:text-amber-300 pr-6  pt-1 text-white" href='https://www.vacabee.com'>
+							Landing Page
+						</a>
+					</div>
+					<div className="signin--content flex  justify-center  items-center ">
+						<div className="signin--title">
+							<h1 className='text-white text-center  font-bold text-6xl sm:text-6xl'>Welcome to <span className='text-amber-400 font-bold '>Vacabee</span> community!</h1>
 						</div>
-						<h2>Other login options</h2>
-						<button className='btn2 inline-flex text-center gap-2 justify-center'>
-							Connect wallet 
-							<Image 
-                        src={digiWallet}
-                        width={25}
-                        height={25}
-                        alt='backtolanding'/>
-						</button>
-						<button className='btn2 inline-flex text-center gap-2 justify-center'>
-							Login with Google
-							<Image 
-							src={googleIcon}
-							width={20}
-							height={20}
-							alt='backtolanding'/>
-						</button>
+						<div className="signin--form bg-white    p-12  rounded-3xl text-left ">
+							{!forgotPassword ?
+								<>
+									<SignInWeb2 />
+									<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+										<a onClick={handleForgotPassword} style={{ cursor: 'pointer' }}>Forgot password?</a>
+									</div>
+								</>
+								:
+								<>
+									<h2>Enter your email</h2>
+									<form>
+										<input type="email" id='email-address-password' onChange={handleChangeEmailPassword} name='email-password' autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2' />
+										{error && (
+											<p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+										)}
+										<button type="submit" disabled={!loginEnabled} onClick={resetPasswordFunction} className='btn'>Reset Password</button>
+									</form>
+									<div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
+										<a onClick={handleForgotPasswordOff} style={{ cursor: 'pointer' }}>Go back</a>
+									</div>
+								</>
+							}
+							<h2>Other login options</h2>
 
-						<div className='text-center  text-gray-800 text-sm mt-5'>
-						Don`t have an account? <br/>
-						<Link href='/sign-up' className='font-bold text-base'>Sign up</Link>
+							{/* <Web3ContextProvider>
+								<SignInWeb3 />
+							</Web3ContextProvider> */}
+
+							{/* <Web3ContextProviderNsfw> */}
+								<SignInWeb3 />
+							{/* </Web3ContextProviderNsfw> */}
+
+							<div className='text-center  text-gray-800 text-sm mt-5'>
+								Don`t have an account? <br />
+								<Link href='/sign-up' className='font-bold text-base'>Sign up</Link>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
-		
 	)
 }

@@ -18,13 +18,21 @@
         font-weight: 500;
 
     }
+    &--headerBtn{
+        margin-top: 5px;
+        .btn{
+            padding: 8px 30px;
+        }
+    }
     &--cardPrice{
-        font-size: 40px;
+        font-size: 36px;
         font-weight: 700;
         margin-bottom: -30px;
     }
     &--passImage{
         margin-bottom: -30px;
+        max-width: 70%;
+       
     }
     &--standard{
         background: rgba(251, 251, 251, 0.80)
@@ -37,14 +45,29 @@
 }
 @media only screen and (max-width: 900px) {
    .membership{
+    &--cardTitle{
+        font-size: 25px;
+    }
+    &--cardPrice{
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: -30px;
+    }
     &--standard{
         margin-bottom: 10px !important;
     }
     &--title{
         font-size: 18px;
+        padding: 40px 20px 10px 20px;
+    }
+    &--headerBtn{
+        .btn{
+            margin-top: 12px;
+            padding: 8px 30px;
+        }
     }
     .btn{
-        margin-top: 5px;
+        margin-top: 8px;
         padding: 8px 20px;
     }
   }

@@ -8,21 +8,48 @@ import premium from '../../public/images/vacabee-premium.png'
 import first from '../../public/images/vacabee-first.png'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { validateToken, getToken, removeToken} from '@/util/auth';
+import { useRouter } from 'next/navigation';
+import { Loading } from '@/components/Loading';
 
-export default function Membership() {
-
+export default function Membership(params:any) {
+    const referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
+	
     const [currentUser, setCurrentUser] = useState();
 
-	useEffect(() => {
-		if(localStorage && localStorage.getItem('user')){
-			let tmpUser = localStorage.getItem('user');
-			let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-			//TODO: validate token
-            setCurrentUser(currentUserTmp);
+	const [isWeb3, setIsWeb3] = useState(false);
+    
+	const [validated, setValidated] = useState(false);  
+
+    const router = useRouter();
+    useEffect(() => {
+        const validateTokenTemp = async () => {
+            const validateTokenData = await validateToken();
+            console.log(validateTokenData);
+            if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
+                setCurrentUser(getToken());
+                setIsWeb3(validateTokenData.isWeb3);
+            }
+            else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
+                router.push('/home');
+            }
+            setValidated(true);
+        }
+        validateTokenTemp();
+    },[router]);
+    
+    const logoutFunction = async () => {
+		try{
+            removeToken();
+			router.push('/sign-in');
 		}
-	  }, []);
+		catch{
+		}
+	};
 
-
+    if(!validated){
+        return (<Loading/>)
+    }
 
 	return (
 		<div className="container w-full  mx-auto   bg-cover bg-center">
@@ -31,12 +58,13 @@ export default function Membership() {
                     <div className='membership--headerLogo'>
                         <Image 
                         src={vacabeeLogo}
-                        width={200}
+                        width={180}
                         height={70}
                         alt='Logo Vacabee'/>
                     </div>
                     <div className='membership--headerBtn '>
                         {(currentUser) ? null : <Link href='/sign-in' className='btn'>Login</Link>}
+                        {(!currentUser) ? null : <button onClick={logoutFunction} className='btn'>Logout</button>}
                     </div>
                     </div>
                     <div className="membership--title text-center pt-5 pb-5 ">
@@ -51,8 +79,8 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$490</h1>
                             </div>
-                            <div className='membership--passImage '>
-                                <a href='#'>
+                            <div className='membership--passImage mx-auto hover:scale-105'>
+                                <a href='#' >
                                     <Image 
                                     src={standard}
                                     width={350}
@@ -104,13 +132,13 @@ export default function Membership() {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500 ">
                                 <p className='font-normal text-gray-500'>River Cruises</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Sailboats and Yachts</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -134,7 +162,7 @@ export default function Membership() {
                                 </li>
                                 <li className="flex justify-between px-12  line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500 '>Worldwide Tours</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -146,7 +174,7 @@ export default function Membership() {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Transport and Lounges</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -184,9 +212,21 @@ export default function Membership() {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
+                            <div className='membership--buyBtn text-center mb-2 p-4'>
                                 
-                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                                {currentUser ? 
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 0 +
+                                    ((referralId === '') ? '' :
+                                        `&ref=${referralId}`)
+                                    :  '/checkout-fiat?tier=' + 0 +
+                                    ((referralId === '') ? '' :
+                                        `&ref=${referralId}`)} 
+                                        className='btn'>Buy Now</Link>
+                                : 
+                                <Link href={'/sign-up?tier=' + 0 +
+                                    ((referralId === '') ? '' :
+                                        `&ref=${referralId}`)} 
+                                        className='btn'>Buy Now</Link>}
                                 
                              </div>
                             </div>
@@ -200,13 +240,13 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$990</h1>
                             </div>
-                            <div className='membership--passImage '>
+                            <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#'>
                                     <Image 
                                     src={premium}
                                     width={350}
                                     height={50}
-                                    alt='Standard Vacabee'/>
+                                    alt='Premium Vacabee'/>
                                 </a>
                             </div>
                             <div className='membership--list '>
@@ -253,13 +293,13 @@ export default function Membership() {
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500 ">
                                 <p className='font-normal text-gray-500'>River Cruises</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
                                 <li className="flex justify-between px-12 line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500'>Sailboats and Yachts</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -284,7 +324,7 @@ export default function Membership() {
                                 </li>
                                 <li className="flex justify-between px-12  line-through decoration-gray-500">
                                 <p className='font-normal text-gray-500 '>Worldwide Tours</p>
-                                <svg className="h-6 w-5 flex-none text-amber-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <svg className="h-6 w-5 flex-none text-gray-600/50" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
                                 </svg>
                                 </li>
@@ -334,8 +374,20 @@ export default function Membership() {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
-                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                            <div className='membership--buyBtn text-center mb-2 p-4'>                                
+                                {currentUser ? 
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 1 +
+                                    ((referralId === '') ? '' :
+                                        `&ref=${referralId}`)
+                                    :  '/checkout-fiat?tier=' + 1 +
+                                    ((referralId === '') ? '' :
+                                        `&ref=${referralId}`)} 
+                                        className='btn'>Buy Now</Link>
+                                : 
+                                <Link href={'/sign-up?tier=' + 1 +
+                                    ((referralId === '') ? '' :
+                                            `&ref=${referralId}`)} 
+                                        className='btn'>Buy Now</Link>}
                              </div>
                             </div>
                             
@@ -348,13 +400,13 @@ export default function Membership() {
                             <div className="membership--cardPrice text-center">
                                 <h1>$1.990</h1>
                             </div>
-                            <div className='membership--passImage '>
+                            <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#'>
                                     <Image 
                                     src={first}
                                     width={350}
                                     height={50}
-                                    alt='Standard Vacabee'/>
+                                    alt='First Vacabee'/>
                                 </a>
                             </div>
                             <div className='membership--list '>
@@ -481,8 +533,20 @@ export default function Membership() {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center p-4'>
-                                {currentUser ? <Link href='/checkout' className='btn'>Buy Now</Link>: <Link href='/sign-up' className='btn'>Sign Up</Link>}
+                            <div className='membership--buyBtn text-center mb-2 p-4'>
+                                {currentUser ? 
+                                <Link href={isWeb3 ? '/checkout-crypto?tier=' + 2 +
+                                    ((referralId === '') ? '' :
+                                    `&ref=${referralId}`) 
+                                    :  '/checkout-fiat?tier=' + 2 +
+                                    ((referralId === '') ? '' :
+                                        `&ref=${referralId}`)} 
+                                        className='btn'>Buy Now</Link>
+                                : 
+                                <Link href={'/sign-up?tier=' + 2 +
+                                    ((referralId === '') ? '' :
+                                            `&ref=${referralId}`)} 
+                                        className='btn'>Buy Now</Link>}
                              </div>
                             </div>
                             

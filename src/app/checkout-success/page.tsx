@@ -1,12 +1,17 @@
+'use client';
 import '../../styles/pages/_checkout-success.scss'
 import '../../styles/_button.scss'
 import Image from 'next/image'
 import vacabeeLogo from '../../public/images/vacabe-logo-white.png'
 import checkVerify from '../../public/images/check-verify.png'
+import { useState } from 'react'
 
 export default function CheckoutSuccess() {
+
+
   return (
     <div>
+         
     <div className="container w-full h-full   bg-cover bg-center">
         <div className="checkout h-screen w-full">
             

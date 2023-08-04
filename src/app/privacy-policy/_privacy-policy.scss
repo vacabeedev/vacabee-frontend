@@ -1,0 +1,33 @@
+.container{
+    background-image: url(../../public/images/signup-bckg.png);
+    background-repeat: no-repeat; 
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+}
+.privacy{
+    &--header{
+      margin: 10px;
+      padding-top: 20px;
+      p{
+        color: #fff;
+        font-weight: bold;
+      }
+    }
+    &--title{
+        text-align: center;
+        margin-top: 50px;
+        font-size: 40px;
+        color: white;
+    }
+    &--content{
+        width: 80%;
+        margin: 40px auto;
+        ul{
+            li{
+                color: #fff;
+               
+            }
+        }
+    }
+}

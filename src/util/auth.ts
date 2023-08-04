@@ -1,0 +1,102 @@
+import { ConnectionType } from '@/app/web3-stuff/libs/connections';
+import axios from 'axios'
+
+export const saveToken = (token:string) => {
+    localStorage.setItem("user", token);
+};
+
+export const saveWalletConnectionType = (connectionType:ConnectionType | null) => {
+    if(connectionType)
+    {
+        localStorage.setItem("connectionType", connectionType);
+    }
+};
+
+export const getWalletConnectionType = () => {
+    if(localStorage && localStorage.getItem('connectionType')){
+        return (localStorage.getItem('connectionType') as ConnectionType);
+    }
+    return null;
+};
+
+
+
+export const validateToken = async () => {    
+    if(localStorage && localStorage.getItem('user')){
+        let tmpUser = localStorage.getItem('user');
+        let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
+        const userDataFromBackend = await validateTokenOnBackend();
+        if(currentUserTmp && (userDataFromBackend && userDataFromBackend.tokenValid)){
+            return userDataFromBackend;
+        }
+        return null;
+    }
+
+    return null;
+};
+
+export const getToken = () => {
+    if(localStorage && localStorage.getItem('user')){
+        let tmpUser = localStorage.getItem('user');
+        let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
+        return currentUserTmp ? currentUserTmp.jwt : null;
+    }
+
+    return null;
+};
+
+export const removeToken = () => {
+    localStorage.removeItem('user');
+    //localStorage.removeItem('isAuthenticated');
+};
+
+const validateTokenOnBackend = async () => {
+    try{
+        if(getToken())
+        {
+            const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
+            {
+                timeout: 5000,
+                headers:{"x-access-token":getToken()}
+            }
+            );
+    
+            if(response.status == 200){
+                return response.data;
+            }
+        }
+        return null;
+    }
+    catch{
+    }
+    
+    removeToken();
+    return null;
+};
+
+
+export const getTokenEmailOnBackend = async () => {
+    try{
+        if(getToken())
+        {
+            const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
+            {
+                timeout: 5000,
+                headers:{"x-access-token":getToken()}
+            }
+            );
+    
+            if(response.status == 200){
+                return response.data.email;
+            }
+        }
+        return null;
+    }
+    catch{
+    }
+    
+    removeToken();
+    return null;
+};

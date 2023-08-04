@@ -1,5 +1,3 @@
-require("dotenv").config();
-
 const alchemyKey = "https://eth-rinkeby.alchemyapi.io/v2/BMcGhEIOfgRSfcCUfnR3ltkwTSn_FtXo";
 const contractABI = require("../app/contract/contract-abi.json");
 const contractAddress = "0x08858bff8a17e9157e7f227aac0400157d368f39";

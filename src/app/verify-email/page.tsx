@@ -10,40 +10,27 @@ import { useEffect } from 'react';
 
 import Link from 'next/link'
 
-//const backend = process.env.REACT_APP_BACKEND_URL;
-const backend = "http://127.0.0.1:8080";
+export default function VerifyEmail(params:any) {  
 
-export default async function VerifyEmail(params:any) {  
-
-    if(params && params.searchParams && params.searchParams.emailVerificationCode)
-    {
-        //console.log(params.searchParams.emailVerificationCode);
-
-        const verifyFunction = async () => {
-            try{
-                const requestBody = {
-                    emailVerificationCode: params.searchParams.emailVerificationCode
-                };
-            
-                const response = await axios.post(
-                `${backend}/user/verify-email`,
-                requestBody,
-                {
-                    timeout: 5000
-                }
-                );
-            }
-            catch{}
+    const emailVerificationCode = params.searchParams.emailVerificationCode;
+    
+  useEffect(() => {
+    const verifyTemp = async () => {
+        const requestBody = {
+            emailVerificationCode: emailVerificationCode
         };
-
-        useEffect(() => {
-            const verifyTemp = async () => {
-                await verifyFunction();
-              }
-
-              verifyTemp();
-          }, []);
+    
+        const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
+            requestBody,
+            {
+                timeout: 5000
+            }
+        );
     }
+    verifyTemp();
+  }, [emailVerificationCode]);
+
   return (
     <div>
         <div className="container w-full h-full   bg-cover bg-center">

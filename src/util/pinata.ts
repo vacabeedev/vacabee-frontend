@@ -1,8 +1,7 @@
 import { AnyNaptrRecord } from "dns";
 
-require('dotenv').config();
-const key = process.env.REACT_APP_PINATA_KEY;
-const secret = process.env.REACT_APP_PINATA_SECRET;
+const key = process.env.NEXT_PUBLIC_PINATA_KEY;
+const secret = process.env.NEXT_PUBLIC_PINATA_SECRET;
 const axios = require('axios');
 
 export const pinJSONToIPFS = async(JSONBody:any) => {

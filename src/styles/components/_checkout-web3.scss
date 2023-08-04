@@ -1,0 +1,38 @@
+.checkout{
+
+    &--title{
+        color:#181818;
+    }
+    &--btn3{
+        padding: 8px;
+        border-radius: 12px;
+        border-color: #181818;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.778), rgb(255, 230, 0));
+        min-width : 100px ;
+    }
+    &--btn3:hover{
+        background: linear-gradient(to left,rgba(255, 255, 255, 0.778), rgb(255, 230, 0));
+    }
+    &--btn3:active{
+        
+        background: linear-gradient(to left,rgba(255, 255, 255, 0.778), rgb(213, 213, 207));
+    }
+    .btn{
+        border-radius: 12px;
+        border-color: #181818;
+    }
+  
+}
+
+@media only screen and (min-width: 150px) and (max-width: 1100px) {
+    .checkout{
+        
+        &--heading{
+            flex-wrap: wrap;
+            flex-direction: column;
+        }
+        &--buttons{
+            flex-wrap: wrap;
+        }
+    }   
+}
