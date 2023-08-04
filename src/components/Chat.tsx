@@ -190,7 +190,7 @@ export const Chat = (objectIn:any) =>{
                         (messages.map((message, index) => (
                             (message.role === 'assistant') ?
 
-                            <div className="chat--outMessage flex w-full mt-2 space-x-3">
+                            <div key={index} className="chat--outMessage flex w-full mt-2 space-x-3">
                                 <div>
                                     <div className="chat--firstMessage  p-6">
                                         <p className='text-sm text-white '>
@@ -205,7 +205,7 @@ export const Chat = (objectIn:any) =>{
 
                             :
                             ((message.role === 'traveler') ?
-                                <div className="chat--inMessage flex w-full mt-2 space-x-3 max-w-xs ml-auto justify-end">
+                                <div key={index} className="chat--inMessage flex w-full mt-2 space-x-3 max-w-xs ml-auto justify-end">
                                     <div>
                                         <div className="chat--userMessage  p-6 ">
                                             <p className="text-sm">
