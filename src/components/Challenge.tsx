@@ -7,7 +7,8 @@ import saveIcon from "../public/images/save-icon.png";
 import twIcon from "../public/images/share-twitter.png";
 import { useEffect, useState } from "react";
 //TODO: change to mrbeeAI
-import { chatWithAI4k } from '@/util/mrbeeAI'
+import { chatWithAI4k } from "@/util/mrbeeAI";
+import { LoadingMrBee } from "./LoadingMrBee";
 // import { chatWithAI4k } from "@/util/mrbeeAI-on-front";
 
 export const Challenge = (objectIn: any) => {
@@ -117,7 +118,7 @@ export const Challenge = (objectIn: any) => {
       <form>
         <div className="challenge-content mt-6   flex flex-col justify-between ">
           <div className="challenge--contentOut overflow-auto p-10">
-            <p>{output}</p>
+            {loading ? <LoadingMrBee></LoadingMrBee> : <p>{output}</p>}
           </div>
           <div className="challenge--contentIn pb-6 ">
             <div className="challenge--input text-center pb-2">
