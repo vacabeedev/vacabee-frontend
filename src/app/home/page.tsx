@@ -409,7 +409,7 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                       Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel<br/>companion. 
                     </p>
                   </a>
-                  <button className="btn mt-5 mb-10 ">Open</button>
+                  <Link className="btn mt-5 mb-10 " href='/mrbee-home'>Open</Link>
                 </div>
               </div>
             

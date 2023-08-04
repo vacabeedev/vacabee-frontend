@@ -99,16 +99,20 @@ export const Chat = (objectIn: any) => {
 
         const updatedMessages2 = [...updatedMessages, assistantMessage];
         setMessages(updatedMessages2);
-      } else if (responseObj.action === "update_preferences") {
+      } 
+      else if (responseObj.action === "update_preferences") {
         // console.log(responseObj);
 
-        setUserPreferences(responseObj.action_content);
-        await setUserPreferencesBackend(
-          JSON.stringify(responseObj.action_content)
-        );
+        try{
+          setUserPreferences(responseObj.action_content);
+          await setUserPreferencesBackend(
+            JSON.stringify(responseObj.action_content)
+          );
+        }catch(error2:any){console.log(error2);}
 
         const systemMessage = `IMPORTANT: Assistant already updated preferences. We need a response to the traveler now from MrBee. JSON Array`;
         const newSystemString = travelerString + `\n SYSTEM:\n${systemMessage}`;
+        //setTravelerString(newSystemString);
 
         const response2 = await chatWithBee(userPreferences, newSystemString);
         const cleanedResponse2 = response2
@@ -128,8 +132,8 @@ export const Chat = (objectIn: any) => {
           travelerString + `\n MrBee:\n${responseObj2.action_content}`;
         setTravelerString(newString2);
 
-        const updatedMessages = [...messages, assistantMessage2];
-        setMessages(updatedMessages);
+        const updatedMessages2 = [...updatedMessages, assistantMessage2];
+        setMessages(updatedMessages2);
       }
 
       setLoading(false);
