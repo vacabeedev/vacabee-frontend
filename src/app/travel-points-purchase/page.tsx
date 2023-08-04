@@ -13,7 +13,7 @@ export default function TravelPointsPurchase() {
 
   const [points, setPoints] = useState(0);
   const [dollars, setDollars] = useState(0);
-  
+
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
   const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
 
@@ -35,34 +35,40 @@ export default function TravelPointsPurchase() {
   }
 
   return (
-    <div className="container w-full h-full bg-cover bg-center">
-      <div className="text-center m-2">1 Reward Point = {pointsToUsdFactor}$</div>
-      <div className="text-center m-2">Reward Points</div>
-      <input
-        type="number"
-        placeholder="100"
-        className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
-        name="points"
-        value={points}
-        onChange={handlePointsChange}
-      />
-      <div className="text-center m-2">Dollars</div>
-      <input
-        type="number"
-        placeholder="0.125"
-        className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
-        name="dollars"
-        value={dollars}
-        onChange={handleDollarsChange}
-      />
-      <button
-        onClick={handleCheckout}
-        className="text-center m-2 w-full"
-      >
-        Proceed to Checkout
-      </button>
-      <div className='w-full h-full text-center'>
-      { showCoinbaseButton ? <CoinbaseCommerceButton chargeId={coinbaseChargeId} className='w-full h-full text-center'/> : null }
+    <div>
+      <div className="w-full h-full bg-cover bg-center">
+        <div>
+          <div className="text-center m-2">1 Reward Point = {pointsToUsdFactor}$</div>
+          <div className="text-center m-2">Reward Points</div>
+          <input
+            type="number"
+            placeholder="100"
+            className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+            name="points"
+            value={points}
+            onChange={handlePointsChange}
+          />
+          <div className="text-center m-2">Dollars</div>
+          <input
+            type="number"
+            placeholder="0.125"
+            className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+            name="dollars"
+            value={dollars}
+            onChange={handleDollarsChange}
+          />
+          <button
+            onClick={handleCheckout}
+            className="text-center m-2 w-full"
+          >
+            Proceed to Checkout
+          </button>
+          <div className='w-full h-full text-center'>
+          </div>
+        </div>
+      </div>
+      <div className='coinbaseWrapper'>
+        {showCoinbaseButton ? <CoinbaseCommerceButton chargeId={coinbaseChargeId} className='w-full h-full text-center' /> : null}
       </div>
     </div>
   );
