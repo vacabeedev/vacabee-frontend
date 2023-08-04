@@ -18,86 +18,94 @@ import { chatWithAI } from "@/util/mrbeeAI";
 export const Vibe = (objectIn: any) => {
   const data = objectIn.data;
 
-  const smileys = [smile1, smile2, smile3, smile4, smile5, smile6, smile7, smile8];
+  const smileys = [
+    smile1,
+    smile2,
+    smile3,
+    smile4,
+    smile5,
+    smile6,
+    smile7,
+    smile8,
+  ];
 
-  const [emotionValue, setEmotionValue] = useState('');
-  const [locationValue, setLocationValue] = useState('');
-  const [aiResponse, setAiResponse] = useState<string | undefined>('');
-    
+  const [emotionValue, setEmotionValue] = useState("");
+  const [locationValue, setLocationValue] = useState("");
+  const [aiResponse, setAiResponse] = useState<string | undefined>("");
+
   const [messages, setMessages] = useState<any[]>([]);
-  
+
   const [emotionIndex, setEmotionIndex] = useState(-1);
 
   const [loading, setLoading] = useState(false);
 
-  const submitFunction = async (e?:any) => {
-      if(e){
-          e.preventDefault();
+  const submitFunction = async (e?: any) => {
+    if (e) {
+      e.preventDefault();
+    }
+
+    if (!locationValue || locationValue.trim() === "") {
+      return;
+    }
+
+    try {
+      setSubmitEnabled(false);
+      setLoading(true);
+
+      const newMessages = [
+        {
+          role: "system",
+          content:
+            "You are a travel coach and you answer only travel questions with a quirky voice like a bee. The user will input an emotion and a location. You need to suggest an activity in the given location that resonates with the given emotion.",
+        },
+        {
+          role: "user",
+          content: `emotion: ${emotionValue}, location: ${locationValue}`,
+        },
+      ];
+
+      setEmotionIndex(-1);
+      setMessages(newMessages);
+      setEmotionValue("");
+      setLocationValue("");
+
+      const aiResponse = await chatWithAI(newMessages);
+      setAiResponse(aiResponse);
+      console.log(aiResponse);
+
+      setLoading(false);
+      setSubmitEnabled(true);
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
+        //setOutput(err.response?.data?.errors[0]);
+      } else {
+        //setOutput("Unknown error occured.");
       }
+      setLoading(false);
+      setSubmitEnabled(true);
+    }
+  };
 
-      if (!locationValue || locationValue.trim() === '') {
-        return;
-      }
+  const handleEmotionClick = (emotion: any, index: any) => {
+    setEmotionIndex(index);
+    setEmotionValue(emotion);
+  };
 
-      try{
-              setSubmitEnabled(false);
-              setLoading(true);
-          
-              const newMessages = [
-                {
-                  role: 'system',
-                  content: 'You are a travel coach and you answer only travel questions with a quirky voice like a bee. The user will input an emotion and a location. You need to suggest an activity in the given location that resonates with the given emotion.',
-                },
-                {
-                  role: 'user',
-                  content: `emotion: ${emotionValue}, location: ${locationValue}`,
-                },
-              ];
-          
-              setMessages(newMessages);
-              setEmotionValue('');
-              setLocationValue('');
-              
-              const aiResponse = await chatWithAI(newMessages);
-              setAiResponse(aiResponse);
-              console.log(aiResponse);
-          
-              setLoading(false);
-              setSubmitEnabled(true);
+  const handleLocationChange = (event: any) => {
+    setLocationValue(event.target.value);
+  };
 
-      }
-      catch(err:any){
-          if(err.response?.data?.errors){
-              //setOutput(err.response?.data?.errors[0]);
-          }else{
-              //setOutput("Unknown error occured.");
-          }
-          setLoading(false);	
-          setSubmitEnabled(true);
-      }
-};
+  const [submitEnabled, setSubmitEnabled] = useState(true);
 
-
-const handleEmotionClick = (emotion:any, index:any) => {
-  setEmotionIndex(index);
-  setEmotionValue(emotion);
-};
-
-const handleLocationChange = (event:any) => {
-  setLocationValue(event.target.value);
-};
-      
-const [submitEnabled, setSubmitEnabled] = useState(true);
-
-useEffect(() => {
+  useEffect(() => {
     setMessages([
       {
-        role: 'system',
-        content: 'The assistant should generate a travel itinerary for the given location. The itinerary should include suggestions for attractions, restaurants, hotels, and experiences. The assistant should direct users to find hotels at Vacabee.com and should not suggest other websites.',
+        role: "system",
+        content:
+          "The assistant should generate a travel itinerary for the given location. The itinerary should include suggestions for attractions, restaurants, hotels, and experiences. The assistant should direct users to find hotels at Vacabee.com and should not suggest other websites.",
       },
     ]);
   }, []);
-
 
   return (
     <div className="vibe">
@@ -109,27 +117,47 @@ useEffect(() => {
       <form>
         <div className="vibe-content mt-6   flex flex-col justify-between">
           <div className="vibe--contentOut p-10  overflow-auto">
-            <h1 className="text-sm">Choose how you feel</h1>
-            <p className="text-sm text-white italic">
-              and then enter a location to get a suggestion
-            </p>
+            {aiResponse === "" ? (
+              <>
+                <h1 className="text-sm">Choose how you feel</h1>
+                <p className="text-sm text-white italic">
+                  and then enter a location to get a suggestion
+                </p>{" "}
+              </>
+            ) : (
+              <p>{aiResponse}</p>
+            )}
           </div>
           <div className="vibe--action  flex flex-col   ">
             <div className="vibe--feel flex gap-x-6 justify-center pb-4">
-              {['Joyful', 'Optimistic', 'Inspired', 'Peaceful', 'Adventurous', 'Relaxed', 'Energetic', 'Curious'].map((emotion, index) => (
-                
-                <div className="group relative  flex justify-center">
-                  {
-                    (emotionIndex === index) ? 
+              {[
+                "Joyful",
+                "Optimistic",
+                "Inspired",
+                "Peaceful",
+                "Adventurous",
+                "Relaxed",
+                "Energetic",
+                "Curious",
+              ].map((emotion, index) => (
+                <div
+                  className="group relative  flex justify-center"
+                  key={emotion}
+                >
+                  {emotionIndex === index ? (
                     <span className="absolute bottom-12 scale-100 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                       {emotion}
-                    </span> :
+                    </span>
+                  ) : (
                     <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                       {emotion}
                     </span>
-                  }
-                  
-                  <div style={{cursor: 'pointer'}} onClick={() => handleEmotionClick(emotion, index)}>
+                  )}
+
+                  <div
+                    style={{ cursor: "pointer" }}
+                    onClick={() => handleEmotionClick(emotion, index)}
+                  >
                     <Image
                       className="mx-auto "
                       src={smileys[index]}
@@ -138,20 +166,22 @@ useEffect(() => {
                       alt={emotion}
                     />
                   </div>
-                </div>                
+                </div>
                 // <button key={emotion} onClick={() => handleEmotionClick(emotion)}>{emotion}</button>
-              ))}              
+              ))}
             </div>
             <div className="vibe--location flex">
               <input
                 id="message"
-                onChange={handleLocationChange} value={locationValue} 
+                onChange={handleLocationChange}
+                value={locationValue}
                 className="vibe--input block  align-middle basis-11/12  items-center mx-4 p-2.5 text-sm"
                 placeholder="Enter a location here...."
               />
 
               <button
-                type="submit" disabled={!submitEnabled}
+                type="submit"
+                disabled={!submitEnabled}
                 className="vibe--sendBtn text-center inline-flex items-center pr-2"
                 onClick={submitFunction}
               >
