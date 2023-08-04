@@ -88,7 +88,7 @@ export const Chat = (objectIn:any) =>{
                 // console.log(responseObj);
 
                 setUserPreferences(responseObj.action_content);
-                await setUserPreferencesBackend(responseObj.action_content);
+                await setUserPreferencesBackend(JSON.stringify(responseObj.action_content));
 
                 const systemMessage = `IMPORTANT: Assistant already updated preferences. We need a response to the traveler now from MrBee. JSON Array`;
                 const newSystemString = travelerString + `\n SYSTEM:\n${systemMessage}`;
