@@ -12,7 +12,7 @@ export async function getUserPreferencesBackend() {
       );
 
       if(response.status == 200){
-        return JSON.parse(response.data);
+        return response.data;
       }
   }
   catch(error:any){
