@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google'
 import '../styles/_main.scss'
 
 import { Web3ContextProviderNsfw } from "./web3-stuff/libs/components/Web3ContextProviderNsfw";
+import UserPreferencesContextProvider from "../util/mrbeeContext";
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -18,8 +19,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <Web3ContextProviderNsfw>
-          {children}
+        <Web3ContextProviderNsfw>          
+          <UserPreferencesContextProvider>
+            {children}
+          </UserPreferencesContextProvider>
         </Web3ContextProviderNsfw>
       </body>
     </html>
