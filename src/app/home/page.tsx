@@ -18,6 +18,9 @@ import "react-phone-number-input/style.css";
 import { WalletChoice } from "../web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "../web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
+// TODO: Add typechain for generating the contracts from the ABI
+// TOOD: Make the ABIs lean - remove what we don't use
+import useNftCustodyContract from "../web3-stuff/hooks/useCustodyContract";
 
 export default function Home() {
   const router = useRouter();
@@ -139,30 +142,42 @@ export default function Home() {
     }
   };
 
-  const extractNftFunction = async (e: any) => {
-    e.preventDefault();
-    if (!account) {
-      setErrorWallet("Wallet not connected.");
-      return;
-    }
-    setErrorWallet("");
+const extractNftFunction = async (event: any) => {
+  event.preventDefault();
+  
+  if (!account) {
+    setErrorWallet("Wallet not connected.");
+    return;
+  }
+  setErrorWallet(""); // TOOD: Should this be here?
+
+  const nftCustodyContract = useNftCustodyContract();
+  
 
     try {
       setExtractEnabled(false);
-      const requestBody = {
-        address: account,
-      };
-      const response = await axios.put(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-        requestBody,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+
+      const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
+          {
+              timeout: 5000,
+              headers:{"x-access-token":getToken()}
+          }
+
       );
       console.log(response);
 
-      //TODO: ???? gde handlovati kad je zavrsen custody??
+      const { withdrawalSignature, nftId, address } = response.data;
+
+      if (!withdrawalSignature) {
+        throw new Error("Erorčina, fali ti withdrawal signature. Mamlaze.");
+      }
+
+      if (!nftCustodyContract) {
+        throw new Error("Erorčina, fali ti kontrakt. Mamlaze.");
+      }
+
+      await nftCustodyContract.withdraw(nftId, address, withdrawalSignature);
 
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
@@ -189,14 +204,18 @@ export default function Home() {
         setErrorWallet("Unknown error occured.");
       }
       setExtractEnabled(true);
-    }
-  };
+  } finally {
+    hideModalExtractNft();
+  }
+};
+
 
   const verifyCodeFunction = async (e: any) => {
     e.preventDefault();
     try {
       if (!verificationCode) {
         return;
+
       }
 
       setVerificationEnabled(false);
@@ -668,6 +687,29 @@ export default function Home() {
                   </button>
                 </div>
               </div>
+						</div>
+            
+						
+              {errorWallet && (
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
+                    <p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>                    
+						    </div>
+                  )}
+            
+						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
+							<button
+              disabled={!(isActive && isChecked)}
+							className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+							onClick={extractNftFunction}>
+								Extract NFT
+							</button>
+						</div>
+            <div className="flex items-center w-2/3 mx-auto justify-center items-center p-1 pb-3 rounded-b">
+              <button
+                className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                onClick={hideModalExtractNft}>
+                  Close
+              </button>
             </div>
           </div>
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
