@@ -1,0 +1,18 @@
+"use client"
+
+import { getToken } from "@/util/auth";
+import axios from "axios"
+
+export const getCoinbaseChargeCode = async (usdAmount: number): Promise<string> => {
+  const response = await axios.post(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-coinbase-charge`,
+    {
+      usdAmount
+    },
+    {
+      timeout: 5000,
+      headers: { "x-access-token": getToken() }
+    }
+  );
+  return response.data.code;
+}
