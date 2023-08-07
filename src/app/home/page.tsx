@@ -20,7 +20,7 @@ import { ConnectionType } from "../web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
 // TODO: Add typechain for generating the contracts from the ABI
 // TOOD: Make the ABIs lean - remove what we don't use
-import useNftCustodyContract from "../web3-stuff/hooks/useCustodyContract";
+import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContractWeb3React";
 
 export default function Home() {
   const router = useRouter();

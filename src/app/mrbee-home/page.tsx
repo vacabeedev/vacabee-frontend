@@ -33,6 +33,7 @@ export default function MrbeeHome(params: any) {
 
   const router = useRouter();
   const [validated, setValidated] = useState(false);
+  const [fullname, setFullname] = useState("User");
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -46,6 +47,7 @@ export default function MrbeeHome(params: any) {
       ) {
         router.push("/membership");
       } else {
+        setFullname(validateTokenData.fullname);
         setValidated(true);
       }
     };
@@ -61,7 +63,7 @@ export default function MrbeeHome(params: any) {
       <div className="mrbeehome--header flex justify-between">
         <div className="mrbeehome--headerTxt text-white">
           <h2 className="font-bold text-3xl text-white">
-            Hey Kris{" "}
+            Hey {fullname}{" "}
             <span className="text-xl font-normal pl-3">
               What can i do for you?
             </span>
@@ -307,7 +309,7 @@ export default function MrbeeHome(params: any) {
                             </Link> */}
               </div>
               <div className="mrbeemenu--item2 basis-1/5">
-                <Link href={`/mrbee?option=itenerary&data=${data}`}>
+                <Link href={`/mrbee?option=itinerary&data=${data}`}>
                   <Image
                     className="mx-auto "
                     src={iteneraryIcon}
