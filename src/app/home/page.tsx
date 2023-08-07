@@ -52,6 +52,8 @@ export default function Home() {
   const [isWeb3, setIsWeb3] = useState(false);
   const [walletAttached, setWalletAttached] = useState(false);
 
+  const nftCustodyContract = useNftCustodyContract();
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -150,8 +152,6 @@ const extractNftFunction = async (event: any) => {
     return;
   }
   setErrorWallet(""); // TOOD: Should this be here?
-
-  const nftCustodyContract = useNftCustodyContract();
   
 
     try {
