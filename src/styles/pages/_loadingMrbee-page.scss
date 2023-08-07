@@ -1,0 +1,24 @@
+
+.settings1 {
+    height: 100%;
+   
+    &--content{
+        overflow: hidden;
+        justify-content: center;
+        
+        
+      }
+}
+@media only screen and (max-width: 900px) {
+  .settings1{
+    &--form{
+        padding: 40px;
+    }
+    input{
+        width: 100%;
+    }
+    button{
+        width: 100%;
+    }
+  }
+}
