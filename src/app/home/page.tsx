@@ -18,6 +18,9 @@ import "react-phone-number-input/style.css";
 import { WalletChoice } from "../web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "../web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
+// TODO: Add typechain for generating the contracts from the ABI
+// TOOD: Make the ABIs lean - remove what we don't use
+import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContractWeb3React";
 
 export default function Home() {
   const router = useRouter();
@@ -49,6 +52,8 @@ export default function Home() {
   const [isWeb3, setIsWeb3] = useState(false);
   const [walletAttached, setWalletAttached] = useState(false);
 
+  const nftCustodyContract = useNftCustodyContract();
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -65,6 +70,9 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        if(validateTokenData.phoneNumberVerified){
+          await loginToAriviaFunction();
+        }
       }
     };
     validateTokenTemp();
@@ -94,6 +102,7 @@ export default function Home() {
   const [verificationEnabled, setVerificationEnabled] = useState(true);
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
+  const [ariviaToken, setAriviaToken] = useState('');
 
   const [extractEnabled, setExtractEnabled] = useState(true);
 
@@ -139,30 +148,40 @@ export default function Home() {
     }
   };
 
-  const extractNftFunction = async (e: any) => {
-    e.preventDefault();
-    if (!account) {
-      setErrorWallet("Wallet not connected.");
-      return;
-    }
-    setErrorWallet("");
+const extractNftFunction = async (event: any) => {
+  event.preventDefault();
+  
+  if (!account) {
+    setErrorWallet("Wallet not connected.");
+    return;
+  }
+  setErrorWallet(""); // TOOD: Should this be here?
+  
 
     try {
       setExtractEnabled(false);
-      const requestBody = {
-        address: account,
-      };
-      const response = await axios.put(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-        requestBody,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+
+      const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
+          {
+              timeout: 5000,
+              headers:{"x-access-token":getToken()}
+          }
+
       );
       console.log(response);
 
-      //TODO: ???? gde handlovati kad je zavrsen custody??
+      const { withdrawalSignature, nftId, address } = response.data;
+
+      if (!withdrawalSignature) {
+        throw new Error("Erorčina, fali ti withdrawal signature. Mamlaze.");
+      }
+
+      if (!nftCustodyContract) {
+        throw new Error("Erorčina, fali ti kontrakt. Mamlaze.");
+      }
+
+      await nftCustodyContract.withdraw(nftId, address, withdrawalSignature);
 
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
@@ -186,11 +205,13 @@ export default function Home() {
       if (err.response?.data?.errors) {
         setErrorWallet(err.response?.data?.errors[0]);
       } else {
-        setErrorWallet("Unknown error occured.");
+        // setErrorWallet("Unknown error occured.");
+        setErrorWallet(err);
       }
       setExtractEnabled(true);
-    }
-  };
+  } 
+};
+
 
   const verifyCodeFunction = async (e: any) => {
     e.preventDefault();
@@ -215,7 +236,8 @@ export default function Home() {
       );
 
       if (response.status == 200) {
-        setShowModalPhone(false);
+        setShowModalPhone(false);        
+        await loginToAriviaFunction();
       }
 
       setVerificationEnabled(true);
@@ -229,11 +251,11 @@ export default function Home() {
     }
   };
 
-  const loginToAriviaFunction = async (e: any) => {
-    e.preventDefault();
+  const loginToAriviaFunction = async (e?: any) => {    
+    e?.preventDefault();
     try {
       setAriviaEnabled(false);
-      setAriviaLoading(true);
+      //setAriviaLoading(true);
 
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
@@ -244,13 +266,14 @@ export default function Home() {
       );
 
       if (response.status == 200) {
-        window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;
+        setAriviaToken(response.data.singleSignOnToken);
+        //window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;
       }
 
       setAriviaEnabled(true);
     } catch {
       setAriviaEnabled(true);
-      setAriviaLoading(false);
+      //setAriviaLoading(false);
     }
   };
 
@@ -331,7 +354,7 @@ export default function Home() {
                   style={{ cursor: "pointer" }}
                   className="hover:text-amber-300  pt-4 text-white"
                 >
-                  Extract NFT
+                  Switch to Web3
                 </a>
               ) : null}
 
@@ -370,13 +393,19 @@ export default function Home() {
                       destinations.
                     </p>
                   </div>
+                  
+                  <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${ariviaToken}`}>
+                    <button className="btn mt-5 w-full mb-10 ">Open</button>
+                  </a>
+                  
+                  {/* 
                   <button
                     disabled={!ariviaEnabled}
                     onClick={loginToAriviaFunction}
                     className="btn mt-5"
                   >
                     Open
-                  </button>
+                  </button> */}
                 </div>
               </div>
             </div>
@@ -654,7 +683,7 @@ export default function Home() {
                   <button
                     disabled={!(isActive && isChecked)}
                     className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                    onClick={hideModalExtractNft}
+                    onClick={extractNftFunction}
                   >
                     Extract NFT
                   </button>
@@ -668,7 +697,30 @@ export default function Home() {
                   </button>
                 </div>
               </div>
-            </div>
+						</div>
+            
+		{/*      				
+              {errorWallet && (
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
+                    <p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>                    
+						    </div>
+                  )}
+       
+						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
+							<button
+              disabled={!(isActive && isChecked)}
+							className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+							onClick={extractNftFunction}>
+								Extract NFT
+							</button>
+						</div>
+            <div className="flex items-center w-2/3 mx-auto justify-center items-center p-1 pb-3 rounded-b">
+              <button
+                className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                onClick={hideModalExtractNft}>
+                  Close
+              </button>
+            </div> */}
           </div>
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>

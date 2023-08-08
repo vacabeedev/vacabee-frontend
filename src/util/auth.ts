@@ -65,7 +65,7 @@ const validateTokenOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 5000,
+                timeout: 13000,
                 headers:{"x-access-token":getToken()}
             }
             );
@@ -91,7 +91,7 @@ export const getTokenEmailOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 5000,
+                timeout: 13000,
                 headers:{"x-access-token":getToken()}
             }
             );
