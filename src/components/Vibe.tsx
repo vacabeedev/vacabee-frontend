@@ -98,16 +98,6 @@ export const Vibe = (objectIn: any) => {
 
   const [submitEnabled, setSubmitEnabled] = useState(true);
 
-  useEffect(() => {
-    setMessages([
-      {
-        role: "system",
-        content:
-          "The assistant should generate a travel itinerary for the given location. The itinerary should include suggestions for attractions, restaurants, hotels, and experiences. The assistant should direct users to find hotels at Vacabee.com and should not suggest other websites.",
-      },
-    ]);
-  }, []);
-
   return (
     <div className="vibe">
       <div className="vibe-header ">
