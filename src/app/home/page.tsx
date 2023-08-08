@@ -255,7 +255,7 @@ const extractNftFunction = async (event: any) => {
     e?.preventDefault();
     try {
       setAriviaEnabled(false);
-      //setAriviaLoading(true);
+      setAriviaLoading(true);
 
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
@@ -274,7 +274,7 @@ const extractNftFunction = async (event: any) => {
       setAriviaEnabled(true);
     } catch {
       setAriviaEnabled(true);
-      //setAriviaLoading(false);
+      setAriviaLoading(false);
     }
   };
 
