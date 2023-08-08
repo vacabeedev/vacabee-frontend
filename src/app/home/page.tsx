@@ -70,6 +70,9 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        if(validateTokenData.phoneNumberVerified){
+          await loginToAriviaFunction();
+        }
       }
     };
     validateTokenTemp();
@@ -99,6 +102,7 @@ export default function Home() {
   const [verificationEnabled, setVerificationEnabled] = useState(true);
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
+  const [ariviaToken, setAriviaToken] = useState('');
 
   const [extractEnabled, setExtractEnabled] = useState(true);
 
@@ -215,7 +219,6 @@ const extractNftFunction = async (event: any) => {
     try {
       if (!verificationCode) {
         return;
-
       }
 
       setVerificationEnabled(false);
@@ -234,7 +237,8 @@ const extractNftFunction = async (event: any) => {
       );
 
       if (response.status == 200) {
-        setShowModalPhone(false);
+        setShowModalPhone(false);        
+        await loginToAriviaFunction();
       }
 
       setVerificationEnabled(true);
@@ -248,11 +252,11 @@ const extractNftFunction = async (event: any) => {
     }
   };
 
-  const loginToAriviaFunction = async (e: any) => {
-    e.preventDefault();
+  const loginToAriviaFunction = async (e?: any) => {    
+    e?.preventDefault();
     try {
       setAriviaEnabled(false);
-      setAriviaLoading(true);
+      //setAriviaLoading(true);
 
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
@@ -263,13 +267,14 @@ const extractNftFunction = async (event: any) => {
       );
 
       if (response.status == 200) {
-        window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;
+        setAriviaToken(response.data.singleSignOnToken);
+        //window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;
       }
 
       setAriviaEnabled(true);
     } catch {
       setAriviaEnabled(true);
-      setAriviaLoading(false);
+      //setAriviaLoading(false);
     }
   };
 
@@ -389,13 +394,19 @@ const extractNftFunction = async (event: any) => {
                       destinations.
                     </p>
                   </div>
+                  
+                  <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${ariviaToken}`}>
+                    <button className="btn mt-5 w-full mb-10 ">Open</button>
+                  </a>
+                  
+                  {/* 
                   <button
                     disabled={!ariviaEnabled}
                     onClick={loginToAriviaFunction}
                     className="btn mt-5"
                   >
                     Open
-                  </button>
+                  </button> */}
                 </div>
               </div>
             </div>
