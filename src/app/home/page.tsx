@@ -205,12 +205,11 @@ const extractNftFunction = async (event: any) => {
       if (err.response?.data?.errors) {
         setErrorWallet(err.response?.data?.errors[0]);
       } else {
-        setErrorWallet("Unknown error occured.");
+        // setErrorWallet("Unknown error occured.");
+        setErrorWallet(err);
       }
       setExtractEnabled(true);
-  } finally {
-    hideModalExtractNft();
-  }
+  } 
 };
 
 
@@ -355,7 +354,7 @@ const extractNftFunction = async (event: any) => {
                   style={{ cursor: "pointer" }}
                   className="hover:text-amber-300  pt-4 text-white"
                 >
-                  Extract NFT
+                  Switch to Web3
                 </a>
               ) : null}
 
@@ -684,7 +683,7 @@ const extractNftFunction = async (event: any) => {
                   <button
                     disabled={!(isActive && isChecked)}
                     className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                    onClick={hideModalExtractNft}
+                    onClick={extractNftFunction}
                   >
                     Extract NFT
                   </button>
@@ -700,13 +699,13 @@ const extractNftFunction = async (event: any) => {
               </div>
 						</div>
             
-						
+		{/*      				
               {errorWallet && (
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
                     <p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>                    
 						    </div>
                   )}
-            
+       
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
 							<button
               disabled={!(isActive && isChecked)}
@@ -721,7 +720,7 @@ const extractNftFunction = async (event: any) => {
                 onClick={hideModalExtractNft}>
                   Close
               </button>
-            </div>
+            </div> */}
           </div>
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
