@@ -70,9 +70,9 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
-        if(validateTokenData.phoneNumberVerified){
-          await loginToAriviaFunction();
-        }
+        // if(validateTokenData.phoneNumberVerified){
+        //   await loginToAriviaFunction();
+        // }
       }
     };
     validateTokenTemp();
@@ -266,7 +266,8 @@ const extractNftFunction = async (event: any) => {
       );
 
       if (response.status == 200) {
-        setAriviaToken(response.data.singleSignOnToken);
+        //setAriviaToken(response.data.singleSignOnToken);
+        window.location.href = `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${response.data.singleSignOnToken}`;
         //window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;
       }
 
@@ -394,18 +395,18 @@ const extractNftFunction = async (event: any) => {
                     </p>
                   </div>
                   
-                  <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${ariviaToken}`}>
+                  {/* <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${ariviaToken}`}>
                     <button className="btn mt-5 w-full mb-10 ">Open</button>
-                  </a>
+                  </a> */}
                   
-                  {/* 
+                  
                   <button
                     disabled={!ariviaEnabled}
                     onClick={loginToAriviaFunction}
                     className="btn mt-5"
                   >
                     Open
-                  </button> */}
+                  </button>
                 </div>
               </div>
             </div>
