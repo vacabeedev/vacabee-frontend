@@ -58,7 +58,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       elements,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
-        return_url: `${window.location.origin}/checkout-fiat-loading` || ""        
+        return_url: `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading` || ""        
       },
     });
 

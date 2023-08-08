@@ -32,7 +32,7 @@ export const ConnectionOptions = ({
       />
     ) : (
       <a href={METAMASK_URL}>
-        <button>Install Metamask</button>
+        <button className="btn background-white font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1">Install Metamask</button>
       </a>
     )
 
