@@ -102,7 +102,7 @@ export default function Home() {
   const [verificationEnabled, setVerificationEnabled] = useState(true);
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
-  const [ariviaToken, setAriviaToken] = useState('');
+  const [ariviaToken, setAriviaToken] = useState("");
 
   const [extractEnabled, setExtractEnabled] = useState(true);
 
@@ -148,26 +148,24 @@ export default function Home() {
     }
   };
 
-const extractNftFunction = async (event: any) => {
-  event.preventDefault();
-  
-  if (!account) {
-    setErrorWallet("Wallet not connected.");
-    return;
-  }
-  setErrorWallet(""); // TOOD: Should this be here?
-  
+  const extractNftFunction = async (event: any) => {
+    event.preventDefault();
+
+    if (!account) {
+      setErrorWallet("Wallet not connected.");
+      return;
+    }
+    setErrorWallet(""); // TOOD: Should this be here?
 
     try {
       setExtractEnabled(false);
 
       const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-          {
-              timeout: 5000,
-              headers:{"x-access-token":getToken()}
-          }
-
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
       );
       console.log(response);
 
@@ -209,9 +207,8 @@ const extractNftFunction = async (event: any) => {
         setErrorWallet(err);
       }
       setExtractEnabled(true);
-  } 
-};
-
+    }
+  };
 
   const verifyCodeFunction = async (e: any) => {
     e.preventDefault();
@@ -236,7 +233,7 @@ const extractNftFunction = async (event: any) => {
       );
 
       if (response.status == 200) {
-        setShowModalPhone(false);        
+        setShowModalPhone(false);
         await loginToAriviaFunction();
       }
 
@@ -251,7 +248,7 @@ const extractNftFunction = async (event: any) => {
     }
   };
 
-  const loginToAriviaFunction = async (e?: any) => {    
+  const loginToAriviaFunction = async (e?: any) => {
     e?.preventDefault();
     try {
       setAriviaEnabled(false);
@@ -394,16 +391,15 @@ const extractNftFunction = async (event: any) => {
                       destinations.
                     </p>
                   </div>
-                  
+
                   {/* <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${ariviaToken}`}>
                     <button className="btn mt-5 w-full mb-10 ">Open</button>
                   </a> */}
-                  
-                  
+
                   <button
                     disabled={!ariviaEnabled}
                     onClick={loginToAriviaFunction}
-                    className="btn mt-5"
+                    className="btn mt-5 w-full mb-10"
                   >
                     Open
                   </button>
@@ -431,7 +427,7 @@ const extractNftFunction = async (event: any) => {
                       travel and earning seamlessly blend together.
                     </p>
                   </a>
-                  <button className="btn mt-5 mb-10 ">Open</button>
+                  <button className="btn mt-5 mb-10 w-full ">Open</button>
                 </div>
               </div>
             </div>
@@ -698,9 +694,9 @@ const extractNftFunction = async (event: any) => {
                   </button>
                 </div>
               </div>
-						</div>
-            
-		{/*      				
+            </div>
+
+            {/*      				
               {errorWallet && (
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
                     <p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>                    
