@@ -639,6 +639,7 @@ export default function Home() {
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
+                    closeModal={hideModalExtractNft}
                   />
                 </div>
 

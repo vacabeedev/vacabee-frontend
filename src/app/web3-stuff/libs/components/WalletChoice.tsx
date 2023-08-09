@@ -6,10 +6,12 @@ import { ConnectionOptions } from "./ConnectionOptions"
 
 export const WalletChoice =({
     connectionType,
-    setConnectionType
+    setConnectionType,
+    closeModal
   }: {
     connectionType: ConnectionType | null
     setConnectionType: (connectionType: ConnectionType | null) => void
+    closeModal: (e:any) => void
   }) => {
     // Listen for new blocks and update the wallet
     const useOnBlockUpdated = (callback: (blockNumber: number) => void) => {
@@ -42,6 +44,7 @@ export const WalletChoice =({
                 isConnectionActive={isActive}
                 onActivate={setConnectionType}
                 onDeactivate={setConnectionType}
+                closeModal={closeModal}
             />
         </>
     )
