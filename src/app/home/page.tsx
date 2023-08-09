@@ -568,7 +568,7 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
 						</div>
 						{/*body*/}       
 						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
-              <WalletChoice connectionType={connectionType} setConnectionType={setConnectionType}/>
+              <WalletChoice connectionType={connectionType} setConnectionType={setConnectionType} closeModal={hideModalExtractNft}/>
 						</div>  
    
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center border-t border-solid border-slate-200 rounded-b">

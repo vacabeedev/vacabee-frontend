@@ -9,6 +9,7 @@ type ConnectOptionsParams = {
   isConnectionActive: boolean
   onActivate: (connectionType: ConnectionType) => void
   onDeactivate: (connectionType: null) => void
+  closeModal: (e:any) => void
 }
 
 export const ConnectionOptions = ({
@@ -16,6 +17,7 @@ export const ConnectionOptions = ({
   isConnectionActive,
   onActivate,
   onDeactivate,
+  closeModal
 }: ConnectOptionsParams) => {
   function getOptions(isActive: boolean) {
     const hasMetaMaskExtension = getHasMetaMaskExtensionInstalled()
@@ -29,6 +31,7 @@ export const ConnectionOptions = ({
         connectionType={ConnectionType.INJECTED}
         onActivate={onActivate}
         onDeactivate={onDeactivate}
+        closeModal={closeModal}
       />
     ) : (
       <a href={METAMASK_URL}>
@@ -43,6 +46,7 @@ export const ConnectionOptions = ({
         connectionType={ConnectionType.COINBASE_WALLET}
         onActivate={onActivate}
         onDeactivate={onDeactivate}
+        closeModal={closeModal}
       />
     )
 
@@ -53,6 +57,7 @@ export const ConnectionOptions = ({
         connectionType={ConnectionType.WALLET_CONNECT}
         onActivate={onActivate}
         onDeactivate={onDeactivate}
+        closeModal={closeModal}
       />
     )
 
