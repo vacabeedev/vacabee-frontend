@@ -19,9 +19,17 @@ export const getWalletConnectionType = () => {
     return null;
 };
 
-
-
 export const validateToken = async () => {    
+
+    //TODO: delete before production
+    // return {
+    //     tokenValid: true,
+    //     isWeb3: false,
+    //     walletAttached: false,
+    //     hasNft: true,
+    //     email: 'luka@luka.com',
+    //     phoneNumberVerified: true
+    // };
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
         let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
@@ -57,7 +65,7 @@ const validateTokenOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 5000,
+                timeout: 13000,
                 headers:{"x-access-token":getToken()}
             }
             );
@@ -83,7 +91,7 @@ export const getTokenEmailOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 5000,
+                timeout: 13000,
                 headers:{"x-access-token":getToken()}
             }
             );

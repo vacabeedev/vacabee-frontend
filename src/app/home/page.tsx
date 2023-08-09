@@ -1,111 +1,120 @@
-'use client';
+"use client";
 import "../../styles/pages/_home.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import travelImg from "../../public/images/travel.png";
-import educationImg from "../../public/images/education.png"
-import experienceImg from "../../public/images/experience-coach.png"
+import educationImg from "../../public/images/education.png";
+import experienceImg from "../../public/images/experience-coach.png";
 
 import Link from "next/link";
 import { getToken, removeToken, validateToken } from "@/util/auth";
-import { useRouter } from 'next/navigation'
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
 import axios from "axios";
-import  PhoneInput  from 'react-phone-number-input'
-import 'react-phone-number-input/style.css'
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 import { WalletChoice } from "../web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "../web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
+// TODO: Add typechain for generating the contracts from the ABI
+// TOOD: Make the ABIs lean - remove what we don't use
+import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContractWeb3React";
 
 export default function Home() {
-
   const router = useRouter();
 
-	const [validated, setValidated] = useState(false);  
-	const [showModalPhone, setShowModalPhone] = useState(false); 
-	const [showModalRewardPoints, setShowModalRewardPoints] = useState(false);  
+  const [validated, setValidated] = useState(false);
+  const [showModalPhone, setShowModalPhone] = useState(false);
+  const [showModalRewardPoints, setShowModalRewardPoints] = useState(false);
   const hideModalRewardPoints = () => {
     setShowModalRewardPoints(false);
   };
   const showShowModalRewardPoints = () => {
     setShowModalRewardPoints(true);
   };
-  
-	const [showModalExtractNft, setShowModalExtractNft] = useState(false);   
+
+  const [showModalExtractNft, setShowModalExtractNft] = useState(false);
   const hideModalExtractNft = () => {
     setShowModalExtractNft(false);
   };
   const showShowModalExtractNft = () => {
     setShowModalExtractNft(true);
-  }; 
-  
+  };
+
   const [isChecked, setCheckbox] = useState(false);
-  
+
   const handleCheckboxChange = () => {
     setCheckbox(!isChecked);
   };
-  
-	const [isWeb3, setIsWeb3] = useState(false);
-	const [walletAttached, setWalletAttached] = useState(false);
+
+  const [isWeb3, setIsWeb3] = useState(false);
+  const [walletAttached, setWalletAttached] = useState(false);
+
+  const nftCustodyContract = useNftCustodyContract();
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if(!(validateTokenData && validateTokenData.tokenValid)){
-        router.push('/sign-in');
-      }else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-        router.push('/membership');
-      }
-      else{
+      if (!(validateTokenData && validateTokenData.tokenValid)) {
+        router.push("/sign-in");
+      } else if (
+        validateTokenData &&
+        validateTokenData.tokenValid &&
+        !validateTokenData.hasNft
+      ) {
+        router.push("/membership");
+      } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        // if(validateTokenData.phoneNumberVerified){
+        //   await loginToAriviaFunction();
+        // }
       }
-    }
+    };
     validateTokenTemp();
-  },[router]);
+  }, [router]);
 
-	const logoutFunction = async () => {
-		try{
+  const logoutFunction = async () => {
+    try {
       removeToken();
-			router.push('/sign-in');
-		}
-		catch{
-		}
-	};
+      router.push("/sign-in");
+    } catch {}
+  };
 
   const [phoneNumber, setPhoneNumber] = useState("");
-  const handleChangePhoneNumber = (event:any) => {
-      setPhoneNumber(event.target.value);
+  const handleChangePhoneNumber = (event: any) => {
+    setPhoneNumber(event.target.value);
   };
-  
+
   const [verificationCode, setVerificationCode] = useState("");
-  const handleChangeVerification = (event:any) => {
-      setVerificationCode(event.target.value);
-  };    
+  const handleChangeVerification = (event: any) => {
+    setVerificationCode(event.target.value);
+  };
 
   const [verificationVisible, setVerificationVisible] = useState(false);
-	const [verificationResendVisible, setVerificationResendVisible] = useState(true);
-    
+  const [verificationResendVisible, setVerificationResendVisible] =
+    useState(true);
+
   const [verificationEnabled, setVerificationEnabled] = useState(true);
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
-  
+  const [ariviaToken, setAriviaToken] = useState("");
+
   const [extractEnabled, setExtractEnabled] = useState(true);
 
-	const [error, setError] = useState("");	
-	const [errorWallet, setErrorWallet] = useState("");	
-  
+  const [error, setError] = useState("");
+  const [errorWallet, setErrorWallet] = useState("");
+
   function isValidPhoneNumber(event: any) {
-    let em =
-      /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
+    let em = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
     return em.test(event);
   }
 
-  const sendSmsFunction = async (e:any) => {
+  const sendSmsFunction = async (e: any) => {
     e.preventDefault();
     if (!isValidPhoneNumber(phoneNumber)) {
       setError("Phone number is invalid");
@@ -113,66 +122,75 @@ export default function Home() {
     }
     setError("");
 
-    try{
-        setVerificationEnabled(false);
-        const requestBody = {
-            phoneNumber: phoneNumber
-        };
-        const response = await axios.put(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
-            requestBody,
-            {
-                timeout: 5000,
-                headers:{"x-access-token":getToken()}
-            }
-        );
-        
-        setVerificationVisible(true);
-        setVerificationEnabled(true);
-    }
-    catch(err:any){
-        if(err.response?.data?.errors){
-            setError(err.response?.data?.errors[0]);
-        }else{
-            setError("Unknown error occured.");
-        }
-        setVerificationEnabled(true);
-    }
-};
-
-const extractNftFunction = async (e:any) => {
-  e.preventDefault();
-  if (!account) {
-    setErrorWallet("Wallet not connected.");
-    return;
-  }
-  setErrorWallet("");
-  
-
-  try{
-      setExtractEnabled(false);
+    try {
+      setVerificationEnabled(false);
       const requestBody = {
-        address: account
+        phoneNumber: phoneNumber,
       };
       const response = await axios.put(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-          requestBody,
-          {
-              timeout: 5000,
-              headers:{"x-access-token":getToken()}
-          }
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
+        requestBody,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
+      );
+
+      setVerificationVisible(true);
+      setVerificationEnabled(true);
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
+        setError(err.response?.data?.errors[0]);
+      } else {
+        setError("Unknown error occured.");
+      }
+      setVerificationEnabled(true);
+    }
+  };
+
+  const extractNftFunction = async (event: any) => {
+    event.preventDefault();
+
+    if (!account) {
+      setErrorWallet("Wallet not connected.");
+      return;
+    }
+    setErrorWallet(""); // TOOD: Should this be here?
+
+    try {
+      setExtractEnabled(false);
+
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
       );
       console.log(response);
 
-      //TODO: ???? gde handlovati kad je zavrsen custody??
+      const { withdrawalSignature, nftId, address } = response.data;
+
+      if (!withdrawalSignature) {
+        throw new Error("Erorčina, fali ti withdrawal signature. Mamlaze.");
+      }
+
+      if (!nftCustodyContract) {
+        throw new Error("Erorčina, fali ti kontrakt. Mamlaze.");
+      }
+
+      await nftCustodyContract.withdraw(nftId, address, withdrawalSignature);
 
       const validateTokenData = await validateToken();
-      if(!(validateTokenData && validateTokenData.tokenValid)){
-        router.push('/sign-in');
-      }else if(validateTokenData && validateTokenData.tokenValid && !validateTokenData.hasNft){
-        router.push('/membership');
-      }
-      else{
+      if (!(validateTokenData && validateTokenData.tokenValid)) {
+        router.push("/sign-in");
+      } else if (
+        validateTokenData &&
+        validateTokenData.tokenValid &&
+        !validateTokenData.hasNft
+      ) {
+        router.push("/membership");
+      } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
@@ -181,122 +199,125 @@ const extractNftFunction = async (e:any) => {
 
       hideModalExtractNft();
       setExtractEnabled(true);
-  }
-  catch(err:any){
-      if(err.response?.data?.errors){
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
         setErrorWallet(err.response?.data?.errors[0]);
-      }else{
-        setErrorWallet("Unknown error occured.");
+      } else {
+        // setErrorWallet("Unknown error occured.");
+        setErrorWallet(err);
       }
       setExtractEnabled(true);
-  }
-};
+    }
+  };
 
-const verifyCodeFunction = async (e:any) => {
-  e.preventDefault();
-  try{
-      if(!(verificationCode))
-      {
-          return;
+  const verifyCodeFunction = async (e: any) => {
+    e.preventDefault();
+    try {
+      if (!verificationCode) {
+        return;
       }
 
       setVerificationEnabled(false);
-      
+
       const requestBody = {
-          phoneNumberVerificationCode: verificationCode
+        phoneNumberVerificationCode: verificationCode,
       };
-  
+
       const response = await axios.put(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-phone-number`,
-          requestBody,
-          {
-              timeout: 5000,
-              headers:{"x-access-token":getToken()}
-          }
-      );
-                
-      if(response.status == 200){
-        setShowModalPhone(false);
-      }
-      
-      setVerificationEnabled(true);
-  }
-  catch(err:any){
-      if(err.response?.data?.errors){
-          setError(err.response?.data?.errors[0]);
-      }else{
-          setError("Unknown error occured.");
-      }
-      setVerificationEnabled(true);
-  }
-};
-
-const loginToAriviaFunction = async (e:any) => {
-  e.preventDefault();
-  try{
-    setAriviaEnabled(false);
-    setAriviaLoading(true);
-
-    const response = await axios.get(
-    `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-phone-number`,
+        requestBody,
         {
-            timeout: 5000,
-            headers:{"x-access-token":getToken()}
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
         }
-    );
-              
-    if(response.status == 200){
-      window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;      
+      );
+
+      if (response.status == 200) {
+        setShowModalPhone(false);
+        await loginToAriviaFunction();
+      }
+
+      setVerificationEnabled(true);
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
+        setError(err.response?.data?.errors[0]);
+      } else {
+        setError("Unknown error occured.");
+      }
+      setVerificationEnabled(true);
     }
-    
-    setAriviaEnabled(true);
-  }
-  catch{setAriviaEnabled(true); setAriviaLoading(false);}
-};
+  };
 
-const resendVerificationFunction = async (e:any) => {
-  e.preventDefault();
-  if (!isValidPhoneNumber(phoneNumber)) {
-    setError("Phone number is invalid");
-    return;
-  }
-  setError("");
-  
+  const loginToAriviaFunction = async (e?: any) => {
+    e?.preventDefault();
+    try {
+      setAriviaEnabled(false);
+      setAriviaLoading(true);
 
-  try{
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
+      );
+
+      if (response.status == 200) {
+        //setAriviaToken(response.data.singleSignOnToken);
+        window.location.href = `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${response.data.singleSignOnToken}`;
+        //window.location.href = `https://members.vacabee.com/vacationclub/logincheck.aspx?Token=${response.data.singleSignOnToken}`;
+      }
+
+      setAriviaEnabled(true);
+    } catch {
+      setAriviaEnabled(true);
+      setAriviaLoading(false);
+    }
+  };
+
+  const resendVerificationFunction = async (e: any) => {
+    e.preventDefault();
+    if (!isValidPhoneNumber(phoneNumber)) {
+      setError("Phone number is invalid");
+      return;
+    }
+    setError("");
+
+    try {
       setVerificationEnabled(false);
       setVerificationVisible(false);
       setVerificationResendVisible(false);
       const requestBody = {
-        phoneNumber: phoneNumber
+        phoneNumber: phoneNumber,
       };
       const response = await axios.put(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
-          requestBody,
-          {
-              timeout: 5000,
-              headers:{"x-access-token":getToken()}
-          }
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
+        requestBody,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
       );
 
       setVerificationVisible(true);
       setVerificationEnabled(true);
-  }
-  catch(err:any){
-      if(err.response?.data?.errors){
-          setError(err.response?.data?.errors[0]);
-      }else{
-          setError("Unknown error occured.");
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
+        setError(err.response?.data?.errors[0]);
+      } else {
+        setError("Unknown error occured.");
       }
       setVerificationEnabled(true);
-  }
-};
+    }
+  };
 
-const { chainId, account, isActive} = useWeb3React();
-const [connectionType, setConnectionType] = useState<ConnectionType | null>(null)
+  const { chainId, account, isActive } = useWeb3React();
+  const [connectionType, setConnectionType] = useState<ConnectionType | null>(
+    null
+  );
 
-  if(!validated || ariviaLoading){
-    return (<Loading/>)
+  if (!validated || ariviaLoading) {
+    return <Loading />;
   }
 
   return (
@@ -315,34 +336,41 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
               </Link>
             </div>
             <div className="home--actions mt-2 flex gap-x-6 ">
-
-              {isWeb3 ? 
-                <a onClick={showShowModalRewardPoints} style={{cursor: 'pointer'}} 
-                  className="hover:text-amber-300  pt-4 text-white">
+              {isWeb3 ? (
+                <a
+                  onClick={showShowModalRewardPoints}
+                  style={{ cursor: "pointer" }}
+                  className="hover:text-amber-300  pt-4 text-white"
+                >
                   Buy reward points
-                </a> 
-              : null}
-              
-              {!walletAttached ? 
-                <a onClick={showShowModalExtractNft} style={{cursor: 'pointer'}} 
-                  className="hover:text-amber-300  pt-4 text-white">
-                  Extract NFT
-                </a> 
-              : null}
-              
-              {!isWeb3 ?                 
-                <Link href='/settings-page'>
-                  <p className="text-white pt-4  hover:text-amber-300">Settings</p>
+                </a>
+              ) : null}
+
+              {!walletAttached ? (
+                <a
+                  onClick={showShowModalExtractNft}
+                  style={{ cursor: "pointer" }}
+                  className="hover:text-amber-300  pt-4 text-white"
+                >
+                  Switch to Web3
+                </a>
+              ) : null}
+
+              {!isWeb3 ? (
+                <Link href="/settings-page">
+                  <p className="text-white pt-4  hover:text-amber-300">
+                    Settings
+                  </p>
                 </Link>
-              : null}
-              <a onClick={logoutFunction} style={{cursor: 'pointer'}} >
-              <p className="text-white pt-4  hover:text-amber-300">Logout</p>
+              ) : null}
+              <a onClick={logoutFunction} style={{ cursor: "pointer" }}>
+                <p className="text-white pt-4  hover:text-amber-300">Logout</p>
               </a>
             </div>
           </div>
           <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
             <div className=" home--card mt-4 rounded-2xl justify-center   ">
-            <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
+              <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
                 <div>
                   <Image
                     className="rounded-t-lg mx-auto"
@@ -358,15 +386,28 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                       Travel
                     </h5>
                     <p className=" mb-4 font-normal text-gray-400">
-                      Step to a world filled with awe-inspiring and utterly breathtaking <br/>destinations.
+                      Step to a world filled with awe-inspiring and utterly
+                      breathtaking <br />
+                      destinations.
                     </p>
                   </div>
-                  <button disabled={!ariviaEnabled} onClick={loginToAriviaFunction}  className="btn mt-5">Open</button>
+
+                  {/* <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/redirect-to-arivia/${ariviaToken}`}>
+                    <button className="btn mt-5 w-full mb-10 ">Open</button>
+                  </a> */}
+
+                  <button
+                    disabled={!ariviaEnabled}
+                    onClick={loginToAriviaFunction}
+                    className="btn mt-5 w-full mb-10"
+                  >
+                    Open
+                  </button>
                 </div>
               </div>
             </div>
             <div className="home--card  mt-4">
-            <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+              <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
                 <a href="#">
                   <Image
                     className="rounded-t-lg mx-auto"
@@ -382,15 +423,16 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                       Education
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
-                      Join our learning journey to unlock a lifestyle where travel and earning seamlessly blend together.
+                      Join our learning journey to unlock a lifestyle where
+                      travel and earning seamlessly blend together.
                     </p>
                   </a>
-                  <button className="btn mt-5 mb-10 ">Open</button>
+                  <button className="btn mt-5 mb-10 w-full ">Open</button>
                 </div>
               </div>
             </div>
             <div className="home--card mt-4">
-            <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+              <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
                 <a href="#">
                   <Image
                     className="rounded-t-lg mx-auto"
@@ -406,14 +448,17 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                       Experience coach
                     </h5>
                     <p className="mb-4  font-normal text-gray-400">
-                      Experience hassle-free travel planning with Mr. Bee, your trusted AI Travel<br/>companion. 
+                      Experience hassle-free travel planning with Mr. Bee, your
+                      trusted AI Travel
+                      <br />
+                      companion.
                     </p>
                   </a>
-                  <button className="btn mt-5 mb-10 ">Open</button>
+                  <Link href="/mrbee-home">
+                    <button className="btn mt-5 w-full mb-10 ">Open</button>
+                  </Link>
                 </div>
               </div>
-            
-          
             </div>
           </div>
         </div>
@@ -421,9 +466,7 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
 
       {showModalPhone ? (
         <>
-          <div
-            className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
-          >
+          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
             <div className="relative w-auto my-6 mx-auto max-w-3xl">
               {/*content*/}
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
@@ -433,50 +476,68 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                     Please verify your phone number
                   </h3>
                 </div>
-                {/*body*/}               
+                {/*body*/}
                 <form>
                   <div className="relative p-8 flex-auto">
                     <p className="my-4 text-slate-500 text-lg text-center leading-relaxed">
                       In order to proceed, you have to verify phone number.
-                    </p>  
-                    <div className="home--web2 w-2/3 mx-auto pt-4">     
+                    </p>
+                    <div className="home--web2 w-2/3 mx-auto pt-4">
                       {/* <input  type="text" id='phone-number' name='phonenumber'  disabled={verificationVisible} required placeholder='Phone Number' className='p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
-                      
+
                       <PhoneInput
-                        className='sign-up--phone'
+                        className="sign-up--phone"
                         international
                         defaultCountry="US"
-                        placeholder='Phone Number'
+                        placeholder="Phone Number"
                         disabled={verificationVisible}
-                        
                         onChange={(ev) => {
-                          setPhoneNumber(ev?.toString()? ev?.toString(): '');
+                          setPhoneNumber(ev?.toString() ? ev?.toString() : "");
                         }}
-                    />
+                      />
 
-                      {verificationVisible ?
-                          <input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='SMS Verification Code' className='p-2 text-center border  rounded-full w-full placeholder-gray-500' />
-                          : null
-                      }
+                      {verificationVisible ? (
+                        <input
+                          type="text"
+                          id="verification-code"
+                          name="verification"
+                          onChange={handleChangeVerification}
+                          required
+                          placeholder="SMS Verification Code"
+                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                        />
+                      ) : null}
 
-                      {verificationVisible && verificationResendVisible ?
-                      <div className='text-center  text-gray-800 italic text-sm mt-3 mb-5'>
-                          <a className='text-link hover:underline hover:cursor-pointer' onClick={resendVerificationFunction} >Resend SMS</a>
-                      </div>
-                      : null}
-                      
-                    
+                      {verificationVisible && verificationResendVisible ? (
+                        <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+                          <a
+                            className="text-link hover:underline hover:cursor-pointer"
+                            onClick={resendVerificationFunction}
+                          >
+                            Resend SMS
+                          </a>
+                        </div>
+                      ) : null}
+
                       {error && (
-                      <p className="text-rose-600  text-sm text-center">{error}</p>
+                        <p className="text-rose-600  text-sm text-center">
+                          {error}
+                        </p>
                       )}
-                    </div> 
+                    </div>
                   </div>
                   {/*footer*/}
                   <div className="home--verifyBtn flex  mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
                     <button
                       className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                       type="submit"
-                      onClick={verificationVisible ? verifyCodeFunction : sendSmsFunction} disabled={!verificationEnabled}>
+                      onClick={
+                        verificationVisible
+                          ? verifyCodeFunction
+                          : sendSmsFunction
+                      }
+                      disabled={!verificationEnabled}
+                    >
                       Verify phone number
                     </button>
                   </div>
@@ -490,9 +551,7 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
 
       {showModalRewardPoints ? (
         <>
-          <div
-            className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
-          >
+          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
             <div className="relative w-auto my-6 mx-auto max-w-3xl">
               {/*content*/}
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
@@ -502,49 +561,60 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                     Please choose Reward Points package
                   </h3>
                 </div>
-                {/*body*/}          
-                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
-                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank"
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
-                      1000 Reward Points
-                    </a>
-                  </div>          
-                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
-                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank"
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
-                      2000 Reward Points
-                    </a>
-                  </div>          
-                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
-                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank"
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
-                      3000 Reward Points
-                    </a>
-                  </div>          
-                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
-                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank"
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
-                      4000 Reward Points
-                    </a>
-                  </div>          
-                  <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
-                    <a href='https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5'
-                        target="_blank"
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
-                      5000 Reward Points
-                    </a>
-                  </div>   
-                  <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
-						      <button
-                      className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                      onClick={hideModalRewardPoints}>
-                        Close
-                    </button>
-                  </div>
+                {/*body*/}
+                <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+                  <a
+                    href="https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5"
+                    target="_blank"
+                    className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                  >
+                    1000 Reward Points
+                  </a>
+                </div>
+                <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+                  <a
+                    href="https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5"
+                    target="_blank"
+                    className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                  >
+                    2000 Reward Points
+                  </a>
+                </div>
+                <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+                  <a
+                    href="https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5"
+                    target="_blank"
+                    className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                  >
+                    3000 Reward Points
+                  </a>
+                </div>
+                <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+                  <a
+                    href="https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5"
+                    target="_blank"
+                    className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                  >
+                    4000 Reward Points
+                  </a>
+                </div>
+                <div className="flex items-center mx-auto justify-end p-2 border-t border-solid border-slate-200 rounded-b">
+                  <a
+                    href="https://commerce.coinbase.com/checkout/67456bc3-6b39-4ec6-967f-25e438454bb5"
+                    target="_blank"
+                    className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                  >
+                    5000 Reward Points
+                  </a>
+                </div>
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
+                  <button
+                    className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    onClick={hideModalRewardPoints}
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -552,44 +622,93 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
         </>
       ) : null}
 
-			{showModalExtractNft ? (
-				<>
-				<div
-					className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none"
-				>
-					<div className="relative w-auto my-6 mx-auto max-w-3xl">
-					{/*content*/}
-					<div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
-						{/*header*/}
-						<div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-						<h3 className="text-xl text-center font-semibold">
-							Please choose desired Wallet
-						</h3>
-						</div>
-						{/*body*/}       
-						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
-              <WalletChoice connectionType={connectionType} setConnectionType={setConnectionType} closeModal={hideModalExtractNft}/>
-						</div>  
-   
-						<div className="flex items-center w-2/3 mx-auto justify-center items-center border-t border-solid border-slate-200 rounded-b">
-							<div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
-                <input type='checkbox' defaultChecked={isChecked} onClick={handleCheckboxChange} id='privacy-check' name='privacy-check' className='h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400'  />
-                <label htmlFor='privacy-check' className='font-light text-xs  '>I accept <Link href='/privacy-policy' className='underline font-semibold hover:text-amber-400' target='_blank'>Terms & Conditions</Link></label>
+      {showModalExtractNft ? (
+        <>
+          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+              {/*content*/}
+              <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+                {/*header*/}
+                <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
+                  <h3 className="text-xl text-center font-semibold">
+                    Please choose desired Wallet
+                  </h3>
+                </div>
+                {/*body*/}
+                <div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
+                  <WalletChoice
+                    connectionType={connectionType}
+                    setConnectionType={setConnectionType}
+                    closeModal={hideModalExtractNft}
+                  />
+                </div>
+
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center border-t border-solid border-slate-200 rounded-b">
+                  <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+                    <input
+                      type="checkbox"
+                      defaultChecked={isChecked}
+                      onClick={handleCheckboxChange}
+                      id="privacy-check"
+                      name="privacy-check"
+                      className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
+                    />
+                    <label
+                      htmlFor="privacy-check"
+                      className="font-light text-xs  "
+                    >
+                      I accept{" "}
+                      <Link
+                        href="/privacy-policy"
+                        className="underline font-semibold hover:text-amber-400"
+                        target="_blank"
+                      >
+                        Terms & Conditions
+                      </Link>
+                    </label>
+                  </div>
+                </div>
+
+                {errorWallet && (
+                  <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
+                    <p className="text-rose-600 pb-4 text-sm text-center">
+                      {errorWallet}
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
+                  <button
+                    disabled={!(isActive && isChecked)}
+                    className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    onClick={extractNftFunction}
+                  >
+                    Extract NFT
+                  </button>
+                </div>
+                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-1 pb-3 rounded-b">
+                  <button
+                    className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    onClick={hideModalExtractNft}
+                  >
+                    Close
+                  </button>
+                </div>
               </div>
-						</div>
-            
-						
+            </div>
+
+            {/*      				
               {errorWallet && (
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
                     <p className="text-rose-600 pb-4 text-sm text-center">{errorWallet}</p>                    
 						    </div>
                   )}
-            
+       
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
 							<button
               disabled={!(isActive && isChecked)}
 							className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-							onClick={hideModalExtractNft}>
+							onClick={extractNftFunction}>
 								Extract NFT
 							</button>
 						</div>
@@ -599,13 +718,11 @@ const [connectionType, setConnectionType] = useState<ConnectionType | null>(null
                 onClick={hideModalExtractNft}>
                   Close
               </button>
-            </div>
-					</div>
-					</div>
-				</div>
-				<div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
-				</>
-			) : null}
+            </div> */}
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
     </>
   );
 }
