@@ -31,7 +31,14 @@ export const SignInWeb3 = () =>{
 	
 	const [error, setError] = useState("");	
 
+	const closeModalAndLogin = (e:any) => {
+		hideModalWallets();
+		console.log(account)
+		//loginFunctionWeb3(e)
+	}
+
 	const loginFunctionWeb3 = async (e:any) => {
+		console.log("loginFunctionWeb3")
 		e.preventDefault();
 		try{
 			setError('');
@@ -103,7 +110,7 @@ export const SignInWeb3 = () =>{
 
 	return(
 		<>
-		<button onClick={!isActive ? showShowModalWallets : loginFunctionWeb3} disabled={!loginEnabled} className='btn2 inline-flex text-center gap-2 justify-center'>
+		<button id="test" onClick={!isActive ? showShowModalWallets : loginFunctionWeb3} disabled={!loginEnabled} className='btn2 inline-flex text-center gap-2 justify-center'>
 							{!isActive ? <>Connect wallet</> : <>Login using wallet</>}
 							<Image 
 							src={digiWallet}
@@ -136,7 +143,7 @@ export const SignInWeb3 = () =>{
 						</div>
 						{/*body*/}       
 						<div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
-							<WalletChoice connectionType={connectionType} setConnectionType={setConnectionType}/>
+							<WalletChoice connectionType={connectionType} setConnectionType={setConnectionType} closeModal={closeModalAndLogin}/>
 						</div>  
 						<div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
 							<button

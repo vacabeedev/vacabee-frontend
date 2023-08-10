@@ -15,14 +15,16 @@ export const Option = ({
   connectionType,
   onActivate,
   onDeactivate,
+  closeModal
 }: {
   isEnabled: boolean
   isConnected: boolean
   connectionType: ConnectionType
   onActivate: (connectionType: ConnectionType) => void
   onDeactivate: (connectionType: null) => void
+  closeModal: (e:any) => void
 }) => {
-  const onClick = async () => {
+  const onClick = async (e:any) => {
     if (isConnected) {
       const deactivation = await tryDeactivateConnector(getConnection(connectionType).connector)
       // undefined means the deactivation failed
@@ -34,6 +36,7 @@ export const Option = ({
     }
 
     const activation = await tryActivateConnector(getConnection(connectionType).connector)
+    console.log(activation)
     if (!activation) {
       return
     }
@@ -41,11 +44,16 @@ export const Option = ({
     return
   }
 
+  const waitForConnection = async (e:any) => {
+    await onClick(e)
+    closeModal(e);
+  }
+
   return (
     <div>
       <button className='btn3 rounded-lg px-5 py-2.5 text-center inline-flex items-center mr-2 mb-2 disabled:text-white' 
         style={connectionType === 'WALLET_CONNECT' ? {marginBottom:'10px'} : {}}
-        onClick={onClick} disabled={!isEnabled}>
+        onClick={waitForConnection} disabled={!isEnabled}>
         <Image 
 							src={connectionType === 'INJECTED' ? metamaskIcon :  (
                   connectionType === 'COINBASE_WALLET' ? coinbaseIcon : walletconnectIcon
