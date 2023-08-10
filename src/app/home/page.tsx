@@ -238,7 +238,6 @@ export default function Home() {
 
       if (response.status == 200) {
         setShowModalPhone(false);
-        await loginToAriviaFunction();
       }
 
       setVerificationEnabled(true);
