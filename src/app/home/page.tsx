@@ -46,6 +46,8 @@ export default function Home() {
   const showShowModalExtractNft = () => {
     setShowModalExtractNft(true);
   };
+  const walletChosenExtractNft = () => {
+  };
 
   const [isChecked, setCheckbox] = useState(false);
 
@@ -664,7 +666,7 @@ export default function Home() {
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
-                    closeModal={hideModalExtractNft}
+                    closeModal={walletChosenExtractNft}
                   />
                 </div>
 
