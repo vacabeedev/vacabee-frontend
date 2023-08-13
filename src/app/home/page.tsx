@@ -165,6 +165,7 @@ export default function Home() {
 
     try {
       setExtractEnabled(false);
+      console.log(account);
 
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
