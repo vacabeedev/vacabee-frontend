@@ -33,7 +33,7 @@ export const ConnectionOptions = ({
         isEnabled={
           isNoOptionActive || activeConnectionType === ConnectionType.INJECTED
         }
-        isConnected={activeConnectionType === ConnectionType.INJECTED}
+        isConnected={!isNoOptionActive && activeConnectionType === ConnectionType.INJECTED}
         connectionType={ConnectionType.INJECTED}
         onActivate={onActivate}
         onDeactivate={onDeactivate}
@@ -53,7 +53,7 @@ export const ConnectionOptions = ({
           isNoOptionActive ||
           activeConnectionType === ConnectionType.COINBASE_WALLET
         }
-        isConnected={activeConnectionType === ConnectionType.COINBASE_WALLET}
+        isConnected={!isNoOptionActive && activeConnectionType === ConnectionType.COINBASE_WALLET}
         connectionType={ConnectionType.COINBASE_WALLET}
         onActivate={onActivate}
         onDeactivate={onDeactivate}
@@ -67,7 +67,7 @@ export const ConnectionOptions = ({
           isNoOptionActive ||
           activeConnectionType === ConnectionType.WALLET_CONNECT
         }
-        isConnected={activeConnectionType === ConnectionType.WALLET_CONNECT}
+        isConnected={!isNoOptionActive && activeConnectionType === ConnectionType.WALLET_CONNECT}
         connectionType={ConnectionType.WALLET_CONNECT}
         onActivate={onActivate}
         onDeactivate={onDeactivate}
