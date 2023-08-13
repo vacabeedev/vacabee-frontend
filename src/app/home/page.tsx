@@ -166,8 +166,9 @@ export default function Home() {
     try {
       setExtractEnabled(false);
 
-      const response = await axios.get(
+      const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
+        {address:account},
         {
           timeout: 5000,
           headers: { "x-access-token": getToken() },
