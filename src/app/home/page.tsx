@@ -76,6 +76,11 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        if(!validateTokenData.phoneNumberVerified && validateTokenData.phoneNumber){
+          setPhoneNumber(validateTokenData.phoneNumber);
+          setVerificationVisible(true);
+          setVerificationResendVisible(true);
+        }
         // if(validateTokenData.phoneNumberVerified){
         //   await loginToAriviaFunction();
         // }
@@ -523,6 +528,7 @@ export default function Home() {
                         defaultCountry="US"
                         placeholder="Phone Number"
                         disabled={verificationVisible}
+                        value={phoneNumber}
                         onChange={(ev) => {
                           setPhoneNumber(ev?.toString() ? ev?.toString() : "");
                         }}
