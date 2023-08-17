@@ -21,12 +21,13 @@ import axios from "axios";
 import { getToken } from '@/util/auth';
 import { useWeb3React } from "@web3-react/core";
 
-const GoerliChainId = 5;
 let priceCalculated = false;
 
 export const CheckoutWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
+
+  const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
   const {
     isActive, account, chainId 
@@ -53,7 +54,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   }
   
   const correctNetwork = useMemo(() => {
-    return chainId === GoerliChainId;
+    return chainId == chainIdNetwork;
   }, [chainId]);
 
   // const handleSubmit = async (e: any) => {
@@ -190,7 +191,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
             
             {correctNetwork ?
               <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn  drop-shadow-xl border">Mint NFT</Button>
-              : <Text color="red.400">Please switch to Göerli Testnet</Text>
+              : <Text color="red.400">Please switch to correct network.</Text>
             }
            
           </div>

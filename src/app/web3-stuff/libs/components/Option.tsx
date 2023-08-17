@@ -25,6 +25,13 @@ export const Option = ({
   closeModal: (e:any) => void
 }) => {
   const onClick = async (e:any) => {
+
+    if(connectionType === ConnectionType.WALLET_CONNECT){
+      try{
+        localStorage.clear();
+      }catch{}
+    }
+
     if (isConnected) {
       const deactivation = await tryDeactivateConnector(getConnection(connectionType).connector)
       // undefined means the deactivation failed

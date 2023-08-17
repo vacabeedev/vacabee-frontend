@@ -322,6 +322,14 @@ export default function Home() {
       setVerificationEnabled(true);
     }
   };
+  
+  const changePhoneNumberFunction = async (e: any) => {
+    e.preventDefault();
+    setError("");
+
+    setVerificationEnabled(true);
+    setVerificationVisible(false);
+  };
 
   const { chainId, account, isActive } = useWeb3React();
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
@@ -515,7 +523,7 @@ export default function Home() {
                 </div>
                 {/*body*/}
                 <form>
-                  <div className="relative p-8 flex-auto">
+                  <div className="relative pt-8 px-8 pb-1 flex-auto">
                     <p className="my-4 text-slate-500 text-lg text-center leading-relaxed">
                       In order to proceed, you have to verify phone number.
                     </p>
@@ -550,12 +558,24 @@ export default function Home() {
                         <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
                           <a
                             className="text-link hover:underline hover:cursor-pointer"
+                            onClick={changePhoneNumberFunction}
+                          >
+                            Change phone number
+                          </a>
+                        </div>
+                      ) : null}
+
+                      {verificationVisible && verificationResendVisible ? (
+                        <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+                          <a
+                            className="text-link hover:underline hover:cursor-pointer"
                             onClick={resendVerificationFunction}
                           >
                             Resend SMS
                           </a>
                         </div>
                       ) : null}
+                      
 
                       {error && (
                         <p className="text-rose-600  text-sm text-center">
