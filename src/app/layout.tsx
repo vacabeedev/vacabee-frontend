@@ -10,6 +10,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "Travel and Earn | Vacabee",
+  description: "Travel and Earn | Vacabee" 
 };
 
 export default function RootLayout({
@@ -19,11 +20,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <Head>
-        <meta name="description" content="Travel and Earn | Vacabee" />
-      </Head>
       <body className={inter.className}>
         <Web3ContextProviderNsfw>
+          <Head> 
+            <meta name="description" content="Travel and Earn | Vacabee" />
+          </Head>
           <UserPreferencesContextProvider>
             {children}
           </UserPreferencesContextProvider>
