@@ -21,6 +21,7 @@ import { useWeb3React } from "@web3-react/core";
 // TODO: Add typechain for generating the contracts from the ABI
 // TOOD: Make the ABIs lean - remove what we don't use
 import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContractWeb3React";
+import useSignMessage from '@/app/web3-stuff/hooks/web3react/signMessageWeb3React';
 
 import { CoinbaseCommerceButton } from '@iofate/react-coinbase-commerce';
 import { getCoinbaseChargeCode } from '../web3-stuff/hooks/getCoinbaseCharge';
@@ -59,6 +60,8 @@ export default function Home() {
   const [walletAttached, setWalletAttached] = useState(false);
 
   const nftCustodyContract = useNftCustodyContract();
+  
+  const { getSignature } = useSignMessage();
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -170,11 +173,16 @@ export default function Home() {
 
     try {
       setExtractEnabled(false);
-      console.log(account);
+
+      // TODO: Sign email, get the user's email
+      // const signature = await getSignature(email);
 
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-        {address:account},
+        { 
+          userAddress: account,
+          // userEmail: email // TODO: Send this param as well, increases security
+        },
         {
           timeout: 5000,
           headers: { "x-access-token": getToken() },
