@@ -27,6 +27,8 @@ export const SignUpWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralIdIn = objectIn.obj1.referralId; //TODO:
 
+  const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
+
   // const {
   // 	connectWallet,
   // 	disconnect,
@@ -235,6 +237,10 @@ export const SignUpWeb3 = (objectIn: any) => {
   };
   const { chainId, account, isActive, provider, connector } = useWeb3React();
 
+  const correctNetwork = useMemo(() => {
+    return chainId == chainIdNetwork;
+  }, [chainId]);
+
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
     null
   );
@@ -351,20 +357,27 @@ export const SignUpWeb3 = (objectIn: any) => {
           {error && (
             <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
           )}
-          <div className="signup--cta">
-            {(account?.length || 0) > 0 ? (
-              <button
-                type="submit"
-                onClick={
-                  verificationVisible ? verifyEmailFunction : signUpFunction
-                }
-                className="btn "
-                disabled={!(signUpEnabled && isChecked)}
-              >
-                Create Account
-              </button>
-            ) : null}
-          </div>
+
+          {correctNetwork ? (
+            <div className="signup--cta">
+              {(account?.length || 0) > 0 ? (
+                <button
+                  type="submit"
+                  onClick={
+                    verificationVisible ? verifyEmailFunction : signUpFunction
+                  }
+                  className="btn "
+                  disabled={!(signUpEnabled && isChecked)}
+                >
+                  Create Account
+                </button>
+              ) : null}
+            </div>
+          ) : (
+            <p className="text-black-600 pb-4 text-sm text-center">
+              Please switch to correct network.
+            </p>
+          )}
         </form>
       </div>
     );
