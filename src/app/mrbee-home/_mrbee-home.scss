@@ -12,8 +12,7 @@
     }
     &--card{
         min-width: 100px;
-        min-height: 300px;
-        flex: wrap;
+        min-height: 250px;
         background-color: rgb(46 45 45 / 48%);
         border-radius: 40px;
         --tw-backdrop-blur: blur(16px);
@@ -31,7 +30,7 @@
     &--cardtitle{
         color: #fff;
         font-size: 32px;
-        padding-left: 40px;
+        text-align: center;
     }
     &--cardbtn{
        margin-top:54px;
@@ -49,7 +48,9 @@
   
     
 }
-
+.mascot-logo{
+    display: none;
+}
 
 .btnCard {
     padding: 7px 40px;
@@ -70,22 +71,147 @@
   
 
 
-  @media only screen and (min-width: 150px) and (max-width: 900px) {
+  @media only screen and (min-width: 500px) and (max-width: 850px) {
+    .mascot-logo{
+        display: inline;
+    }
+    .btnCard{
+        padding: 7px 20px;
+        font-size: 14px; 
+
+    }
     .mrbeehome{
+        &--header{
+            flex-direction: row;
+            padding: 15px 10px;
+           
+        }
+        &--headerTxt{
+            span{
+                font-size: 1rem;
+            }
+        }
+        &-logo{
+            justify-content: center;
+            align-items: center;
+            img{
+                width: 100px;
+                padding-top: 10px;
+            }
+            
+        }
+        &--cardbtn{
+            margin-top:53px;
+         }
         &--first{
             flex-direction: column;
         }
         &--second{
             flex-direction: column;
         }
+        &--mascot{
+            display: none;
+            img{
+                width: 140px;
+            }
+        }
+        
     }
     }
-  @media only screen and (min-width: 900px) and (max-width: 1243px) {
+
+  @media only screen and (min-width: 150px) and (max-width: 500px) {
+    .mascot-logo{
+        display: inline;
+        width: 75px !important;
+    }
+    .btnCard{
+        padding: 7px 20px;
+        font-size: 12px; 
+
+    }
+    .mrbeehome{
+        &--header{
+            flex-direction: row;
+            padding: 15px 10px;
+           
+        }
+        &--headerTxt{
+            h2{
+                font-size: 1.2rem;
+            }
+            span{
+                font-size: 1rem;
+            }
+        }
+        &-logo{
+            justify-content: center;
+            align-items: center;
+            img{
+                width: 100px;
+                padding-top: 10px;
+            }
+            
+        }
+
+        &--card{
+            width: 90%;
+            margin: auto;
+            height: 190px;
+            min-height: 170px;
+            padding: 10px;
+            border-radius: 20px;
+            
+        }
+        &--cardHeader{
+            padding-top: 0.4rem;
+        }
+        &--cardicon{
+            img{
+                width: 60px;
+            }
+        }
+        &--cardarrow{
+            img{
+                width: 44px;
+            }
+        }
+        &--cardtitle{
+            font-size: 24px;
+        }
+        &--first{
+            flex-direction: column-reverse;
+            
+        }
+        &--second{
+            flex-direction: column;
+          
+        }
+        &--mascot{
+            display: none;
+            img{
+                width: 140px;
+            }
+        }
+        &--cardbtn{
+            margin-top:24px;
+             
+         }
+        
+    }
+    .cardQuiz{
+        margin-bottom: 80px;
+    }
+    }
+  @media only screen and (min-width: 800px) and (max-width: 1243px) {
     .mrbeehome{   
          &--cardbtn{
-        margin-top:26px;
-         
+        margin-top:53px;
      }
      
  }
+    .btnCard{
+        padding: 7px 20px;
+        font-size: 14px; 
+
+    }
   }

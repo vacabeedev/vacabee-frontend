@@ -18,7 +18,14 @@
   text-align: center;
   min-height: 80vh;
 }
-
+&--rewardsModal{
+  width: 400px;
+}
+&--rewardsText{
+  text-decoration: underline;
+  font-style: italic;
+  font-weight: 500;
+}
 }
 
 .PhoneInputInput{
@@ -106,4 +113,26 @@
   width: 100%;
 }
 
+}
+@media only screen and (min-width: 150px) and (max-width: 500px) {
+  .home{
+    &--header{
+      margin: 0;
+    }
+    &--actions{
+      font-size: 14px;
+      
+    }
+    &--cartItem{
+      img{
+        width: 250px;
+      }
+    }
+  }
+  .extract{
+    width: 90%;
+  }
+  .extract-title{
+    font-size: 16px;
+  }
 }

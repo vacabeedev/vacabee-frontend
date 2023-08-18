@@ -62,14 +62,10 @@ export default function MrbeeHome(params: any) {
     <div className="mrbeehome  container">
       <div className="mrbeehome--header flex justify-between">
         <div className="mrbeehome--headerTxt text-white">
-          <h2 className="font-bold text-3xl text-white">
-            Hey {fullname}{" "}
-            <span className="text-xl font-normal pl-3">
-              What can i do for you?
-            </span>
-          </h2>
+          <h2 className="font-bold text-3xl text-white">Hey {fullname} </h2>
+          <span className="text-xl font-normal">What can i do for you?</span>
         </div>
-        <div className="mrbeehome-logo">
+        <div className="mrbeehome-logo flex">
           <Link href={"/mrbee-home"}>
             <Image
               className="mx-auto pr-6"
@@ -79,6 +75,13 @@ export default function MrbeeHome(params: any) {
               alt="Logo MrBee"
             />
           </Link>
+          <Image
+            className="mascot-logo mx-auto pr-6"
+            src={mrBeev1}
+            width={80}
+            height={40}
+            alt="Card Icon Challenge"
+          />
         </div>
       </div>
       <div className="mrbeehome--content py-10">
@@ -106,13 +109,12 @@ export default function MrbeeHome(params: any) {
                 </Link>
               </div>
             </div>
-            <div className="mrbeehome--cardContent px-8 pt-8 ">
-              <h2 className="mrbeehome--cardsub">Subtitle goes here</h2>
+            <div className="mrbeehome--cardContent px-8 pt-2 ">
               <h1 className="mrbeehome--cardtitle">
                 Ready for a<br /> travel challenge?
               </h1>
             </div>
-            <div className="mrbeehome--cardbtnWide pr-8 mt-2 mb-2  flex justify-end ">
+            <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=challenge&data=${data}`}
                 className="btnCard"
@@ -144,9 +146,8 @@ export default function MrbeeHome(params: any) {
                 </Link>
               </div>
             </div>
-            <div className="mrbeehome--cardContent  px-8 pt-8  ">
-              <h2 className="mrbeehome--cardsub">Subtitle goes here</h2>
-              <h1 className="mrbeehome--cardtitle">CHAT</h1>
+            <div className="mrbeehome--cardContent   px-8 pt-2  ">
+              <h1 className="mrbeehome--cardtitle  text-center">CHAT</h1>
             </div>
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
@@ -157,12 +158,12 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          <div className="mrbeehome--mascot basis-1/4">
+          <div className="mrbeehome--mascot flex items-center  basis-1/4">
             <Image
               className="mx-auto pr-6"
               src={mrBeev1}
-              width={300}
-              height={180}
+              width={220}
+              height={140}
               alt="Card Icon Challenge"
             />
           </div>
@@ -191,14 +192,12 @@ export default function MrbeeHome(params: any) {
                 </Link>
               </div>
             </div>
-            <div className="mrbeehome--cardContent px-8 pt-8 ">
-              <h2 className="mrbeehome--cardsub">Subtitle goes here</h2>
+            <div className="mrbeehome--cardContent px-8 pt-2 ">
               <h1 className="mrbeehome--cardtitle">
-                Want to create
-                <br /> a perfect trip?
+                Want to create a <br /> perfect trip?
               </h1>
             </div>
-            <div className="mrbeehome--cardbtnWide pr-8 mt-2 mb-2  flex justify-end ">
+            <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=itinerary&data=${data}`}
                 className="btnCard"
@@ -230,9 +229,8 @@ export default function MrbeeHome(params: any) {
                 </Link>
               </div>
             </div>
-            <div className="mrbeehome--cardContent  px-8 pt-8  ">
-              <h2 className="mrbeehome--cardsub">Subtitle goes here</h2>
-              <h1 className="mrbeehome--cardtitle">VIBES</h1>
+            <div className="mrbeehome--cardContent  px-8 pt-2  ">
+              <h1 className="mrbeehome--cardtitle text-center">VIBES</h1>
             </div>
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
@@ -243,7 +241,7 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          <div className="mrbeehome--card basis-1/4">
+          <div className="mrbeehome--card cardQuiz basis-1/4">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -266,9 +264,8 @@ export default function MrbeeHome(params: any) {
                 </Link>
               </div>
             </div>
-            <div className="mrbeehome--cardContent  px-8 pt-8  ">
-              <h2 className="mrbeehome--cardsub">Subtitle goes here</h2>
-              <h1 className="mrbeehome--cardtitle">QUIZ</h1>
+            <div className="mrbeehome--cardContent  px-8 pt-2  ">
+              <h1 className="mrbeehome--cardtitle text-center">QUIZ</h1>
             </div>
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
@@ -309,51 +306,71 @@ export default function MrbeeHome(params: any) {
                             </Link> */}
               </div>
               <div className="mrbeemenu--item2 basis-1/5">
-                <Link href={`/mrbee?option=itinerary&data=${data}`}>
-                  <Image
-                    className="mx-auto "
-                    src={iteneraryIcon}
-                    width={40}
-                    height={40}
-                    alt="Arrow back"
-                  />
-                </Link>
-              </div>
-              <div className="mrbeemenu--item3 basis-1/5">
-                <Link href={`/mrbee?option=chat&data=${data}`}>
-                  <Image
-                    className="mx-auto "
-                    src={chatIcon}
-                    width={40}
-                    height={40}
-                    alt="Arrow back"
-                  />
-                </Link>
-              </div>
-              <div className="mrbeemenu--item4   basis-1/5">
-                <div>
-                  <Link href={`/mrbee?option=vibe&data=${data}`}>
+                <div className="group relative  flex justify-center">
+                  <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                    ✨ Travel Itinerary!
+                  </span>
+                  <Link href={`/mrbee?option=itinerary&data=${data}`}>
                     <Image
                       className="mx-auto "
-                      src={vibesIcon}
+                      src={iteneraryIcon}
                       width={40}
                       height={40}
                       alt="Arrow back"
                     />
                   </Link>
                 </div>
+              </div>
+              <div className="mrbeemenu--item3 basis-1/5">
+                <div className="group relative  flex justify-center">
+                  <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                    ✨ MrBee Chat!
+                  </span>
+                  <Link href={`/mrbee?option=chat&data=${data}`}>
+                    <Image
+                      className="mx-auto "
+                      src={chatIcon}
+                      width={40}
+                      height={40}
+                      alt="Arrow back"
+                    />
+                  </Link>
+                </div>
+              </div>
+              <div className="mrbeemenu--item4   basis-1/5">
+                <div>
+                  <div className="group relative  flex justify-center">
+                    <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                      ✨ Vibes!
+                    </span>
+                    <Link href={`/mrbee?option=vibe&data=${data}`}>
+                      <Image
+                        className="mx-auto "
+                        src={vibesIcon}
+                        width={40}
+                        height={40}
+                        alt="Arrow back"
+                      />
+                    </Link>
+                  </div>
+                </div>
                 {/* <div className='text-white'>Vibe</div> */}
               </div>
               <div className="mrbeemenu--item5 basis-1/5">
-                <Link href={`/mrbee?option=quiz&data=${data}`}>
-                  <Image
-                    className="mx-auto"
-                    src={quizIcon}
-                    width={40}
-                    height={40}
-                    alt="Arrow back"
-                  />
-                </Link>
+                <div className="group relative  flex justify-center">
+                  <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                    ✨ Quiz!
+                  </span>
+                  <Link href={`/mrbee?option=quiz&data=${data}`}>
+                    <Image
+                      className="mx-auto"
+                      src={quizIcon}
+                      width={40}
+                      height={40}
+                      alt="Arrow back"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

@@ -87,7 +87,14 @@
     }
      &--content{
         margin-top: -20px;
+        flex-basis: 95%;
     }
+    &--form{
+      width: 100%;
+      flex-basis: 95% !important;
+      padding: 25px;
+  
+   }
     }
   }
   @media only screen and (max-width: 900px) {

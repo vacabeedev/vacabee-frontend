@@ -22,8 +22,8 @@ import { useWeb3React } from "@web3-react/core";
 // TOOD: Make the ABIs lean - remove what we don't use
 import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContractWeb3React";
 
-import { CoinbaseCommerceButton } from '@iofate/react-coinbase-commerce';
-import { getCoinbaseChargeCode } from '../web3-stuff/hooks/getCoinbaseCharge';
+import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
+import { getCoinbaseChargeCode } from "../web3-stuff/hooks/getCoinbaseCharge";
 
 export default function Home() {
   const router = useRouter();
@@ -46,8 +46,7 @@ export default function Home() {
   const showShowModalExtractNft = () => {
     setShowModalExtractNft(true);
   };
-  const walletChosenExtractNft = () => {
-  };
+  const walletChosenExtractNft = () => {};
 
   const [isChecked, setCheckbox] = useState(false);
 
@@ -169,7 +168,7 @@ export default function Home() {
 
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-        {address:account},
+        { address: account },
         {
           timeout: 5000,
           headers: { "x-access-token": getToken() },
@@ -331,22 +330,22 @@ export default function Home() {
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
   const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
 
-  const handlePointsChange = (event: any) =>  {
+  const handlePointsChange = (event: any) => {
     setPoints(event.target.value);
     setDollars(event.target.value * pointsToUsdFactor);
-  }
+  };
 
-  const handleDollarsChange = (event: any) =>{
+  const handleDollarsChange = (event: any) => {
     setDollars(event.target.value);
     const pointsValue = Math.ceil(event.target.value / pointsToUsdFactor);
     setPoints(pointsValue);
-  }
+  };
 
   const handleCheckout = async (event: any) => {
     const chargeCode = await getCoinbaseChargeCode(dollars);
     setCoinbaseChargeId(chargeCode);
     setShowCoinbaseButton(true);
-  }
+  };
 
   if (!validated || ariviaLoading) {
     return <Loading />;
@@ -407,8 +406,8 @@ export default function Home() {
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={travelImg}
-                    width={400}
-                    height={400}
+                    width={350}
+                    height={350}
                     alt="Travel Vacabee"
                   />
                 </div>
@@ -444,8 +443,8 @@ export default function Home() {
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={educationImg}
-                    width={400}
-                    height={400}
+                    width={350}
+                    height={350}
                     alt="Travel Vacabee"
                   />
                 </a>
@@ -469,8 +468,8 @@ export default function Home() {
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={experienceImg}
-                    width={400}
-                    height={400}
+                    width={350}
+                    height={350}
                     alt="Travel Vacabee"
                   />
                 </a>
@@ -584,57 +583,73 @@ export default function Home() {
       {showModalRewardPoints ? (
         <>
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+            <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
               {/*content*/}
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                 {/*header*/}
-              {!showCoinbaseButton ?
-                <div className="w-full h-full bg-cover bg-center">
-                <div>
-                  <div className="text-center m-6 p-3 font-bold border border-solid border-slate-200 rounded-b" style={{'borderRadius': '40px', 'borderColor':'black'}}>1 Reward Point = $ {pointsToUsdFactor}</div>
-                  <div className="text-center m-2">Reward Points</div>
-                  <div className="flex items-center mx-auto justify-center items-center px-6 py-1">
-                  <input
-                    type="number"
-                    placeholder="100"
-                    className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
-                    name="points"
-                    value={points}
-                    onChange={handlePointsChange}
-                  />
+                {!showCoinbaseButton ? (
+                  <div className="w-full h-full bg-cover bg-center">
+                    <div>
+                      <div
+                        className="text-center m-6 p-3 font-bold border border-solid border-slate-200 rounded-b"
+                        style={{ borderRadius: "40px", borderColor: "black" }}
+                      >
+                        1 Reward Point = $ {pointsToUsdFactor}
+                      </div>
+                      <div className="home--rewardsText text-center m-2">
+                        Reward Points
+                      </div>
+                      <div className="flex  mx-auto justify-center items-center px-6 py-1">
+                        <input
+                          type="number"
+                          placeholder="100"
+                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                          name="points"
+                          value={points}
+                          onChange={handlePointsChange}
+                        />
+                      </div>
+                      <div className="home--rewardsText text-center m-2">
+                        or Dollars
+                      </div>
+                      <div className="flex  mx-auto justify-center items-center px-6 py-1">
+                        <input
+                          type="number"
+                          placeholder="0.125"
+                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                          name="dollars"
+                          value={dollars}
+                          onChange={handleDollarsChange}
+                        />
+                      </div>
+                      <div className="flex   mx-auto justify-center items-center pb-6 pt-3 px-6 border-solid border-slate-200 rounded-b">
+                        <button
+                          className="btn font-bold  px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                          onClick={handleCheckout}
+                        >
+                          Proceed to Checkout
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-center m-2">or Dollars</div>
-                  <div className="flex items-center mx-auto justify-center items-center px-6 py-1">
-                  <input
-                    type="number"
-                    placeholder="0.125"
-                    className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
-                    name="dollars"
-                    value={dollars}
-                    onChange={handleDollarsChange}
-                  />
-                  </div>
-                  <div className="flex items-center w-2/3 mx-auto justify-center items-center pb-6 pt-3 px-6 border-solid border-slate-200 rounded-b">
-                  <button
-                    className="btn font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                    onClick={handleCheckout}
-                  >
-                  Proceed to Checkout
-                  </button>
-                </div>
-                </div>
-              </div>
-               :
-               <>
-                <div className="text-center mt-6 mb-3 mx-6 px-3 pb-3 pt-3 font-bold border border-solid border-slate-200 rounded-b" style={{'borderRadius': '40px', 'borderColor':'black'}}>
-                  {points} {points == 1 ? 'Reward Point' : 'Reward Points'} ($ {dollars.toFixed(5)})
-                </div>
-                  
-                <div className='coinbaseWrapper flex items-center mx-auto justify-center items-center w-full px-1 pb-5'>
-                    <CoinbaseCommerceButton chargeId={coinbaseChargeId} className='btn font-bold w-full h-full text-center' />
-                </div>
-               </>
-              }
+                ) : (
+                  <>
+                    <div
+                      className="text-center mt-6 mb-3 mx-6 px-3 pb-3 pt-3 font-bold border border-solid border-slate-200 rounded-b"
+                      style={{ borderRadius: "40px", borderColor: "black" }}
+                    >
+                      {points} {points == 1 ? "Reward Point" : "Reward Points"}{" "}
+                      ($ {dollars.toFixed(5)})
+                    </div>
+
+                    <div className="coinbaseWrapper flex items-center mx-auto justify-center items-center w-full px-1 pb-5">
+                      <CoinbaseCommerceButton
+                        chargeId={coinbaseChargeId}
+                        className="btn font-bold w-full h-full text-center"
+                      />
+                    </div>
+                  </>
+                )}
 
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center px-6 pb-6 pt-3 border-t border-solid border-slate-200 rounded-b">
                   <button
@@ -653,13 +668,13 @@ export default function Home() {
 
       {showModalExtractNft ? (
         <>
-          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+          <div className=" justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+            <div className="extract relative w-auto my-6 mx-auto max-w-3xl">
               {/*content*/}
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                 {/*header*/}
                 <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                  <h3 className="text-xl text-center font-semibold">
+                  <h3 className="extract-title text-xl text-center font-semibold">
                     Please choose desired Wallet
                   </h3>
                 </div>
@@ -699,14 +714,14 @@ export default function Home() {
                 </div>
 
                 {errorWallet && (
-                  <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
+                  <div className="flex  w-2/3 mx-auto justify-center items-center p-2">
                     <p className="text-rose-600 pb-4 text-sm text-center">
                       {errorWallet}
                     </p>
                   </div>
                 )}
 
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex  w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
                   <button
                     disabled={!(isActive && isChecked)}
                     className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
@@ -715,7 +730,7 @@ export default function Home() {
                     Extract NFT
                   </button>
                 </div>
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-1 pb-3 rounded-b">
+                <div className="flex items-center w-2/3 mx-auto justify-center  p-1 pb-3 rounded-b">
                   <button
                     className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                     onClick={hideModalExtractNft}
