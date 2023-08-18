@@ -83,6 +83,7 @@ export const SignInWeb3 = () => {
           router.push("/membership");
         }
       }
+      setLoginEnabled(true);
     } catch (err: any) {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
@@ -115,11 +116,13 @@ export const SignInWeb3 = () => {
 
   const connectNewWalletLocal = async (e: any) => {
     e.preventDefault();
-    await connector?.deactivate?.();
-    await connector?.resetState();
-    setConnectionType(null);
-    saveWalletConnectionType(null);
-    showShowModalWallets();
+    try{
+      await connector?.deactivate?.();
+      await connector?.resetState();
+      setConnectionType(null);
+      saveWalletConnectionType(null);
+      showShowModalWallets();
+    }catch{}
   };
 
   return (
