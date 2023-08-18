@@ -39,7 +39,7 @@ export const SignInWeb3 = () => {
 
   const closeModalAndLogin = (e: any) => {
     hideModalWallets();
-    console.log(account);
+    //console.log(account);
     //loginFunctionWeb3(e)
   };
 

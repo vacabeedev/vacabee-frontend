@@ -19,6 +19,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <Head>
+        <meta name="description" content="Travel and Earn | Vacabee" />
+      </Head>
       <body className={inter.className}>
         <Web3ContextProviderNsfw>
           <UserPreferencesContextProvider>
