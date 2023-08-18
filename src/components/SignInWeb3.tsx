@@ -103,7 +103,7 @@ export const SignInWeb3 = () => {
     setShowModalWallets(true);
   };
 
-  const { chainId, account, isActive } = useWeb3React();
+  const { chainId, account, isActive, connector } = useWeb3React();
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
     null
   );
@@ -113,11 +113,20 @@ export const SignInWeb3 = () => {
     isWalletDataLoaded = true;
   }
 
+  const connectNewWalletLocal = async (e: any) => {
+    e.preventDefault();
+    await connector?.deactivate?.();
+    await connector?.resetState();
+    setConnectionType(null);
+    saveWalletConnectionType(null);
+    showShowModalWallets();
+  };
+
   return (
     <>
       <button
         id="test"
-        onClick={!isActive ? showShowModalWallets : loginFunctionWeb3}
+        onClick={!isActive ? connectNewWalletLocal : loginFunctionWeb3}
         disabled={!loginEnabled}
         className="btn2 inline-flex text-center gap-2 justify-center"
       >
@@ -129,7 +138,7 @@ export const SignInWeb3 = () => {
       )}
       {isActive ? (
         <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
-          <a onClick={showShowModalWallets} style={{ cursor: "pointer" }}>
+          <a onClick={connectNewWalletLocal} style={{ cursor: "pointer" }}>
             Change wallet
           </a>
         </div>
