@@ -167,12 +167,6 @@ export const Chat = (objectIn: any) => {
 
   return (
     <>
-      <Head>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=0"
-        />
-      </Head>
       <div className="chat">
         <div className="chat-header flex justify-between">
           <div className="chat--headerLeft">
