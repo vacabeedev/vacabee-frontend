@@ -4,6 +4,7 @@ import "../styles/_main.scss";
 
 import { Web3ContextProviderNsfw } from "./web3-stuff/libs/components/Web3ContextProviderNsfw";
 import UserPreferencesContextProvider from "../util/mrbeeContext";
+import Head from "next/head";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,10 +19,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1"
-      />
       <body className={inter.className}>
         <Web3ContextProviderNsfw>
           <UserPreferencesContextProvider>
