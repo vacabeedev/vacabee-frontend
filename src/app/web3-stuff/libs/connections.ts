@@ -72,7 +72,7 @@ export const switchNetwork = async (chainId: number, connectionType: ConnectionT
 
   const { connector } = getConnection(connectionType)
 
-  if (connectionType === ConnectionType.WALLET_CONNECT || connectionType === ConnectionType.NETWORK) {
+  if (connectionType == ConnectionType.WALLET_CONNECT || connectionType == ConnectionType.NETWORK) {
     await connector.activate(chainId)
     return
   }
@@ -89,9 +89,10 @@ export const switchNetwork = async (chainId: number, connectionType: ConnectionT
 }
 
 export const tryActivateConnector = async (connector: Connector): Promise<ConnectionType | undefined> => {
+  
   await connector.activate()
-  const connectionType = getConnection(connector).type
-  return connectionType
+  const connectionTypeToRet = getConnection(connector).type
+  return connectionTypeToRet
 }
 
 export const tryDeactivateConnector = async (connector: Connector): Promise<null | undefined> => {

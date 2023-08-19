@@ -10,6 +10,7 @@ import walletconnectIcon from "../../../../public/icons/walletconnectW.png";
 import {
   ConnectionType,
   getConnection,
+  switchNetwork,
   tryActivateConnector,
   tryDeactivateConnector,
 } from "../connections";
@@ -29,6 +30,9 @@ export const Option = ({
   onDeactivate: (connectionType: null) => void;
   closeModal: (e: any) => void;
 }) => {
+
+  const chainIdNetwork = Number(process.env.NEXT_PUBLIC_CHAIN_ID);
+
   const onClick = async (e: any) => {
     // if(connectionType === ConnectionType.WALLET_CONNECT){
     //   try{
@@ -55,6 +59,11 @@ export const Option = ({
     if (!activation) {
       return;
     }
+    
+    try{ 
+      await switchNetwork(Number(chainIdNetwork), activation); 
+    }catch(error:any){console.log(error);}
+
     onActivate(activation);
     return;
   };
