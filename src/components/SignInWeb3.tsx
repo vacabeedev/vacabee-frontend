@@ -110,17 +110,20 @@ export const SignInWeb3 = () => {
   );
 
   if (!isWalletDataLoaded) {
-    setConnectionType(getWalletConnectionType());
+    const tmpWallet = getWalletConnectionType();
+    if(tmpWallet){
+      setConnectionType(tmpWallet);
+    }
     isWalletDataLoaded = true;
   }
 
   const connectNewWalletLocal = async (e: any) => {
     e.preventDefault();
     try {
-      // await connector?.deactivate?.();
-      // await connector?.resetState();
-      // setConnectionType(null);
-      // saveWalletConnectionType(null);
+      await connector?.deactivate?.();
+      await connector?.resetState();
+      setConnectionType(null);
+      saveWalletConnectionType(null);
       showShowModalWallets();
     } catch {}
   };
