@@ -142,11 +142,12 @@ export default function MrbeeHome(params: any) {
               </h1>
             </div>
             <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
+              
               <Link
                 href={`/mrbee?option=challenge&data=${data}`}
-                className="btnCard" passHref={true} legacyBehavior
+                passHref={true} legacyBehavior
               >
-                <a>
+                <a className="btnCard">
                   Create a Challenge
                 </a>
               </Link>
@@ -183,9 +184,9 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
                 href={`/mrbee?option=chat&data=${data}`}
-                className="btnCard" passHref={true} legacyBehavior
+                passHref={true} legacyBehavior
               >
-                <a>
+                <a className="btnCard">
                   Chat with Mr. Bee
                 </a>
               </Link>
@@ -235,9 +236,9 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=itinerary&data=${data}`}
-                className="btnCard" passHref={true} legacyBehavior
+                passHref={true} legacyBehavior
               >
-                <a>
+                <a className="btnCard">
                   Build an Itinerary
                 </a>
               </Link>
@@ -274,9 +275,9 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
                 href={`/mrbee?option=vibe&data=${data}`}
-                className="btnCard"
+                legacyBehavior passHref={true}
               >
-                <a>
+                <a className="btnCard">
                   Get vibe suggestions
                 </a>
               </Link>
@@ -313,9 +314,9 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
                 href={`/mrbee?option=quiz&data=${data}`}
-                className="btnCard"
+                className="btnCard" passHref={true} legacyBehavior
               >
-                <a>
+                <a className="btnCard">
                   Take a travel quiz
                 </a>
               </Link>
