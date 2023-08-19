@@ -117,10 +117,10 @@ export const SignInWeb3 = () => {
   const connectNewWalletLocal = async (e: any) => {
     e.preventDefault();
     try {
-      await connector?.deactivate?.();
-      await connector?.resetState();
-      setConnectionType(null);
-      saveWalletConnectionType(null);
+      // await connector?.deactivate?.();
+      // await connector?.resetState();
+      // setConnectionType(null);
+      // saveWalletConnectionType(null);
       showShowModalWallets();
     } catch {}
   };
