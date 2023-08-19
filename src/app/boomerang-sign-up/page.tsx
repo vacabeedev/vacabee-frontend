@@ -64,7 +64,14 @@ export default function SignUpBoomerang(params:any) {
 					
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>
 						Have an account?
-						<Link href='/sign-in' className='font-bold text-base' legacyBehavior passHref={true}> <a>Login</a></Link>
+							<Link
+							href="/sign-in"
+							passHref={true}
+							className="font-bold text-base "
+							legacyBehavior
+							>
+							<a className="ml-1 font-bold text-base hover:underline"> Login</a>
+							</Link>
 					</div>
 				</div>
 			</div>
