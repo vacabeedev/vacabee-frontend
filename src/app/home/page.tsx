@@ -160,6 +160,7 @@ export default function Home() {
 
   const extractNftFunction = async (event: any) => {
     event.preventDefault();
+    return;
 
     if (!account) {
       setErrorWallet("Wallet not connected.");
@@ -261,6 +262,8 @@ export default function Home() {
 
   const loginToAriviaFunction = async (e?: any) => {
     e?.preventDefault();
+    return;
+    
     try {
       setAriviaEnabled(false);
       setAriviaLoading(true);
@@ -498,9 +501,9 @@ export default function Home() {
                       companion.
                     </p>
                   </a>
-                  <Link href="/mrbee-home">
+                  {/*<Link href="/mrbee-home">*/}
                     <button className="btn mt-5 w-full mb-10 ">Open</button>
-                  </Link>
+                  {/*</Link>*/}
                 </div>
               </div>
             </div>
