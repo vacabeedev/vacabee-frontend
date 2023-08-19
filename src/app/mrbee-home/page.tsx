@@ -11,6 +11,8 @@ import quizCardIcon from "../../public/images/quiz-card-icon.png";
 import arrowBack from "../../public/icons/arrow-right.svg";
 import mrBeev1 from "../../public/images/mrbee-face-500.png";
 import Link from "next/link";
+import mrbeeHomeIcon from "../../public/images/home-icon.png";
+import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 
 import "../../styles/components/_mrbee-menu.scss";
 import challengeIcon from "../../public/icons/challenge-icon.svg";
@@ -60,10 +62,25 @@ export default function MrbeeHome(params: any) {
 
   return (
     <div className="mrbeehome  container">
+      <div className="mrbeehome--logoMobile flex justify-center items-center flex-col pt-4 mx-auto">
+        <Link href={"/"}>
+          <Image src={vacabeeLogo} width={150} height={70} alt="Logo Vacabee" />
+        </Link>
+      </div>
       <div className="mrbeehome--header flex justify-between">
-        <div className="mrbeehome--headerTxt text-white">
+        <div className="mrbeehome--headerTxt   text-white">
           <h2 className="font-bold text-3xl text-white">Hey {fullname} </h2>
           <span className="text-xl font-normal">What can i do for you?</span>
+        </div>
+        <div className="mrbeehome--logoPC">
+          <Link href={"/"}>
+            <Image
+              src={vacabeeLogo}
+              width={150}
+              height={70}
+              alt="Logo Vacabee"
+            />
+          </Link>
         </div>
         <div className="mrbeehome-logo flex">
           <Link href={"/mrbee-home"}>
@@ -75,6 +92,7 @@ export default function MrbeeHome(params: any) {
               alt="Logo MrBee"
             />
           </Link>
+
           <Image
             className="mascot-logo mx-auto pr-6"
             src={mrBeev1}
@@ -84,6 +102,7 @@ export default function MrbeeHome(params: any) {
           />
         </div>
       </div>
+
       <div className="mrbeehome--content py-10">
         <div className="mrbeehome--first mx-8 flex flex-row gap-4 flex-wrap justify-center">
           <div className="mrbeehome--card  basis-2/5">

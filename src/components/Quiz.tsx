@@ -5,57 +5,54 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getQuestions } from "@/util/mrbeeHelpers";
-import { getToken } from '@/util/auth';
+import { getToken } from "@/util/auth";
 import axios from "axios";
 
 export const Quiz = (objectIn: any) => {
   const data = objectIn.data;
 
   const [questions, setQuestions] = useState<Array<any>>();
-  
+
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0); // Track the visibility of the output
 
   const [submitEnabled, setSubmitEnabled] = useState(true);
 
-  useEffect(() => {
-		const getQuestionsTemp = async () => {
-      const tmpQuestions = await getQuestions();
-      setQuestions(tmpQuestions);
+  // useEffect(() => {
+  //   const getQuestionsTemp = async () => {
+  //     const tmpQuestions = await getQuestions();
+  //     setQuestions(tmpQuestions);
 
-      console.log(tmpQuestions);
+  //     console.log(tmpQuestions);
 
-      if(!(tmpQuestions && tmpQuestions.length > 0)){
-        setDone(true);
-      }
-		}
-		getQuestionsTemp();
-  }, []);
+  //     if (!(tmpQuestions && tmpQuestions.length > 0)) {
+  //       setDone(true);
+  //     }
+  //   };
+  //   getQuestionsTemp();
+  // }, []);
 
-  const handleAnswerClick = async (questionId:any, answer:any) => {
+  const handleAnswerClick = async (questionId: any, answer: any) => {
     setSubmitEnabled(false);
-    
-    try{
+
+    try {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postAnswer`,
-        {questionId:questionId, answer:answer},
+        { questionId: questionId, answer: answer },
         {
-            timeout: 5000,
-            headers:{"x-access-token": getToken()}
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
         }
       );
-      
-      if(questions && questionIndex < (questions.length - 1))
-      {
+
+      if (questions && questionIndex < questions.length - 1) {
         setQuestionIndex(questionIndex + 1);
         setSubmitEnabled(true);
-      }
-      else{
+      } else {
         setDone(true);
       }
-    }
-    catch(error:any){
+    } catch (error: any) {
       //throw new Error(error);
       console.log(error);
       setSubmitEnabled(true);
@@ -68,7 +65,10 @@ export const Quiz = (objectIn: any) => {
         <p>Travel Quiz</p>
         <h1>Fill out our quiz and have fun finding out ... </h1>
       </div>
-      {done ? 
+      <div className="quiz-content mt-6   flex flex-col justify-center">
+        <h1>Coming soon! :) </h1>
+      </div>
+      {/* {done ? 
         <div className="quiz-content mt-6   flex flex-col justify-center">
             <h1>You have successfully answered on all questions! :) </h1>
         </div>
@@ -94,7 +94,7 @@ export const Quiz = (objectIn: any) => {
               : null
           ))}           
         </div>
-      }
+      } */}
     </div>
   );
 };

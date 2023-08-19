@@ -239,7 +239,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   const correctNetwork = useMemo(() => {
     return chainId == chainIdNetwork;
-  }, [chainId]);
+  }, [chainId,chainIdNetwork]);
 
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
     null
@@ -388,7 +388,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       <div className="signup--web3  mx-auto">
         <button
           onClick={showShowModalWallets}
-          className="btn2  border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center"
+          className="btn2  border-2 mb-6 mt-2 border-amber-600 inline-flex text-center gap-2 justify-center"
         >
           Connect Wallet
           <Image src={digiWallet} width={25} height={25} alt="connect wallet" />
@@ -398,7 +398,7 @@ export const SignUpWeb3 = (objectIn: any) => {
             {errorWallet}
           </p>
         )}
-        <div className="signup--cta">
+        <div className="signup--cta mt-4">
           <button disabled className="btn ">
             {" "}
             Create Account
