@@ -194,7 +194,7 @@ export default function Home() {
         throw new Error("Erorčina, fali ti kontrakt. Mamlaze.");
       }
 
-      await nftCustodyContract.withdraw(nftId, address, withdrawalSignature);
+      await nftCustodyContract?.withdraw(nftId, address, withdrawalSignature);
 
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {

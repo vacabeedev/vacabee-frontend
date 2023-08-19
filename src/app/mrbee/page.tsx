@@ -122,14 +122,16 @@ export default function MrBee(params: any) {
         </div>
         <div className="mrbee--headerLogo flex items-center">
           <div>
-            <Link href={"/"}>
-              <Image
-                className="mx-auto pr-6"
-                src={mrbeeLogo}
-                width={150}
-                height={70}
-                alt="Logo MrBee"
-              />
+            <Link href={"/"} passHref={true} legacyBehavior>
+              <a>
+                <Image
+                  className="mx-auto pr-6"
+                  src={mrbeeLogo}
+                  width={150}
+                  height={70}
+                  alt="Logo MrBee"
+                />
+              </a>
             </Link>
           </div>
           <div>
