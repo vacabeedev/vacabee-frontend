@@ -63,8 +63,10 @@ export default function MrbeeHome(params: any) {
   return (
     <div className="mrbeehome  container">
       <div className="mrbeehome--logoMobile flex justify-center items-center flex-col pt-4 mx-auto">
-        <Link href={"/"}>
-          <Image src={vacabeeLogo} width={150} height={70} alt="Logo Vacabee" />
+        <Link href={"/"} passHref={true} legacyBehavior>
+          <a>
+            <Image src={vacabeeLogo} width={150} height={70} alt="Logo Vacabee" />
+          </a>
         </Link>
       </div>
       <div className="mrbeehome--header flex justify-between">
@@ -73,24 +75,28 @@ export default function MrbeeHome(params: any) {
           <span className="text-xl font-normal">What can i do for you?</span>
         </div>
         <div className="mrbeehome--logoPC">
-          <Link href={"/"}>
-            <Image
-              src={vacabeeLogo}
-              width={150}
-              height={70}
-              alt="Logo Vacabee"
-            />
+          <Link href={"/"} passHref={true} legacyBehavior>
+            <a>
+              <Image
+                src={vacabeeLogo}
+                width={150}
+                height={70}
+                alt="Logo Vacabee"
+              />
+            </a>
           </Link>
         </div>
         <div className="mrbeehome-logo flex">
-          <Link href={"/mrbee-home"}>
-            <Image
-              className="mx-auto pr-6"
-              src={mrbeeLogo}
-              width={180}
-              height={70}
-              alt="Logo MrBee"
-            />
+          <Link href={"/mrbee-home"} passHref={true} legacyBehavior>
+            <a>
+              <Image
+                className="mx-auto pr-6"
+                src={mrbeeLogo}
+                width={180}
+                height={70}
+                alt="Logo MrBee"
+              />
+            </a>
           </Link>
 
           <Image
@@ -117,14 +123,16 @@ export default function MrbeeHome(params: any) {
                 />
               </div>
               <div className="mrbeehome--cardarrow">
-                <Link href={`/mrbee?option=challenge&data=${data}`}>
-                  <Image
-                    className="mx-auto pr-6"
-                    src={arrowBack}
-                    width={50}
-                    height={60}
-                    alt="Arrow back"
-                  />
+                <Link href={`/mrbee?option=challenge&data=${data}`} passHref={true} legacyBehavior>
+                  <a>
+                    <Image
+                      className="mx-auto pr-6"
+                      src={arrowBack}
+                      width={50}
+                      height={60}
+                      alt="Arrow back"
+                    />
+                  </a>
                 </Link>
               </div>
             </div>
@@ -136,9 +144,11 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=challenge&data=${data}`}
-                className="btnCard"
+                className="btnCard" passHref={true} legacyBehavior
               >
-                Create a Challenge
+                <a>
+                  Create a Challenge
+                </a>
               </Link>
             </div>
           </div>
@@ -154,14 +164,16 @@ export default function MrbeeHome(params: any) {
                 />
               </div>
               <div className="mrbeehome--cardarrow">
-                <Link href={`/mrbee?option=chat&data=${data}`}>
-                  <Image
-                    className="mx-auto pr-6"
-                    src={arrowBack}
-                    width={50}
-                    height={60}
-                    alt="Arrow back"
-                  />
+                <Link href={`/mrbee?option=chat&data=${data}`} passHref={true} legacyBehavior>
+                  <a>
+                    <Image
+                      className="mx-auto pr-6"
+                      src={arrowBack}
+                      width={50}
+                      height={60}
+                      alt="Arrow back"
+                    />
+                  </a>
                 </Link>
               </div>
             </div>
@@ -171,9 +183,11 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
                 href={`/mrbee?option=chat&data=${data}`}
-                className="btnCard"
+                className="btnCard" passHref={true} legacyBehavior
               >
-                Chat with Mr. Bee
+                <a>
+                  Chat with Mr. Bee
+                </a>
               </Link>
             </div>
           </div>
@@ -200,14 +214,16 @@ export default function MrbeeHome(params: any) {
                 />
               </div>
               <div className="mrbeehome--cardarrow">
-                <Link href={`/mrbee?option=itinerary&data=${data}`}>
-                  <Image
-                    className="mx-auto pr-6"
-                    src={arrowBack}
-                    width={50}
-                    height={60}
-                    alt="Arrow back"
-                  />
+                <Link href={`/mrbee?option=itinerary&data=${data}`} passHref={true} legacyBehavior>
+                  <a>
+                    <Image
+                      className="mx-auto pr-6"
+                      src={arrowBack}
+                      width={50}
+                      height={60}
+                      alt="Arrow back"
+                    />
+                  </a>
                 </Link>
               </div>
             </div>
@@ -219,9 +235,11 @@ export default function MrbeeHome(params: any) {
             <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=itinerary&data=${data}`}
-                className="btnCard"
+                className="btnCard" passHref={true} legacyBehavior
               >
-                Build an Itinerary
+                <a>
+                  Build an Itinerary
+                </a>
               </Link>
             </div>
           </div>
@@ -237,14 +255,16 @@ export default function MrbeeHome(params: any) {
                 />
               </div>
               <div className="mrbeehome--cardarrow">
-                <Link href={`/mrbee?option=vibe&data=${data}`}>
-                  <Image
-                    className="mx-auto pr-6"
-                    src={arrowBack}
-                    width={50}
-                    height={60}
-                    alt="Arrow back"
-                  />
+                <Link href={`/mrbee?option=vibe&data=${data}`} passHref={true} legacyBehavior>
+                  <a>
+                    <Image
+                      className="mx-auto pr-6"
+                      src={arrowBack}
+                      width={50}
+                      height={60}
+                      alt="Arrow back"
+                    />
+                  </a>
                 </Link>
               </div>
             </div>
@@ -256,7 +276,9 @@ export default function MrbeeHome(params: any) {
                 href={`/mrbee?option=vibe&data=${data}`}
                 className="btnCard"
               >
-                Get vibe suggestions
+                <a>
+                  Get vibe suggestions
+                </a>
               </Link>
             </div>
           </div>
@@ -272,14 +294,16 @@ export default function MrbeeHome(params: any) {
                 />
               </div>
               <div className="mrbeehome--cardarrow">
-                <Link href={`/mrbee?option=quiz&data=${data}`}>
-                  <Image
-                    className="mx-auto pr-6"
-                    src={arrowBack}
-                    width={50}
-                    height={60}
-                    alt="Arrow back"
-                  />
+                <Link href={`/mrbee?option=quiz&data=${data}`} passHref={true} legacyBehavior>
+                  <a>
+                    <Image
+                      className="mx-auto pr-6"
+                      src={arrowBack}
+                      width={50}
+                      height={60}
+                      alt="Arrow back"
+                    />
+                  </a>
                 </Link>
               </div>
             </div>
@@ -291,7 +315,9 @@ export default function MrbeeHome(params: any) {
                 href={`/mrbee?option=quiz&data=${data}`}
                 className="btnCard"
               >
-                Take a travel quiz
+                <a>
+                  Take a travel quiz
+                </a>
               </Link>
             </div>
           </div>
@@ -304,14 +330,17 @@ export default function MrbeeHome(params: any) {
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                     ✨ Travel Challenge!
                   </span>
-                  <Link href={`/mrbee?option=challenge&data=${data}`}>
-                    <Image
-                      className="mx-auto "
-                      src={challengeIcon}
-                      width={40}
-                      height={40}
-                      alt="Arrow back"
-                    />
+                  
+                  <Link href={`/mrbee?option=challenge&data=${data}`} passHref={true} legacyBehavior>
+                    <a>
+                      <Image
+                        className="mx-auto "
+                        src={challengeIcon}
+                        width={40}
+                        height={40}
+                        alt="Arrow back"
+                      />
+                    </a>
                   </Link>
                 </div>
 
@@ -329,14 +358,16 @@ export default function MrbeeHome(params: any) {
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                     ✨ Travel Itinerary!
                   </span>
-                  <Link href={`/mrbee?option=itinerary&data=${data}`}>
-                    <Image
-                      className="mx-auto "
-                      src={iteneraryIcon}
-                      width={40}
-                      height={40}
-                      alt="Arrow back"
-                    />
+                  <Link href={`/mrbee?option=itinerary&data=${data}`} passHref={true} legacyBehavior>
+                    <a>
+                      <Image
+                        className="mx-auto "
+                        src={iteneraryIcon}
+                        width={40}
+                        height={40}
+                        alt="Arrow back"
+                      />
+                    </a>
                   </Link>
                 </div>
               </div>
@@ -345,15 +376,18 @@ export default function MrbeeHome(params: any) {
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                     ✨ MrBee Chat!
                   </span>
-                  <Link href={`/mrbee?option=chat&data=${data}`}>
-                    <Image
-                      className="mx-auto "
-                      src={chatIcon}
-                      width={40}
-                      height={40}
-                      alt="Arrow back"
-                    />
+                  <Link href={`/mrbee?option=chat&data=${data}`}  passHref={true} legacyBehavior>
+                    <a>
+                      <Image
+                        className="mx-auto "
+                        src={chatIcon}
+                        width={40}
+                        height={40}
+                        alt="Arrow back"
+                      />
+                    </a>
                   </Link>
+                  
                 </div>
               </div>
               <div className="mrbeemenu--item4   basis-1/5">
@@ -362,14 +396,16 @@ export default function MrbeeHome(params: any) {
                     <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                       ✨ Vibes!
                     </span>
-                    <Link href={`/mrbee?option=vibe&data=${data}`}>
-                      <Image
-                        className="mx-auto "
-                        src={vibesIcon}
-                        width={40}
-                        height={40}
-                        alt="Arrow back"
-                      />
+                    <Link href={`/mrbee?option=vibe&data=${data}`} passHref={true} legacyBehavior>
+                      <a>
+                        <Image
+                          className="mx-auto "
+                          src={vibesIcon}
+                          width={40}
+                          height={40}
+                          alt="Arrow back"
+                        />
+                      </a>
                     </Link>
                   </div>
                 </div>
@@ -380,14 +416,16 @@ export default function MrbeeHome(params: any) {
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                     ✨ Quiz!
                   </span>
-                  <Link href={`/mrbee?option=quiz&data=${data}`}>
-                    <Image
-                      className="mx-auto"
-                      src={quizIcon}
-                      width={40}
-                      height={40}
-                      alt="Arrow back"
-                    />
+                  <Link href={`/mrbee?option=quiz&data=${data}`} passHref={true} legacyBehavior>
+                    <a>
+                      <Image
+                        className="mx-auto"
+                        src={quizIcon}
+                        width={40}
+                        height={40}
+                        alt="Arrow back"
+                      />
+                    </a>
                   </Link>
                 </div>
               </div>
