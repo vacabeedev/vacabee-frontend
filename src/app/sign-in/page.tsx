@@ -136,6 +136,7 @@ export default function SignIn() {
                   <SignInWeb2 />
                   <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
                     <a
+                      className="  hover:underline"
                       onClick={handleForgotPassword}
                       style={{ cursor: "pointer" }}
                     >
@@ -196,10 +197,13 @@ export default function SignIn() {
                 <Link
                   href="/sign-up"
                   passHref={true}
-                  className="font-bold text-base"
+                  className="font-bold text-base "
                   legacyBehavior
                 >
-                  <a> Sign up </a>
+                  <a className=" font-bold text-base hover:underline">
+                    {" "}
+                    Sign up{" "}
+                  </a>
                 </Link>
               </div>
             </div>
