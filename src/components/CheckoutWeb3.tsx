@@ -55,7 +55,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   
   const correctNetwork = useMemo(() => {
     return chainId == chainIdNetwork;
-  }, [chainId]);
+  }, [chainId, chainIdNetwork]);
 
   // const handleSubmit = async (e: any) => {
   //   e.preventDefault();

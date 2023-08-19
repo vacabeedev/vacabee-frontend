@@ -239,7 +239,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   const correctNetwork = useMemo(() => {
     return chainId == chainIdNetwork;
-  }, [chainId]);
+  }, [chainId,chainIdNetwork]);
 
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
     null
