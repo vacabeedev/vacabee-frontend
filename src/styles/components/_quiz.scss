@@ -16,7 +16,11 @@
         min-height: 64vh;
         background-color: #00000042;
         border-radius: 30px;
-
+        h1{
+            text-align: center;
+            font-size: 45px;
+            color: #f3a719;
+        }
     }
     &--contentOut{
         overflow: auto;
@@ -68,6 +72,9 @@
             min-height: 500px;
             background-color: #00000042;
             border-radius: 30px;
+            h1{
+                font-size: 25px;
+            }
         }
         &-header{
             button{

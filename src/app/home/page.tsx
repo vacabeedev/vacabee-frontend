@@ -75,7 +75,10 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
-        if(!validateTokenData.phoneNumberVerified && validateTokenData.phoneNumber){
+        if (
+          !validateTokenData.phoneNumberVerified &&
+          validateTokenData.phoneNumber
+        ) {
           setPhoneNumber(validateTokenData.phoneNumber);
           setVerificationVisible(true);
           setVerificationResendVisible(true);
@@ -321,7 +324,7 @@ export default function Home() {
       setVerificationEnabled(true);
     }
   };
-  
+
   const changePhoneNumberFunction = async (e: any) => {
     e.preventDefault();
     setError("");
@@ -412,9 +415,9 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
-            <div className=" home--card mt-4 rounded-2xl justify-center   ">
-              <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
+          <div className="home--cardBox p-10 w-full flex justify-stretch  gap-x-6 ">
+            <div className=" home--card mt-4 ">
+              <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200  rounded-3xl shadow">
                 <div>
                   <Image
                     className="rounded-t-lg mx-auto"
@@ -429,10 +432,9 @@ export default function Home() {
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Travel
                     </h5>
-                    <p className=" mb-4 font-normal text-gray-400">
+                    <p className="home--cardDesc mb-4  text-gray-300">
                       Step to a world filled with awe-inspiring and utterly
-                      breathtaking <br />
-                      destinations.
+                      breathtaking destinations.
                     </p>
                   </div>
 
@@ -443,7 +445,7 @@ export default function Home() {
                   <button
                     disabled={!ariviaEnabled}
                     onClick={loginToAriviaFunction}
-                    className="btn mt-5 w-full mb-10"
+                    className="btnHome mt-5 w-full mb-10"
                   >
                     Open
                   </button>
@@ -466,12 +468,12 @@ export default function Home() {
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Education
                     </h5>
-                    <p className="mb-4  font-normal text-gray-400">
+                    <p className="home--cardDesc mb-4   text-gray-300">
                       Join our learning journey to unlock a lifestyle where
-                      travel and earning seamlessly blend together.
+                      travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btn mt-5 mb-10 w-full ">Open</button>
+                  <button className="btnHome mt-5 mb-10 w-full ">Open</button>
                 </div>
               </div>
             </div>
@@ -491,15 +493,13 @@ export default function Home() {
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Experience coach
                     </h5>
-                    <p className="mb-4  font-normal text-gray-400">
+                    <p className="home--cardDesc mb-4   text-gray-300">
                       Experience hassle-free travel planning with Mr. Bee, your
-                      trusted AI Travel
-                      <br />
-                      companion.
+                      trusted AI Travel companion.
                     </p>
                   </a>
                   <Link href="/mrbee-home">
-                    <button className="btn mt-5 w-full mb-10 ">Open</button>
+                    <button className="btnHome mt-5 w-full mb-10 ">Open</button>
                   </Link>
                 </div>
               </div>
@@ -574,7 +574,6 @@ export default function Home() {
                           </a>
                         </div>
                       ) : null}
-                      
 
                       {error && (
                         <p className="text-rose-600  text-sm text-center">
@@ -586,7 +585,7 @@ export default function Home() {
                   {/*footer*/}
                   <div className="home--verifyBtn flex  mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
                     <button
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                      className="btnHome background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                       type="submit"
                       onClick={
                         verificationVisible
@@ -650,7 +649,7 @@ export default function Home() {
                       </div>
                       <div className="flex   mx-auto justify-center items-center pb-6 pt-3 px-6 border-solid border-slate-200 rounded-b">
                         <button
-                          className="btn font-bold  px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                          className="btnHome font-bold  px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                           onClick={handleCheckout}
                         >
                           Proceed to Checkout
@@ -671,7 +670,7 @@ export default function Home() {
                     <div className="coinbaseWrapper flex items-center mx-auto justify-center items-center w-full px-1 pb-5">
                       <CoinbaseCommerceButton
                         chargeId={coinbaseChargeId}
-                        className="btn font-bold w-full h-full text-center"
+                        className="btnHome font-bold w-full h-full text-center"
                       />
                     </div>
                   </>
@@ -750,7 +749,7 @@ export default function Home() {
                 <div className="flex  w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
                   <button
                     disabled={!(isActive && isChecked)}
-                    className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    className="btnHome font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                     onClick={extractNftFunction}
                   >
                     Extract NFT

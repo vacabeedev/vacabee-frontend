@@ -101,7 +101,7 @@ export default function SignIn() {
     <div>
       <div className="container w-full h-full mx-auto flex bg-cover bg-center  ">
         <div className="signin w-full   pt-2 justify-center items-center  ">
-          <div className="signin--header flex justify-between p-8 ">
+          <div className="signin--header flex items-center justify-between p-8 ">
             <div className="signin--logo">
               <Image
                 src={vacabeeLogo}

@@ -36,6 +36,9 @@
        margin-top:54px;
         
     }
+    &--logoMobile{
+        display: none;
+    }
 
     &--menu{
 
@@ -124,6 +127,7 @@
         display: inline;
         width: 75px !important;
     }
+    
     .btnCard{
         padding: 7px 20px;
         font-size: 12px; 
@@ -134,6 +138,13 @@
             flex-direction: row;
             padding: 15px 10px;
            
+        }
+        &--logoMobile{
+            display: flex;
+          
+        }
+        &--logoPC{
+            display: none;
         }
         &--headerTxt{
             h2{

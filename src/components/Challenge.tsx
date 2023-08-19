@@ -83,18 +83,18 @@ export const Challenge = (objectIn: any) => {
           <h1>Ready for a travel challenge?</h1>
         </div>
         <div className="challenge--headerRight justify-center items-center ">
-          <p>Share and save your trip</p>
+          <p>Share your trip</p>
           <div className="challenge--headerIcons  flex flex-row justify-center mx-auto">
             <Link href={"/"}>
               <Image
-                className="mx-auto p-2"
+                className="mx-auto p-2 hover:scale-105"
                 src={saveIcon}
                 width={50}
                 height={50}
                 alt="Save Icon"
               />
             </Link>
-            <Link href={"/"}>
+            {/* <Link href={"/"}>
               <Image
                 className="mx-auto p-2"
                 src={waIcon}
@@ -111,7 +111,7 @@ export const Challenge = (objectIn: any) => {
                 height={50}
                 alt="Share Twitter"
               />
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
@@ -120,8 +120,8 @@ export const Challenge = (objectIn: any) => {
           <div className="challenge--contentOut overflow-auto p-10">
             {loading ? <LoadingMrBee></LoadingMrBee> : <p>{output}</p>}
           </div>
-          <div className="challenge--contentIn pb-6 ">
-            <div className="challenge--input text-center pb-2">
+          <div className="challenge--contentIn flex flex-wrap pb-8 pt-5 content-center items-center justify-center">
+            <div className="challenge--input grow text-center mr-2 ">
               <input
                 type="text"
                 id="challenge-location"
@@ -129,15 +129,14 @@ export const Challenge = (objectIn: any) => {
                 onChange={handleChangeLocation}
                 required
                 placeholder="Enter a location here"
-                className="challenge--inputLocation p-2 pl-4  border  rounded-3xl  placeholder-gray-500 mb-2"
+                className="challenge--inputLocation    border  rounded-3xl  placeholder-gray-500 "
               />
             </div>
-            <div className="challenge--btn flex justify-center mx-auto">
+            <div className="challenge--btn  justify-center mx-auto">
               <button
                 type="submit"
                 disabled={!submitEnabled}
                 onClick={submitFunction}
-                className="btn"
               >
                 Create a Challenge
               </button>
