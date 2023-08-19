@@ -24,6 +24,7 @@ export const SignUpWeb3Boomerang = (objectIn:any) =>{
 
     const tier = objectIn.obj1.tier; //TODO:
     const referralIdIn = objectIn.obj1.referralId; //TODO:
+    const referringTravelEmail = objectIn.obj1.referringTravelEmail; //TODO:
 
 	// const {
 	// 	connectWallet,
@@ -50,15 +51,6 @@ export const SignUpWeb3Boomerang = (objectIn:any) =>{
 	const handleChangeFullname = (event:any) => {
 		setFullname(event.target.value);
 	};
-
-	const [referringEmail, setReferringEmail] = useState(objectIn.obj1.referringTravelEmail || "");
-	const handleChangeReferringEmail = (event: any) => {
-			setReferringEmail(event.target.value);
-	}
-
-	if (objectIn && objectIn.referringTravelEmail) {
-		setReferringEmail(objectIn.referringTravelEmail);
-	}
 
 	const { getSignature, loading } = useSignMessage();
 
@@ -106,7 +98,7 @@ export const SignUpWeb3Boomerang = (objectIn:any) =>{
 				address: account,
 				signature: signature,
 				fullname: fullname,
-				referringEmail: referringEmail
+				referringEmail: referringTravelEmail
 			};
 
 			const response = await axios.post(
@@ -237,6 +229,7 @@ export const SignUpWeb3Boomerang = (objectIn:any) =>{
 		e.preventDefault();
 		setErrorWallet('');
 		setConnectionType(null);
+		await connector?.deactivate?.();
 		await connector?.resetState();
 		showShowModalWallets();
 	};
@@ -261,7 +254,7 @@ export const SignUpWeb3Boomerang = (objectIn:any) =>{
 				<input  type="text" id='address' disabled={verificationVisible} name='address' value={account ? account : ""}  autoComplete='text' required placeholder='Address' className='signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3' />
 				<input  type="text" id='full-name' disabled={verificationVisible} name='fullname' onChange={handleChangeFullname} autoComplete='text' required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
 				<input  type="email" id='email-address' disabled={verificationVisible} name='email' onChange={handleChange} autoComplete='email' required placeholder='Your email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-				<input  type="email" id='referring-email' name='referring-email' onChange={handleChangeReferringEmail} value={objectIn.obj1.referringTravelEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+				<input  type="email" id='referring-email' name='referring-email' value={referringTravelEmail} autoComplete='email' disabled={true} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     
 				{verificationVisible ?
 					<input  type="text" id='verification-code' name='verification' onChange={handleChangeVerification} required placeholder='Email Verification Code' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
