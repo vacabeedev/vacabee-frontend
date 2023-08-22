@@ -15,6 +15,7 @@ export const SignUpWeb2Boomerang = (objectIn:any) =>{
 
     const tier = objectIn.obj1.tier; //TODO:
     const referralIdIn = objectIn.obj1.referralId; //TODO:
+    const referringTravelEmail = objectIn.obj1.referringTravelEmail; //TODO:
 
     const router = useRouter();
     const [error, setError] =useState('');
@@ -29,16 +30,10 @@ export const SignUpWeb2Boomerang = (objectIn:any) =>{
         return pw.test(event);
     }
 
-
     const [email, setEmail] = useState("");
     const handleChangeEmail = (event:any) => {
         setEmail(event.target.value);
     };
-
-    const [referringEmail, setReferringEmail] = useState(objectIn.obj1.referringTravelEmail || "");
-    const handleChangeReferringEmail = (event: any) => {
-        setReferringEmail(event.target.value);
-    }
     
     const [emailPassword, setEmailPassword] = useState("");
     const handleChangeEmailPassword = (event:any) => {
@@ -113,7 +108,7 @@ export const SignUpWeb2Boomerang = (objectIn:any) =>{
                 email: email,
                 fullname: fullname,
                 password: password,
-                referringEmail: referringEmail
+                referringEmail: referringTravelEmail
             };
             const response = await axios.post(
                 `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web2-boomerang`,
@@ -261,7 +256,7 @@ export const SignUpWeb2Boomerang = (objectIn:any) =>{
                 <form>
                     <input  type="text" id='full-name' name='fullname' onChange={handleChangeFullname} autoComplete='text' disabled={verificationVisible} required placeholder='Full Name' className='signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     <input  type="email" id='email-address' name='email' onChange={handleChangeEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Your Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
-                    <input  type="email" id='referring-email' name='referring-email' onChange={handleChangeReferringEmail} value={objectIn.obj1.referringTravelEmail} autoComplete='email' disabled={verificationVisible} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+                    <input  type="email" id='referring-email' name='referring-email' value={referringTravelEmail} autoComplete='email' disabled={true} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     <input type={passwordVisible ? "text" : "password"} id='password' name='password' onChange={handleChangePassword} autoComplete='password' disabled={verificationVisible} required placeholder='Password' className='signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
                     
                     <i style={{cursor: 'pointer', marginLeft: '-35px'}}

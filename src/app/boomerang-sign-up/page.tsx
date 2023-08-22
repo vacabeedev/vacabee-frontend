@@ -15,12 +15,9 @@ export default function SignUpBoomerang(params:any) {
 
 	const tier = (params && params.searchParams && params.searchParams.tier) ? params.searchParams.tier : 0;
 	const referralId = (params && params.searchParams && params.searchParams.ref) ? params.searchParams.ref : '';
-	
-  const queryParams = new URLSearchParams(window.location.search);
-  const paramName = "referringTravelEmail";
-  const referringTravelEmail = queryParams.get(paramName);
-  
-  const obj1 = {tier:tier, referralId: referralId, referringTravelEmail};
+	const referringTravelEmail = (params && params.searchParams && params.searchParams.referringTravelEmail) ? params.searchParams.referringTravelEmail : '';
+	  
+  	const obj1 = {tier:tier, referralId: referralId, referringTravelEmail:referringTravelEmail};
 
 	const [activeTab, setActiveTab] = useState("web2");
 	const handleWeb2 = () => {
@@ -44,9 +41,9 @@ export default function SignUpBoomerang(params:any) {
 				<div className="signup--title">
 					<h1 className='text-white font-bold text-5xl p-6'>Get Started</h1>
 				</div>
-        <div>
-          {referringTravelEmail}
-        </div>
+				<div>
+					{referringTravelEmail}
+				</div>
 				<div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
 					<h2 className='font-bold m-3'>Create your account now</h2>
 					
@@ -67,7 +64,14 @@ export default function SignUpBoomerang(params:any) {
 					
 					<div className='text-center  text-gray-900 text-sm pt-5 pb-5'>
 						Have an account?
-						<Link href='/sign-in' className='font-bold text-base'> Login</Link>
+							<Link
+							href="/sign-in"
+							passHref={true}
+							className="font-bold text-base "
+							legacyBehavior
+							>
+							<a className="ml-1 font-bold text-base hover:underline"> Login</a>
+							</Link>
 					</div>
 				</div>
 			</div>
