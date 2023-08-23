@@ -3,6 +3,7 @@ import axios from 'axios'
 
 export const saveToken = (token:string) => {
     try{
+        alert('Kreiran token');
         localStorage.setItem("user", token);
     }catch(e:any){alert(e.message);}
 };
@@ -59,6 +60,7 @@ export const getToken = () => {
 };
 
 export const removeToken = () => {
+    alert('Obrisan token');
     localStorage.removeItem('user');
     //localStorage.removeItem('isAuthenticated');
 };
