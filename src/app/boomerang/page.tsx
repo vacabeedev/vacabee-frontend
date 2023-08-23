@@ -15,7 +15,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 
-const countriesJson = require('../../public/countries.json');
+const countriesJson = require("../../public/countries.json");
 
 type BoomerangInvite = {
   firstName: string;
@@ -26,7 +26,7 @@ type BoomerangInvite = {
 
 export default function Boomerang() {
   const router = useRouter();
-  
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -56,8 +56,8 @@ export default function Boomerang() {
   const [inviteeEmail, setInviteeEmail] = useState("");
   const [emailConfirmed, setEmailConfirmed] = useState(false);
   const [country, setCountry] = useState("");
-  const handleCountryChange = (e:any) => setCountry(e.target.value);
-  
+  const handleCountryChange = (e: any) => setCountry(e.target.value);
+
   const [learnMoreTop, setLearnMoreTop] = useState(false);
   const [learnMoreBottom, setLearnMoreBottom] = useState(false);
 
@@ -81,20 +81,20 @@ export default function Boomerang() {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/boomerang-invite`,
         data,
         {
-          timeout: 5000,
+          timeout: 15000,
           headers: { "x-access-token": getToken() },
         }
       );
       setStatus(`Invitation to ${inviteeEmail} sent.`);
     } catch (e: any) {
-      if(e.response?.data?.errors){
-          setError(e.response?.data?.errors[0]);
-      }else{
-          setError(e.message || "Unknown error occured.");
+      if (e.response?.data?.errors) {
+        setError(e.response?.data?.errors[0]);
+      } else {
+        setError(e.message || "Unknown error occured.");
       }
       setError(e.message);
     }
-    
+
     setSendEnabled(true);
   }
 
@@ -119,10 +119,14 @@ export default function Boomerang() {
       inviteeEmail.toLowerCase() === event.target.value.toLowerCase()
     );
   }
-  
+
   async function copyLinkToClipboardFunction(event: any) {
     event?.preventDefault?.();
-    navigator.clipboard.writeText(`${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${await getTokenEmailOnBackend()}`)
+    navigator.clipboard.writeText(
+      `${
+        process.env.NEXT_PUBLIC_FRONTEND_URL
+      }/boomerang-sign-up?referringTravelEmail=${await getTokenEmailOnBackend()}`
+    );
     setCopied(true);
   }
 
@@ -174,7 +178,11 @@ export default function Boomerang() {
                 onClick={copyLinkToClipboardFunction}
                 style={{ cursor: "pointer" }}
               />
-              {copied && <p className="text-green-600 text-sm font-bold text-center">Copied!</p>}
+              {copied && (
+                <p className="text-green-600 text-sm font-bold text-center">
+                  Copied!
+                </p>
+              )}
             </div>
           </div>
           <div className="boomerang--formbox  ">
@@ -182,29 +190,51 @@ export default function Boomerang() {
             <div className="boomerang--form py-4 grid grid-cols-1   justify-center">
               <form>
                 <div className="boomerang--formName grid grid-cols-2 gap-2 my-2 px-4">
-                  <input type="text" placeholder="First Name" 
+                  <input
+                    type="text"
+                    placeholder="First Name"
                     onChange={handleChangeFirstName}
-                    required/>
-                  <input type="text" placeholder="Last Name" 
+                    required
+                  />
+                  <input
+                    type="text"
+                    placeholder="Last Name"
                     onChange={handleChangeLastName}
-                    required/>
+                    required
+                  />
                 </div>
                 <div className="boomerang--formEmail grid grid-cols-2 gap-2 my-2 px-4">
-                  <input type="email" placeholder="Email" 
+                  <input
+                    type="email"
+                    placeholder="Email"
                     onChange={handleChangeInviteeEmail}
                     autoComplete="email"
-                    required/>
-                  <input type="email" placeholder="Confirm Email" 
+                    required
+                  />
+                  <input
+                    type="email"
+                    placeholder="Confirm Email"
                     onChange={handleConfirmEmail}
-                    required/>
+                    required
+                  />
                 </div>
-                <div className="boomerang--formCountry grid grid-cols-1 gap-2 my-2 px-4">                
-                  <select id="default" onChange={handleCountryChange} placeholder="Country of Residence">
-                      <option value="" disabled selected>Choose country</option>
-                      {countriesJson.map((item:any) => {
-                          return (<option key={item.value} value={item.label}>{item.label}</option>);
-                      })}
-                  </select> 
+                <div className="boomerang--formCountry grid grid-cols-1 gap-2 my-2 px-4">
+                  <select
+                    id="default"
+                    onChange={handleCountryChange}
+                    placeholder="Country of Residence"
+                  >
+                    <option value="" disabled selected>
+                      Choose country
+                    </option>
+                    {countriesJson.map((item: any) => {
+                      return (
+                        <option key={item.value} value={item.label}>
+                          {item.label}
+                        </option>
+                      );
+                    })}
+                  </select>
                 </div>
                 <div className="boomerang--formTerms">
                   <h4>
@@ -214,18 +244,28 @@ export default function Boomerang() {
                     </Link>
                   </h4>
                 </div>
-                {error && (<div className="boomerang--formTerms">
-                  <p className="text-rose-600 pb-4 text-m font-bold text-center">
-                    {error}
-                  </p>
-                </div>)}
-                {status && (<div className="boomerang--formTerms">
-                  <p className="text-orange-600 pb-4 text-m font-bold text-center">
-                    {status}
-                  </p>
-                </div>)}
+                {error && (
+                  <div className="boomerang--formTerms">
+                    <p className="text-rose-600 pb-4 text-m font-bold text-center">
+                      {error}
+                    </p>
+                  </div>
+                )}
+                {status && (
+                  <div className="boomerang--formTerms">
+                    <p className="text-orange-600 pb-4 text-m font-bold text-center">
+                      {status}
+                    </p>
+                  </div>
+                )}
                 <div className="boomerang--formBtn flex justify-center">
-                  <button type="submit" disabled={!(emailConfirmed  && sendEnabled)} onClick={sendInvite}>Send</button>
+                  <button
+                    type="submit"
+                    disabled={!(emailConfirmed && sendEnabled)}
+                    onClick={sendInvite}
+                  >
+                    Send
+                  </button>
                 </div>
               </form>
             </div>
