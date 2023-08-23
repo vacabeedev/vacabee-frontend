@@ -38,7 +38,11 @@ export const SignInWeb3 = () => {
   const [error, setError] = useState("");
 
   const closeModalAndLogin = (e: any) => {
-    hideModalWallets();
+    //TODO:
+    if(isActive)
+    {
+      hideModalWallets();
+    }
     //console.log(account);
     //loginFunctionWeb3(e)
   };
@@ -110,7 +114,10 @@ export const SignInWeb3 = () => {
   );
 
   if (!isWalletDataLoaded) {
-    setConnectionType(getWalletConnectionType());
+    const tmpWallet = getWalletConnectionType();
+    if(tmpWallet){
+      setConnectionType(tmpWallet);
+    }
     isWalletDataLoaded = true;
   }
 

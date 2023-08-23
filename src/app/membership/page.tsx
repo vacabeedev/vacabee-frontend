@@ -221,12 +221,12 @@ export default function Membership(params:any) {
                                     :  '/checkout-fiat?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>
+                                        passHref={true} legacyBehavior><a className="btn">Buy Now</a></Link>
                                 : 
                                 <Link href={'/sign-up?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>}
+                                        passHref={true} legacyBehavior><a className="btn">Buy Now</a></Link>}
                                 
                              </div>
                             </div>
@@ -382,12 +382,12 @@ export default function Membership(params:any) {
                                     :  '/checkout-fiat?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>
+                                        passHref={true} legacyBehavior><a className="btn">Buy Now</a></Link>
                                 : 
                                 <Link href={'/sign-up?tier=' + 1 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>}
+                                        passHref={true} legacyBehavior><a className="btn">Buy Now</a></Link>}
                              </div>
                             </div>
                             
@@ -541,12 +541,12 @@ export default function Membership(params:any) {
                                     :  '/checkout-fiat?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>
+                                        passHref={true} legacyBehavior><a className="btn">Buy Now</a></Link>
                                 : 
                                 <Link href={'/sign-up?tier=' + 2 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>}
+                                        passHref={true} legacyBehavior><a className="btn">Buy Now</a></Link>}
                              </div>
                             </div>
                             

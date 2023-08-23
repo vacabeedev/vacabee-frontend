@@ -41,30 +41,36 @@ export const Option = ({
     // }
 
     if (isConnected) {
+      console.log("WALLET: is connected");
       const deactivation = await tryDeactivateConnector(
         getConnection(connectionType).connector
       );
       // undefined means the deactivation failed
       if (deactivation === undefined) {
+        console.log("WALLET: deactivation undefined");
         return;
       }
       onDeactivate(deactivation);
+      console.log("WALLET: deactivated");
       return;
     }
 
+    console.log("WALLET: is not connected");
     const activation = await tryActivateConnector(
       getConnection(connectionType).connector
     );
     console.log(activation);
     if (!activation) {
+      console.log("WALLET: no activation");
       return;
     }
     
-    try{ 
-      await switchNetwork(Number(chainIdNetwork), activation); 
-    }catch(error:any){console.log(error);}
+    // try{ 
+    //   await switchNetwork(Number(chainIdNetwork), activation); 
+    // }catch(error:any){console.log(error);}
 
     onActivate(activation);
+    console.log("WALLET: activation");
     return;
   };
 

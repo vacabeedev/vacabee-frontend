@@ -53,7 +53,22 @@
   white-space: nowrap;
 }
 
+.btnDigiMem{
+  padding: 12px 0px;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+  border-radius: 40px;
+  color: black;
+  margin: auto;
+  white-space: nowrap;
+}
+
 .btnHome:hover{
+  background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+}
+
+.btnDigiMem:hover{
   background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
 }
 
@@ -158,6 +173,9 @@
   }
   .btnHome{
     padding: 7px 25px;
+    font-size: 14px;
+  }
+  .btnDigiMem{
     font-size: 14px;
   }
 }
