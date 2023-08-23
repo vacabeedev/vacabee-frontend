@@ -46,6 +46,7 @@ export default function Boomerang() {
   }, [router]);
 
   const [validated, setValidated] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -121,7 +122,8 @@ export default function Boomerang() {
   
   async function copyLinkToClipboardFunction(event: any) {
     event?.preventDefault?.();
-    navigator.clipboard.writeText(`https://dev.vacabee.com/boomerang-sign-up?referringTravelEmail=${await getTokenEmailOnBackend()}`)
+    navigator.clipboard.writeText(`${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${await getTokenEmailOnBackend()}`)
+    setCopied(true);
   }
 
   // async function health() {
@@ -163,14 +165,16 @@ export default function Boomerang() {
               <li>You earn Reward Credits</li>
             </ul>
             <div className="boomerang--copyClip flex mt-4 justify-center">
-                <Image
-                  className="hover:scale-105"
-                  src={linkIcon}
-                  width={190}
-                  height={60}
-                  alt="link icon"
-                  onClick={copyLinkToClipboardFunction}
-                />
+              <Image
+                className="hover:scale-105"
+                src={linkIcon}
+                width={190}
+                height={60}
+                alt="link icon"
+                onClick={copyLinkToClipboardFunction}
+                style={{ cursor: "pointer" }}
+              />
+              {copied && <p className="text-green-600 pb-4 text-m font-bold text-center">Copied!</p>}
             </div>
           </div>
           <div className="boomerang--formbox  ">
