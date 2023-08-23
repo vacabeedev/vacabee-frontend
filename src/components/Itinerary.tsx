@@ -151,18 +151,18 @@ export const Itinerary = (objectIn: any) => {
           </button>
         </div>
         <div className="itinerary--headerRight justify-center items-center ">
-          <p>Share and save your trip</p>
+          <p>Share your trip</p>
           <div className="itinerary--headerIcons  flex flex-row justify-center mx-auto">
             <Link href={"/"}>
               <Image
-                className="mx-auto p-2"
+                className="mx-auto p-2 hover:scale-105"
                 src={saveIcon}
                 width={50}
                 height={50}
                 alt="Save Icon"
               />
             </Link>
-            <Link href={"/"}>
+            {/* <Link href={"/"}>
               <Image
                 className="mx-auto p-2"
                 src={waIcon}
@@ -179,13 +179,13 @@ export const Itinerary = (objectIn: any) => {
                 height={50}
                 alt="Share Twitter"
               />
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
 
       <form>
-        <div className="itinerary-content mt-6   flex flex-col justify-between">
+        <div className="itinerary-content mt-6  flex flex-col justify-between">
           <div className="itinerary--contentOut p-10  overflow-auto">
             {loading ? (
               <LoadingMrBee></LoadingMrBee>
@@ -204,8 +204,8 @@ export const Itinerary = (objectIn: any) => {
               </p>
             )}
           </div>
-          <div className="itinerary--contentIn pb-6 ">
-            <div className="itinerary--input text-center pb-2">
+          <div className="itinerary--contentIn flex flex-wrap pb-8 pt-2 content-center items-center justify-center">
+            <div className="itinerary--input grow text-center mr-2">
               <input
                 type="text"
                 id="itinerary-location"
@@ -213,10 +213,10 @@ export const Itinerary = (objectIn: any) => {
                 onChange={handleChangeLocation}
                 required
                 placeholder="Enter a location here"
-                className="itinerary--inputLocation p-2 pl-4  border  rounded-3xl  placeholder-gray-500 mb-2"
+                className="itinerary--inputLocation  border  rounded-3xl  placeholder-gray-500 "
               />
             </div>
-            <div className="itinerary--btn flex justify-center mx-auto">
+            <div className="itinerary--btn  justify-center mx-auto">
               <button
                 type="submit"
                 disabled={!submitEnabled}

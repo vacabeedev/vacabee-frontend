@@ -1,5 +1,5 @@
 
-.container{
+.container1{
     background-image: url(../../public/images/signin-bckg.png);
     background-repeat: no-repeat; 
     max-width: 100%;
@@ -20,6 +20,11 @@
         height: 90%;   
         margin-left: 80px;
         margin-right: 80px;
+    }
+    &--withoutAcc{
+      a{
+        font-weight: bold;
+      }
     }
 
 }
@@ -87,7 +92,14 @@
     }
      &--content{
         margin-top: -20px;
+        flex-basis: 95%;
     }
+    &--form{
+      width: 100%;
+      flex-basis: 95% !important;
+      padding: 25px;
+  
+   }
     }
   }
   @media only screen and (max-width: 900px) {

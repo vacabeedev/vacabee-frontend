@@ -89,13 +89,15 @@ export default function SettingsPage() {
       <div className="settings   w-full">
         <div className="settings--header pt-5 mx-12 flex justify-between">
           <div className="home--logo pt-5">
-            <Link href={"/"}>
-              <Image
-                src={vacabeeLogo}
-                width={180}
-                height={90}
-                alt="Logo Vacabee"
-              />
+            <Link href={"/"} legacyBehavior passHref={true}>
+              <a>
+                <Image
+                  src={vacabeeLogo}
+                  width={180}
+                  height={90}
+                  alt="Logo Vacabee"
+                />
+              </a>
             </Link>
           </div>
           <div className="settings--actions flex gap-x-4 pt-3">

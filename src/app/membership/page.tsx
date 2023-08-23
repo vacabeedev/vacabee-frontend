@@ -221,12 +221,12 @@ export default function Membership(params:any) {
                                     :  '/checkout-fiat?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn'>Buy Now</Link>
+                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>
                                 : 
                                 <Link href={'/sign-up?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn'>Buy Now</Link>}
+                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>}
                                 
                              </div>
                             </div>
@@ -374,20 +374,20 @@ export default function Membership(params:any) {
                                 </svg>
                                 </li>
                             </ul>
-                            <div className='membership--buyBtn text-center mb-2 p-4'>                                
+                            <div className='membership--buyBtn text-center mb-2 p-4'> 
                                 {currentUser ? 
                                 <Link href={isWeb3 ? '/checkout-crypto?tier=' + 1 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)
-                                    :  '/checkout-fiat?tier=' + 1 +
+                                    :  '/checkout-fiat?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn'>Buy Now</Link>
+                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>
                                 : 
                                 <Link href={'/sign-up?tier=' + 1 +
                                     ((referralId === '') ? '' :
-                                            `&ref=${referralId}`)} 
-                                        className='btn'>Buy Now</Link>}
+                                        `&ref=${referralId}`)} 
+                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>}
                              </div>
                             </div>
                             
@@ -537,16 +537,16 @@ export default function Membership(params:any) {
                                 {currentUser ? 
                                 <Link href={isWeb3 ? '/checkout-crypto?tier=' + 2 +
                                     ((referralId === '') ? '' :
-                                    `&ref=${referralId}`) 
-                                    :  '/checkout-fiat?tier=' + 2 +
+                                        `&ref=${referralId}`)
+                                    :  '/checkout-fiat?tier=' + 0 +
                                     ((referralId === '') ? '' :
                                         `&ref=${referralId}`)} 
-                                        className='btn'>Buy Now</Link>
+                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>
                                 : 
                                 <Link href={'/sign-up?tier=' + 2 +
                                     ((referralId === '') ? '' :
-                                            `&ref=${referralId}`)} 
-                                        className='btn'>Buy Now</Link>}
+                                        `&ref=${referralId}`)} 
+                                        className='btn' passHref={true} legacyBehavior><a>Buy Now</a></Link>}
                              </div>
                             </div>
                             

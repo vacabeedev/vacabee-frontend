@@ -21,14 +21,15 @@ export const getWalletConnectionType = () => {
 
 export const validateToken = async () => {    
 
-    //TODO: delete before production
+    // TODO: delete before production
     // return {
     //     tokenValid: true,
     //     isWeb3: false,
-    //     walletAttached: false,
+    //     walletAttached: true,
     //     hasNft: true,
     //     email: 'luka@luka.com',
-    //     phoneNumberVerified: true
+    //     phoneNumberVerified: true,
+    //     fullname: 'Luka Mejic',
     // };
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');

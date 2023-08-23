@@ -22,8 +22,8 @@ import { useWeb3React } from "@web3-react/core";
 // TOOD: Make the ABIs lean - remove what we don't use
 import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContractWeb3React";
 
-import { CoinbaseCommerceButton } from '@iofate/react-coinbase-commerce';
-import { getCoinbaseChargeCode } from '../web3-stuff/hooks/getCoinbaseCharge';
+import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
+import { getCoinbaseChargeCode } from "../web3-stuff/hooks/getCoinbaseCharge";
 
 export default function Home() {
   const router = useRouter();
@@ -46,8 +46,7 @@ export default function Home() {
   const showShowModalExtractNft = () => {
     setShowModalExtractNft(true);
   };
-  const walletChosenExtractNft = () => {
-  };
+  const walletChosenExtractNft = () => {};
 
   const [isChecked, setCheckbox] = useState(false);
 
@@ -76,6 +75,14 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        if (
+          !validateTokenData.phoneNumberVerified &&
+          validateTokenData.phoneNumber
+        ) {
+          setPhoneNumber(validateTokenData.phoneNumber);
+          setVerificationVisible(true);
+          setVerificationResendVisible(true);
+        }
         // if(validateTokenData.phoneNumberVerified){
         //   await loginToAriviaFunction();
         // }
@@ -165,11 +172,10 @@ export default function Home() {
 
     try {
       setExtractEnabled(false);
-      console.log(account);
 
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
-        {address:account},
+        { userAddress: account },
         {
           timeout: 5000,
           headers: { "x-access-token": getToken() },
@@ -187,7 +193,7 @@ export default function Home() {
         throw new Error("Erorčina, fali ti kontrakt. Mamlaze.");
       }
 
-      await nftCustodyContract.withdraw(nftId, address, withdrawalSignature);
+      await nftCustodyContract?.withdraw(nftId, address, withdrawalSignature);
 
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
@@ -318,6 +324,14 @@ export default function Home() {
     }
   };
 
+  const changePhoneNumberFunction = async (e: any) => {
+    e.preventDefault();
+    setError("");
+
+    setVerificationEnabled(true);
+    setVerificationVisible(false);
+  };
+
   const { chainId, account, isActive } = useWeb3React();
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
     null
@@ -331,22 +345,22 @@ export default function Home() {
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
   const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
 
-  const handlePointsChange = (event: any) =>  {
+  const handlePointsChange = (event: any) => {
     setPoints(event.target.value);
     setDollars(event.target.value * pointsToUsdFactor);
-  }
+  };
 
-  const handleDollarsChange = (event: any) =>{
+  const handleDollarsChange = (event: any) => {
     setDollars(event.target.value);
     const pointsValue = Math.ceil(event.target.value / pointsToUsdFactor);
     setPoints(pointsValue);
-  }
+  };
 
   const handleCheckout = async (event: any) => {
     const chargeCode = await getCoinbaseChargeCode(dollars);
     setCoinbaseChargeId(chargeCode);
     setShowCoinbaseButton(true);
-  }
+  };
 
   if (!validated || ariviaLoading) {
     return <Loading />;
@@ -384,7 +398,7 @@ export default function Home() {
                   style={{ cursor: "pointer" }}
                   className="hover:text-amber-300  pt-4 text-white"
                 >
-                  Switch to Web3
+                  Get Digital Membership
                 </a>
               ) : null}
 
@@ -400,15 +414,15 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="home--cardBox p-10 w-full flex  gap-x-6 ">
-            <div className=" home--card mt-4 rounded-2xl justify-center   ">
-              <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200    rounded-3xl shadow">
+          <div className="home--cardBox p-10 w-full flex justify-stretch  gap-x-6 ">
+            <div className=" home--card mt-4 ">
+              <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200  rounded-3xl shadow">
                 <div>
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={travelImg}
-                    width={400}
-                    height={400}
+                    width={350}
+                    height={350}
                     alt="Travel Vacabee"
                   />
                 </div>
@@ -417,10 +431,9 @@ export default function Home() {
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Travel
                     </h5>
-                    <p className=" mb-4 font-normal text-gray-400">
+                    <p className="home--cardDesc mb-4  text-gray-300">
                       Step to a world filled with awe-inspiring and utterly
-                      breathtaking <br />
-                      destinations.
+                      breathtaking destinations.
                     </p>
                   </div>
 
@@ -431,7 +444,7 @@ export default function Home() {
                   <button
                     disabled={!ariviaEnabled}
                     onClick={loginToAriviaFunction}
-                    className="btn mt-5 w-full mb-10"
+                    className="btnHome mt-5 w-full mb-10"
                   >
                     Open
                   </button>
@@ -444,8 +457,8 @@ export default function Home() {
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={educationImg}
-                    width={400}
-                    height={400}
+                    width={350}
+                    height={350}
                     alt="Travel Vacabee"
                   />
                 </a>
@@ -454,12 +467,12 @@ export default function Home() {
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Education
                     </h5>
-                    <p className="mb-4  font-normal text-gray-400">
+                    <p className="home--cardDesc mb-4   text-gray-300">
                       Join our learning journey to unlock a lifestyle where
-                      travel and earning seamlessly blend together.
+                      travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btn mt-5 mb-10 w-full ">Open</button>
+                  <button className="btnHome mt-5 mb-10 w-full ">Open</button>
                 </div>
               </div>
             </div>
@@ -469,8 +482,8 @@ export default function Home() {
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={experienceImg}
-                    width={400}
-                    height={400}
+                    width={350}
+                    height={350}
                     alt="Travel Vacabee"
                   />
                 </a>
@@ -479,15 +492,17 @@ export default function Home() {
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Experience coach
                     </h5>
-                    <p className="mb-4  font-normal text-gray-400">
+                    <p className="home--cardDesc mb-4   text-gray-300">
                       Experience hassle-free travel planning with Mr. Bee, your
-                      trusted AI Travel
-                      <br />
-                      companion.
+                      trusted AI Travel companion.
                     </p>
                   </a>
-                  <Link href="/mrbee-home">
-                    <button className="btn mt-5 w-full mb-10 ">Open</button>
+                  <Link href="/mrbee-home" passHref={true} legacyBehavior>
+                    <a>
+                      <button className="btnHome mt-5 w-full mb-10 ">
+                        Open
+                      </button>
+                    </a>
                   </Link>
                 </div>
               </div>
@@ -510,7 +525,7 @@ export default function Home() {
                 </div>
                 {/*body*/}
                 <form>
-                  <div className="relative p-8 flex-auto">
+                  <div className="relative pt-8 px-8 pb-1 flex-auto">
                     <p className="my-4 text-slate-500 text-lg text-center leading-relaxed">
                       In order to proceed, you have to verify phone number.
                     </p>
@@ -523,6 +538,7 @@ export default function Home() {
                         defaultCountry="US"
                         placeholder="Phone Number"
                         disabled={verificationVisible}
+                        value={phoneNumber}
                         onChange={(ev) => {
                           setPhoneNumber(ev?.toString() ? ev?.toString() : "");
                         }}
@@ -538,6 +554,17 @@ export default function Home() {
                           placeholder="SMS Verification Code"
                           className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
                         />
+                      ) : null}
+
+                      {verificationVisible && verificationResendVisible ? (
+                        <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+                          <a
+                            className="text-link hover:underline hover:cursor-pointer"
+                            onClick={changePhoneNumberFunction}
+                          >
+                            Change phone number
+                          </a>
+                        </div>
                       ) : null}
 
                       {verificationVisible && verificationResendVisible ? (
@@ -561,7 +588,7 @@ export default function Home() {
                   {/*footer*/}
                   <div className="home--verifyBtn flex  mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
                     <button
-                      className="btn background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                      className="btnHome background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                       type="submit"
                       onClick={
                         verificationVisible
@@ -584,57 +611,73 @@ export default function Home() {
       {showModalRewardPoints ? (
         <>
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+            <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
               {/*content*/}
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                 {/*header*/}
-              {!showCoinbaseButton ?
-                <div className="w-full h-full bg-cover bg-center">
-                <div>
-                  <div className="text-center m-6 p-3 font-bold border border-solid border-slate-200 rounded-b" style={{'borderRadius': '40px', 'borderColor':'black'}}>1 Reward Point = $ {pointsToUsdFactor}</div>
-                  <div className="text-center m-2">Reward Points</div>
-                  <div className="flex items-center mx-auto justify-center items-center px-6 py-1">
-                  <input
-                    type="number"
-                    placeholder="100"
-                    className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
-                    name="points"
-                    value={points}
-                    onChange={handlePointsChange}
-                  />
+                {!showCoinbaseButton ? (
+                  <div className="w-full h-full bg-cover bg-center">
+                    <div>
+                      <div
+                        className="text-center m-6 p-3 font-bold border border-solid border-slate-200 rounded-b"
+                        style={{ borderRadius: "40px", borderColor: "black" }}
+                      >
+                        1 Reward Point = $ {pointsToUsdFactor}
+                      </div>
+                      <div className="home--rewardsText text-center m-2">
+                        Reward Points
+                      </div>
+                      <div className="flex  mx-auto justify-center items-center px-6 py-1">
+                        <input
+                          type="number"
+                          placeholder="100"
+                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                          name="points"
+                          value={points}
+                          onChange={handlePointsChange}
+                        />
+                      </div>
+                      <div className="home--rewardsText text-center m-2">
+                        or Dollars
+                      </div>
+                      <div className="flex  mx-auto justify-center items-center px-6 py-1">
+                        <input
+                          type="number"
+                          placeholder="0.125"
+                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                          name="dollars"
+                          value={dollars}
+                          onChange={handleDollarsChange}
+                        />
+                      </div>
+                      <div className="flex   mx-auto justify-center items-center pb-6 pt-3 px-6 border-solid border-slate-200 rounded-b">
+                        <button
+                          className="btnHome font-bold  px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                          onClick={handleCheckout}
+                        >
+                          Proceed to Checkout
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-center m-2">or Dollars</div>
-                  <div className="flex items-center mx-auto justify-center items-center px-6 py-1">
-                  <input
-                    type="number"
-                    placeholder="0.125"
-                    className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
-                    name="dollars"
-                    value={dollars}
-                    onChange={handleDollarsChange}
-                  />
-                  </div>
-                  <div className="flex items-center w-2/3 mx-auto justify-center items-center pb-6 pt-3 px-6 border-solid border-slate-200 rounded-b">
-                  <button
-                    className="btn font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                    onClick={handleCheckout}
-                  >
-                  Proceed to Checkout
-                  </button>
-                </div>
-                </div>
-              </div>
-               :
-               <>
-                <div className="text-center mt-6 mb-3 mx-6 px-3 pb-3 pt-3 font-bold border border-solid border-slate-200 rounded-b" style={{'borderRadius': '40px', 'borderColor':'black'}}>
-                  {points} {points == 1 ? 'Reward Point' : 'Reward Points'} ($ {dollars.toFixed(5)})
-                </div>
-                  
-                <div className='coinbaseWrapper flex items-center mx-auto justify-center items-center w-full px-1 pb-5'>
-                    <CoinbaseCommerceButton chargeId={coinbaseChargeId} className='btn font-bold w-full h-full text-center' />
-                </div>
-               </>
-              }
+                ) : (
+                  <>
+                    <div
+                      className="text-center mt-6 mb-3 mx-6 px-3 pb-3 pt-3 font-bold border border-solid border-slate-200 rounded-b"
+                      style={{ borderRadius: "40px", borderColor: "black" }}
+                    >
+                      {points} {points == 1 ? "Reward Point" : "Reward Points"}{" "}
+                      ($ {dollars.toFixed(5)})
+                    </div>
+
+                    <div className="coinbaseWrapper flex items-center mx-auto justify-center items-center w-full px-1 pb-5">
+                      <CoinbaseCommerceButton
+                        chargeId={coinbaseChargeId}
+                        className="btnHome font-bold w-full h-full text-center"
+                      />
+                    </div>
+                  </>
+                )}
 
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center px-6 pb-6 pt-3 border-t border-solid border-slate-200 rounded-b">
                   <button
@@ -653,13 +696,13 @@ export default function Home() {
 
       {showModalExtractNft ? (
         <>
-          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+          <div className=" justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+            <div className="extract relative w-auto my-6 mx-auto max-w-3xl">
               {/*content*/}
               <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                 {/*header*/}
                 <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                  <h3 className="text-xl text-center font-semibold">
+                  <h3 className="extract-title text-xl text-center font-semibold">
                     Please choose desired Wallet
                   </h3>
                 </div>
@@ -699,23 +742,41 @@ export default function Home() {
                 </div>
 
                 {errorWallet && (
-                  <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2">
+                  <div className="flex  w-2/3 mx-auto justify-center items-center p-2">
                     <p className="text-rose-600 pb-4 text-sm text-center">
                       {errorWallet}
                     </p>
                   </div>
                 )}
 
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-2 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex  w-2/3 mx-auto justify-center items-center pt-2 border-t border-solid border-slate-200 rounded-b">
                   <button
-                    disabled={!(isActive && isChecked)}
-                    className="btn font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-                    onClick={extractNftFunction}
-                  >
-                    Extract NFT
+                    disabled={!(isActive && isChecked && extractEnabled)}
+                    className="btnDigiMem font-bold py-5 text-sm outline-none focus:outline-none mb-1 ease-linear transition-all duration-150 w-full justify-center items-center text-center"
+                    onClick={extractNftFunction}>
+                    {extractEnabled ?
+                    <>Get Digital Membership</> :
+                    <div className="mx-auto flex w-full justify-center items-center text-center">
+                      <svg
+                        aria-hidden="true"
+                        className="w-5 h-5  text-gray-200 animate-spin fill-gray-900"
+                        viewBox="0 0 100 101"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+                          fill="currentColor"
+                        />
+                        <path
+                          d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+                          fill="currentFill"
+                        />
+                      </svg>
+                    </div>}
                   </button>
                 </div>
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-1 pb-3 rounded-b">
+                <div className="flex items-center w-2/3 mx-auto justify-center  p-1 pb-3 rounded-b">
                   <button
                     className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                     onClick={hideModalExtractNft}

@@ -26,6 +26,10 @@
         background-color: #00000042;
         border-radius: 30px;
     }
+    &--contentIn{
+        width: 90%;
+        margin: 0 auto;
+    }
     &--contentOut{
         overflow-y: auto;
         max-height: 420px;
@@ -34,18 +38,30 @@
             color: #fff;
         }
     }
-    &--contentIn{
-       
-    }
+   
+
     &--inputLocation{
         background-color: transparent;
         border-color: #919191;
         color: #fff;
-        padding-right: 40px;
-        width: 90%;
-        margin: auto;
-    
-
+        width: 100%;
+        padding: 5px;
+        padding-left: 10px;
+    }
+    &--btn{
+        button{
+            padding: 8px 35px;
+            font-size: 14px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+            border-radius: 40px;
+            color: black;
+            margin: auto;
+            white-space: nowrap;
+        }
+        button:hover{
+            background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+        }
     }
  
 }
@@ -70,7 +86,15 @@
         &--contentOut{
             padding: 15px 5px;
         }
-        
+        &--contentIn{
+            width: 90%;
+            margin: 0 auto;
+        }
+        &--btn{
+            button{
+                padding: 7px 20px;
+            }
+        }
         &--headerRight{
             display: none;
         }
@@ -99,9 +123,12 @@
             padding: 15px 5px;
         }
         &--contentIn{
+       
            padding-bottom: 14px;
         }
         &--input{
+            flex-grow: none;
+            margin-bottom: 5px;
             input{
             text-align: center;
         }
