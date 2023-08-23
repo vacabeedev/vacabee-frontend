@@ -38,6 +38,7 @@ export const Challenge = (objectIn: any) => {
 
     try {
       setSubmitEnabled(false);
+      setCopied(false);
 
       setLoading(true);
       setShowOutput(false); // Hide the output before loading new content
@@ -45,9 +46,9 @@ export const Challenge = (objectIn: any) => {
       const newMessages = [...messages, { role: "user", content: location }];
       setMessages(newMessages as []);
 
-      const aiResponse = await chatWithAI4k(newMessages);
-      setAiResponse(aiResponse ? aiResponse : ""); // split the aiResponse into an array by newline
-      setOutput(aiResponse ? aiResponse : ""); // split the aiResponse into an array by newline
+      const aiResponse1 = await chatWithAI4k(newMessages);
+      setAiResponse(aiResponse1 ? aiResponse1 : ""); // split the aiResponse into an array by newline
+      setOutput(aiResponse1 ? aiResponse1 : ""); // split the aiResponse into an array by newline
 
       setLoading(false);
       setShowOutput(true); // Show the output after loading is complete
@@ -75,6 +76,39 @@ export const Challenge = (objectIn: any) => {
     ]);
   }, []);
 
+  const dummyAsyncTemp = async () => {
+    return true;
+  };
+
+  const [copied, setCopied] = useState(false);
+
+  async function copyToClipboardFunction(event: any) {
+    event?.preventDefault?.();
+
+    const clipboardItem = new ClipboardItem({
+      "text/plain": dummyAsyncTemp().then((result) => {
+        /**
+         * We have to return an empty string to the clipboard if something bad happens, otherwise the
+         * return type for the ClipBoardItem is incorrect.
+         */
+        if (!result) {
+          return new Promise(async (resolve) => {
+            resolve(new Blob([], { type: "text/plain" }));
+          });
+        }
+
+        const copyText = `${output}`;
+        return new Promise(async (resolve) => {
+          resolve(new Blob([copyText], { type: "text/plain" }));
+        });
+      }),
+    });
+    // Now, we can write to the clipboard in Safari
+    await navigator.clipboard.write([clipboardItem]);
+
+    setCopied(true);
+  }
+
   return (
     <div className="challenge">
       <div className="challenge-header flex justify-between">
@@ -84,16 +118,17 @@ export const Challenge = (objectIn: any) => {
         </div>
         <div className="challenge--headerRight justify-center items-center ">
           <p>Share your trip</p>
-          <div className="challenge--headerIcons  flex flex-row justify-center mx-auto">
-            <Link href={"/"}>
-              <Image
-                className="mx-auto p-2 hover:scale-105"
-                src={saveIcon}
-                width={50}
-                height={50}
-                alt="Save Icon"
-              />
-            </Link>
+          <div className="challenge--headerIcons  flex flex-row justify-center items-center mx-auto">
+            <Image
+              className="mx-auto p-2 hover:scale-105"
+              src={saveIcon}
+              width={50}
+              height={50}
+              alt="Save Icon"
+              onClick={copyToClipboardFunction}
+              style={{ cursor: "pointer" }}
+            />
+            {copied && <p className="text-green-600">Copied!</p>}
             {/* <Link href={"/"}>
               <Image
                 className="mx-auto p-2"

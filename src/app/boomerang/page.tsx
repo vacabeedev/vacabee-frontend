@@ -46,7 +46,6 @@ export default function Boomerang() {
   }, [router]);
 
   const [validated, setValidated] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
@@ -120,6 +119,8 @@ export default function Boomerang() {
     );
   }
 
+  const [copied, setCopied] = useState(false);
+
   async function copyLinkToClipboardFunction(event: any) {
     event?.preventDefault?.();
 
@@ -144,11 +145,6 @@ export default function Boomerang() {
     // Now, we can write to the clipboard in Safari
     await navigator.clipboard.write([clipboardItem]);
 
-    // await navigator.clipboard.writeText(
-    //   `${
-    //     process.env.NEXT_PUBLIC_FRONTEND_URL
-    //   }/boomerang-sign-up?referringTravelEmail=${await getTokenEmailOnBackend()}`
-    // );
     setCopied(true);
   }
 
