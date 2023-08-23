@@ -174,7 +174,7 @@ export default function Boomerang() {
                 onClick={copyLinkToClipboardFunction}
                 style={{ cursor: "pointer" }}
               />
-              {copied && <p className="text-green-600 pb-4 text-m font-bold text-center">Copied!</p>}
+              {copied && <p className="text-green-600 text-sm font-bold text-center">Copied!</p>}
             </div>
           </div>
           <div className="boomerang--formbox  ">
