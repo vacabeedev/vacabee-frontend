@@ -2,7 +2,9 @@ import { ConnectionType } from '@/app/web3-stuff/libs/connections';
 import axios from 'axios'
 
 export const saveToken = (token:string) => {
-    localStorage.setItem("user", token);
+    try{
+        localStorage.setItem("user", token);
+    }catch(e:any){alert(e.message);}
 };
 
 export const saveWalletConnectionType = (connectionType:ConnectionType | null) => {
@@ -31,6 +33,8 @@ export const validateToken = async () => {
     //     phoneNumberVerified: true,
     //     fullname: 'Luka Mejic',
     // };
+    alert(localStorage && localStorage.getItem('user') ? localStorage.getItem('user') : 'nema 1')
+
     if(localStorage && localStorage.getItem('user')){
         const userDataFromBackend = await validateTokenOnBackend();
         if(userDataFromBackend && userDataFromBackend.tokenValid){
@@ -43,6 +47,8 @@ export const validateToken = async () => {
 };
 
 export const getToken = () => {
+    alert(localStorage && localStorage.getItem('user') ? localStorage.getItem('user') : 'nema 2')
+
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
         let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
