@@ -32,10 +32,8 @@ export const validateToken = async () => {
     //     fullname: 'Luka Mejic',
     // };
     if(localStorage && localStorage.getItem('user')){
-        let tmpUser = localStorage.getItem('user');
-        let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
         const userDataFromBackend = await validateTokenOnBackend();
-        if(currentUserTmp && (userDataFromBackend && userDataFromBackend.tokenValid)){
+        if(userDataFromBackend && userDataFromBackend.tokenValid){
             return userDataFromBackend;
         }
         return null;
@@ -66,7 +64,7 @@ const validateTokenOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 13000,
+                timeout: 15000,
                 headers:{"x-access-token":getToken()}
             }
             );
