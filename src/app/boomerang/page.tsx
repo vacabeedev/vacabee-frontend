@@ -1,3 +1,4 @@
+"use client";
 import "./_boomerang.scss";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import linkIcon from "../../public/images/copycb.png";
@@ -8,7 +9,125 @@ import surfIcon from "../../public/icons/surfing.svg";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getToken, validateToken } from "@/util/auth";
+import axios from "axios";
+import { useState, useMemo, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { Loading } from "@/components/Loading";
+
+const countriesJson = require('../../public/countries.json');
+
+type BoomerangInvite = {
+  firstName: string;
+  lastName: string;
+  inviteeEmail: string;
+  country: string;
+};
+
 export default function Boomerang() {
+  const router = useRouter();
+  
+  useEffect(() => {
+    const validateTokenTemp = async () => {
+      const validateTokenData = await validateToken();
+      if (!(validateTokenData && validateTokenData.tokenValid)) {
+        router.push("/sign-in");
+      } else if (
+        validateTokenData &&
+        validateTokenData.tokenValid &&
+        !validateTokenData.hasNft
+      ) {
+        router.push("/membership");
+      } else {
+        setValidated(true);
+      }
+    };
+    validateTokenTemp();
+  }, [router]);
+
+  const [validated, setValidated] = useState(false);
+
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
+
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [inviteeEmail, setInviteeEmail] = useState("");
+  const [emailConfirmed, setEmailConfirmed] = useState(false);
+  const [country, setCountry] = useState("");
+  const handleCountryChange = (e:any) => setCountry(e.target.value);
+  
+  const [learnMoreTop, setLearnMoreTop] = useState(false);
+  const [learnMoreBottom, setLearnMoreBottom] = useState(false);
+
+  const [sendEnabled, setSendEnabled] = useState(true);
+
+  async function sendInvite(event: React.FormEvent) {
+    event.preventDefault();
+    setSendEnabled(false);
+    setError("");
+    setStatus("");
+
+    const data: BoomerangInvite = {
+      firstName,
+      lastName,
+      inviteeEmail,
+      country,
+    };
+
+    try {
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/boomerang-invite`,
+        data,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
+      );
+      setStatus(`Invitation to ${inviteeEmail} sent.`);
+    } catch (e: any) {
+      if(e.response?.data?.errors){
+          setError(e.response?.data?.errors[0]);
+      }else{
+          setError(e.message || "Unknown error occured.");
+      }
+      setError(e.message);
+    }
+    
+    setSendEnabled(true);
+  }
+
+  function handleChangeFirstName(event: any) {
+    setFirstName(event.target.value);
+  }
+
+  function handleChangeLastName(event: any) {
+    setLastName(event.target.value);
+  }
+
+  function handleChangeInviteeEmail(event: any) {
+    setInviteeEmail(event.target.value);
+  }
+
+  function handleChangeCountry(event: any) {
+    setCountry(event.target.value);
+  }
+
+  function handleConfirmEmail(event: any) {
+    setEmailConfirmed(
+      inviteeEmail.toLowerCase() === event.target.value.toLowerCase()
+    );
+  }
+
+  // async function health() {
+  //   const res = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/`);
+  //   console.log(res.data);
+  // }
+
+  if (!validated) {
+    return <Loading />;
+  }
+
   return (
     <div className="boomerang py-10">
       <div className="boomerang-content flex flex-col gap-y-4 justify-center content-center items-center">
@@ -55,20 +174,29 @@ export default function Boomerang() {
             <div className="boomerang--form py-4 grid grid-cols-1   justify-center">
               <form>
                 <div className="boomerang--formName grid grid-cols-2 gap-2 my-2 px-4">
-                  <input type="text" placeholder="First Name" />
-                  <input type="text" placeholder="Last Name" />
+                  <input type="text" placeholder="First Name" 
+                    onChange={handleChangeFirstName}
+                    required/>
+                  <input type="text" placeholder="Last Name" 
+                    onChange={handleChangeLastName}
+                    required/>
                 </div>
                 <div className="boomerang--formEmail grid grid-cols-2 gap-2 my-2 px-4">
-                  <input type="email" placeholder="Email" />
-                  <input type="email" placeholder="Confirm Email" />
+                  <input type="email" placeholder="Email" 
+                    onChange={handleChangeInviteeEmail}
+                    autoComplete="email"
+                    required/>
+                  <input type="email" placeholder="Confirm Email" 
+                    onChange={handleConfirmEmail}
+                    required/>
                 </div>
-                <div className="boomerang--formCountry grid grid-cols-2 gap-2 my-2 px-4">
-                  <select placeholder="Country of Residence">
-                    <option selected>Country of Residence </option>
-                  </select>
-                  <select placeholder="Preferred Language">
-                    <option selected>Preferred Language </option>
-                  </select>
+                <div className="boomerang--formCountry grid grid-cols-1 gap-2 my-2 px-4">                
+                  <select id="default" onChange={handleCountryChange} placeholder="Country of Residence">
+                      <option value="" disabled selected>Choose country</option>
+                      {countriesJson.map((item:any) => {
+                          return (<option key={item.value} value={item.label}>{item.label}</option>);
+                      })}
+                  </select> 
                 </div>
                 <div className="boomerang--formTerms">
                   <h4>
@@ -78,8 +206,18 @@ export default function Boomerang() {
                     </Link>
                   </h4>
                 </div>
+                {error && (<div className="boomerang--formTerms">
+                  <p className="text-rose-600 pb-4 text-m font-bold text-center">
+                    {error}
+                  </p>
+                </div>)}
+                {status && (<div className="boomerang--formTerms">
+                  <p className="text-orange-600 pb-4 text-m font-bold text-center">
+                    {status}
+                  </p>
+                </div>)}
                 <div className="boomerang--formBtn flex justify-center">
-                  <button>Send</button>
+                  <button type="submit" disabled={!(emailConfirmed  && sendEnabled)} onClick={sendInvite}>Send</button>
                 </div>
               </form>
             </div>
