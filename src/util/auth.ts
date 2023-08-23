@@ -3,7 +3,6 @@ import axios from 'axios'
 
 export const saveToken = (token:string) => {
     try{
-        alert('Kreiran token');
         localStorage.setItem("user", token);
     }catch(e:any){alert(e.message);}
 };
@@ -34,7 +33,6 @@ export const validateToken = async () => {
     //     phoneNumberVerified: true,
     //     fullname: 'Luka Mejic',
     // };
-    alert(localStorage && localStorage.getItem('user') ? localStorage.getItem('user') : 'nema 1')
 
     if(localStorage && localStorage.getItem('user')){
         const userDataFromBackend = await validateTokenOnBackend();
@@ -48,7 +46,6 @@ export const validateToken = async () => {
 };
 
 export const getToken = () => {
-    alert(localStorage && localStorage.getItem('user') ? localStorage.getItem('user') : 'nema 2')
 
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
@@ -60,7 +57,6 @@ export const getToken = () => {
 };
 
 export const removeToken = () => {
-    alert('Obrisan token');
     localStorage.removeItem('user');
     //localStorage.removeItem('isAuthenticated');
 };
