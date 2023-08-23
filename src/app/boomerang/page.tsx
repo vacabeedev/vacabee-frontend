@@ -9,7 +9,7 @@ import surfIcon from "../../public/icons/surfing.svg";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getToken, validateToken } from "@/util/auth";
+import { getToken, getTokenEmailOnBackend, validateToken } from "@/util/auth";
 import axios from "axios";
 import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -118,6 +118,11 @@ export default function Boomerang() {
       inviteeEmail.toLowerCase() === event.target.value.toLowerCase()
     );
   }
+  
+  async function copyLinkToClipboardFunction(event: any) {
+    event?.preventDefault?.();
+    navigator.clipboard.writeText(`https://dev.vacabee.com/boomerang-sign-up?referringTravelEmail=${await getTokenEmailOnBackend()}`)
+  }
 
   // async function health() {
   //   const res = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/`);
@@ -158,15 +163,14 @@ export default function Boomerang() {
               <li>You earn Reward Credits</li>
             </ul>
             <div className="boomerang--copyClip flex mt-4 justify-center">
-              <Link href={"/"}>
                 <Image
                   className="hover:scale-105"
                   src={linkIcon}
                   width={190}
                   height={60}
                   alt="link icon"
+                  onClick={copyLinkToClipboardFunction}
                 />
-              </Link>
             </div>
           </div>
           <div className="boomerang--formbox  ">
