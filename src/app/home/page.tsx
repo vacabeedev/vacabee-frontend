@@ -8,7 +8,7 @@ import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
 
 import Link from "next/link";
-import { getToken, removeToken, validateToken } from "@/util/auth";
+import { getToken, getTokenEmailOnBackend, removeToken, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
@@ -75,6 +75,10 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setAriviaLoading(false);
+
+        const emailTemp = await getTokenEmailOnBackend();
+        setButtonsEnabled(emailTemp == 'operations@vacabee.com' || emailTemp == 'luka@vacabee.com');
+
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
         if (
           !validateTokenData.phoneNumberVerified &&
@@ -117,6 +121,8 @@ export default function Home() {
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
   const [ariviaToken, setAriviaToken] = useState("");
+  
+  const [buttonsEnabled, setButtonsEnabled] = useState(false);
 
   const [extractEnabled, setExtractEnabled] = useState(true);
 
@@ -164,7 +170,9 @@ export default function Home() {
 
   const extractNftFunction = async (event: any) => {
     event.preventDefault();
-    return;
+    if(!buttonsEnabled){
+      return;
+    }
 
     if (!account) {
       setErrorWallet("Wallet not connected.");
@@ -265,7 +273,9 @@ export default function Home() {
 
   const loginToAriviaFunction = async (e?: any) => {
     e?.preventDefault();
-    return;
+    if(!buttonsEnabled){
+      return;
+    }
     
     try {
       setAriviaEnabled(false);
