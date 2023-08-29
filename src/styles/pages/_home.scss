@@ -26,6 +26,10 @@
   font-style: italic;
   font-weight: 500;
 }
+ &--cardDesc{
+      font-size: 14px;
+      padding: 5px 15px;
+    }
 }
 
 .PhoneInputInput{
@@ -37,6 +41,35 @@
 .PhoneInputCountry{
   border-right: 1px solid #bab7b7;
   padding-right: 5px;
+}
+.btnHome{
+  padding: 8px 35px;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+  border-radius: 40px;
+  color: black;
+  margin: auto;
+  white-space: nowrap;
+}
+
+.btnDigiMem{
+  padding: 12px 0px;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+  border-radius: 40px;
+  color: black;
+  margin: auto;
+  white-space: nowrap;
+}
+
+.btnHome:hover{
+  background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+}
+
+.btnDigiMem:hover{
+  background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
 }
 
 .PhoneInput{
@@ -104,6 +137,9 @@
     &--verifyHeading{
       font-size: 18px !important;
     }
+    &--cardDesc{
+      font-size: 14px;
+    }
  
 
  
@@ -134,5 +170,12 @@
   }
   .extract-title{
     font-size: 16px;
+  }
+  .btnHome{
+    padding: 7px 25px;
+    font-size: 14px;
+  }
+  .btnDigiMem{
+    font-size: 14px;
   }
 }

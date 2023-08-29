@@ -245,6 +245,16 @@ export const SignUpWeb3 = (objectIn: any) => {
     null
   );
 
+  const closeModalOnActive = (e: any) => {
+    //TODO:
+    if(isActive)
+    {
+      hideModalWallets();
+    }
+    //console.log(account);
+    //loginFunctionWeb3(e)
+  };
+
   if (isActive) {
     return (
       <div className="signup--web3 w-1/2 mx-auto">
@@ -388,7 +398,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       <div className="signup--web3  mx-auto">
         <button
           onClick={showShowModalWallets}
-          className="btn2  border-2 mb-8 border-amber-600 inline-flex text-center gap-2 justify-center"
+          className="btn2  border-2 mb-6 mt-2 border-amber-600 inline-flex text-center gap-2 justify-center"
         >
           Connect Wallet
           <Image src={digiWallet} width={25} height={25} alt="connect wallet" />
@@ -398,7 +408,7 @@ export const SignUpWeb3 = (objectIn: any) => {
             {errorWallet}
           </p>
         )}
-        <div className="signup--cta">
+        <div className="signup--cta mt-4">
           <button disabled className="btn ">
             {" "}
             Create Account
@@ -422,7 +432,7 @@ export const SignUpWeb3 = (objectIn: any) => {
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
-                    closeModal={hideModalWallets}
+                    closeModal={closeModalOnActive}
                   />
                 </div>
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">

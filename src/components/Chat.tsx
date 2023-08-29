@@ -174,18 +174,18 @@ export const Chat = (objectIn: any) => {
             <h1>Talk to Mr.Bee and find out anything about travel</h1>
           </div>
           <div className="chat--headerRight justify-center items-center ">
-            <p>Share and save your trip</p>
+            <p>Share your chat</p>
             <div className="chat--headerIcons  flex flex-row justify-center mx-auto">
               <Link href={"/"}>
                 <Image
-                  className="mx-auto p-2"
+                  className="mx-auto p-2 hover:scale-105"
                   src={saveIcon}
                   width={50}
                   height={50}
                   alt="Save Icon"
                 />
               </Link>
-              <Link href={"/"}>
+              {/* <Link href={"/"}>
                 <Image
                   className="mx-auto p-2"
                   src={waIcon}
@@ -202,7 +202,7 @@ export const Chat = (objectIn: any) => {
                   height={50}
                   alt="Share Twitter"
                 />
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>
@@ -211,7 +211,7 @@ export const Chat = (objectIn: any) => {
           <div className="chat-content flex flex-col flex-grow h-0 p-4 overflow-auto ">
             <div className="chat--outMessage flex w-full mt-2 space-x-3">
               <div>
-                <div className="chat--firstMessage  p-6">
+                <div className="chat--firstMessage  p-4">
                   <h1 className="text-sm">Hello fellow traveler!</h1>
                   <p className="text-sm text-white italic">
                     What is your mind?
@@ -228,7 +228,7 @@ export const Chat = (objectIn: any) => {
                       className="chat--outMessage flex w-full mt-2 space-x-3"
                     >
                       <div>
-                        <div className="chat--firstMessage  p-6">
+                        <div className="chat--firstMessage  p-4">
                           <p className="text-sm text-white ">
                             {message.content}
                           </p>
@@ -244,7 +244,7 @@ export const Chat = (objectIn: any) => {
                       className="chat--inMessage flex w-full mt-2 space-x-3 max-w-xs ml-auto justify-end"
                     >
                       <div>
-                        <div className="chat--userMessage  p-6 ">
+                        <div className="chat--userMessage  p-4 ">
                           <p className="text-sm">{message.content}</p>
                         </div>
                         <span className="text-xs text-gray-500 leading-none">

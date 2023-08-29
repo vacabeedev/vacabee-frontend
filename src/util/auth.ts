@@ -2,7 +2,9 @@ import { ConnectionType } from '@/app/web3-stuff/libs/connections';
 import axios from 'axios'
 
 export const saveToken = (token:string) => {
-    localStorage.setItem("user", token);
+    try{
+        localStorage.setItem("user", token);
+    }catch(e:any){alert(e.message);}
 };
 
 export const saveWalletConnectionType = (connectionType:ConnectionType | null) => {
@@ -31,11 +33,10 @@ export const validateToken = async () => {
     //     phoneNumberVerified: true,
     //     fullname: 'Luka Mejic',
     // };
+
     if(localStorage && localStorage.getItem('user')){
-        let tmpUser = localStorage.getItem('user');
-        let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
         const userDataFromBackend = await validateTokenOnBackend();
-        if(currentUserTmp && (userDataFromBackend && userDataFromBackend.tokenValid)){
+        if(userDataFromBackend && userDataFromBackend.tokenValid){
             return userDataFromBackend;
         }
         return null;
@@ -45,6 +46,7 @@ export const validateToken = async () => {
 };
 
 export const getToken = () => {
+
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
         let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
@@ -66,7 +68,7 @@ const validateTokenOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 13000,
+                timeout: 15000,
                 headers:{"x-access-token":getToken()}
             }
             );

@@ -99,9 +99,9 @@ export default function SignIn() {
 
   return (
     <div>
-      <div className="container w-full h-full mx-auto flex bg-cover bg-center  ">
+      <div className="container1 w-full h-full mx-auto flex bg-cover bg-center  ">
         <div className="signin w-full   pt-2 justify-center items-center  ">
-          <div className="signin--header flex justify-between p-8 ">
+          <div className="signin--header flex items-center justify-between p-8 ">
             <div className="signin--logo">
               <Image
                 src={vacabeeLogo}
@@ -136,6 +136,7 @@ export default function SignIn() {
                   <SignInWeb2 />
                   <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
                     <a
+                      className="  hover:underline"
                       onClick={handleForgotPassword}
                       style={{ cursor: "pointer" }}
                     >
@@ -191,10 +192,18 @@ export default function SignIn() {
               <SignInWeb3 />
               {/* </Web3ContextProviderNsfw> */}
 
-              <div className="text-center  text-gray-800 text-sm mt-5">
+              <div className="signin--withoutAcc text-center  text-gray-800 text-sm mt-5">
                 Don`t have an account? <br />
-                <Link href="/sign-up" className="font-bold text-base">
-                  Sign up
+                <Link
+                  href="/sign-up"
+                  passHref={true}
+                  className="font-bold text-base "
+                  legacyBehavior
+                >
+                  <a className=" font-bold text-base hover:underline">
+                    {" "}
+                    Sign up{" "}
+                  </a>
                 </Link>
               </div>
             </div>
