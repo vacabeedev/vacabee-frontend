@@ -64,7 +64,7 @@ export const Option = ({
       console.log("WALLET: no activation");
       return;
     }
-    
+   
     // try{ 
     //   await switchNetwork(Number(chainIdNetwork), activation); 
     // }catch(error:any){console.log(error);}
