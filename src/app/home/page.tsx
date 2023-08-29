@@ -511,7 +511,7 @@ export default function Home() {
                       trusted AI Travel companion.
                     </p>
                   </a>
-                  <Link href="/mrbee-home" passHref={true} legacyBehavior>
+                  <Link href={buttonsEnabled ? "/mrbee-home" : "#"} passHref={true} legacyBehavior>
                     <a>
                       <button className="btnHome mt-5 w-full mb-10 ">
                         Open
