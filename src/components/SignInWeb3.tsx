@@ -49,7 +49,7 @@ export const SignInWeb3 = () => {
   };
 
   const loginFunctionWeb3 = async (e: any) => {
-    console.log("loginFunctionWeb3");
+    //console.log("loginFunctionWeb3");
     e.preventDefault();
     try {
       setError("");
@@ -63,9 +63,22 @@ export const SignInWeb3 = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nonce/${account}`
       );
 
-      const signature = await getSignature(
+      let signature;
+
+      const sendSignatureRequestAgain = async () => {
+        signature = await getSignature(
+          `Nonce: ${responseNonce.data.nonce}`
+        ); 
+      };
+      
+      let signatureTimeout = setTimeout(sendSignatureRequestAgain, 10000); 
+
+      signature = await getSignature(
         `Nonce: ${responseNonce.data.nonce}`
       );
+
+      clearTimeout(signatureTimeout); 
+
       const requestBody1 = {
         signature: signature,
         nonce: responseNonce.data.nonce,
