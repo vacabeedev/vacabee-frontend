@@ -181,7 +181,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
-        saveWalletConnectionType(connectionType);
+        //saveWalletConnectionType(connectionType);
       }
 
       const referralId = referralIdIn ? `ref=${referralIdIn}` : "";

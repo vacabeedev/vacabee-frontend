@@ -80,7 +80,6 @@ export const SignInWeb3 = () => {
 
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
-        saveWalletConnectionType(connectionType);
         if (response.data.hasNft) {
           router.push("/home");
         } else {
