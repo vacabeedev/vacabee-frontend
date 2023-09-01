@@ -38,7 +38,7 @@ export const SignInWeb3 = () => {
   const [error, setError] = useState("");
 
   const closeModalAndLogin = (e: any) => {
-    console.log("CLOSE MODAL");
+    //console.log("CLOSE MODAL");
     //TODO:
     if(isActive)
     {
@@ -193,7 +193,7 @@ export const SignInWeb3 = () => {
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
-                    closeModal={closeModalAndLogin}
+                    closeModal={hideModalWallets}
                   />
                 </div>
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">

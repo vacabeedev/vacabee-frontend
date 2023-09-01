@@ -441,7 +441,7 @@ export const SignUpWeb3 = (objectIn: any) => {
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
-                    closeModal={closeModalOnActive}
+                    closeModal={hideModalWallets}
                   />
                 </div>
                 <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
