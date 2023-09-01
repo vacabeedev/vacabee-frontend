@@ -71,13 +71,13 @@ export const SignInWeb3 = () => {
         ); 
       };
       
-      let signatureTimeout = setTimeout(sendSignatureRequestAgain, 10000); 
+      //let signatureTimeout = setTimeout(sendSignatureRequestAgain, 10000); 
 
       signature = await getSignature(
         `Nonce: ${responseNonce.data.nonce}`
       );
 
-      clearTimeout(signatureTimeout); 
+      //clearTimeout(signatureTimeout); 
 
       const requestBody1 = {
         signature: signature,
