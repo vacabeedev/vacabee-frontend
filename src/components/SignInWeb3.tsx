@@ -38,6 +38,7 @@ export const SignInWeb3 = () => {
   const [error, setError] = useState("");
 
   const closeModalAndLogin = (e: any) => {
+    console.log("CLOSE MODAL");
     //TODO:
     if(isActive)
     {
