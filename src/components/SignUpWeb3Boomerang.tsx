@@ -1,5 +1,5 @@
 "use client";
-import { saveToken, saveWalletConnectionType } from "@/util/auth";
+import { getWalletConnectionType, saveToken, saveWalletConnectionType } from "@/util/auth";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -23,6 +23,7 @@ import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
 
+let isWalletDataLoaded = false;
 export const SignUpWeb3Boomerang = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralIdIn = objectIn.obj1.referralId; //TODO:
@@ -240,6 +241,14 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
     null
   );
 
+  if (!isWalletDataLoaded) {
+    const tmpWallet = getWalletConnectionType();
+    if(tmpWallet){
+      setConnectionType(tmpWallet);
+    }
+    isWalletDataLoaded = true;
+  }
+  
   if (isActive) {
     return (
       <div className="signup--web3 w-1/2 mx-auto">
