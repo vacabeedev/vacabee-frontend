@@ -362,9 +362,53 @@ export default function Home() {
     setShowCoinbaseButton(true);
   };
 
+  async function signToLearnWorlds() {
+    try {
+      const user_email = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/extract-email`,
+      {
+        timeout: 5000,
+        headers:{"x-access-token":getToken()}
+      });
+
+      if (user_email && user_email.data && user_email.data.email) {
+        try {
+          const response = await axios.post(
+            `https://vacabee.getlearnworlds.com/admin/api/sso`,
+            {
+              email: user_email.data.email, 
+              username: user_email.data.email, 
+              redirectUrl:`https://vacabee.getlearnworlds.com`
+            },
+            {
+              timeout: 5000,
+              headers: { "Lw-Client": `64d3e85b04c70f06b60fdecb`,
+                         "Authorization": `Bearer tcCybBMXE81tUKAGABnEv0XY36jDT1DE058stDGU`
+                       },
+            }
+          );
+      
+          console.log(response)
+          if (response.status == 200 && response.data.url) {
+            window.location.href = response.data.url;
+            // todo sacuvati user_id ?
+          }
+        } catch(e) {
+          console.log(e)
+        }
+      }
+    }
+    catch(e) {
+
+    }
+    
+    
+    }
+  
+
   if (!validated || ariviaLoading) {
     return <Loading />;
   }
+
 
   return (
     <>
@@ -472,7 +516,7 @@ export default function Home() {
                       travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btnHome mt-5 mb-10 w-full ">Open</button>
+                  <button className="btnHome mt-5 mb-10 w-full " onClick={signToLearnWorlds}>Open</button>
                 </div>
               </div>
             </div>
