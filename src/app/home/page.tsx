@@ -373,16 +373,16 @@ export default function Home() {
       if (user_email && user_email.data && user_email.data.email) {
         try {
           const response = await axios.post(
-            `https://vacabee.getlearnworlds.com/admin/api/sso`,
+            `${process.env.NEXT_PUBLIC_LEARNWORLDS_API_URL}/sso`,
             {
               email: user_email.data.email, 
               username: user_email.data.email, 
-              redirectUrl:`https://vacabee.getlearnworlds.com`
+              redirectUrl:`${process.env.NEXT_PUBLIC_LEARNWORLDS_HOME_URL}`
             },
             {
               timeout: 5000,
-              headers: { "Lw-Client": `64d3e85b04c70f06b60fdecb`,
-                         "Authorization": `Bearer tcCybBMXE81tUKAGABnEv0XY36jDT1DE058stDGU`
+              headers: { "Lw-Client": `${process.env.NEXT_PUBLIC_LEARNWORLDS_CLIENT_ID}`,
+                         "Authorization": `Bearer ${process.env.NEXT_PUBLIC_LEARNWORLDS_ACCESS_TOKEN}`
                        },
             }
           );
