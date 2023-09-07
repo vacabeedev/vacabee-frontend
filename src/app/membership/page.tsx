@@ -8,7 +8,7 @@ import premium from '../../public/images/vacabee-premium.png'
 import first from '../../public/images/vacabee-first.png'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { validateToken, getToken, removeToken} from '@/util/auth';
+import { validateToken, getToken, removeToken, getTierPrices} from '@/util/auth';
 import { useRouter } from 'next/navigation';
 import { Loading } from '@/components/Loading';
 
@@ -20,6 +20,9 @@ export default function Membership(params:any) {
 	const [isWeb3, setIsWeb3] = useState(false);
     
 	const [validated, setValidated] = useState(false);  
+	const [tier1price, setTier1price] = useState(670);  
+	const [tier2price, setTier2price] = useState(990);  
+	const [tier3price, setTier3price] = useState(1990);  
 
     const router = useRouter();
     useEffect(() => {
@@ -33,6 +36,12 @@ export default function Membership(params:any) {
             else if(validateTokenData && validateTokenData.tokenValid && validateTokenData.hasNft){
                 router.push('/home');
             }
+
+            const tierPrices = await getTierPrices();
+            setTier1price(tierPrices[0]);
+            setTier2price(tierPrices[1]);
+            setTier3price(tierPrices[2]);
+
             setValidated(true);
         }
         validateTokenTemp();
@@ -77,7 +86,7 @@ export default function Membership(params:any) {
                                <h2>Standard</h2> 
                             </div>
                             <div className="membership--cardPrice text-center">
-                                <h1>$490</h1>
+                                <h1>${tier1price}</h1>
                             </div>
                             <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#' >
@@ -238,7 +247,7 @@ export default function Membership(params:any) {
                                <h2>Premium</h2> 
                             </div>
                             <div className="membership--cardPrice text-center">
-                                <h1>$990</h1>
+                                <h1>${tier2price}</h1>
                             </div>
                             <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#'>
@@ -398,7 +407,7 @@ export default function Membership(params:any) {
                                <h2>First</h2> 
                             </div>
                             <div className="membership--cardPrice text-center">
-                                <h1>$1.990</h1>
+                                <h1>${tier3price}</h1>
                             </div>
                             <div className='membership--passImage mx-auto hover:scale-105'>
                                 <a href='#'>

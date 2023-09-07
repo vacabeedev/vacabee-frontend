@@ -183,7 +183,7 @@ export const SignInWeb3 = () => {
       )}
       {isActive ? (
         <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
-          <a onClick={connectNewWalletLocal} style={{ cursor: "pointer" }}>
+          <a onClick={loginEnabled ? connectNewWalletLocal : undefined} style={{ cursor: "pointer" }}>
             Change wallet
           </a>
         </div>

@@ -111,3 +111,23 @@ export const getTokenEmailOnBackend = async () => {
     removeToken();
     return null;
 };
+
+export const getTierPrices = async () => {
+    try{
+        const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
+        {
+            timeout: 13000
+        }
+        );
+
+        if(response.status == 200){
+            return [response.data.tier1, response.data.tier2, response.data.tier3];
+        }
+    }
+    catch(error:any){
+        console.log(error);
+    }
+    
+    return [670, 990, 1990];
+};
