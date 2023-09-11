@@ -17,7 +17,7 @@ export default function TravelPointsPurchase() {
   const [courseId, setCourseId] = useState("");
 
   async function handleCheckout() {
-    const chargeCode = await getCoinbaseChargeCodeCourse(dollars, courseId);
+    const chargeCode = await getCoinbaseChargeCodeCourse(courseId);
     setCoinbaseChargeId(chargeCode);
     setShowCoinbaseButton(true);
   }
