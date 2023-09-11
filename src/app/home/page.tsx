@@ -366,9 +366,26 @@ export default function Home() {
     setShowCoinbaseButton(true);
   };
 
+  async function eduhiveSignOn() {
+    try {
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
+      {
+        timeout: 5000,
+        headers: { "x-access-token": getToken() }
+      });
+
+      window.location.href = response.data.url;
+    }
+    catch(e) {
+      console.log("Eduhive loading failed. Handle this, some error message, something.");
+    }
+  }
+  
+
   if (!validated || ariviaLoading) {
     return <Loading />;
   }
+
 
   return (
     <>
@@ -476,7 +493,7 @@ export default function Home() {
                       travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btnHome mt-5 mb-10 w-full ">Open</button>
+                  <button className="btnHome mt-5 mb-10 w-full " onClick={eduhiveSignOn}>Open</button>
                 </div>
               </div>
             </div>
