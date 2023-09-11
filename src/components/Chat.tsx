@@ -85,8 +85,13 @@ export const Chat = (objectIn: any) => {
 
       const cleanedResponse = response
         ?.replace(/\\n/g, "")
-        .replace(/\\"/g, '"');
+        .replace(/\\"/g, '\'');
+
+      //console.log(cleanedResponse);
+
       const responseObj = JSON.parse(cleanedResponse ? cleanedResponse : "");
+
+      //console.log(responseObj);
 
       if (responseObj.action === "respond_to_traveller") {
         const assistantMessage = {
