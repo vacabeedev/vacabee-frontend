@@ -101,7 +101,7 @@ export const Chat = (objectIn: any) => {
         const updatedMessages2 = [...updatedMessages, assistantMessage];
         setMessages(updatedMessages2);
       } else if (responseObj.action === "update_preferences") {
-        // console.log(responseObj);
+        console.log(responseObj);
 
         try {
           setUserPreferences(responseObj.action_content);
@@ -113,7 +113,7 @@ export const Chat = (objectIn: any) => {
         }
 
         const systemMessage = `IMPORTANT: Assistant already updated preferences. We need a response to the traveler now from MrBee. JSON Array`;
-        const newSystemString = travelerString + `\n SYSTEM:\n${systemMessage}`;
+        const newSystemString = newStringMain + `\n SYSTEM:\n${systemMessage}`;
         //setTravelerString(newSystemString);
 
         const response2 = await chatWithBee(userPreferences, newSystemString);
@@ -136,6 +136,8 @@ export const Chat = (objectIn: any) => {
 
         const updatedMessages2 = [...updatedMessages, assistantMessage2];
         setMessages(updatedMessages2);
+      }else{
+        console.log(responseObj);
       }
 
       setLoading(false);
@@ -148,6 +150,7 @@ export const Chat = (objectIn: any) => {
       } else {
         //setOutput("Unknown error occured.");
       }
+      console.log(err);
       setLoading(false);
       setSubmitEnabled(true);
     }
@@ -176,7 +179,7 @@ export const Chat = (objectIn: any) => {
           <div className="chat--headerRight justify-center items-center ">
             <p>Share your chat</p>
             <div className="chat--headerIcons  flex flex-row justify-center mx-auto">
-              <Link href={"/"}>
+              <Link href={"#"}>
                 <Image
                   className="mx-auto p-2 hover:scale-105"
                   src={saveIcon}
@@ -309,7 +312,7 @@ export const Chat = (objectIn: any) => {
               >
                 <svg
                   className="pl-1"
-                  enable-background="new 0 0 32 32"
+                  enableBackground="new 0 0 32 32"
                   height="24"
                   viewBox="0 0 32 32"
                   width="24"
