@@ -7,7 +7,7 @@ import "../styles/components/_checkout-web2.scss";
 
 import '../styles/_button.scss'
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   PaymentElement,
   useStripe,
@@ -16,7 +16,7 @@ import {
 
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
-import { getToken } from '@/util/auth';
+import { getTierPrices, getToken } from '@/util/auth';
 
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
@@ -27,6 +27,10 @@ export const CheckoutWeb2 = (objectIn: any) => {
 
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  
+	const [tier1price, setTier1price] = useState(670);  
+	const [tier2price, setTier2price] = useState(990);  
+	const [tier3price, setTier3price] = useState(1990);  
 
   const handleSubmit = async (e:any) => {
     e.preventDefault();
@@ -75,6 +79,16 @@ export const CheckoutWeb2 = (objectIn: any) => {
     layout: 'tabs'
   }
 
+  useEffect(() => {
+    const getTierPricesTemp = async () => {
+        const tierPrices = await getTierPrices();
+        setTier1price(tierPrices[0]);
+        setTier2price(tierPrices[1]);
+        setTier3price(tierPrices[2]);
+    }
+    getTierPricesTemp();
+  },[]);
+
   return (
     <div className="checkout ">
       <h1 className="checkout--title text-2xl font-bold mb-4">
@@ -86,7 +100,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
           <h2 className="font-bold">Standard Boarding Pass</h2>
           <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $490,00
+            ${tier1price},00
           </h1>
         </div>
 
@@ -108,7 +122,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
           <h2 className="font-bold">Premium Boarding Pass</h2>
           <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $990,00
+            ${tier2price},00
           </h1>
         </div>
 
@@ -130,7 +144,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
           <h2 className="font-bold">First Boarding Pass</h2>
           <h2 className="">You are about to pay.</h2>
           <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-            $1.990,00
+            ${tier3price},00
           </h1>
         </div>
 

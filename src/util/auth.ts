@@ -2,7 +2,9 @@ import { ConnectionType } from '@/app/web3-stuff/libs/connections';
 import axios from 'axios'
 
 export const saveToken = (token:string) => {
-    localStorage.setItem("user", token);
+    try{
+        localStorage.setItem("user", token);
+    }catch(e:any){alert(e.message);}
 };
 
 export const saveWalletConnectionType = (connectionType:ConnectionType | null) => {
@@ -21,20 +23,20 @@ export const getWalletConnectionType = () => {
 
 export const validateToken = async () => {    
 
-    //TODO: delete before production
+    // TODO: delete before production
     // return {
     //     tokenValid: true,
     //     isWeb3: false,
-    //     walletAttached: false,
+    //     walletAttached: true,
     //     hasNft: true,
     //     email: 'luka@luka.com',
-    //     phoneNumberVerified: true
+    //     phoneNumberVerified: true,
+    //     fullname: 'Luka Mejic',
     // };
+
     if(localStorage && localStorage.getItem('user')){
-        let tmpUser = localStorage.getItem('user');
-        let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
         const userDataFromBackend = await validateTokenOnBackend();
-        if(currentUserTmp && (userDataFromBackend && userDataFromBackend.tokenValid)){
+        if(userDataFromBackend && userDataFromBackend.tokenValid){
             return userDataFromBackend;
         }
         return null;
@@ -44,6 +46,7 @@ export const validateToken = async () => {
 };
 
 export const getToken = () => {
+
     if(localStorage && localStorage.getItem('user')){
         let tmpUser = localStorage.getItem('user');
         let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
@@ -65,7 +68,7 @@ const validateTokenOnBackend = async () => {
             const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
             {
-                timeout: 13000,
+                timeout: 15000,
                 headers:{"x-access-token":getToken()}
             }
             );
@@ -107,4 +110,24 @@ export const getTokenEmailOnBackend = async () => {
     
     removeToken();
     return null;
+};
+
+export const getTierPrices = async () => {
+    try{
+        const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
+        {
+            timeout: 13000
+        }
+        );
+
+        if(response.status == 200){
+            return [response.data.tier1, response.data.tier2, response.data.tier3];
+        }
+    }
+    catch(error:any){
+        console.log(error);
+    }
+    
+    return [670, 990, 1990];
 };

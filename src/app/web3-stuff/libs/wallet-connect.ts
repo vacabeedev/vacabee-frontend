@@ -5,6 +5,9 @@ import { Connection, ConnectionType, onConnectionError } from './connections'
 import { CHAIN_TO_URL_MAP } from './constants'
 
 export function buildWalletConnectConnector() {
+
+  const chainIdNetwork = Number(process.env.NEXT_PUBLIC_CHAIN_ID);
+
   const [web3WalletConnect, web3WalletConnectHooks] = initializeConnector<WalletConnect>(
     (actions) =>
       new WalletConnect({
@@ -12,7 +15,7 @@ export function buildWalletConnectConnector() {
         options: {
           projectId: "6b9ad1173b6e6c5288f6fe55e9a027ac", // Wallet-connect project id
           showQrModal: true,
-          chains: [1] // Mainnet only
+          chains: [chainIdNetwork] // chainIds only
         },
         onError: onConnectionError,
       })

@@ -38,6 +38,7 @@ export const Challenge = (objectIn: any) => {
 
     try {
       setSubmitEnabled(false);
+      setCopied(false);
 
       setLoading(true);
       setShowOutput(false); // Hide the output before loading new content
@@ -45,9 +46,9 @@ export const Challenge = (objectIn: any) => {
       const newMessages = [...messages, { role: "user", content: location }];
       setMessages(newMessages as []);
 
-      const aiResponse = await chatWithAI4k(newMessages);
-      setAiResponse(aiResponse ? aiResponse : ""); // split the aiResponse into an array by newline
-      setOutput(aiResponse ? aiResponse : ""); // split the aiResponse into an array by newline
+      const aiResponse1 = await chatWithAI4k(newMessages);
+      setAiResponse(aiResponse1 ? aiResponse1 : ""); // split the aiResponse into an array by newline
+      setOutput(aiResponse1 ? aiResponse1 : ""); // split the aiResponse into an array by newline
 
       setLoading(false);
       setShowOutput(true); // Show the output after loading is complete
@@ -75,6 +76,39 @@ export const Challenge = (objectIn: any) => {
     ]);
   }, []);
 
+  const dummyAsyncTemp = async () => {
+    return true;
+  };
+
+  const [copied, setCopied] = useState(false);
+
+  async function copyToClipboardFunction(event: any) {
+    event?.preventDefault?.();
+
+    const clipboardItem = new ClipboardItem({
+      "text/plain": dummyAsyncTemp().then((result) => {
+        /**
+         * We have to return an empty string to the clipboard if something bad happens, otherwise the
+         * return type for the ClipBoardItem is incorrect.
+         */
+        if (!result) {
+          return new Promise(async (resolve) => {
+            resolve(new Blob([], { type: "text/plain" }));
+          });
+        }
+
+        const copyText = `${output}`;
+        return new Promise(async (resolve) => {
+          resolve(new Blob([copyText], { type: "text/plain" }));
+        });
+      }),
+    });
+    // Now, we can write to the clipboard in Safari
+    await navigator.clipboard.write([clipboardItem]);
+
+    setCopied(true);
+  }
+
   return (
     <div className="challenge">
       <div className="challenge-header flex justify-between">
@@ -83,18 +117,19 @@ export const Challenge = (objectIn: any) => {
           <h1>Ready for a travel challenge?</h1>
         </div>
         <div className="challenge--headerRight justify-center items-center ">
-          <p>Share and save your trip</p>
-          <div className="challenge--headerIcons  flex flex-row justify-center mx-auto">
-            <Link href={"/"}>
-              <Image
-                className="mx-auto p-2"
-                src={saveIcon}
-                width={50}
-                height={50}
-                alt="Save Icon"
-              />
-            </Link>
-            <Link href={"/"}>
+          <p>Share your trip</p>
+          <div className="challenge--headerIcons  flex flex-row justify-center items-center mx-auto">
+            <Image
+              className="mx-auto p-2 hover:scale-105"
+              src={saveIcon}
+              width={50}
+              height={50}
+              alt="Save Icon"
+              onClick={copyToClipboardFunction}
+              style={{ cursor: "pointer" }}
+            />
+            {copied && <p className="text-green-600">Copied!</p>}
+            {/* <Link href={"/"}>
               <Image
                 className="mx-auto p-2"
                 src={waIcon}
@@ -111,7 +146,7 @@ export const Challenge = (objectIn: any) => {
                 height={50}
                 alt="Share Twitter"
               />
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
@@ -120,8 +155,8 @@ export const Challenge = (objectIn: any) => {
           <div className="challenge--contentOut overflow-auto p-10">
             {loading ? <LoadingMrBee></LoadingMrBee> : <p>{output}</p>}
           </div>
-          <div className="challenge--contentIn pb-6 ">
-            <div className="challenge--input text-center pb-2">
+          <div className="challenge--contentIn flex flex-wrap pb-8 pt-5 content-center items-center justify-center">
+            <div className="challenge--input grow text-center mr-2 ">
               <input
                 type="text"
                 id="challenge-location"
@@ -129,15 +164,14 @@ export const Challenge = (objectIn: any) => {
                 onChange={handleChangeLocation}
                 required
                 placeholder="Enter a location here"
-                className="challenge--inputLocation p-2 pl-4  border  rounded-3xl  placeholder-gray-500 mb-2"
+                className="challenge--inputLocation    border  rounded-3xl  placeholder-gray-500 "
               />
             </div>
-            <div className="challenge--btn flex justify-center mx-auto">
+            <div className="challenge--btn  justify-center mx-auto">
               <button
                 type="submit"
                 disabled={!submitEnabled}
                 onClick={submitFunction}
-                className="btn"
               >
                 Create a Challenge
               </button>
