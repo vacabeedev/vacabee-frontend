@@ -183,7 +183,7 @@ export default function Home() {
           headers: { "x-access-token": getToken() },
         }
       );
-      console.log(response);
+      //console.log(response);
 
       const { withdrawalSignature, nftId, address } = response.data;
 

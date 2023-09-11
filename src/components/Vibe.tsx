@@ -72,7 +72,7 @@ export const Vibe = (objectIn: any) => {
 
       const aiResponse = await chatWithAI(newMessages);
       setAiResponse(aiResponse);
-      console.log(aiResponse);
+      //console.log(aiResponse);
 
       setLoading(false);
       setSubmitEnabled(true);

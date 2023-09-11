@@ -101,7 +101,7 @@ export const Chat = (objectIn: any) => {
         const updatedMessages2 = [...updatedMessages, assistantMessage];
         setMessages(updatedMessages2);
       } else if (responseObj.action === "update_preferences") {
-        console.log(responseObj);
+        //console.log(responseObj);
 
         try {
           setUserPreferences(responseObj.action_content);
@@ -137,7 +137,7 @@ export const Chat = (objectIn: any) => {
         const updatedMessages2 = [...updatedMessages, assistantMessage2];
         setMessages(updatedMessages2);
       }else{
-        console.log(responseObj);
+        //console.log(responseObj);
       }
 
       setLoading(false);
