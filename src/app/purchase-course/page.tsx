@@ -6,7 +6,7 @@ import { getCoinbaseChargeCodeCourse } from '../web3-stuff/hooks/getCoinbaseChar
 export default function TravelPointsPurchase() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const id = params.get('courseId');
+    const id = params.get('courseId') || "";
     setCourseId(id);
     setLoading(false);
   }, []);
