@@ -16,3 +16,18 @@ export const getCoinbaseChargeCode = async (usdAmount: number): Promise<string> 
   );
   return response.data.code;
 }
+
+export const getCoinbaseChargeCodeCourse = async (usdAmount: number, courseId: string): Promise<string> => {
+  const response = await axios.post(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-course-crypto-purchase`,
+    {
+      usdAmount,
+      courseId
+    },
+    {
+      timeout: 5000,
+      headers: { "x-access-token": getToken() }
+    }
+  );
+  return response.data.code;
+}
