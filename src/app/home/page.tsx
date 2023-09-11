@@ -362,47 +362,20 @@ export default function Home() {
     setShowCoinbaseButton(true);
   };
 
-  async function signToLearnWorlds() {
+  async function eduhiveSignOn() {
     try {
-      const user_email = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/extract-email`,
+      const response = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
       {
         timeout: 5000,
-        headers:{"x-access-token":getToken()}
+        headers: { "x-access-token": getToken() }
       });
 
-      if (user_email && user_email.data && user_email.data.email) {
-        try {
-          const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_LEARNWORLDS_API_URL}/sso`,
-            {
-              email: user_email.data.email, 
-              username: user_email.data.email, 
-              redirectUrl:`${process.env.NEXT_PUBLIC_LEARNWORLDS_HOME_URL}`
-            },
-            {
-              timeout: 5000,
-              headers: { "Lw-Client": `${process.env.NEXT_PUBLIC_LEARNWORLDS_CLIENT_ID}`,
-                         "Authorization": `Bearer ${process.env.NEXT_PUBLIC_LEARNWORLDS_ACCESS_TOKEN}`
-                       },
-            }
-          );
-      
-          console.log(response)
-          if (response.status == 200 && response.data.url) {
-            window.location.href = response.data.url;
-            // todo sacuvati user_id ?
-          }
-        } catch(e) {
-          console.log(e)
-        }
-      }
+      window.location.href = response.data.url;
     }
     catch(e) {
-
+      console.log("Eduhive loading failed. Handle this, some error message, something.");
     }
-    
-    
-    }
+  }
   
 
   if (!validated || ariviaLoading) {
@@ -516,7 +489,7 @@ export default function Home() {
                       travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btnHome mt-5 mb-10 w-full " onClick={signToLearnWorlds}>Open</button>
+                  <button className="btnHome mt-5 mb-10 w-full " onClick={eduhiveSignOn}>Open</button>
                 </div>
               </div>
             </div>
