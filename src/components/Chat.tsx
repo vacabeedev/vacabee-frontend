@@ -176,7 +176,7 @@ export const Chat = (objectIn: any) => {
             <p>Travel Chat</p>
             <h1>Talk to Mr.Bee and find out anything about travel</h1>
           </div>
-          <div className="chat--headerRight justify-center items-center ">
+          {/* <div className="chat--headerRight justify-center items-center ">
             <p>Share your chat</p>
             <div className="chat--headerIcons  flex flex-row justify-center mx-auto">
               <Link href={"#"}>
@@ -188,7 +188,7 @@ export const Chat = (objectIn: any) => {
                   alt="Save Icon"
                 />
               </Link>
-              {/* <Link href={"/"}>
+              <Link href={"/"}>
                 <Image
                   className="mx-auto p-2"
                   src={waIcon}
@@ -205,10 +205,10 @@ export const Chat = (objectIn: any) => {
                   height={50}
                   alt="Share Twitter"
                 />
-              </Link> */}
+              </Link> 
             </div>
-          </div>
-        </div>
+          </div>*/}
+        </div> 
 
         <div className="chat-contentBox flex flex-col flex-grow w-full  overflow-hidden">
           <div className="chat-content flex flex-col flex-grow h-0 p-4 overflow-auto ">
