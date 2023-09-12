@@ -85,8 +85,13 @@ export const Chat = (objectIn: any) => {
 
       const cleanedResponse = response
         ?.replace(/\\n/g, "")
-        .replace(/\\"/g, '"');
+        .replace(/\\"/g, '\'');
+
+      //console.log(cleanedResponse);
+
       const responseObj = JSON.parse(cleanedResponse ? cleanedResponse : "");
+
+      //console.log(responseObj);
 
       if (responseObj.action === "respond_to_traveller") {
         const assistantMessage = {
@@ -101,7 +106,7 @@ export const Chat = (objectIn: any) => {
         const updatedMessages2 = [...updatedMessages, assistantMessage];
         setMessages(updatedMessages2);
       } else if (responseObj.action === "update_preferences") {
-        // console.log(responseObj);
+        //console.log(responseObj);
 
         try {
           setUserPreferences(responseObj.action_content);
@@ -113,7 +118,7 @@ export const Chat = (objectIn: any) => {
         }
 
         const systemMessage = `IMPORTANT: Assistant already updated preferences. We need a response to the traveler now from MrBee. JSON Array`;
-        const newSystemString = travelerString + `\n SYSTEM:\n${systemMessage}`;
+        const newSystemString = newStringMain + `\n SYSTEM:\n${systemMessage}`;
         //setTravelerString(newSystemString);
 
         const response2 = await chatWithBee(userPreferences, newSystemString);
@@ -136,6 +141,8 @@ export const Chat = (objectIn: any) => {
 
         const updatedMessages2 = [...updatedMessages, assistantMessage2];
         setMessages(updatedMessages2);
+      }else{
+        //console.log(responseObj);
       }
 
       setLoading(false);
@@ -148,6 +155,7 @@ export const Chat = (objectIn: any) => {
       } else {
         //setOutput("Unknown error occured.");
       }
+      console.log(err);
       setLoading(false);
       setSubmitEnabled(true);
     }
@@ -173,10 +181,10 @@ export const Chat = (objectIn: any) => {
             <p>Travel Chat</p>
             <h1>Talk to Mr.Bee and find out anything about travel</h1>
           </div>
-          <div className="chat--headerRight justify-center items-center ">
+          {/* <div className="chat--headerRight justify-center items-center ">
             <p>Share your chat</p>
             <div className="chat--headerIcons  flex flex-row justify-center mx-auto">
-              <Link href={"/"}>
+              <Link href={"#"}>
                 <Image
                   className="mx-auto p-2 hover:scale-105"
                   src={saveIcon}
@@ -185,7 +193,7 @@ export const Chat = (objectIn: any) => {
                   alt="Save Icon"
                 />
               </Link>
-              {/* <Link href={"/"}>
+              <Link href={"/"}>
                 <Image
                   className="mx-auto p-2"
                   src={waIcon}
@@ -202,10 +210,10 @@ export const Chat = (objectIn: any) => {
                   height={50}
                   alt="Share Twitter"
                 />
-              </Link> */}
+              </Link> 
             </div>
-          </div>
-        </div>
+          </div>*/}
+        </div> 
 
         <div className="chat-contentBox flex flex-col flex-grow w-full  overflow-hidden">
           <div className="chat-content flex flex-col flex-grow h-0 p-4 overflow-auto ">
@@ -309,7 +317,7 @@ export const Chat = (objectIn: any) => {
               >
                 <svg
                   className="pl-1"
-                  enable-background="new 0 0 32 32"
+                  enableBackground="new 0 0 32 32"
                   height="24"
                   viewBox="0 0 32 32"
                   width="24"

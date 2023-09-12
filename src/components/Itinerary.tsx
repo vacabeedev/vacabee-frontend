@@ -88,28 +88,40 @@ export const Itinerary = (objectIn: any) => {
   async function copyToClipboardFunction(event: any) {
     event?.preventDefault?.();
 
-    const clipboardItem = new ClipboardItem({
-      "text/plain": dummyAsyncTemp().then((result) => {
-        /**
-         * We have to return an empty string to the clipboard if something bad happens, otherwise the
-         * return type for the ClipBoardItem is incorrect.
-         */
-        if (!result) {
+    let copiedTemp = false;
+    try{
+      const clipboardItem = new ClipboardItem({
+        "text/plain": dummyAsyncTemp().then((result) => {
+          /**
+           * We have to return an empty string to the clipboard if something bad happens, otherwise the
+           * return type for the ClipBoardItem is incorrect.
+           */
+          if (!result) {
+            return new Promise(async (resolve) => {
+              resolve(new Blob([], { type: "text/plain" }));
+            });
+          }
+  
+          
+          const copyText = `${output}`;
           return new Promise(async (resolve) => {
-            resolve(new Blob([], { type: "text/plain" }));
+            resolve(new Blob([copyText], { type: "text/plain" }));
           });
-        }
+        }),
+      });
+      // Now, we can write to the clipboard in Safari
+      await navigator.clipboard.write([clipboardItem]);
+      copiedTemp = true;
+    }catch{
+      try{
+        dummyAsyncTemp().then((result) => {
+          navigator.clipboard.writeText(`${output}`)});
+        copiedTemp = true;
+      }catch{}
+    }
 
-        const copyText = `${output}`;
-        return new Promise(async (resolve) => {
-          resolve(new Blob([copyText], { type: "text/plain" }));
-        });
-      }),
-    });
-    // Now, we can write to the clipboard in Safari
-    await navigator.clipboard.write([clipboardItem]);
-
-    setCopied(true);
+    setCopied(copiedTemp);
+    
   }
 
   return (

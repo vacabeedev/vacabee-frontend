@@ -75,13 +75,7 @@ export default function MrBee(params: any) {
 
   const checkUserAI = async () => {
     const userPref = await getUserPreferencesBackend();
-
-    if (userPref && userPref.length > 0) {
-      setUserPreferences(userPref);
-    } else {
-      const userPrefDefault = await setUserPreferencesBackend();
-      setUserPreferences(userPrefDefault);
-    }
+    setUserPreferences(userPref);
   };
 
   const [activeOption, setActiveOption] = useState<string | null>(null);
