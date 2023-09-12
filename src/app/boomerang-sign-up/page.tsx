@@ -70,7 +70,7 @@ export default function SignUpBoomerang(params: any) {
         >
           <p className="text-sm font-bold text-white">
             Step {steps.findIndex((step) => step.status === "current") + 1} of{" "}
-            {steps.length}
+            {steps.length} - Sign Up
           </p>
           <ol role="list" className="mt-2 flex items-center space-x-5">
             {steps.map((step) => (
