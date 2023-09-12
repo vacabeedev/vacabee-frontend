@@ -30,7 +30,7 @@ export const chatWithBee = async (userPreferences:any, existingMessages:any) => 
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/chatWithBee`,
         {
-          userPreferencesFront: userPreferences,
+          userPreferences: userPreferences,
           existingMessages: existingMessages
         },
         {

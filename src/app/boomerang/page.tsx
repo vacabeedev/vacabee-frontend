@@ -124,38 +124,28 @@ export default function Boomerang() {
   async function copyLinkToClipboardFunction(event: any) {
     event?.preventDefault?.();
 
-    let copiedTemp = false;
-    try{
-      const clipboardItem = new ClipboardItem({
-        "text/plain": getTokenEmailOnBackend().then((result) => {
-          /**
-           * We have to return an empty string to the clipboard if something bad happens, otherwise the
-           * return type for the ClipBoardItem is incorrect.
-           */
-          if (!result) {
-            return new Promise(async (resolve) => {
-              resolve(new Blob([], { type: "text/plain" }));
-            });
-          }
-  
-          const copyText = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${result}`;
+    const clipboardItem = new ClipboardItem({
+      "text/plain": getTokenEmailOnBackend().then((result) => {
+        /**
+         * We have to return an empty string to the clipboard if something bad happens, otherwise the
+         * return type for the ClipBoardItem is incorrect.
+         */
+        if (!result) {
           return new Promise(async (resolve) => {
-            resolve(new Blob([copyText], { type: "text/plain" }));
+            resolve(new Blob([], { type: "text/plain" }));
           });
-        }),
-      });
-      // Now, we can write to the clipboard in Safari
-      await navigator.clipboard.write([clipboardItem]);
-      copiedTemp = true;
-    }catch{
-      try{
-        getTokenEmailOnBackend().then((result) => {
-          navigator.clipboard.writeText(`${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${result}`)});
-        copiedTemp = true;
-      }catch{}
-    }
+        }
 
-    setCopied(copiedTemp);
+        const copyText = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${result}`;
+        return new Promise(async (resolve) => {
+          resolve(new Blob([copyText], { type: "text/plain" }));
+        });
+      }),
+    });
+    // Now, we can write to the clipboard in Safari
+    await navigator.clipboard.write([clipboardItem]);
+
+    setCopied(true);
   }
 
   // async function health() {

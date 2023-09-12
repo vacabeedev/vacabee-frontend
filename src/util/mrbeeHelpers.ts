@@ -25,7 +25,7 @@ export async function setUserPreferencesBackend(preferences?:any) {
   try{
       let pref = preferences;
       if(!pref){
-        pref = '{extrovert: 5, traditional: 5, adventure: 5, cultural: 5, interests: "", autonomy: 5, relaxation: 5, management: 5, hard_likes: "", hard_dislikes: "", soft_likes: "", soft_dislikes: ""}';
+        pref = '[extrovert: 5, traditional: 5, adventure: 5, cultural: 5, interests: "", autonomy: 5, relaxation: 5, management: 5, hard_likes: "", hard_dislikes: "", soft_likes: "", soft_dislikes: ""]';
       }      
 
       const response = await axios.post(
