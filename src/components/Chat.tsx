@@ -116,7 +116,7 @@ export const Chat = (objectIn: any) => {
           console.log(error2);
         }
 
-        const systemMessage = `IMPORTANT: Assistant already updated preferences. We need a response to the traveler now from MrBee. JSON Array`;
+        const systemMessage = `IMPORTANT: Assistant already updated preferences. We need a response to the traveler now from MrBee.`;
         const newSystemString = newStringMain + `\n SYSTEM:\n${systemMessage}`;
         //setTravelerString(newSystemString);
 
