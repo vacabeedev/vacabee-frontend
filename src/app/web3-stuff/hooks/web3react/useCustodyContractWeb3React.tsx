@@ -5,9 +5,9 @@ import ABI from "../../abis/NftCustody.json";
 import { useWeb3React } from "@web3-react/core";
 import type { Web3Provider } from "@ethersproject/providers"
 
-const nftCustodyAddress = "0x2b6B1055AE11b374A076bBeCf1A4468C5cEEeBE2"; // TODO: Config
+const nftCustodyAddress = process.env["NEXT_PUBLIC_CUSTODY_CONTRACT_ADDRESS"] as string;
 
-const useNftCustodyContract = () => { // TODO: Add address parameter here
+const useNftCustodyContract = () => {
   const { provider } = useWeb3React<Web3Provider>();
 
   return useMemo(

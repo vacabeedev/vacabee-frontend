@@ -6,7 +6,7 @@ import ABI from "../abis/Erc721.json";
 
 const erc721Address = process.env["NEXT_PUBLIC_NFT_ADDRESS"] as string;
 
-const useErc20Contract = () => { // TODO: Add address parameter here
+const useErc20Contract = () => {
   const { state } = useWeb3Context() as IWeb3Context;
 
   return useMemo(

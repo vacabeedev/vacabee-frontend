@@ -5,10 +5,10 @@ import ABI from "./../../abis/Erc20.json";
 import type { Web3Provider } from "@ethersproject/providers"
 import { useWeb3React } from "@web3-react/core";
 
-const daiAddress = "0x91660a15238A26645DD1a8e23441f32472856d65"; // dai
-const usdtAddress = "0xb7160af4f3ea46478f62b088cc411f47df1c9915"; // usdt
+const daiAddress = process.env["NEXT_PUBLIC_DAI_ADDRESS"] as string;
+const usdtAddress = process.env["NEXT_PUBLIC_USDT_ADDRESS"] as string;
 
-const useGetErc20Contract = (address: string) => { // TODO: Add address parameter here
+const useGetErc20Contract = (address: string) => { 
   const { provider } = useWeb3React<Web3Provider>();
 
   return useMemo(

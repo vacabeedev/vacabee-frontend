@@ -5,9 +5,9 @@ import ABI from "../../abis/Erc721.json";
 import type { Web3Provider } from "@ethersproject/providers"
 import { useWeb3React } from "@web3-react/core";
 
-const erc721address = "0x068e750729b8671235d866a8fd38C61BE3eb2C3e"; // Minnies
+const erc721address = process.env["NEXT_PUBLIC_NFT_ADDRESS"] as string;
 
-const useErc20Contract = () => { // TODO: Add address parameter here
+const useErc20Contract = () => {
   const { provider } = useWeb3React<Web3Provider>();
 
   return useMemo(

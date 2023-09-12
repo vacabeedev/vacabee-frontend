@@ -4,9 +4,9 @@ import { useMemo } from "react";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
 import ABI from "../abis/NftCustody.json";
 
-const nftCustodyAddress = "0x2b6B1055AE11b374A076bBeCf1A4468C5cEEeBE2"; // TODO: Config
+const nftCustodyAddress = process.env["NEXT_PUBLIC_CUSTODY_CONTRACT_ADDRESS"] as string;
 
-const useNftCustodyContract = () => { // TODO: Add address parameter here
+const useNftCustodyContract = () => {
   const { state } = useWeb3Context() as IWeb3Context;
 
   return useMemo(
