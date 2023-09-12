@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
 import ABI from "../abis/Erc721.json";
 
-const erc721Address = "0x068e750729b8671235d866a8fd38C61BE3eb2C3e"; // dai
+const erc721Address = process.env["NEXT_PUBLIC_NFT_ADDRESS"] as string;
 
 const useErc20Contract = () => { // TODO: Add address parameter here
   const { state } = useWeb3Context() as IWeb3Context;
