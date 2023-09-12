@@ -84,8 +84,7 @@ export const Chat = (objectIn: any) => {
       const response = await chatWithBee(userPreferences, newStringMain);
 
       const cleanedResponse = response
-        ?.replace(/\\n/g, "")
-        .replace(/\\"/g, '\'');
+        ?.replace(/\\n/g, "");
 
       //console.log(cleanedResponse);
 
@@ -96,11 +95,11 @@ export const Chat = (objectIn: any) => {
       if (responseObj.action === "respond_to_traveller") {
         const assistantMessage = {
           role: "assistant",
-          content: responseObj.action_content,
+          content: responseObj.action_content.replace(/\\"/g, '"'),
           time: new Date(),
         };
         const newString =
-          travelerString + `\n MrBee:\n${responseObj.action_content}`;
+          travelerString + `\n MrBee:\n${responseObj.action_content.replace(/\\"/g, '"')}`;
         setTravelerString(newString);
 
         const updatedMessages2 = [...updatedMessages, assistantMessage];
@@ -123,20 +122,19 @@ export const Chat = (objectIn: any) => {
 
         const response2 = await chatWithBee(userPreferences, newSystemString);
         const cleanedResponse2 = response2
-          ?.replace(/\\n/g, "")
-          .replace(/\\"/g, '"');
+          ?.replace(/\\n/g, "");
         const responseObj2 = JSON.parse(
           cleanedResponse2 ? cleanedResponse2 : ""
         );
 
         const assistantMessage2 = {
           role: "assistant",
-          content: responseObj2.action_content,
+          content: responseObj2.action_content.replace(/\\"/g, '"'),
           time: new Date(),
         };
 
         const newString2 =
-          travelerString + `\n MrBee:\n${responseObj2.action_content}`;
+          travelerString + `\n MrBee:\n${responseObj2.action_content.replace(/\\"/g, '"')}`;
         setTravelerString(newString2);
 
         const updatedMessages2 = [...updatedMessages, assistantMessage2];
