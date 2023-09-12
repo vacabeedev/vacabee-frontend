@@ -220,7 +220,7 @@ export const Chat = (objectIn: any) => {
                 <div className="chat--firstMessage  p-4">
                   <h1 className="text-sm">Hello fellow traveler!</h1>
                   <p className="text-sm text-white italic">
-                    What is your mind?
+                    What is on your mind?
                   </p>
                 </div>
                 {/* <span className="text-xs text-gray-500 leading-none">2 min ago</span> */}
