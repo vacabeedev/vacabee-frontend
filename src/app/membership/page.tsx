@@ -739,7 +739,7 @@ export default function Membership(params: any) {
                           1 +
                           (referralId === "" ? "" : `&ref=${referralId}`)
                         : "/checkout-fiat?tier=" +
-                          0 +
+                          1 +
                           (referralId === "" ? "" : `&ref=${referralId}`)
                     }
                     passHref={true}
