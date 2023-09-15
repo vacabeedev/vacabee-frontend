@@ -379,12 +379,13 @@ export default function Home() {
       });
 
       window.location.href = response.data.url;
+      setEduhiveEnabled(true);
     }
     catch(e) {
       console.log("Eduhive loading failed. Handle this, some error message, something.");
+      setEduhiveEnabled(true);
+      setEduhiveLoading(false);
     }
-    setEduhiveEnabled(true);
-    setEduhiveLoading(false);
   }
   
 
