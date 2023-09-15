@@ -117,6 +117,8 @@ export default function Home() {
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
   const [ariviaToken, setAriviaToken] = useState("");
+  const [eduhiveEnabled, setEduhiveEnabled] = useState(true);
+  const [eduhiveLoading, setEduhiveLoading] = useState(false);
 
   const [extractEnabled, setExtractEnabled] = useState(true);
 
@@ -368,6 +370,8 @@ export default function Home() {
 
   async function eduhiveSignOn() {
     try {
+      setEduhiveEnabled(false);
+      setEduhiveLoading(true);
       const response = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
       {
         timeout: 5000,
@@ -379,10 +383,12 @@ export default function Home() {
     catch(e) {
       console.log("Eduhive loading failed. Handle this, some error message, something.");
     }
+    setEduhiveEnabled(true);
+    setEduhiveLoading(false);
   }
   
 
-  if (!validated || ariviaLoading) {
+  if (!validated || ariviaLoading || eduhiveLoading) {
     return <Loading />;
   }
 
@@ -493,7 +499,8 @@ export default function Home() {
                       travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btnHome mt-5 mb-10 w-full " onClick={eduhiveSignOn}>Open</button>
+                  <button className="btnHome mt-5 mb-10 w-full "
+                    disabled={!eduhiveEnabled} onClick={eduhiveSignOn}>Open</button>
                 </div>
               </div>
             </div>
