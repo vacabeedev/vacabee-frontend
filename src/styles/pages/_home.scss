@@ -19,19 +19,39 @@
   min-height: 80vh;
 }
 &--rewardsModal{
-  width: 400px;
+  width: 550px;
+  
+}
+&--rewardsContent{
+background-color: #f1f1f1;
+}
+&--rewardsPrice{
+  border: 1px solid black;
+  border-radius: 10px;
+  border-color: #4f4f4f;
+  background-color: #f1f1f1;
+  font-size: 14px;
+  text-transform: uppercase;
+
 }
 &--rewardsText{
   text-decoration: underline;
   font-style: italic;
   font-weight: 500;
 }
+
  &--cardDesc{
       font-size: 14px;
       padding: 5px 15px;
     }
 }
-
+.coinbaseWrapper{
+  iframe{
+    padding-top: 10px;
+    min-height: 50vh;
+    border-radius: 10px;
+  }
+}
 .PhoneInputInput{
   border-radius: 20px;
   padding: 5px;
@@ -128,7 +148,10 @@
     &--card{
       margin-top: 25px;
     }
-
+    &--rewardsModal{
+      width: 100%;
+      
+    }
    
     &--cardBox{
         flex-wrap: wrap;

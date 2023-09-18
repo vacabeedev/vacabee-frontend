@@ -26,7 +26,7 @@ export const validateToken = async () => {
     // TODO: delete before production
     // return {
     //     tokenValid: true,
-    //     isWeb3: false,
+    //     isWeb3: true,
     //     walletAttached: true,
     //     hasNft: true,
     //     email: 'luka@luka.com',

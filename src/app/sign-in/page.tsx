@@ -130,7 +130,7 @@ export default function SignIn() {
                 community!
               </h1>
             </div>
-            <div className="signin--form bg-white    p-12  rounded-3xl text-left ">
+            <div className="signin--form bg-white p-12  rounded-3xl text-left ">
               {!forgotPassword ? (
                 <>
                   <SignInWeb2 />

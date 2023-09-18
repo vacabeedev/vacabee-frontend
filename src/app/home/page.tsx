@@ -268,7 +268,7 @@ export default function Home() {
   const loginToAriviaFunction = async (e?: any) => {
     e?.preventDefault();
     //return;
-    
+
     try {
       setAriviaEnabled(false);
       setAriviaLoading(true);
@@ -372,27 +372,28 @@ export default function Home() {
     try {
       setEduhiveEnabled(false);
       setEduhiveLoading(true);
-      const response = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() }
-      });
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
+      );
 
       window.location.href = response.data.url;
       setEduhiveEnabled(true);
-    }
-    catch(e) {
-      console.log("Eduhive loading failed. Handle this, some error message, something.");
+    } catch (e) {
+      console.log(
+        "Eduhive loading failed. Handle this, some error message, something."
+      );
       setEduhiveEnabled(true);
       setEduhiveLoading(false);
     }
   }
-  
 
   if (!validated || ariviaLoading || eduhiveLoading) {
     return <Loading />;
   }
-
 
   return (
     <>
@@ -500,8 +501,13 @@ export default function Home() {
                       travel and earning blend together.
                     </p>
                   </a>
-                  <button className="btnHome mt-5 mb-10 w-full "
-                    disabled={!eduhiveEnabled} onClick={eduhiveSignOn}>Open</button>
+                  <button
+                    className="btnHome mt-5 mb-10 w-full "
+                    disabled={!eduhiveEnabled}
+                    onClick={eduhiveSignOn}
+                  >
+                    Open
+                  </button>
                 </div>
               </div>
             </div>
@@ -642,15 +648,12 @@ export default function Home() {
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
             <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
               {/*content*/}
-              <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
                 {/*header*/}
                 {!showCoinbaseButton ? (
                   <div className="w-full h-full bg-cover bg-center">
                     <div>
-                      <div
-                        className="text-center m-6 p-3 font-bold border border-solid border-slate-200 rounded-b"
-                        style={{ borderRadius: "40px", borderColor: "black" }}
-                      >
+                      <div className="home--rewardsPrice text-center m-6 p-2 font-bold ">
                         1 Reward Point = $ {pointsToUsdFactor}
                       </div>
                       <div className="home--rewardsText text-center m-2">
@@ -660,7 +663,7 @@ export default function Home() {
                         <input
                           type="number"
                           placeholder="100"
-                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                          className="p-1.5 text-center border  rounded-xl w-full placeholder-gray-500"
                           name="points"
                           value={points}
                           onChange={handlePointsChange}
@@ -673,7 +676,7 @@ export default function Home() {
                         <input
                           type="number"
                           placeholder="0.125"
-                          className="p-2 text-center border  rounded-full w-full placeholder-gray-500"
+                          className="p-1.5 text-center border  rounded-xl w-full placeholder-gray-500"
                           name="dollars"
                           value={dollars}
                           onChange={handleDollarsChange}
@@ -691,26 +694,29 @@ export default function Home() {
                   </div>
                 ) : (
                   <>
-                    <div
-                      className="text-center mt-6 mb-3 mx-6 px-3 pb-3 pt-3 font-bold border border-solid border-slate-200 rounded-b"
-                      style={{ borderRadius: "40px", borderColor: "black" }}
-                    >
-                      {points} {points == 1 ? "Reward Point" : "Reward Points"}{" "}
-                      ($ {dollars.toFixed(5)})
-                    </div>
+                    <div className="home--rewardsCoin">
+                      <div
+                        className="home--rewardsCoin text-center mt-6 mb-2 mx-6 px-3 pb-2 pt-2 font-bold border border-solid border-slate-200 rounded-b"
+                        style={{ borderRadius: "10px", borderColor: "black" }}
+                      >
+                        {points}{" "}
+                        {points == 1 ? "Reward Point" : "Reward Points"} (${" "}
+                        {dollars.toFixed(5)})
+                      </div>
 
-                    <div className="coinbaseWrapper flex items-center mx-auto justify-center items-center w-full px-1 pb-5">
-                      <CoinbaseCommerceButton
-                        chargeId={coinbaseChargeId}
-                        className="btnHome font-bold w-full h-full text-center"
-                      />
+                      <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
+                        <CoinbaseCommerceButton
+                          chargeId={coinbaseChargeId}
+                          className="btnHome font-bold w-full h-full text-center"
+                        />
+                      </div>
                     </div>
                   </>
                 )}
 
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center px-6 pb-6 pt-3 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex  w-2/3 mx-auto justify-center items-center px-6 pb-4 pt-1 border-t border-solid border-slate-200 rounded-b">
                   <button
-                    className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    className="btn2 background-transparent font-bold  px-6 py-4 text-sm outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     onClick={hideModalRewardPoints}
                   >
                     Close
@@ -744,7 +750,7 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center border-t border-solid border-slate-200 rounded-b">
+                <div className="flex items-center w-2/3 mx-auto justify-center  border-t border-solid border-slate-200 rounded-b">
                   <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
                     <input
                       type="checkbox"
