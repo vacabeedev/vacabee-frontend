@@ -480,37 +480,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="home--card  mt-4">
-              <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <a href="#">
-                  <Image
-                    className="rounded-t-lg mx-auto"
-                    src={educationImg}
-                    width={350}
-                    height={350}
-                    alt="Travel Vacabee"
-                  />
-                </a>
-                <div className="px-5 description pb-5 mb-2 text-center">
-                  <a href="#">
-                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
-                      Education
-                    </h5>
-                    <p className="home--cardDesc mb-4   text-gray-300">
-                      Join our learning journey to unlock a lifestyle where
-                      travel and earning blend together.
-                    </p>
-                  </a>
-                  <button
-                    className="btnHome mt-5 mb-10 w-full "
-                    disabled={!eduhiveEnabled}
-                    onClick={eduhiveSignOn}
-                  >
-                    Open
-                  </button>
-                </div>
-              </div>
-            </div>
+
             <div className="home--card mt-4">
               <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
                 <a href="#">
@@ -539,6 +509,37 @@ export default function Home() {
                       </button>
                     </a>
                   </Link>
+                </div>
+              </div>
+            </div>
+            <div className="home--card  mt-4">
+              <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
+                <a href="#">
+                  <Image
+                    className="rounded-t-lg mx-auto"
+                    src={educationImg}
+                    width={350}
+                    height={350}
+                    alt="Travel Vacabee"
+                  />
+                </a>
+                <div className="px-5 description pb-5 mb-2 text-center">
+                  <a href="#">
+                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
+                      Education
+                    </h5>
+                    <p className="home--cardDesc mb-4   text-gray-300">
+                      Join our learning journey to unlock a lifestyle where
+                      travel and earning blend together.
+                    </p>
+                  </a>
+                  <button
+                    className="btnHome mt-5 mb-10 w-full "
+                    disabled={!eduhiveEnabled}
+                    onClick={eduhiveSignOn}
+                  >
+                    Open
+                  </button>
                 </div>
               </div>
             </div>
