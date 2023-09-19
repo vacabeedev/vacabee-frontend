@@ -125,7 +125,7 @@ export default function SignIn() {
           <div className="signin--content flex  justify-center  items-center ">
             <div className="signin--title">
               <h1 className="text-white text-center  font-bold text-6xl sm:text-6xl">
-                Welcome to{" "}
+                Welcome to the{" "}
                 <span className="text-amber-400 font-bold ">Vacabee</span>{" "}
                 community!
               </h1>
@@ -205,6 +205,14 @@ export default function SignIn() {
                     Sign up{" "}
                   </a>
                 </Link>
+              </div>
+              <div className="signin--support flex justify-center">
+                <a
+                  href="mailto:support@vacabee.com"
+                  className="text-gray-900 text-center mt-2 pt-2 border-t-2 border-zinc-600 hover:underline"
+                >
+                  support@vacabee.com
+                </a>
               </div>
             </div>
           </div>

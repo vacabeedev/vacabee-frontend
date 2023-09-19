@@ -146,6 +146,14 @@ export default function SignUp(params: any) {
               <a className="ml-1 font-bold text-base hover:underline"> Login</a>
             </Link>
           </div>
+          <div className="signup--support flex justify-center">
+            <a
+              href="mailto:support@vacabee.com"
+              className="text-gray-900 text-center text-xs  mb-2 pt-1 pb-2 border-t-2 border-zinc-600 hover:underline"
+            >
+              support@vacabee.com
+            </a>
+          </div>
         </div>
       </div>
     </div>

@@ -763,6 +763,11 @@ export default function Membership(params: any) {
               </div>
             </div>
           </div>
+          {/* <div className="membership--comingSoon ">
+            <h1 className="absolute text-white z-20 text-center">
+              Coming Soon
+            </h1>
+          </div> */}
           <div className="membership--standard max-w-sm bg-white border  border-gray-300 rounded-3xl shadow dark:bg-gray-300 blur-sm">
             <div className="membership--cardTitle pt-4 text-center">
               {/* <h2>First</h2>  */}
@@ -772,6 +777,7 @@ export default function Membership(params: any) {
               {/* <h1>${tier3price}</h1> */}
               <h1>SOON</h1>
             </div>
+
             <div className="membership--passImage mx-auto ">
               <a href="#">
                 <Image
@@ -1098,6 +1104,14 @@ export default function Membership(params: any) {
             </div>
           </div>
         </div>
+      </div>
+      <div className="signup--support flex justify-center">
+        <a
+          href="mailto:support@vacabee.com"
+          className="text-gray-300 text-center text-xs  mb-2 pt-1 pb-2 hover:underline"
+        >
+          support@vacabee.com
+        </a>
       </div>
     </div>
   );
