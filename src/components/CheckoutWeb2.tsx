@@ -18,6 +18,9 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
 import { getTierPrices, getToken } from '@/util/auth';
 
+import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+import { useRouter } from "next/navigation";
+
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
@@ -25,12 +28,19 @@ export const CheckoutWeb2 = (objectIn: any) => {
   const stripe = useStripe();
   const elements = useElements();
 
+  const router = useRouter();
+
   const [message, setMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   
 	const [tier1price, setTier1price] = useState(670);  
 	const [tier2price, setTier2price] = useState(990);  
 	const [tier3price, setTier3price] = useState(1990);  
+
+  const initialPayPalOptions = {
+    'clientId': 'Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr',
+    //'client-id': 'Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr'
+  };
 
   const handleSubmit = async (e:any) => {
     e.preventDefault();
@@ -161,6 +171,67 @@ export const CheckoutWeb2 = (objectIn: any) => {
       : null }
 
     <div className="mx-12 mt-6">
+
+      <PayPalScriptProvider options={initialPayPalOptions}>
+        <PayPalButtons
+          style={{
+            shape: 'rect',
+            layout: 'horizontal', //default value. Can be changed to horizontal
+          }}
+          createOrder={async () => {
+            try {
+              const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/paymeny/create-paypal-payment-intent`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  "x-access-token":getToken()
+                },
+                body: JSON.stringify({tier:tier}),
+              });
+
+              const orderData = await response.json();
+
+              if (orderData.id) {
+                return orderData.id;
+              }
+            } catch (error) {
+              setMessage(
+                `Could not initiate PayPal Checkout...${error}`,
+              );
+            }
+          }}
+          onApprove={async (data, actions) => {
+            try {              
+              try{
+                if(referralId){
+                  const requestBody = {
+                    referral: referralId
+                  };
+                  const response = await axios.put(
+                      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+                      requestBody,
+                      {
+                          timeout: 5000,
+                          headers:{"x-access-token":getToken()}
+                      }
+                  );
+                }
+              }
+              catch{}
+
+              router.push("/checkout-fiat-loading");
+
+            } catch (error) {
+              console.error(error);
+              setMessage(
+                `Sorry, your transaction could not be processed...${error}`,
+              );
+            }
+          }}
+        />
+      </PayPalScriptProvider>
+
+
       <form id="payment-form" onSubmit={handleSubmit} >
           {/* <LinkAuthenticationElement
             id="link-authentication-element"
