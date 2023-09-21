@@ -8,10 +8,22 @@ import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import axios from "axios";
 
-export default function CheckoutFiatLoading() {
+export default function CheckoutFiatLoading(params: any) {
   const router = useRouter();
 
+  const redirectStatus =
+    params && params.searchParams && params.searchParams.redirect_status
+      ? params.searchParams.redirect_status
+      : null;
+      
+  const sourceType =
+  params && params.searchParams && params.searchParams.source_type
+    ? params.searchParams.source_type
+    : null;
+
   useEffect(() => {
+    let allok = false;
+
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
@@ -22,12 +34,35 @@ export default function CheckoutFiatLoading() {
         validateTokenData.hasNft
       ) {
         router.push("/home");
+      }else{
+        if(redirectStatus && (redirectStatus == 'failed')){
+          let lastTier = -1;
+          try{
+            const response = await axios.get(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-user-tier-payment-intent`,
+              {
+                timeout: 5000,
+                headers: { "x-access-token": getToken() },
+              }
+            );
+
+            if(response.status == 200){
+              lastTier = response.data.tier;
+            }
+          }catch{}
+
+          allok = true;
+          if(lastTier > -1 && lastTier < 3){
+            router.push(`/checkout-fiat?tier=${lastTier}`);
+          }else{
+            router.push(`/membership`);
+          }
+        }
       }
     };
     validateTokenTemp();
 
     const makePaymentStatusFetch = async () => {
-      let allok = false;
       try {
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
