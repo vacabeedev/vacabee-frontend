@@ -37,8 +37,11 @@ export const CheckoutWeb2 = (objectIn: any) => {
 	const [tier2price, setTier2price] = useState(990);  
 	const [tier3price, setTier3price] = useState(1990);  
 
+  let paypalIntentId = "";
+
   const initialPayPalOptions = {
     'clientId': 'Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr',
+    //'enableFunding':['credit', 'paylater', 'venmo']
     //'client-id': 'Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr'
   };
 
@@ -192,6 +195,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
               const orderData = await response.json();
 
               if (orderData.id) {
+                paypalIntentId = orderData.id;
                 return orderData.id;
               }
             } catch (error) {
@@ -219,7 +223,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
               }
               catch{}
 
-              router.push("/checkout-fiat-loading");
+              router.push(`/checkout-fiat-loading?paypalIntent=${paypalIntentId}`);
 
             } catch (error) {
               console.error(error);
