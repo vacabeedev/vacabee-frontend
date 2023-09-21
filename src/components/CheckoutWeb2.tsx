@@ -180,7 +180,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
           }}
           createOrder={async () => {
             try {
-              const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/paymeny/create-paypal-payment-intent`, {
+              const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`, {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
