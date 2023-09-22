@@ -708,7 +708,6 @@ export default function Home() {
                       <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
                         <CoinbaseCommerceButton
                           chargeId={coinbaseChargeId}
-                          styled={true} 
                           className="btnHome font-bold w-full h-full text-center"
                         >
                           Proceed to Coinbase

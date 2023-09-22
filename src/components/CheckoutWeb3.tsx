@@ -232,7 +232,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
             <div className="checkout--mintdiv flex justify-center">
               
               {correctNetwork ?
-                <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn drop-shadow-xl border">Mint NFT</Button>
+                <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn drop-shadow-xl border w-full">Mint NFT</Button>
                 : <Text color="red.400">Please switch to correct network</Text>
               }
               
@@ -264,7 +264,6 @@ export const CheckoutWeb3 = (objectIn: any) => {
                   <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
                     <CoinbaseCommerceButton
                       chargeId={coinbaseChargeId}
-                      styled={true} 
                       onChargeSuccess={coinbaseChargeSuccess}
                       onChargeFailure={coinbaseChargeFailed}
                       onPaymentDetected={coinbaseChargePayment}

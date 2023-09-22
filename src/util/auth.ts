@@ -23,7 +23,18 @@ export const getWalletConnectionType = () => {
 
 export const validateToken = async () => {    
 
-    // TODO: delete before production
+    // TODO: delete before production - Web2 user
+    // return {
+    //     tokenValid: true,
+    //     isWeb3: false,
+    //     walletAttached: true,
+    //     hasNft: true,
+    //     email: 'luka@luka.com',
+    //     phoneNumberVerified: true,
+    //     fullname: 'Luka Mejic',
+    // };
+    
+    // TODO: delete before production - Web3 user
     // return {
     //     tokenValid: true,
     //     isWeb3: true,
@@ -31,6 +42,22 @@ export const validateToken = async () => {
     //     hasNft: true,
     //     email: 'luka@luka.com',
     //     phoneNumberVerified: true,
+    //     fullname: 'Luka Mejic',
+    // };
+    
+    // TODO: delete before production - Web2 Checkout
+    // return {
+    //     tokenValid: true,
+    //     isWeb3: false,
+    //     email: 'luka@luka.com',
+    //     fullname: 'Luka Mejic',
+    // };
+    
+    // TODO: delete before production - Web3 Checkout
+    // return {
+    //     tokenValid: true,
+    //     isWeb3: true,
+    //     email: 'luka@luka.com',
     //     fullname: 'Luka Mejic',
     // };
 

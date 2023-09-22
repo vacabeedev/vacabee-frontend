@@ -27,6 +27,14 @@
     }  
 }
 
+.coinbaseWrapper{
+    iframe{
+      padding-top: 10px;
+      min-height: 50vh;
+      border-radius: 10px;
+    }
+  }
+
 @media only screen and (min-width: 150px) and (max-width: 1100px) {
     .checkout{
         
