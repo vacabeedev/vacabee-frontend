@@ -267,7 +267,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                       onChargeSuccess={coinbaseChargeSuccess}
                       onChargeFailure={coinbaseChargeFailed}
                       onPaymentDetected={coinbaseChargePayment}
-                      className="btn font-bold w-full h-full text-center"
+                      className="btn font-bold mx-4 h-full text-center"
                     >
                       Proceed to Coinbase
                     </CoinbaseCommerceButton>
