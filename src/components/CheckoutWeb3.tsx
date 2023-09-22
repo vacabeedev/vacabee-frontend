@@ -20,6 +20,9 @@ import { useRouter } from 'next/navigation'
 import axios from "axios";
 import { getToken } from '@/util/auth';
 import { useWeb3React } from "@web3-react/core";
+import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
+import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
+import { Loading } from "./Loading";
 
 let priceCalculated = false;
 
@@ -122,8 +125,48 @@ export const CheckoutWeb3 = (objectIn: any) => {
     }
     catch{}
 	};
+  
+  const [showModalCoinbase, setShowModalCoinbase] = useState(false);
+  const hideModalCoinbase = () => {
+    setShowModalCoinbase(false);
+    setShowCoinbaseButton(false);
+  };
+  const showShowModalCoinbase = () => {
+    setShowModalCoinbase(true);
+  };
+  
+  const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
+  const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
+
+  const handleCheckout = async (event: any) => {
+    const chargeCode = await getCoinbaseChargeCodeMembership(tier);
+    setCoinbaseChargeId(chargeCode);
+    setShowCoinbaseButton(true);
+  };
+  
+  const coinbaseChargeSuccess = (messageData: any) => {
+    console.log("Coinbase success " + messageData);    
+    router.push(`/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}`);
+  }
+  const coinbaseChargeFailed = (messageData: any) => {
+    console.log("Coinbase failed " + messageData);
+    setError(messageData);
+    setLoadingCoinbase(false);
+  }
+  const coinbaseChargePayment = (messageData: any) => {
+    console.log("Coinbase payment " + messageData);
+    setLoadingCoinbase(true);
+  }
+  
+  const [loadingCoinbase, setLoadingCoinbase] = useState(false);
+  const [error, setError] = useState("");
+
+  if (loadingCoinbase) {
+    return <Loading />;
+  }
 
   return (
+    <>
     <div className="checkout ">
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Crypto Payments Options
@@ -191,11 +234,61 @@ export const CheckoutWeb3 = (objectIn: any) => {
             
             {correctNetwork ?
               <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn  drop-shadow-xl border">Mint NFT</Button>
-              : <Text color="red.400">Please switch to correct network.</Text>
+              : <Text color="red.400">Please switch to correct network or pay using Coinbase.</Text>
+            }
+            
+            <a onClick={showShowModalCoinbase}
+              style={{ cursor: "pointer" }}
+              className="hover:scale-105  pt-4 text-black"
+            >
+              Pay using Coinbase
+            </a>
+            
+            {error ?
+              <Text color="red.400">{error}</Text> 
+              : null
             }
            
           </div>
       </div>
     </div>
+    {showModalCoinbase ? (
+        <>
+          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+            <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
+              {/*content*/}
+              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+                {/*header*/}
+
+                <div className="home--rewardsCoin">
+                  <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
+                    <CoinbaseCommerceButton
+                      chargeId={coinbaseChargeId}
+                      styled={true} 
+                      onChargeSuccess={coinbaseChargeSuccess}
+                      onChargeFailure={coinbaseChargeFailed}
+                      onPaymentDetected={coinbaseChargePayment}
+                      className="btnHome font-bold w-full h-full text-center"
+                    >
+                      Proceed to Coinbase
+                    </CoinbaseCommerceButton>
+                  </div>
+                </div>
+
+                <div className="flex  w-2/3 mx-auto justify-center items-center px-6 pb-4 pt-1 border-t border-solid border-slate-200 rounded-b">
+                  <button
+                    className="btn2 background-transparent font-bold  px-6 py-4 text-sm outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    onClick={hideModalCoinbase}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
+    </>
   );
 };
