@@ -21,7 +21,10 @@
         border-radius: 12px;
         border-color: #181818;
     }
-  
+    &--mintdiv{
+        flex-wrap: wrap;
+        flex-direction: column;
+    }  
 }
 
 @media only screen and (min-width: 150px) and (max-width: 1100px) {

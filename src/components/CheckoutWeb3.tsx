@@ -131,18 +131,15 @@ export const CheckoutWeb3 = (objectIn: any) => {
     setShowModalCoinbase(false);
     setShowCoinbaseButton(false);
   };
-  const showShowModalCoinbase = () => {
+  const showShowModalCoinbase = async () => {
+    const chargeCode = await getCoinbaseChargeCodeMembership(tier);
+    setCoinbaseChargeId(chargeCode);
+    setShowCoinbaseButton(true);
     setShowModalCoinbase(true);
   };
   
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
   const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
-
-  const handleCheckout = async (event: any) => {
-    const chargeCode = await getCoinbaseChargeCodeMembership(tier);
-    setCoinbaseChargeId(chargeCode);
-    setShowCoinbaseButton(true);
-  };
   
   const coinbaseChargeSuccess = (messageData: any) => {
     console.log("Coinbase success " + messageData);    
@@ -232,17 +229,20 @@ export const CheckoutWeb3 = (objectIn: any) => {
               : null
             }
             
-            {correctNetwork ?
-              <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn  drop-shadow-xl border">Mint NFT</Button>
-              : <Text color="red.400">Please switch to correct network or pay using Coinbase.</Text>
-            }
-            
-            <a onClick={showShowModalCoinbase}
-              style={{ cursor: "pointer" }}
-              className="hover:scale-105  pt-4 text-black"
-            >
-              Pay using Coinbase
-            </a>
+            <div className="checkout--mintdiv flex justify-center">
+              
+              {correctNetwork ?
+                <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn drop-shadow-xl border">Mint NFT</Button>
+                : <Text color="red.400">Please switch to correct network</Text>
+              }
+              
+              <a onClick={showShowModalCoinbase}
+                style={{ cursor: "pointer" }}
+                className="hover:underline  pt-4 text-black"
+              >
+                or Pay using Coinbase
+              </a>
+            </div>
             
             {error ?
               <Text color="red.400">{error}</Text> 
@@ -261,14 +261,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 {/*header*/}
 
                 <div className="home--rewardsCoin">
-                  <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
+                  <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
                     <CoinbaseCommerceButton
                       chargeId={coinbaseChargeId}
                       styled={true} 
                       onChargeSuccess={coinbaseChargeSuccess}
                       onChargeFailure={coinbaseChargeFailed}
                       onPaymentDetected={coinbaseChargePayment}
-                      className="btnHome font-bold w-full h-full text-center"
+                      className="btn font-bold w-full h-full text-center"
                     >
                       Proceed to Coinbase
                     </CoinbaseCommerceButton>

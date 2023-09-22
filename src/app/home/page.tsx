@@ -711,7 +711,7 @@ export default function Home() {
                           styled={true} 
                           className="btnHome font-bold w-full h-full text-center"
                         >
-                          Buy with Coinbase
+                          Proceed to Coinbase
                         </CoinbaseCommerceButton>
                       </div>
                     </div>
