@@ -180,6 +180,8 @@ export const CheckoutWeb2 = (objectIn: any) => {
           style={{
             shape: 'rect',
             layout: 'horizontal', //default value. Can be changed to horizontal
+            color: 'white',
+            tagline: false
           }}
           createOrder={async () => {
             try {
