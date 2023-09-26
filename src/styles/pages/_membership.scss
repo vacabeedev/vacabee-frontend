@@ -13,33 +13,174 @@
         font-size: 22px;
         
     }
-    &--cardTitle{
-        font-size: 26px;
-        font-weight: 500;
-
-    }
+ 
     &--headerBtn{
         margin-top: 5px;
         .btn{
             padding: 8px 30px;
         }
     }
+ 
     &--cardPrice{
+        margin-top: 20px;
+        p{
+            font-size: 18px;
+        }
+        h1{
         font-size: 36px;
-        font-weight: 700;
-        margin-bottom: -30px;
+        font-weight: 500;
+    } 
+   }
+   &--priceTax{
+    p{
+        font-size: 10px;
+        text-align: left;
+        padding-left: 6px;
+    }
+    }
+    &--buyBtn{
+        .btn{
+            padding: 5px 40px;
+            font-weight: 500;
+        }
     }
     &--passImage{
-        margin-bottom: -30px;
-        max-width: 70%;
+        // margin-bottom: -30px;
+        img{
+            margin-top: -70px;
+            margin-right: -20px;
+            padding-left: 40px;
+            transform: rotate(-20deg);
+        }
+      
        
     }
-    &--standard{
-        background: rgba(251, 251, 251, 0.80)
+    //standard
+
+    &--cardTitle1{
+        font-size: 22px;
+        text-transform: uppercase;
+        background: -webkit-linear-gradient(#B9BABA, #ffffff, #B9BABA);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
     }
-    &--list {
+    &--standard{
+        background: rgba(255, 255, 255, 0.86);
+        overflow: hidden;
+        border: 2px solid #B9BABA;
+    }
+    &--standard:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+    }
+    &--standardList {
+        padding: 0px 40px;
+        h2{
+            font-weight: 500;
+            font-size: 22px;
+        }
         p{
-            font-size: 12px !important;
+            font-size: 16px !important;
+        }
+        ul{
+            padding-left: 5px;
+            font-size: 12px;
+            li{
+                p{
+                    font-size: 12px !important;
+                    padding-left: 3px;
+                }
+            }
+        }
+    }
+     //premium
+     &--cardTitle2{
+        font-size: 22px;
+        text-transform: uppercase;
+        // background: -webkit-radial-gradient(#000, #eab308, #eab308);
+        background:-webkit-radial-gradient(circle, #eab308 0%, #131313 8%, #000000 80%,#c4e605 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+    }
+    &--premium{
+        background: rgba(255, 255, 255, 0.8);
+        overflow: hidden;
+        border: 2px solid #151515;
+    }
+    &--premium:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+    }
+    &--premiumList {
+        padding: 0px 40px;
+        h2{
+            font-weight: 500;
+            font-size: 22px;
+        }
+        p{
+            font-size: 16px !important;
+        }
+        ul{
+            padding-left: 5px;
+            font-size: 12px;
+            li{
+                p{
+                    font-size: 12px !important;
+                    padding-left: 3px;
+                }
+            }
+        }
+    }
+
+     //first
+     &--cardTitle3{
+        font-size: 22px;
+        text-transform: uppercase;
+        background: -webkit-linear-gradient(#fdebbb, #eab308, #111827);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+    }
+    &--comingSoon{
+        font-size: 30px;
+    font-weight: 500;
+    margin-top: 300px;
+    margin-left: 50px;
+    position: absolute;
+    z-index: 100;
+    rotate: 270deg;
+
+    }
+    &--first{
+        background: rgba(255, 255, 255, 0.8);
+        overflow: hidden;
+        border: 2px solid #eab308;
+        filter: blur(4px);
+    }
+    &--first:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+    }
+    &--firstList {
+        padding: 0px 40px;
+        h2{
+            font-weight: 500;
+            font-size: 22px;
+        }
+        p{
+            font-size: 16px !important;
+        }
+        ul{
+            padding-left: 5px;
+            font-size: 12px;
+            li{
+                p{
+                    font-size: 12px !important;
+                    padding-left: 3px;
+                }
+            }
         }
     }
 }
@@ -51,7 +192,6 @@
     &--cardPrice{
         font-size: 30px;
         font-weight: 700;
-        margin-bottom: -30px;
     }
     &--standard{
         margin-bottom: 10px !important;

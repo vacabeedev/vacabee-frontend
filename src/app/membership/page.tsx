@@ -3,9 +3,9 @@ import "../../styles/pages/_membership.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import standard from "../../public/images/vacabee-standard.png";
-import premium from "../../public/images/vacabee-premium.png";
-import first from "../../public/images/vacabee-first.png";
+import standard from "../../public/images/vacabee-nft-standard.png";
+import premium from "../../public/images/vacabee-nft-premium.png";
+import first from "../../public/images/vacabee-nft-first.png";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -104,662 +104,578 @@ export default function Membership(params: any) {
             experience!
           </h4>
         </div>
-        <div className="membership--cards    flex flex-wrap pb-5 gap-x-5 items-center content-center    justify-center ">
-          <div className="membership--standard max-w-sm bg-white border    border-gray-300 rounded-3xl shadow dark:bg-gray-300">
-            <div className="membership--cardTitle pt-4 text-center">
-              <h2>Standard</h2>
-            </div>
-            <div className="membership--cardPrice text-center">
-              <h1>${tier1price}</h1>
-            </div>
-            <div className="membership--passImage mx-auto hover:scale-105">
-              <a href="#">
-                <Image
-                  src={standard}
-                  width={350}
-                  height={50}
-                  alt="Standard Vacabee"
-                />
-              </a>
-            </div>
-            <div className="membership--list ">
-              <ul role="list" className="mt-0 text-sm  text-gray-900">
-                <li className="flex justify-between px-12 	">
-                  <p className="font-bold	">Membership term</p>
-                  <p className="font-bold	">1 year</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Family Members</p>
-                  <p className="font-bold	">2</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Weeks</p>
-                  <p className="font-bold	">2</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Guest Passes</p>
-                  <p className="font-bold	">0</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Reward Credits</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12">
-                  <p className="font-normal">Reward Credits for Flights</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Hotels</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Cruises</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 line-through decoration-gray-500 ">
-                  <p className="font-normal text-gray-500">River Cruises</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 line-through decoration-gray-500">
-                  <p className="font-normal text-gray-500">
-                    Sailboats and Yachts
-                  </p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Car Rental</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Flights</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Vacation Home Inventory</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12  line-through decoration-gray-500">
-                  <p className="font-normal text-gray-500 ">Worldwide Tours</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Activities</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 line-through decoration-gray-500">
-                  <p className="font-normal text-gray-500">
-                    Transport and Lounges
-                  </p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Boomerang</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
+        <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
+          <div className="membership--box1">
+            <h2 className="membership--cardTitle1 text-center ">Standard</h2>
+            <div className="membership--standard max-w-sm rounded-3xl shadow">
+              <div className="membership--passImage mx-auto ">
+                <a href="#">
+                  <Image
+                    src={standard}
+                    width={350}
+                    height={50}
+                    alt="Standard Vacabee"
+                  />
+                </a>
+              </div>
+              <div className="membership--cardPrice text-center ">
+                <p>Pre-launch Price:</p>
+                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                  <div>
+                    <h1>${tier1price}</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                    <p>+ 6% sales tax</p>
+                    <p>+ 7$ processing fee</p>
+                  </div>
+                </div>
+              </div>
 
-                <hr className="w-64 bg-gray-600 h-1 mx-auto" />
+              <div className="membership--standardList ">
+                <h2 className="bold">BENEFITS</h2>
+                <p className="italic">Travel</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Hotels</p>
+                  </li>
 
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Travel Assistance</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Emergency Travel Protection</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">
-                    Multiple Langauges and Currencies
-                  </p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">110% Best Value Guarantee</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-              </ul>
-              <div className="membership--buyBtn text-center mb-2 p-4">
-                {currentUser ? (
-                  <Link
-                    href={
-                      isWeb3
-                        ? "/checkout-crypto?tier=" +
-                          0 +
-                          (referralId === "" ? "" : `&ref=${referralId}`)
-                        : "/checkout-fiat?tier=" +
-                          0 +
-                          (referralId === "" ? "" : `&ref=${referralId}`)
-                    }
-                    passHref={true}
-                    legacyBehavior
-                  >
-                    <a className="btn">Buy Now</a>
-                  </Link>
-                ) : (
-                  <Link
-                    href={
-                      "/sign-up?tier=" +
-                      0 +
-                      (referralId === "" ? "" : `&ref=${referralId}`)
-                    }
-                    passHref={true}
-                    legacyBehavior
-                  >
-                    <a className="btn">Buy Now</a>
-                  </Link>
-                )}
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Car rentals</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Activities</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>AI Travel Coach</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Learn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      {" "}
+                      Family members 2{" "}
+                      <span className="italic font-normal">
+                        (100% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Edu Hive</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Earn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      Boomerang 50 links{" "}
+                      <span className="italic font-normal">
+                        (50% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on travel</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on flights</p>
+                  </li>
+                </ul>
+                <h4 className="text-center font-light mt-4">Lifetime Access</h4>
+                <div className="membership--buyBtn text-center mb-2 p-4">
+                  {currentUser ? (
+                    <Link
+                      href={
+                        isWeb3
+                          ? "/checkout-crypto?tier=" +
+                            0 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                          : "/checkout-fiat?tier=" +
+                            0 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  ) : (
+                    <Link
+                      href={
+                        "/sign-up?tier=" +
+                        0 +
+                        (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>
-          <div className="membership--standard max-w-sm bg-white border  border-gray-300 rounded-3xl shadow dark:bg-gray-300">
-            <div className="membership--cardTitle pt-4 text-center">
-              <h2>Premium</h2>
-            </div>
-            <div className="membership--cardPrice text-center">
-              <h1>${tier2price}</h1>
-            </div>
-            <div className="membership--passImage mx-auto hover:scale-105">
-              <a href="#">
-                <Image
-                  src={premium}
-                  width={350}
-                  height={50}
-                  alt="Premium Vacabee"
-                />
-              </a>
-            </div>
-            <div className="membership--list ">
-              <ul role="list" className="mt-0 text-sm  text-gray-900">
-                <li className="flex justify-between px-12 	">
-                  <p className="font-bold	">Membership term</p>
-                  <p className="font-bold	">1 year</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Family Members</p>
-                  <p className="font-bold	">2</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Weeks</p>
-                  <p className="font-bold	">2</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Guest Passes</p>
-                  <p className="font-bold	">0</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Reward Credits</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12">
-                  <p className="font-normal">Reward Credits for Flights</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Hotels</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Cruises</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 line-through decoration-gray-500 ">
-                  <p className="font-normal text-gray-500">River Cruises</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 line-through decoration-gray-500">
-                  <p className="font-normal text-gray-500">
-                    Sailboats and Yachts
-                  </p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
+          <div className="membership--box2">
+            <h2 className="membership--cardTitle2 text-center ">Premium</h2>
 
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Car Rental</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Flights</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Vacation Home Inventory</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12  line-through decoration-gray-500">
-                  <p className="font-normal text-gray-500 ">Worldwide Tours</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-gray-600/50"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Activities</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Transport and Lounges</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Boomerang</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
+            <div className="membership--premium max-w-sm bg-white rounded-3xl shadow">
+              <div className="membership--passImage mx-auto">
+                <a href="#">
+                  <Image
+                    src={premium}
+                    width={350}
+                    height={50}
+                    alt="Premium Vacabee"
+                  />
+                </a>
+              </div>
+              <div className="membership--cardPrice text-center ">
+                <p>Pre-launch Price:</p>
+                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                  <div>
+                    <h1>${tier2price}</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                    <p>+ 6% sales tax</p>
+                    <p>+ 7$ processing fee</p>
+                  </div>
+                </div>
+              </div>
 
-                <hr className="w-64 bg-gray-600 h-1 mx-auto" />
+              <div className="membership--premiumList ">
+                <h2 className="bold">BENEFITS</h2>
+                <p className="italic">Travel</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Hotels</p>
+                  </li>
 
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Travel Assistance</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Emergency Travel Protection</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">
-                    Multiple Langauges and Currencies
-                  </p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">110% Best Value Guarantee</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-              </ul>
-              <div className="membership--buyBtn text-center mb-2 p-4">
-                {currentUser ? (
-                  <Link
-                    href={
-                      isWeb3
-                        ? "/checkout-crypto?tier=" +
-                          1 +
-                          (referralId === "" ? "" : `&ref=${referralId}`)
-                        : "/checkout-fiat?tier=" +
-                          1 +
-                          (referralId === "" ? "" : `&ref=${referralId}`)
-                    }
-                    passHref={true}
-                    legacyBehavior
-                  >
-                    <a className="btn">Buy Now</a>
-                  </Link>
-                ) : (
-                  <Link
-                    href={
-                      "/sign-up?tier=" +
-                      1 +
-                      (referralId === "" ? "" : `&ref=${referralId}`)
-                    }
-                    passHref={true}
-                    legacyBehavior
-                  >
-                    <a className="btn">Buy Now</a>
-                  </Link>
-                )}
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Car rentals</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Activities</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>AI Travel Coach</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Worldwide Tours</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Ocean and River Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Sailing Yacht Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lounges and Transportation</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lifestyle</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Interactive Inventory</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Learn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      {" "}
+                      Family members 2{" "}
+                      <span className="italic font-normal">
+                        (100% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Edu Hive</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Earn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      Boomerang 50 links{" "}
+                      <span className="italic font-normal">
+                        (50% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on travel</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on flights</p>
+                  </li>
+                </ul>
+                <h4 className="text-center font-light mt-4">Lifetime Access</h4>
+                <div className="membership--buyBtn text-center mb-2 p-4">
+                  {currentUser ? (
+                    <Link
+                      href={
+                        isWeb3
+                          ? "/checkout-crypto?tier=" +
+                            1 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                          : "/checkout-fiat?tier=" +
+                            1 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  ) : (
+                    <Link
+                      href={
+                        "/sign-up?tier=" +
+                        1 +
+                        (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -768,307 +684,328 @@ export default function Membership(params: any) {
               Coming Soon
             </h1>
           </div> */}
-          <div className="membership--standard max-w-sm bg-white border  border-gray-300 rounded-3xl shadow dark:bg-gray-300 blur-sm">
-            <div className="membership--cardTitle pt-4 text-center">
-              {/* <h2>First</h2>  */}
-              <h2>COMING</h2>
-            </div>
-            <div className="membership--cardPrice text-center">
-              {/* <h1>${tier3price}</h1> */}
-              <h1>SOON</h1>
-            </div>
+          <div className="membership--box3">
+            <h2 className="membership--cardTitle3 text-center ">FIRST</h2>
+            <h1 className="membership--comingSoon">COMING SOON</h1>
+            <div className="membership--first max-w-sm bg-white  rounded-3xl shadow">
+              <div className="membership--passImage mx-auto ">
+                <a href="#">
+                  <Image
+                    src={first}
+                    width={350}
+                    height={50}
+                    alt="First Vacabee"
+                  />
+                </a>
+              </div>
+              <div className="membership--cardPrice text-center ">
+                <p>Pre-launch Price:</p>
+                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                  <div>
+                    <h1>${tier3price}</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                    <p>+ 6% sales tax</p>
+                    <p>+ 7$ processing fee</p>
+                  </div>
+                </div>
+              </div>
 
-            <div className="membership--passImage mx-auto ">
-              <a href="#">
-                <Image
-                  src={first}
-                  width={350}
-                  height={50}
-                  alt="First Vacabee"
-                />
-              </a>
-            </div>
-            <div className="membership--list ">
-              <ul role="list" className="mt-0 text-sm  text-gray-900">
-                <li className="flex justify-between px-12 	">
-                  <p className="font-bold	">Membership term</p>
-                  <p className="font-bold	">1 year</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Family Members</p>
-                  <p className="font-bold	">2</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Weeks</p>
-                  <p className="font-bold	">2</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-bold	">Guest Passes</p>
-                  <p className="font-bold	">0</p>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Reward Credits</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12">
-                  <p className="font-normal">Reward Credits for Flights</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Hotels</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Cruises</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">River Cruises</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal">Sailboats and Yachts</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Car Rental</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Flights</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Vacation Home Inventory</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Worldwide Tours</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Activities</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Transport and Lounges</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Boomerang</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
+              <div className="membership--firstList ">
+                <h2 className="bold">BENEFITS</h2>
+                <p className="italic">Travel</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Hotels</p>
+                  </li>
 
-                <hr className="w-64 bg-gray-600 h-1 mx-auto" />
-
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Travel Assistance</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">Emergency Travel Protection</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">
-                    Multiple Langauges and Currencies
-                  </p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-                <li className="flex justify-between px-12 ">
-                  <p className="font-normal ">110% Best Value Guarantee</p>
-                  <svg
-                    className="h-6 w-5 flex-none text-amber-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </li>
-              </ul>
-              <div className="membership--buyBtn text-center mb-2 p-4">
-                {/* {currentUser ? (
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Car rentals</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Activities</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>AI Travel Coach</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Worldwide Tours</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Ocean and River Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Sailing Yacht Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lounges and Transportation</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lifestyle</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Interactive Inventory</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Learn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      {" "}
+                      Family members 2{" "}
+                      <span className="italic font-normal">
+                        (100% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Edu Hive</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Earn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      Boomerang 50 links{" "}
+                      <span className="italic font-normal">
+                        (50% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on travel</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                  </li>
+                </ul>
+                <h4 className="text-center font-light mt-4">Lifetime Access</h4>
+                <div className="membership--buyBtn text-center mb-2 p-4">
+                  {/* {currentUser ? (
                   <Link
                     href={
                       isWeb3
@@ -1097,9 +1034,10 @@ export default function Membership(params: any) {
                     <a className="btn">Buy Now</a>
                   </Link>
                 )} */}
-                <button className="" disabled>
-                  Buy Now
-                </button>
+                  <button className="" disabled>
+                    Buy Now
+                  </button>
+                </div>
               </div>
             </div>
           </div>
