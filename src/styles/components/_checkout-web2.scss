@@ -3,7 +3,45 @@
     &--title{
         color:#181818;
     }
-   
+    &--headStandard{
+        background-color: #ececec;
+        border: 1px solid #eab308;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--headStandard:hover{
+        border-color:#343434 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+    &--headPremium{
+        background-color: #ececec;
+        border: 1px solid #343434;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--headPremium:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+    &--headFirst{
+        background-color: #ececec;
+        border: 1px solid #343434;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--headFirst:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+    &--priceBox{
+        p{
+            font-size: 10px;
+            text-align: center;
+        }
+    }
   
 }
 .btn{

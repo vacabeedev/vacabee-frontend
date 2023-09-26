@@ -52,7 +52,7 @@ export default function SignUp(params: any) {
           />
         </div>
         <div className="signup--title">
-          <h1 className="text-white font-bold text-4xl p-6">Get Started</h1>
+          <h1 className="text-white font-bold p-2">Get Started</h1>
         </div>
         <nav
           className="flex items-center flex-col justify-center"
