@@ -125,8 +125,9 @@ export default function Membership(params: any) {
                     <h1>${tier1price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ 6% sales tax</p>
                     <p>+ 7$ processing fee</p>
+                    <p>+ 1% use tax</p>
+                    <p>+ 6% sales tax</p>
                   </div>
                 </div>
               </div>
@@ -360,8 +361,9 @@ export default function Membership(params: any) {
                     <h1>${tier2price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ 6% sales tax</p>
                     <p>+ 7$ processing fee</p>
+                    <p>+ 1% use tax</p>
+                    <p>+ 6% sales tax</p>
                   </div>
                 </div>
               </div>
@@ -705,8 +707,9 @@ export default function Membership(params: any) {
                     <h1>${tier3price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ 6% sales tax</p>
                     <p>+ 7$ processing fee</p>
+                    <p>+ 1% use tax</p>
+                    <p>+ 6% sales tax</p>
                   </div>
                 </div>
               </div>

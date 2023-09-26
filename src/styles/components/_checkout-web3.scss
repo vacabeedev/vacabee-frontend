@@ -3,6 +3,48 @@
     &--title{
         color:#181818;
     }
+    &--heading{
+        background-color: #ececec;
+        border: 1px solid #343434;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--heading:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+
+    &--priceBox{
+        margin: 15px 0px;
+        h1{
+            background-color: #fff;
+            border: 1px solid #ececec;
+            border-radius: 15px;
+            font-size: 22px;
+            --tw-drop-shadow: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+        }
+       
+        p{
+            font-size: 10px;
+            text-align: center;
+        }
+    }
+    &--btnCoinbase{
+        a{
+            margin-top: 5px;
+            padding: 6px 16px;
+            cursor: pointer;
+            border-radius: 12px;
+            border: 1px solid #181818;
+            background: linear-gradient(to right, #eab308, rgb(255, 230, 0));
+            min-width : 100px ;
+        }
+        a:hover{
+            border: 1px solid #fff;
+        }
+    }
     &--btn3{
         padding: 8px;
         border-radius: 12px;
@@ -35,15 +77,19 @@
     }
   }
 
-@media only screen and (min-width: 150px) and (max-width: 1100px) {
+@media only screen and (min-width: 150px) and (max-width: 890px) {
     .checkout{
-        
+        &--title{
+            font-size: 1.2rem;
+        }
         &--heading{
-            flex-wrap: wrap;
-            flex-direction: column;
+           img{
+            width: 80%;
+           }
+           margin-left: 1.2rem;
+           margin-right: 1.2rem;
         }
         &--buttons{
-            flex-wrap: wrap;
         }
     }   
 }

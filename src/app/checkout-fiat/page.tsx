@@ -14,7 +14,7 @@ import { getToken, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 
-const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string; 
+const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
 const stripePromise = loadStripe(stripeKey);
 
 export default function CheckoutFiat(params: any) {
@@ -99,7 +99,7 @@ export default function CheckoutFiat(params: any) {
           />
         </div>
         <div className="signup--title">
-          <h1 className="text-white font-bold text-6xl p-6">Get Started</h1>
+          <h1 className="text-white font-bold">Get Started</h1>
         </div>
         <nav
           className="flex items-center flex-col justify-center"
