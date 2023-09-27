@@ -189,7 +189,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
         </div>
       ) : null}
 
-      <div className="mx-12 mt-6">
+      <div className="checkout--paymentBox mx-12 mt-6 items-center content-center ">
         <PayPalScriptProvider options={initialPayPalOptions}>
           <PayPalButtons
             style={{
