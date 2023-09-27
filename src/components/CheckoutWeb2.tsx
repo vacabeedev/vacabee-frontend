@@ -41,7 +41,8 @@ export const CheckoutWeb2 = (objectIn: any) => {
 
   const initialPayPalOptions = {
     clientId:
-      "Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr",
+      // "Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr",
+      "AYObNNXq_y_KgUIAi56-d-en0sKLw8Pn2b6GTE3ZeYel6Gb5hijSJMtJ-f4AFuMGzjFcp-PpDtjhZEKF",
     //'enableFunding':['credit', 'paylater', 'venmo']
     //'client-id': 'Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr'
   };
