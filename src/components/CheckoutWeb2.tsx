@@ -117,7 +117,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
                 ${tier1price},00
               </h1>
-              <p>+ $7.00 processing fee</p>
+              <p>+ $7 processing fee</p>
               <p>+ 1% use tax</p>
               <p>+ 6% sales tax</p>
             </div>
@@ -144,7 +144,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
                 ${tier2price},00
               </h1>
-              <p>+ $7.00 processing fee</p>
+              <p>+ $7 processing fee</p>
               <p>+ 1% use tax</p>
               <p>+ 6% sales tax</p>
             </div>
@@ -171,7 +171,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
                 ${tier3price},00
               </h1>
-              <p>+ $7.00 processing fee</p>
+              <p>+ $7 processing fee</p>
               <p>+ 1% use tax</p>
               <p>+ 6% sales tax</p>
             </div>
