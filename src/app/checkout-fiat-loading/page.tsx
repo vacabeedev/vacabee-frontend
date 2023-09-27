@@ -21,6 +21,12 @@ export default function CheckoutFiatLoading(params: any) {
     ? params.searchParams.source_type
     : null;
 
+    
+  const paypalIntent =
+  params && params.searchParams && params.searchParams.paypalIntent
+    ? params.searchParams.paypalIntent
+    : null;
+
   useEffect(() => {
     let allok = false;
 
@@ -64,21 +70,41 @@ export default function CheckoutFiatLoading(params: any) {
 
     const makePaymentStatusFetch = async () => {
       try {
-        const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
-          {
-            timeout: 5000,
-            headers: { "x-access-token": getToken() },
+        if(!paypalIntent){
+          const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
+            {
+              timeout: 5000,
+              headers: { "x-access-token": getToken() },
+            }
+          );
+          allok = true;
+          switch (response.data.payment_status) {
+            case "succeeded":
+              router.push("/home");
+              break;
+            case "refund_needed":
+              router.push("/checkout-error");
+              break;
           }
-        );
-        allok = true;
-        switch (response.data.payment_status) {
-          case "succeeded":
-            router.push("/home");
-            break;
-          case "refund_needed":
-            router.push("/checkout-error");
-            break;
+        }else{
+          const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal`,
+            {paypalIntent:paypalIntent},
+            {
+              timeout: 5000,
+              headers: { "x-access-token": getToken() },
+            }
+          );
+          allok = true;
+          switch (response.data.payment_status) {
+            case "succeeded":
+              router.push("/home");
+              break;
+            default:
+              router.push("/checkout-error");
+              break;
+          }
         }
       } catch {}
 

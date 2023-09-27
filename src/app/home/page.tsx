@@ -709,7 +709,9 @@ export default function Home() {
                         <CoinbaseCommerceButton
                           chargeId={coinbaseChargeId}
                           className="btnHome font-bold w-full h-full text-center"
-                        />
+                        >
+                          Proceed to Coinbase
+                        </CoinbaseCommerceButton>
                       </div>
                     </div>
                   </>

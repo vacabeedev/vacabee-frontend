@@ -30,3 +30,17 @@ export const getCoinbaseChargeCodeCourse = async (courseId: string): Promise<str
   );
   return response.data.code;
 }
+
+export const getCoinbaseChargeCodeMembership = async (tier: number): Promise<string> => {
+  const response = await axios.post(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-membership-coinbase-purchase`,
+    {
+      tier
+    },
+    {
+      timeout: 5000,
+      headers: { "x-access-token": getToken() }
+    }
+  );
+  return response.data.code;
+}

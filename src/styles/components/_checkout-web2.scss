@@ -3,18 +3,76 @@
     &--title{
         color:#181818;
     }
-   
+    &--headStandard{
+        background-color: #ececec;
+        border: 1px solid #eab308;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--headStandard:hover{
+        border-color:#343434 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+    &--headPremium{
+        display: flex;
+        background-color: #ececec;
+        border: 1px solid #343434;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--headPremium:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+    &--headFirst{
+        background-color: #ececec;
+        border: 1px solid #343434;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    }
+    &--headFirst:hover{
+        border-color:#eab308 ;
+        transition: .3s, border-color .3s .3s;
+        background-color: #e4e4e4;
+    }
+    &--priceBox{
+        p{
+            font-size: 10px;
+            text-align: center;
+        }
+    }
   
 }
 .btn{
     margin: 15px 0px !important;
 }
 
-@media only screen and (min-width: 150px) and (max-width: 1100px) {
+@media only screen and (min-width: 150px) and (max-width: 1050px) {
     .checkout{
         &--head{
             flex-wrap: wrap;
             flex-direction: column-reverse;
+        }
+        &--headStandard{
+            flex-direction: column-reverse;
+            margin-left: 1.2rem;
+    margin-right: 1.2rem;
+        }
+         &--headPremium{
+            flex-direction: column-reverse;
+            margin-left: 1.2rem;
+    margin-right: 1.2rem;
+        }
+         &--headFirst{
+            flex-direction: column-reverse;
+            margin-left: 1.2rem;
+    margin-right: 1.2rem;
+        }
+        &--paymentBox{
+             margin-left: 1.2rem;
+    margin-right: 1.2rem;
         }
         
     

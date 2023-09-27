@@ -1,25 +1,25 @@
-'use client';
+"use client";
 
 import Image from "next/image";
-import tierStandard from "../public/images/vacabee-standard.png";
-import tierPremium from "../public/images/vacabee-premium.png";
-import tierFirst from "../public/images/vacabee-first.png";
+import tierStandard from "../public/images/vacabee-nft-standard.png";
+import tierPremium from "../public/images/vacabee-nft-premium.png";
+import tierFirst from "../public/images/vacabee-nft-first.png";
 import "../styles/components/_checkout-web3.scss";
 import "../styles/_button.scss";
 
-import { useMemo, useState } from "react";
-import {
-  Button,
-  Text,
-} from "@chakra-ui/react";
+import { useEffect, useMemo, useState } from "react";
+import { Button, Text } from "@chakra-ui/react";
 //import { IWeb3Context, useWeb3Context } from "../app/web3-stuff/context/Web3Context";
 //import useSignMessage from '../app/web3-stuff/hooks/signMessage';
-import useSignMessage from '../app/web3-stuff/hooks/web3react/signMessageWeb3React';
-import useMint from '../app/web3-stuff/hooks/web3react/useMintWeb3React';
-import { useRouter } from 'next/navigation'
+import useSignMessage from "../app/web3-stuff/hooks/web3react/signMessageWeb3React";
+import useMint from "../app/web3-stuff/hooks/web3react/useMintWeb3React";
+import { useRouter } from "next/navigation";
 import axios from "axios";
-import { getToken } from '@/util/auth';
+import { getTierPrices, getToken } from "@/util/auth";
 import { useWeb3React } from "@web3-react/core";
+import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
+import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
+import { Loading } from "./Loading";
 
 let priceCalculated = false;
 
@@ -29,30 +29,37 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
-  const {
-    isActive, account, chainId 
-  } = useWeb3React();
+  const { isActive, account, chainId } = useWeb3React();
 
-  const router = useRouter();  
+  const router = useRouter();
+
+  const [tier1price, setTier1price] = useState(670);
+  const [tier2price, setTier2price] = useState(990);
+  const [tier3price, setTier3price] = useState(1990);
 
   const { getSignature, loading } = useSignMessage();
-  const { mint, mintLoading, calculateFinalPriceForDisplay, 
-    erc20ContractDai, erc20ContractUsdt, erc721Contract } = useMint(tier);
+  const {
+    mint,
+    mintLoading,
+    calculateFinalPriceForDisplay,
+    erc20ContractDai,
+    erc20ContractUsdt,
+    erc721Contract,
+  } = useMint(tier);
 
-  const [chosenToken, setChosenToken] = useState('dai');
+  const [chosenToken, setChosenToken] = useState("dai");
 
-  if(!priceCalculated){
-    try{ 
+  if (!priceCalculated) {
+    try {
       if (erc20ContractDai && erc721Contract) {
-        calculateFinalPriceForDisplay(tier, chosenToken).then((data)=>{
-          setValueWithCurrency(data + ' DAI');
+        calculateFinalPriceForDisplay(tier, chosenToken).then((data) => {
+          setValueWithCurrency(data + " DAI");
           priceCalculated = true;
         });
       }
-    }
-    catch{}
+    } catch {}
   }
-  
+
   const correctNetwork = useMemo(() => {
     return chainId == chainIdNetwork;
   }, [chainId, chainIdNetwork]);
@@ -68,134 +75,281 @@ export const CheckoutWeb3 = (objectIn: any) => {
     e.preventDefault();
 
     if (!isActive) return;
-    if((await mint(chosenToken)) != 1){
-
-    }else{      
-      try{
-        if(referralId){
+    if ((await mint(chosenToken)) != 1) {
+    } else {
+      try {
+        if (referralId) {
           const requestBody = {
-            referral: referralId
+            referral: referralId,
           };
           const response = await axios.put(
-              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-              requestBody,
-              {
-                  timeout: 5000,
-                  headers:{"x-access-token":getToken()}
-              }
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+            requestBody,
+            {
+              timeout: 5000,
+              headers: { "x-access-token": getToken() },
+            }
           );
         }
-      }
-      catch{}
-      
-      router.push('/home');
+      } catch {}
+
+      router.push("/home");
     }
+  };
+
+  const [valueWithCurrency, setValueWithCurrency] = useState("");
+
+  const daiClick = async (e: any) => {
+    e.preventDefault();
+    setChosenToken("dai");
+    try {
+      if (erc20ContractDai && erc721Contract) {
+        calculateFinalPriceForDisplay(tier, chosenToken).then((data) => {
+          setValueWithCurrency(data + " DAI");
+        });
+      }
+    } catch {}
+  };
+
+  const usdtClick = async (e: any) => {
+    e.preventDefault();
+
+    setChosenToken("usdt");
+    try {
+      if (erc20ContractDai && erc721Contract) {
+        calculateFinalPriceForDisplay(tier, chosenToken).then((data) => {
+          setValueWithCurrency(data + " USDT");
+        });
+      }
+    } catch {}
+  };
+
+  const [showModalCoinbase, setShowModalCoinbase] = useState(false);
+  const hideModalCoinbase = () => {
+    setShowModalCoinbase(false);
+    setShowCoinbaseButton(false);
+  };
+  const showShowModalCoinbase = async () => {
+    const chargeCode = await getCoinbaseChargeCodeMembership(tier);
+    setCoinbaseChargeId(chargeCode);
+    setShowCoinbaseButton(true);
+    setShowModalCoinbase(true);
+  };
+
+  const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
+  const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
+
+  const coinbaseChargeSuccess = (messageData: any) => {
+    console.log("Coinbase success " + messageData);
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}`
+    );
+  };
+  const coinbaseChargeFailed = (messageData: any) => {
+    console.log("Coinbase failed " + messageData);
+    setError(messageData);
+    setLoadingCoinbase(false);
+  };
+  const coinbaseChargePayment = (messageData: any) => {
+    console.log("Coinbase payment " + messageData);
+    setLoadingCoinbase(true);
+  };
+  useEffect(() => {
+    const getTierPricesTemp = async () => {
+      const tierPrices = await getTierPrices();
+      setTier1price(tierPrices[0]);
+      setTier2price(tierPrices[1]);
+      setTier3price(tierPrices[2]);
+    };
+    getTierPricesTemp();
+  }, []);
+
+  const [loadingCoinbase, setLoadingCoinbase] = useState(false);
+  const [error, setError] = useState("");
+
+  if (loadingCoinbase) {
+    return <Loading />;
   }
 
-	const [valueWithCurrency, setValueWithCurrency] = useState("");
-
-
-	const daiClick = async (e:any) => {
-		e.preventDefault();
-    setChosenToken('dai');
-    try{ 
-      if (erc20ContractDai && erc721Contract) {
-        calculateFinalPriceForDisplay(tier, chosenToken).then((data)=>{
-          setValueWithCurrency(data + ' DAI');
-        });
-      }
-    }
-    catch{}
-	};
-
-  
-	const usdtClick = async (e:any) => {
-		e.preventDefault();
-    
-    setChosenToken('usdt');
-    try{ 
-      if (erc20ContractDai && erc721Contract) {
-        calculateFinalPriceForDisplay(tier, chosenToken).then((data)=>{
-          setValueWithCurrency(data + ' USDT');
-        });
-      }
-    }
-    catch{}
-	};
-
   return (
-    <div className="checkout ">
-      <h1 className="checkout--title text-2xl font-bold mb-4">
-        Crypto Payments Options
-      </h1>   
-      <div className="checkout--heading  p-5  flex justify-around  align-middle items-center rounded-3xl mx-12 bg-gradient-to-r from-yellow-100 via-yellow-300 to-yellow-500    ">
+    <>
+      <div className="checkout ">
+        <h1 className="checkout--title text-2xl font-bold mb-4">
+          Crypto Payments Options
+        </h1>
+        <div className="checkout--heading  p-5  flex justify-around  align-middle items-center rounded- xl mx-12    ">
           <div className="checkout--tier  ">
-            
-            { tier == 0 ?   
-            <>
-              <h2 className="font-bold">Standard Boarding Pass</h2>
+            {tier == 0 ? (
+              <>
+                <h2 className="font-bold">Standard Boarding Pass</h2>
 
-              <Image
-                className={mintLoading ? "mx-auto rotate-6   animate-pulse": "mx-auto rotate-6  hover:scale-110"}
-                src={tierStandard}
-                width={300}
-                height={250}
-                alt="Logo Vacabee"
-              />
-            </> : null }
-
-            
-            { tier == 1 ?   
-            <>
-              <h2 className="font-bold">Premium Boarding Pass</h2>
-
-              <Image
-                className={mintLoading ? "mx-auto rotate-6   animate-pulse": "mx-auto rotate-6  hover:scale-110"}
-                src={tierPremium}
-                width={300}
-                height={250}
-                alt="Logo Vacabee"
-              />
-            </> : null }
-
-            
-            { tier == 2 ?   
-            <>
-              <h2 className="font-bold">First Boarding Pass</h2>
-
-              <Image
-                className={mintLoading ? "mx-auto rotate-6   animate-pulse": "mx-auto rotate-6  hover:scale-110"}     
-                src={tierFirst}
-                width={300}
-                height={250}
-                alt="Logo Vacabee"
-              />
-            </> : null }
-
-          </div>
-          <div className="checkout--price  text-center">
-            <h2 className="">You are about to pay.</h2>
-
-            {correctNetwork ?
-                <>
-                  <h1 className="font-bold border my-2 p-2  rounded-xl drop-shadow-xl bg-white text-xl">
-                    {valueWithCurrency}
+                <Image
+                  className={
+                    mintLoading ? "mx-auto    animate-pulse" : "mx-auto   "
+                  }
+                  src={tierStandard}
+                  width={300}
+                  height={250}
+                  alt="Logo Vacabee"
+                />
+                <div className="checkout--priceBox">
+                  <h2>You are about to pay.</h2>
+                  <h1 className="font-bold border mt-2 p-2">
+                    ${tier1price},00
                   </h1>
-                <div className="checkout--buttons flex justify-center">
-                  <button onClick={daiClick} className="checkout--btn3 font-bold m-2 drop-shadow-xl border ">DAI</button>
-                  <button onClick={usdtClick} className="checkout--btn3 font-bold m-2 drop-shadow-xl border">USDT</button>
+                  <p>+ $7 processing fee</p>
+                  <p>+ 1% use tax</p>
+                  <p>+ 6% sales tax</p>
+                </div>
+                <div className="checkout--btnCoinbase">
+                  <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
                 </div>
               </>
-              : null
-            }
-            
-            {correctNetwork ?
-              <Button onClick={handleMint} isLoading={loading || mintLoading} className="btn  drop-shadow-xl border">Mint NFT</Button>
-              : <Text color="red.400">Please switch to correct network.</Text>
-            }
-           
+            ) : null}
+
+            {tier == 1 ? (
+              <>
+                <h2 className="font-bold">Premium Boarding Pass</h2>
+
+                <Image
+                  className={
+                    mintLoading ? "mx-auto    animate-pulse" : "mx-auto  "
+                  }
+                  src={tierPremium}
+                  width={300}
+                  height={250}
+                  alt="Logo Vacabee"
+                />
+                <div className="checkout--priceBox">
+                  <h2>You are about to pay.</h2>
+                  <h1 className="font-bold border mt-2 p-2">
+                    ${tier2price},00
+                  </h1>
+                  <p>+ $7 processing fee</p>
+                  <p>+ 1% use tax</p>
+                  <p>+ 6% sales tax</p>
+                </div>
+                <div className="checkout--btnCoinbase">
+                  <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
+                </div>
+              </>
+            ) : null}
+
+            {tier == 2 ? (
+              <>
+                <h2 className="font-bold">First Boarding Pass</h2>
+
+                <Image
+                  className={
+                    mintLoading ? "mx-auto   animate-pulse" : "mx-auto   "
+                  }
+                  src={tierFirst}
+                  width={300}
+                  height={250}
+                  alt="Logo Vacabee"
+                />
+                <div className="checkout--priceBox">
+                  <h2>You are about to pay.</h2>
+                  <h1 className="font-bold border mt-2 p-2">
+                    ${tier3price},00
+                  </h1>
+                  <p>+ $7 processing fee</p>
+                  <p>+ 1% use tax</p>
+                  <p>+ 6% sales tax</p>
+                </div>
+                <div className="checkout--btnCoinbase">
+                  <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
+                </div>
+              </>
+            ) : null}
           </div>
+          {/* <div className="checkout--price  text-center">
+            <h2 className="">You are about to pay.</h2>
+
+            {correctNetwork ? (
+              <>
+                <h1 className="font-bold border my-2 p-2  rounded-xl drop-shadow-xl bg-white text-xl">
+                  {valueWithCurrency}
+                </h1>
+                <div className="checkout--buttons flex justify-center">
+                  <button
+                    onClick={daiClick}
+                    className="checkout--btn3 font-bold m-2 drop-shadow-xl border "
+                  >
+                    DAI
+                  </button>
+                  <button
+                    onClick={usdtClick}
+                    className="checkout--btn3 font-bold m-2 drop-shadow-xl border"
+                  >
+                    USDT
+                  </button>
+                </div>
+              </>
+            ) : null}
+
+            <div className="checkout--mintdiv flex justify-center">
+              {correctNetwork ? (
+                <Button
+                  onClick={handleMint}
+                  isLoading={loading || mintLoading}
+                  className="btn drop-shadow-xl border w-full"
+                >
+                  Mint NFT
+                </Button>
+              ) : (
+                <Text color="red.400">Please switch to correct network</Text>
+              )}
+
+              <a
+                onClick={showShowModalCoinbase}
+                style={{ cursor: "pointer" }}
+                className="hover:underline  pt-4 text-black"
+              >
+                or Pay using Coinbase
+              </a>
+            </div>
+
+            {error ? <Text color="red.400">{error}</Text> : null}
+          </div> */}
+        </div>
       </div>
-    </div>
+      {showModalCoinbase ? (
+        <>
+          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
+            <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
+              {/*content*/}
+              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+                {/*header*/}
+
+                <div className="home--rewardsCoin w-80 p-4">
+                  <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
+                    <CoinbaseCommerceButton
+                      chargeId={coinbaseChargeId}
+                      onChargeSuccess={coinbaseChargeSuccess}
+                      onChargeFailure={coinbaseChargeFailed}
+                      onPaymentDetected={coinbaseChargePayment}
+                      className="btn font-bold mx-4 h-full text-center"
+                    >
+                      Proceed to Coinbase
+                    </CoinbaseCommerceButton>
+                  </div>
+                </div>
+
+                <div className="flex  w-2/3 mx-auto justify-center items-center px-6 pb-4 pt-1 border-t border-solid border-slate-200 rounded-b">
+                  <button
+                    className="btn2 background-transparent font-bold  px-6 py-4 text-sm outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    onClick={hideModalCoinbase}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
+    </>
   );
 };
