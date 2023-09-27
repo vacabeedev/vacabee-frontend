@@ -83,6 +83,8 @@ export default function CheckoutFiatLoading(params: any) {
             case "succeeded":
               router.push("/home");
               break;
+            case "init":
+              break;
             case "refund_needed":
               router.push("/checkout-error");
               break;
@@ -100,6 +102,8 @@ export default function CheckoutFiatLoading(params: any) {
           switch (response.data.payment_status) {
             case "succeeded":
               router.push("/home");
+              break;
+            case "init":
               break;
             default:
               router.push("/checkout-error");
