@@ -78,12 +78,15 @@ export default function CheckoutFiatLoading(params: any) {
               headers: { "x-access-token": getToken() },
             }
           );
-          allok = true;
           switch (response.data.payment_status) {
             case "succeeded":
+              allok = true;
               router.push("/home");
               break;
+            case "init":
+              break;
             case "refund_needed":
+              allok = true;
               router.push("/checkout-error");
               break;
           }
@@ -96,12 +99,15 @@ export default function CheckoutFiatLoading(params: any) {
               headers: { "x-access-token": getToken() },
             }
           );
-          allok = true;
           switch (response.data.payment_status) {
             case "succeeded":
+              allok = true;
               router.push("/home");
               break;
+            case "init":
+              break;
             default:
+              allok = true;
               router.push("/checkout-error");
               break;
           }
