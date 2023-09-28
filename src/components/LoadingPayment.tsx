@@ -18,7 +18,7 @@ export const LoadingPayment = () => {
                 height={90}
                 alt="Logo Vacabee"
               />
-              <p className="pt-6 px-3 text-gray-300 font-semibold">Please wait while youre payment is processed...</p>
+              <p className="pt-6 px-3 text-gray-300 font-semibold">Please wait while your payment is processed...</p>
         </div>
       </div>
     </div>
