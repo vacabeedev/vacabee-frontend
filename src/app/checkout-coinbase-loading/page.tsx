@@ -42,12 +42,16 @@ export default function CheckoutCoinbaseLoading(params: any) {
             headers: { "x-access-token": getToken() },
           }
         );
-        allok = true;
+        
         switch (response.data.payment_status) {
           case "succeeded":
+            allok = true;
             router.push("/home");
             break;
+          case "init":
+            break;
           case "refund_needed":
+            allok = true;
             router.push("/checkout-error");
             break;
         }

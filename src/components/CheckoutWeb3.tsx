@@ -152,7 +152,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   const coinbaseChargePayment = (messageData: any) => {
     console.log("Coinbase payment " + messageData);
-    setLoadingCoinbase(true);
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}`
+    );
   };
   useEffect(() => {
     const getTierPricesTemp = async () => {
