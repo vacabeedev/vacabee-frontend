@@ -66,7 +66,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
           }
         );
         
-        switch (response.data.payment_status) {
+        switch (response.data.status) {
           case "completed":
             allok = true;
             router.push("/home");

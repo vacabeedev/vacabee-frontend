@@ -412,7 +412,7 @@ export default function Home() {
           }
         );
         
-        switch (response.data.payment_status) {
+        switch (response.data.status) {
           case "completed":
             allok = true;
             setCoinbaseStatus("Congrats! Let's find a trip now!");
