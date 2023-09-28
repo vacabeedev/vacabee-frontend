@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 import { getToken, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
-import { Loading } from "@/components/Loading";
+import { LoadingPayment } from "@/components/LoadingPayment";
 import axios from "axios";
 
 export default function CheckoutFiatLoading(params: any) {
@@ -122,5 +122,5 @@ export default function CheckoutFiatLoading(params: any) {
     setTimeout(makePaymentStatusFetch, 100);
   }, [router]);
 
-  return <Loading />;
+  return <LoadingPayment />;
 }
