@@ -35,8 +35,31 @@ export default function CheckoutCoinbaseLoading(params: any) {
 
     const makePaymentStatusFetch = async () => {
       try {
+
+
+        // const response = await axios.get(
+        //   `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
+        //   {
+        //     timeout: 5000,
+        //     headers: { "x-access-token": getToken() },
+        //   }
+        // );
+        
+        // switch (response.data.payment_status) {
+        //   case "succeeded":
+        //     allok = true;
+        //     router.push("/home");
+        //     break;
+        //   case "init":
+        //     break;
+        //   case "refund_needed":
+        //     allok = true;
+        //     router.push("/checkout-error");
+        //     break;
+        // }
+        
         const response = await axios.get(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseIntentId}`,
           {
             timeout: 5000,
             headers: { "x-access-token": getToken() },
@@ -44,11 +67,11 @@ export default function CheckoutCoinbaseLoading(params: any) {
         );
         
         switch (response.data.payment_status) {
-          case "succeeded":
+          case "completed":
             allok = true;
             router.push("/home");
             break;
-          case "init":
+          case "incomplete":
             break;
           case "refund_needed":
             allok = true;

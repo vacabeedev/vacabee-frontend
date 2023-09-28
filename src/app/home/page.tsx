@@ -32,10 +32,12 @@ export default function Home() {
   const [showModalPhone, setShowModalPhone] = useState(false);
   const [showModalRewardPoints, setShowModalRewardPoints] = useState(false);
   const hideModalRewardPoints = () => {
+    setCoinbaseStatus("");
     setShowModalRewardPoints(false);
-    setShowCoinbaseButton(false);
+    setShowCoinbaseButton(false);    
   };
   const showShowModalRewardPoints = () => {
+    setCoinbaseStatus("");
     setShowModalRewardPoints(true);
   };
 
@@ -391,6 +393,43 @@ export default function Home() {
     }
   }
 
+  const [coinbaseStatus, setCoinbaseStatus] = useState("");
+
+  let coinbasePolling = 30;
+
+  const coinbaseChargePayment = (messageData: any) => {
+    coinbasePolling = 20;
+    console.log("Coinbase payment " + messageData);
+    
+    const makeCoinbasePaymentStatusFetch = async () => {
+      let allok = false;
+      try {        
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseChargeId}`,
+          {
+            timeout: 5000,
+            headers: { "x-access-token": getToken() },
+          }
+        );
+        
+        switch (response.data.payment_status) {
+          case "completed":
+            allok = true;
+            setCoinbaseStatus("Congrats! Let's find a trip now!");
+            break;
+          case "incomplete":
+            break;
+        }
+      } catch {}
+
+      if (!allok) {
+        setTimeout(makeCoinbasePaymentStatusFetch, 3000);
+      }
+    };
+
+    setTimeout(makeCoinbasePaymentStatusFetch, 100);
+  };
+
   if (!validated || ariviaLoading || eduhiveLoading) {
     return <Loading />;
   }
@@ -706,12 +745,19 @@ export default function Home() {
                       </div>
 
                       <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
-                        <CoinbaseCommerceButton
+                        {coinbaseStatus ?                            
+                          <div className="home--rewardsText text-center m-2">
+                            {coinbaseStatus}
+                          </div>
+                          :
+                         <CoinbaseCommerceButton
                           chargeId={coinbaseChargeId}
+                          onPaymentDetected={coinbaseChargePayment}
                           className="btnHome font-bold w-full h-full text-center"
                         >
                           Proceed to Coinbase
                         </CoinbaseCommerceButton>
+                        }
                       </div>
                     </div>
                   </>
