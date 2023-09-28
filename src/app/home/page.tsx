@@ -417,7 +417,13 @@ export default function Home() {
             allok = true;
             setCoinbaseStatus("Congrats! Let's find a trip now!");
             break;
-          case "incomplete":
+          default:
+            coinbasePolling = coinbasePolling - 1;
+            if(coinbasePolling === 0)
+            {
+              allok = true;
+              setCoinbaseStatus("An error occured. Please try again!");
+            } 
             break;
         }
       } catch {}
