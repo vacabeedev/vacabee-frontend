@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 import { getToken, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
-import { Loading } from "@/components/Loading";
+import { LoadingCoinbase } from "@/components/LoadingCoinbase";
 import axios from "axios";
 
 export default function CheckoutCoinbaseLoading(params: any) {
@@ -88,5 +88,5 @@ export default function CheckoutCoinbaseLoading(params: any) {
     setTimeout(makePaymentStatusFetch, 100);
   }, [router]);
 
-  return <Loading />;
+  return <LoadingCoinbase />;
 }
