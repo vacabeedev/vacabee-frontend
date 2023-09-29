@@ -18,7 +18,7 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
 import { getTierPrices, getToken } from "@/util/auth";
 
-import { PayPalScriptProvider, PayPalButtons, ReactPayPalScriptOptions, FUNDING } from "@paypal/react-paypal-js";
+import { PayPalScriptProvider, PayPalButtons, ReactPayPalScriptOptions, FUNDING, PayPalMessages } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 
 export const CheckoutWeb2 = (objectIn: any) => {
@@ -41,7 +41,8 @@ export const CheckoutWeb2 = (objectIn: any) => {
 
   const initialPayPalOptions: ReactPayPalScriptOptions = {
     clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : "",
-    enableFunding: [FUNDING.PAYPAL, FUNDING.VENMO, FUNDING.PAYLATER, FUNDING.CREDIT]
+    enableFunding: [FUNDING.PAYPAL, FUNDING.VENMO, FUNDING.PAYLATER, FUNDING.CREDIT],
+    components: "messages"
   };
 
   const handleSubmit = async (e: any) => {
@@ -100,6 +101,8 @@ export const CheckoutWeb2 = (objectIn: any) => {
     };
     getTierPricesTemp();
   }, []);
+
+  const style = {"layout":"text"};
 
   return (
     <div className="checkout ">
@@ -248,6 +251,10 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 );
               }
             }}
+          />
+          <PayPalMessages
+            style={{ layout: "text"}}
+            forceReRender={[{ layout: "text"}]}
           />
         </PayPalScriptProvider>
 
