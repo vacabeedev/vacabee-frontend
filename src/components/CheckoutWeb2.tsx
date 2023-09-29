@@ -190,10 +190,72 @@ export const CheckoutWeb2 = (objectIn: any) => {
       <div className="checkout--paymentBox mx-12 mt-6 items-center content-center ">
         <PayPalScriptProvider options={initialPayPalOptions}>
           <PayPalButtons
+            fundingSource={FUNDING.PAYPAL}
             style={{
               shape: "rect",
               layout: "horizontal", //default value. Can be changed to horizontal
               color: "white",
+              tagline: false,
+            }}
+            createOrder={async () => {
+              try {
+                const response = await fetch(
+                  `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
+                  {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                      "x-access-token": getToken(),
+                    },
+                    body: JSON.stringify({ tier: tier }),
+                  }
+                );
+
+                const orderData = await response.json();
+
+                if (orderData.id) {
+                  paypalIntentId = orderData.id;
+                  return orderData.id;
+                }
+              } catch (error) {
+                setMessage(`Could not initiate PayPal Checkout...${error}`);
+              }
+            }}
+            onApprove={async (data, actions) => {
+              try {
+                try {
+                  if (referralId) {
+                    const requestBody = {
+                      referral: referralId,
+                    };
+                    const response = await axios.put(
+                      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+                      requestBody,
+                      {
+                        timeout: 5000,
+                        headers: { "x-access-token": getToken() },
+                      }
+                    );
+                  }
+                } catch { }
+
+                router.push(
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}`
+                );
+              } catch (error) {
+                console.error(error);
+                setMessage(
+                  `Sorry, your transaction could not be processed...${error}`
+                );
+              }
+            }}
+          />
+          <PayPalButtons
+            fundingSource={FUNDING.PAYLATER}
+            style={{
+              shape: "rect",
+              layout: "horizontal", //default value. Can be changed to horizontal
+              color: "gold",
               tagline: false,
             }}
             createOrder={async () => {
