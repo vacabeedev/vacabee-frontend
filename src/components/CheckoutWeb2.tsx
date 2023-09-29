@@ -18,7 +18,7 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
 import { getTierPrices, getToken } from "@/util/auth";
 
-import { PayPalScriptProvider, PayPalButtons, FUNDING, ReactPayPalScriptOptions } from "@paypal/react-paypal-js";
+import { PayPalScriptProvider, PayPalButtons, ReactPayPalScriptOptions } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 
 export const CheckoutWeb2 = (objectIn: any) => {
@@ -43,7 +43,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
     clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : "",
     // "Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr",
     //"AYObNNXq_y_KgUIAi56-d-en0sKLw8Pn2b6GTE3ZeYel6Gb5hijSJMtJ-f4AFuMGzjFcp-PpDtjhZEKF",
-    enableFunding: [FUNDING.PAYLATER, FUNDING.PAYPAL, FUNDING.APPLEPAY]
+    enableFunding: 'paypal.FUNDING.PAYPAL,paypal.FUNDING.VENMO,paypal.FUNDING.PAYLATER'
     //'client-id': 'Acq7GeKRD1pEs6UcWMK_V1ZcPpLVm3K-1_vTjN5rjEGWhIGhW3d5glil7JJSCaAFl1eXJEt1k_0r-gTr'
   };
 
