@@ -193,6 +193,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       <div className="checkout--paymentBox mx-12 mt-6 items-center content-center ">
         <PayPalScriptProvider options={initialPayPalOptions}>
           <PayPalButtons
+            fundingSource={FUNDING.PAYLATER}
             style={{
               shape: "rect",
               layout: "horizontal", //default value. Can be changed to horizontal
