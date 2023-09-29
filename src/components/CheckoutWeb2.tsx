@@ -18,7 +18,7 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
 import { getTierPrices, getToken } from "@/util/auth";
 
-import { PayPalScriptProvider, PayPalButtons, FUNDING, ReactPayPalScriptOptions } from "@paypal/react-paypal-js";
+import { PayPalScriptProvider, PayPalButtons, ReactPayPalScriptOptions } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 
 export const CheckoutWeb2 = (objectIn: any) => {
