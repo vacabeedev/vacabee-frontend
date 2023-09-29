@@ -42,7 +42,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
   const initialPayPalOptions: ReactPayPalScriptOptions = {
     clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : "",
     enableFunding: [FUNDING.PAYPAL, FUNDING.VENMO, FUNDING.PAYLATER, FUNDING.CREDIT],
-    components: "messages"
+    components: ["messages", "buttons"]
   };
 
   const handleSubmit = async (e: any) => {
