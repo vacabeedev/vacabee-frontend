@@ -1,8 +1,8 @@
-'use client'
+"use client";
 import { Contract } from "ethers";
 import { useMemo } from "react";
 import ABI from "../../abis/Erc721.json";
-import type { Web3Provider } from "@ethersproject/providers"
+import type { Web3Provider } from "@ethersproject/providers";
 import { useWeb3React } from "@web3-react/core";
 
 const erc721address = process.env["NEXT_PUBLIC_NFT_ADDRESS"] as string;
@@ -10,14 +10,11 @@ const erc721address = process.env["NEXT_PUBLIC_NFT_ADDRESS"] as string;
 const useErc20Contract = () => {
   const { provider } = useWeb3React<Web3Provider>();
 
-  return useMemo(
-    () => {
-      if (provider?.getSigner?.()) {
-        return new Contract(erc721address, ABI, provider.getSigner())
-      }
-    },
-    [provider]
-  );
+  return useMemo(() => {
+    if (provider?.getSigner?.()) {
+      return new Contract(erc721address, ABI, provider.getSigner());
+    }
+  }, [provider]);
 };
 
 export default useErc20Contract;

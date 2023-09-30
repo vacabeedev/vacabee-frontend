@@ -31,7 +31,6 @@ export const Option = ({
   onDeactivate: (connectionType: null) => void;
   closeModal: (e: any) => void;
 }) => {
-
   const chainIdNetwork = Number(process.env.NEXT_PUBLIC_CHAIN_ID);
 
   const onClick = async (e: any) => {
@@ -65,14 +64,14 @@ export const Option = ({
       //console.log("WALLET: no activation");
       return;
     }
-   
-    // try{ 
-    //   await switchNetwork(Number(chainIdNetwork), activation); 
+
+    // try{
+    //   await switchNetwork(Number(chainIdNetwork), activation);
     // }catch(error:any){console.log(error);}
 
     onActivate(activation);
     //console.log("WALLET: activation");
-    
+
     saveWalletConnectionType(connectionType);
     return;
   };

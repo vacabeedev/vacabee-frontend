@@ -1,46 +1,52 @@
-"use client"
+"use client";
 
 import { getToken } from "@/util/auth";
-import axios from "axios"
+import axios from "axios";
 
-export const getCoinbaseChargeCode = async (usdAmount: number): Promise<string> => {
+export const getCoinbaseChargeCode = async (
+  usdAmount: number
+): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-coinbase-charge`,
     {
-      usdAmount
+      usdAmount,
     },
     {
       timeout: 5000,
-      headers: { "x-access-token": getToken() }
+      headers: { "x-access-token": getToken() },
     }
   );
   return response.data.code;
-}
+};
 
-export const getCoinbaseChargeCodeCourse = async (courseId: string): Promise<string> => {
+export const getCoinbaseChargeCodeCourse = async (
+  courseId: string
+): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-course-crypto-purchase`,
     {
-      courseId
+      courseId,
     },
     {
       timeout: 5000,
-      headers: { "x-access-token": getToken() }
+      headers: { "x-access-token": getToken() },
     }
   );
   return response.data.code;
-}
+};
 
-export const getCoinbaseChargeCodeMembership = async (tier: number): Promise<string> => {
+export const getCoinbaseChargeCodeMembership = async (
+  tier: number
+): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-membership-coinbase-purchase`,
     {
-      tier
+      tier,
     },
     {
       timeout: 5000,
-      headers: { "x-access-token": getToken() }
+      headers: { "x-access-token": getToken() },
     }
   );
   return response.data.code;
-}
+};

@@ -34,7 +34,7 @@ export default function Home() {
   const hideModalRewardPoints = () => {
     setCoinbaseStatus("");
     setShowModalRewardPoints(false);
-    setShowCoinbaseButton(false);    
+    setShowCoinbaseButton(false);
   };
   const showShowModalRewardPoints = () => {
     setCoinbaseStatus("");
@@ -400,10 +400,10 @@ export default function Home() {
   const coinbaseChargePayment = (messageData: any) => {
     coinbasePolling = 20;
     console.log("Coinbase payment " + messageData);
-    
+
     const makeCoinbasePaymentStatusFetch = async () => {
       let allok = false;
-      try {        
+      try {
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseChargeId}`,
           {
@@ -411,7 +411,7 @@ export default function Home() {
             headers: { "x-access-token": getToken() },
           }
         );
-        
+
         switch (response.data.status) {
           case "completed":
             allok = true;
@@ -419,11 +419,10 @@ export default function Home() {
             break;
           default:
             coinbasePolling = coinbasePolling - 1;
-            if(coinbasePolling === 0)
-            {
+            if (coinbasePolling === 0) {
               allok = true;
               setCoinbaseStatus("An error occured. Please try again!");
-            } 
+            }
             break;
         }
       } catch {}
@@ -751,19 +750,19 @@ export default function Home() {
                       </div>
 
                       <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
-                        {coinbaseStatus ?                            
+                        {coinbaseStatus ? (
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
-                          :
-                         <CoinbaseCommerceButton
-                          chargeId={coinbaseChargeId}
-                          onPaymentDetected={coinbaseChargePayment}
-                          className="btnHome font-bold w-full h-full text-center"
-                        >
-                          Proceed to Coinbase
-                        </CoinbaseCommerceButton>
-                        }
+                        ) : (
+                          <CoinbaseCommerceButton
+                            chargeId={coinbaseChargeId}
+                            onPaymentDetected={coinbaseChargePayment}
+                            className="btnHome font-bold w-full h-full text-center"
+                          >
+                            Proceed to Coinbase
+                          </CoinbaseCommerceButton>
+                        )}
                       </div>
                     </div>
                   </>

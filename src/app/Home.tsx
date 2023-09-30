@@ -1,8 +1,8 @@
-'use client'
+"use client";
 
-import { ethers, getDefaultProvider } from 'ethers'
+import { ethers, getDefaultProvider } from "ethers";
 
-import { ERC721_ABI } from './erc20-abi';
+import { ERC721_ABI } from "./erc20-abi";
 
 const nftAddress = "0x068e750729b8671235d866a8fd38C61BE3eb2C3e";
 

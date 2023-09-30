@@ -40,8 +40,7 @@ export const SignInWeb3 = () => {
   const closeModalAndLogin = (e: any) => {
     //console.log("CLOSE MODAL");
     //TODO:
-    if(isActive)
-    {
+    if (isActive) {
       hideModalWallets();
     }
     //console.log(account);
@@ -66,18 +65,14 @@ export const SignInWeb3 = () => {
       let signature;
 
       const sendSignatureRequestAgain = async () => {
-        signature = await getSignature(
-          `Nonce: ${responseNonce.data.nonce}`
-        ); 
+        signature = await getSignature(`Nonce: ${responseNonce.data.nonce}`);
       };
-      
-      //let signatureTimeout = setTimeout(sendSignatureRequestAgain, 10000); 
 
-      signature = await getSignature(
-        `Nonce: ${responseNonce.data.nonce}`
-      );
+      //let signatureTimeout = setTimeout(sendSignatureRequestAgain, 10000);
 
-      //clearTimeout(signatureTimeout); 
+      signature = await getSignature(`Nonce: ${responseNonce.data.nonce}`);
+
+      //clearTimeout(signatureTimeout);
 
       const requestBody1 = {
         signature: signature,
@@ -128,7 +123,7 @@ export const SignInWeb3 = () => {
 
   if (!isWalletDataLoaded) {
     const tmpWallet = getWalletConnectionType();
-    if(tmpWallet){
+    if (tmpWallet) {
       setConnectionType(tmpWallet);
     }
     isWalletDataLoaded = true;
@@ -183,7 +178,10 @@ export const SignInWeb3 = () => {
       )}
       {isActive ? (
         <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
-          <a onClick={loginEnabled ? connectNewWalletLocal : undefined} style={{ cursor: "pointer" }}>
+          <a
+            onClick={loginEnabled ? connectNewWalletLocal : undefined}
+            style={{ cursor: "pointer" }}
+          >
             Change wallet
           </a>
         </div>

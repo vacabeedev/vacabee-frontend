@@ -1,28 +1,32 @@
-import { ChatCompletionRequestMessage, Configuration, OpenAIApi } from 'openai';
+import { ChatCompletionRequestMessage, Configuration, OpenAIApi } from "openai";
 
-const configuration = new Configuration({ apiKey: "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" });
+const configuration = new Configuration({
+  apiKey: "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",
+});
 const openai = new OpenAIApi(configuration);
 
-export const chatWithAI = async (messages:any) => {
-    const completion = await openai.createChatCompletion({
-      model: "gpt-3.5-turbo-16k",
-      messages
-    });
+export const chatWithAI = async (messages: any) => {
+  const completion = await openai.createChatCompletion({
+    model: "gpt-3.5-turbo-16k",
+    messages,
+  });
 
-    let messageContent = completion?.data?.choices[0].message;
-    let messageUse = completion?.data?.usage?.total_tokens;
+  let messageContent = completion?.data?.choices[0].message;
+  let messageUse = completion?.data?.usage?.total_tokens;
 
-    console.log(messageContent);
+  console.log(messageContent);
 
-    return messageContent?.content;
-
+  return messageContent?.content;
 };
 
-
-export const chatWithBee = async (userPreferences:any, existingMessages:any) => {
-  
-  let messages = [{      role: 'system',
-        content: `
+export const chatWithBee = async (
+  userPreferences: any,
+  existingMessages: any
+) => {
+  let messages = [
+    {
+      role: "system",
+      content: `
         The assistant is JSON-ready array generator.
 The assistant only provides the JSON array as a response.
 The assistant always starts their response with the { of the array and ends with the } of the array.
@@ -162,64 +166,64 @@ ExampleOutput.txt
 """
 
         `,
-      }, { role: 'user', content: `Existing User Preferences: """ ${userPreferences} """, Current Existing Chat """ ${existingMessages}"""` }];
+    },
+    {
+      role: "user",
+      content: `Existing User Preferences: """ ${userPreferences} """, Current Existing Chat """ ${existingMessages}"""`,
+    },
+  ];
 
-      console.log(messages);
-
-    const completion = await openai.createChatCompletion({
-      model: "gpt-3.5-turbo-16k",
-      messages: messages as Array<ChatCompletionRequestMessage>
-    });
-
-    let messageContent = completion.data.choices[0].message;
-    let messageUse = completion?.data?.usage?.total_tokens;
-
-    console.log(messageContent);
-
-    return messageContent?.content;
-
-};
-
-
-
-
-export const chatWithAI4k = async (messages:any) => {
   console.log(messages);
 
-    const completion = await openai.createChatCompletion({
-      model: "gpt-3.5-turbo",
-      messages
-    });
+  const completion = await openai.createChatCompletion({
+    model: "gpt-3.5-turbo-16k",
+    messages: messages as Array<ChatCompletionRequestMessage>,
+  });
 
-    let messageContent = completion.data.choices[0].message;
-    let messageUse = completion?.data?.usage?.total_tokens;
+  let messageContent = completion.data.choices[0].message;
+  let messageUse = completion?.data?.usage?.total_tokens;
 
-    console.log(messageContent);
+  console.log(messageContent);
 
-    return messageContent?.content;
-
+  return messageContent?.content;
 };
 
-
-
-export const newChatAI = async (messages:any) => {
+export const chatWithAI4k = async (messages: any) => {
   console.log(messages);
 
-    const completion = await openai.createChatCompletion({
-      model: "gpt-3.5-turbo",
-      messages
-    });
+  const completion = await openai.createChatCompletion({
+    model: "gpt-3.5-turbo",
+    messages,
+  });
 
-    let messageContent = completion.data.choices[0].message;
-    let messageUse = completion?.data?.usage?.total_tokens;
+  let messageContent = completion.data.choices[0].message;
+  let messageUse = completion?.data?.usage?.total_tokens;
 
-    console.log(messageContent);
+  console.log(messageContent);
 
-    return messageContent?.content;
-
+  return messageContent?.content;
 };
 
-export const userListener = async (usermessage:any, preferencesJsonLText:any) => { 
+export const newChatAI = async (messages: any) => {
+  console.log(messages);
+
+  const completion = await openai.createChatCompletion({
+    model: "gpt-3.5-turbo",
+    messages,
+  });
+
+  let messageContent = completion.data.choices[0].message;
+  let messageUse = completion?.data?.usage?.total_tokens;
+
+  console.log(messageContent);
+
+  return messageContent?.content;
+};
+
+export const userListener = async (
+  usermessage: any,
+  preferencesJsonLText: any
+) => {
   console.log("it runs");
 
   console.log(preferencesJsonLText);
@@ -227,24 +231,26 @@ export const userListener = async (usermessage:any, preferencesJsonLText:any) =>
   console.log(usermessage);
 
   let maxPrompts = [
-    { role: "system", content: `You are preferencesJsonLText updater. You output an updated version of the preferencesJsonLText every time. You do so by analyzing the required profile message, and based on the potential insights inside change only whatever necessary. You write preferencesJsonLText.txt before each output of preferencesJsonLText and ENDTXT at the end of the data, so that the app can find the right information. 
+    {
+      role: "system",
+      content: `You are preferencesJsonLText updater. You output an updated version of the preferencesJsonLText every time. You do so by analyzing the required profile message, and based on the potential insights inside change only whatever necessary. You write preferencesJsonLText.txt before each output of preferencesJsonLText and ENDTXT at the end of the data, so that the app can find the right information. 
 
     Here's the current preferencesJsonLText
     """
     ${preferencesJsonLText}
     """
-    ` 
+    `,
     },
     {
       role: "user",
-      content: `Here's message the user sent: \`\`\`${usermessage}\`\`\`. Provide the updated preferencesJsonLText, if necessary or output the same preferencesJsonLText, if the user message is unclear.`
-    }
+      content: `Here's message the user sent: \`\`\`${usermessage}\`\`\`. Provide the updated preferencesJsonLText, if necessary or output the same preferencesJsonLText, if the user message is unclear.`,
+    },
   ];
 
   try {
     const completion = await openai.createChatCompletion({
       model: "gpt-3.5-turbo",
-      messages: maxPrompts as Array<ChatCompletionRequestMessage>
+      messages: maxPrompts as Array<ChatCompletionRequestMessage>,
     });
 
     const messageContent = completion.data.choices[0].message;

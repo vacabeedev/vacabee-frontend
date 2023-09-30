@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { createContext, FC, ReactNode, useContext } from "react";
 import useWeb3Provider, { IWeb3State } from "./../hooks/useWeb3Provider";
 
@@ -17,7 +17,7 @@ type Props = {
 const Web3ContextProvider: FC<Props> = ({ children }) => {
   console.log("ETHEREUM INJECTED");
   console.log(window.ethereum);
-  console.log(window.ethereum?.isMetaMask)
+  console.log(window.ethereum?.isMetaMask);
   const { connectWallet, disconnect, state } = useWeb3Provider();
 
   return (

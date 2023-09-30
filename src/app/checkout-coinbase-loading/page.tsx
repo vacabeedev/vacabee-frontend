@@ -12,9 +12,9 @@ export default function CheckoutCoinbaseLoading(params: any) {
   const router = useRouter();
 
   const coinbaseIntentId =
-  params && params.searchParams && params.searchParams.coinbaseIntentId
-    ? params.searchParams.coinbaseIntentId
-    : null;
+    params && params.searchParams && params.searchParams.coinbaseIntentId
+      ? params.searchParams.coinbaseIntentId
+      : null;
 
   useEffect(() => {
     let allok = false;
@@ -35,8 +35,6 @@ export default function CheckoutCoinbaseLoading(params: any) {
 
     const makePaymentStatusFetch = async () => {
       try {
-
-
         // const response = await axios.get(
         //   `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
         //   {
@@ -44,7 +42,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
         //     headers: { "x-access-token": getToken() },
         //   }
         // );
-        
+
         // switch (response.data.payment_status) {
         //   case "succeeded":
         //     allok = true;
@@ -57,7 +55,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
         //     router.push("/checkout-error");
         //     break;
         // }
-        
+
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseIntentId}`,
           {
@@ -65,7 +63,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
             headers: { "x-access-token": getToken() },
           }
         );
-        
+
         switch (response.data.status) {
           case "completed":
             allok = true;

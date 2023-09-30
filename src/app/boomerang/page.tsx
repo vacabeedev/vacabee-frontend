@@ -125,7 +125,7 @@ export default function Boomerang() {
     event?.preventDefault?.();
 
     let copiedTemp = false;
-    try{
+    try {
       const clipboardItem = new ClipboardItem({
         "text/plain": getTokenEmailOnBackend().then((result) => {
           /**
@@ -137,7 +137,7 @@ export default function Boomerang() {
               resolve(new Blob([], { type: "text/plain" }));
             });
           }
-  
+
           const copyText = `${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${result}`;
           return new Promise(async (resolve) => {
             resolve(new Blob([copyText], { type: "text/plain" }));
@@ -147,12 +147,15 @@ export default function Boomerang() {
       // Now, we can write to the clipboard in Safari
       await navigator.clipboard.write([clipboardItem]);
       copiedTemp = true;
-    }catch{
-      try{
+    } catch {
+      try {
         getTokenEmailOnBackend().then((result) => {
-          navigator.clipboard.writeText(`${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${result}`)});
+          navigator.clipboard.writeText(
+            `${process.env.NEXT_PUBLIC_FRONTEND_URL}/boomerang-sign-up?referringTravelEmail=${result}`
+          );
+        });
         copiedTemp = true;
-      }catch{}
+      } catch {}
     }
 
     setCopied(copiedTemp);

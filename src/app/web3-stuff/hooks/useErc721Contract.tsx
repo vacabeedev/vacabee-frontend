@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import { Contract } from "ethers";
 import { useMemo } from "react";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";

@@ -1,5 +1,9 @@
 "use client";
-import { getWalletConnectionType, saveToken, saveWalletConnectionType } from "@/util/auth";
+import {
+  getWalletConnectionType,
+  saveToken,
+  saveWalletConnectionType,
+} from "@/util/auth";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -240,7 +244,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   const correctNetwork = useMemo(() => {
     return chainId == chainIdNetwork;
-  }, [chainId,chainIdNetwork]);
+  }, [chainId, chainIdNetwork]);
 
   const [connectionType, setConnectionType] = useState<ConnectionType | null>(
     null
@@ -248,8 +252,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   const closeModalOnActive = (e: any) => {
     //TODO:
-    if(isActive)
-    {
+    if (isActive) {
       hideModalWallets();
     }
     //console.log(account);
@@ -258,12 +261,12 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   if (!isWalletDataLoaded) {
     const tmpWallet = getWalletConnectionType();
-    if(tmpWallet){
+    if (tmpWallet) {
       setConnectionType(tmpWallet);
     }
     isWalletDataLoaded = true;
   }
-  
+
   if (isActive) {
     return (
       <div className="signup--web3 w-1/2 mx-auto">
