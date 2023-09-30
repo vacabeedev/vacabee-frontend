@@ -345,7 +345,7 @@ export default function Home() {
     null
   );
 
-  const pointsToUsdFactor = 0.01125;
+  const pointsToUsdFactor = 0.0115875;
 
   const [points, setPoints] = useState(0);
   const [dollars, setDollars] = useState(0);
