@@ -25,7 +25,7 @@ export const SignUpWeb2Boomerang = (objectIn: any) => {
     return em.test(event);
   }
   function isValidPassword(event: any) {
-    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,16}$/;
+    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,}$/;
     return pw.test(event);
   }
 
