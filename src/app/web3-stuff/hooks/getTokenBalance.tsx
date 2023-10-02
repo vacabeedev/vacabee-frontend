@@ -1,11 +1,12 @@
-'use client'
+"use client";
 import { useEffect, useState } from "react";
 import useGetErc20Contract from "./useErc20Contract";
 import { IWeb3Context, useWeb3Context } from "../context/Web3Context";
 import { BigNumber } from "ethers";
 
-const useGetTokenBalance = () => { // TODO: Fix hook dependencies
-  const contract = useGetErc20Contract('dai');
+const useGetTokenBalance = () => {
+  // TODO: Fix hook dependencies
+  const contract = useGetErc20Contract("dai");
   const { state } = useWeb3Context() as IWeb3Context;
   const [tokenBalance, setTokenBalance] = useState<string | null>(null);
 
@@ -20,7 +21,7 @@ const useGetTokenBalance = () => { // TODO: Fix hook dependencies
         console.log("user", state.address);
         const decimals: BigNumber = await contract.decimals();
         const response: BigNumber = await contract.balanceOf(state.address);
-        
+
         const wholeToken = BigNumber.from(10).pow(decimals);
         const wholeUnits = response.div(wholeToken);
         // TODO: Set the 2 decimals as well

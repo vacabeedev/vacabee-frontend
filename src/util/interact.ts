@@ -1,16 +1,15 @@
-const alchemyKey = "https://eth-rinkeby.alchemyapi.io/v2/BMcGhEIOfgRSfcCUfnR3ltkwTSn_FtXo";
+const alchemyKey =
+  "https://eth-rinkeby.alchemyapi.io/v2/BMcGhEIOfgRSfcCUfnR3ltkwTSn_FtXo";
 const contractABI = require("../app/contract/contract-abi.json");
 const contractAddress = "0x08858bff8a17e9157e7f227aac0400157d368f39";
 
-const infuraProjectId  = process.env.INFURA_API_KEY;
+const infuraProjectId = process.env.INFURA_API_KEY;
 
 const { createAlchemyWeb3 } = require("@alch/alchemy-web3");
 const web3 = createAlchemyWeb3(alchemyKey);
 
-
 // const MMSDK = new MetaMaskSDK();
 // const ethereum = MMSDK.getProvider();
-
 
 // export const connectWallet = async () => {
 //   if (ethereum) {
@@ -79,7 +78,6 @@ const web3 = createAlchemyWeb3(alchemyKey);
 //       console.error(error);
 //   }
 // }
-
 
 // export const mintNFT = async () => {
 

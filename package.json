@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "next lint && prettier --write '**/*.{ts,tsx}'",
     "export": "next export"
   },
   "dependencies": {
@@ -57,5 +57,8 @@
     "fs": false,
     "os": false,
     "path": false
+  },
+  "devDependencies": {
+    "prettier": "^2.8.8"
   }
 }

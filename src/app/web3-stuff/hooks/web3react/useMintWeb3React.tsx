@@ -1,53 +1,77 @@
-'use client'
+"use client";
 import { useState } from "react";
 import useGetErc20Contract from "./useErc20ContractWeb3React";
 import useErc721Contract from "./useErc721ContractWeb3React";
 import { BigNumber, ethers } from "ethers";
-import type { Web3Provider } from "@ethersproject/providers"
+import type { Web3Provider } from "@ethersproject/providers";
 import { useWeb3React } from "@web3-react/core";
 
 const TRANSACTION_SUCCESS_STATUS_CODE = 1;
 
 const useMint = (tier: number) => {
-  const { account, provider  } = useWeb3React<Web3Provider>();
-  const erc20ContractUsdt = useGetErc20Contract('usdt');
-  const erc20ContractDai = useGetErc20Contract('dai');
+  const { account, provider } = useWeb3React<Web3Provider>();
+  const erc20ContractUsdt = useGetErc20Contract("usdt");
+  const erc20ContractDai = useGetErc20Contract("dai");
   const erc721Contract = useErc721Contract();
   const [mintLoading, setMintLoading] = useState(false);
 
-  const calculateFinalPriceForDisplay = async (tier: number, payment_token_address:string): Promise<BigNumber> => {
-      if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
-        throw new Error("Contracts not set");
-      };
-
-      console.log("BALANCE OF NFTs", await erc721Contract.balanceOf(account));
-      const tierPrice: BigNumber = await erc721Contract.tierPrices(tier);
-      const price: BigNumber = tierPrice.div(ethers.constants.WeiPerEther);  
-
-      return price;
-  }
-
-  const calculateFinalPrice = async (tier: number, payment_token_address:string): Promise<BigNumber> => {
-    if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
+  const calculateFinalPriceForDisplay = async (
+    tier: number,
+    payment_token_address: string
+  ): Promise<BigNumber> => {
+    if (
+      !(payment_token_address == "usdt"
+        ? erc20ContractUsdt
+        : erc20ContractDai) ||
+      !erc721Contract
+    ) {
       throw new Error("Contracts not set");
     }
 
-      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai);
-      // Price calculation
-      const decimals: BigNumber = await erc20Contract?.decimals();
+    console.log("BALANCE OF NFTs", await erc721Contract.balanceOf(account));
+    const tierPrice: BigNumber = await erc721Contract.tierPrices(tier);
+    const price: BigNumber = tierPrice.div(ethers.constants.WeiPerEther);
 
-      const tierPrice: BigNumber = await erc721Contract.tierPrices(tier);
-      
-      const price: BigNumber = (tierPrice.div(ethers.constants.WeiPerEther)).mul(BigNumber.from(10).pow(decimals));  
+    return price;
+  };
 
-      return price;
-  }
+  const calculateFinalPrice = async (
+    tier: number,
+    payment_token_address: string
+  ): Promise<BigNumber> => {
+    if (
+      !(payment_token_address == "usdt"
+        ? erc20ContractUsdt
+        : erc20ContractDai) ||
+      !erc721Contract
+    ) {
+      throw new Error("Contracts not set");
+    }
 
-  const mint = async (payment_token_address:string) => {
+    const erc20Contract =
+      payment_token_address == "usdt" ? erc20ContractUsdt : erc20ContractDai;
+    // Price calculation
+    const decimals: BigNumber = await erc20Contract?.decimals();
+
+    const tierPrice: BigNumber = await erc721Contract.tierPrices(tier);
+
+    const price: BigNumber = tierPrice
+      .div(ethers.constants.WeiPerEther)
+      .mul(BigNumber.from(10).pow(decimals));
+
+    return price;
+  };
+
+  const mint = async (payment_token_address: string) => {
     let mint_status_to_ret = 0;
-    if (!(payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai) || !erc721Contract) {
+    if (
+      !(payment_token_address == "usdt"
+        ? erc20ContractUsdt
+        : erc20ContractDai) ||
+      !erc721Contract
+    ) {
       return mint_status_to_ret;
-    };
+    }
 
     setMintLoading(true);
 
@@ -56,38 +80,55 @@ const useMint = (tier: number) => {
         throw new Error("NO PROVIDER");
       }
 
-      const erc20Contract = (payment_token_address == 'usdt' ? erc20ContractUsdt : erc20ContractDai)?.connect(provider.getSigner());
+      const erc20Contract = (
+        payment_token_address == "usdt" ? erc20ContractUsdt : erc20ContractDai
+      )?.connect(provider.getSigner());
       if (!erc20Contract) {
         return; // TODO: Handle failure
       }
 
       const price = await calculateFinalPrice(tier, payment_token_address);
-      const approveTransaction = await erc20Contract.approve(erc721Contract.address, price);
-      const approveReceipt: ethers.providers.TransactionReceipt = await approveTransaction.wait(); // TODO: Add checks for these
+      const approveTransaction = await erc20Contract.approve(
+        erc721Contract.address,
+        price
+      );
+      const approveReceipt: ethers.providers.TransactionReceipt =
+        await approveTransaction.wait(); // TODO: Add checks for these
       if (approveReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
       }
-      
-      const mintTransaction = await erc721Contract.mint(account, tier, await erc20Contract.symbol());
-      const mintReceipt: ethers.providers.TransactionReceipt = await mintTransaction.wait(); // TODO: Add checks for these
-      
+
+      const mintTransaction = await erc721Contract.mint(
+        account,
+        tier,
+        await erc20Contract.symbol()
+      );
+      const mintReceipt: ethers.providers.TransactionReceipt =
+        await mintTransaction.wait(); // TODO: Add checks for these
+
       if (mintReceipt.status != TRANSACTION_SUCCESS_STATUS_CODE) {
         // TODO: Handle failure
         console.log("MINT STATUS IN MINT:" + mintReceipt.status);
       }
-      
-      mint_status_to_ret = mintReceipt.status ? mintReceipt.status : 0;
 
+      mint_status_to_ret = mintReceipt.status ? mintReceipt.status : 0;
     } catch (error) {
       console.log("ERORCINA ZA NEKU TX", error);
     } finally {
       setMintLoading(false);
     }
-    
+
     return mint_status_to_ret;
   };
 
-  return { mint, mintLoading, calculateFinalPriceForDisplay, erc20ContractDai, erc20ContractUsdt, erc721Contract};
+  return {
+    mint,
+    mintLoading,
+    calculateFinalPriceForDisplay,
+    erc20ContractDai,
+    erc20ContractUsdt,
+    erc721Contract,
+  };
 };
 
 export default useMint;

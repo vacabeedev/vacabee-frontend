@@ -1,160 +1,153 @@
-import { ConnectionType } from '@/app/web3-stuff/libs/connections';
-import axios from 'axios'
+import { ConnectionType } from "@/app/web3-stuff/libs/connections";
+import axios from "axios";
 
-export const saveToken = (token:string) => {
-    try{
-        localStorage.setItem("user", token);
-    }catch(e:any){alert(e.message);}
+export const saveToken = (token: string) => {
+  try {
+    localStorage.setItem("user", token);
+  } catch (e: any) {
+    alert(e.message);
+  }
 };
 
-export const saveWalletConnectionType = (connectionType:ConnectionType | null) => {
-    if(connectionType)
-    {
-        localStorage.setItem("connectionType", connectionType);
-    }
+export const saveWalletConnectionType = (
+  connectionType: ConnectionType | null
+) => {
+  if (connectionType) {
+    localStorage.setItem("connectionType", connectionType);
+  }
 };
 
 export const getWalletConnectionType = () => {
-    if(localStorage && localStorage.getItem('connectionType')){
-        return (localStorage.getItem('connectionType') as ConnectionType);
-    }
-    return null;
+  if (localStorage && localStorage.getItem("connectionType")) {
+    return localStorage.getItem("connectionType") as ConnectionType;
+  }
+  return null;
 };
 
-export const validateToken = async () => {    
+export const validateToken = async () => {
+  // TODO: delete before production - Web2 user
+  // return {
+  //     tokenValid: true,
+  //     isWeb3: false,
+  //     walletAttached: true,
+  //     hasNft: true,
+  //     email: 'luka@luka.com',
+  //     phoneNumberVerified: true,
+  //     fullname: 'Luka Mejic',
+  // };
 
-    // TODO: delete before production - Web2 user
-    // return {
-    //     tokenValid: true,
-    //     isWeb3: false,
-    //     walletAttached: true,
-    //     hasNft: true,
-    //     email: 'luka@luka.com',
-    //     phoneNumberVerified: true,
-    //     fullname: 'Luka Mejic',
-    // };
-    
-    // TODO: delete before production - Web3 user
-    // return {
-    //     tokenValid: true,
-    //     isWeb3: true,
-    //     walletAttached: true,
-    //     hasNft: true,
-    //     email: 'luka@luka.com',
-    //     phoneNumberVerified: true,
-    //     fullname: 'Luka Mejic',
-    // };
-    
-    // TODO: delete before production - Web2 Checkout
-    // return {
-    //     tokenValid: true,
-    //     isWeb3: false,
-    //     email: 'luka@luka.com',
-    //     fullname: 'Luka Mejic',
-    // };
-    
-    // TODO: delete before production - Web3 Checkout
-    // return {
-    //     tokenValid: true,
-    //     isWeb3: true,
-    //     email: 'luka@luka.com',
-    //     fullname: 'Luka Mejic',
-    // };
+  // TODO: delete before production - Web3 user
+  // return {
+  //     tokenValid: true,
+  //     isWeb3: true,
+  //     walletAttached: true,
+  //     hasNft: true,
+  //     email: 'luka@luka.com',
+  //     phoneNumberVerified: true,
+  //     fullname: 'Luka Mejic',
+  // };
 
-    if(localStorage && localStorage.getItem('user')){
-        const userDataFromBackend = await validateTokenOnBackend();
-        if(userDataFromBackend && userDataFromBackend.tokenValid){
-            return userDataFromBackend;
-        }
-        return null;
+  // TODO: delete before production - Web2 Checkout
+  // return {
+  //     tokenValid: true,
+  //     isWeb3: false,
+  //     email: 'luka@luka.com',
+  //     fullname: 'Luka Mejic',
+  // };
+
+  // TODO: delete before production - Web3 Checkout
+  // return {
+  //     tokenValid: true,
+  //     isWeb3: true,
+  //     email: 'luka@luka.com',
+  //     fullname: 'Luka Mejic',
+  // };
+
+  if (localStorage && localStorage.getItem("user")) {
+    const userDataFromBackend = await validateTokenOnBackend();
+    if (userDataFromBackend && userDataFromBackend.tokenValid) {
+      return userDataFromBackend;
     }
-
     return null;
+  }
+
+  return null;
 };
 
 export const getToken = () => {
+  if (localStorage && localStorage.getItem("user")) {
+    let tmpUser = localStorage.getItem("user");
+    let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
+    return currentUserTmp ? currentUserTmp.jwt : null;
+  }
 
-    if(localStorage && localStorage.getItem('user')){
-        let tmpUser = localStorage.getItem('user');
-        let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
-        return currentUserTmp ? currentUserTmp.jwt : null;
-    }
-
-    return null;
+  return null;
 };
 
 export const removeToken = () => {
-    localStorage.removeItem('user');
-    //localStorage.removeItem('isAuthenticated');
+  localStorage.removeItem("user");
+  //localStorage.removeItem('isAuthenticated');
 };
 
 const validateTokenOnBackend = async () => {
-    try{
-        if(getToken())
+  try {
+    if (getToken()) {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
         {
-            const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
-            {
-                timeout: 15000,
-                headers:{"x-access-token":getToken()}
-            }
-            );
-    
-            if(response.status == 200){
-                return response.data;
-            }
+          timeout: 15000,
+          headers: { "x-access-token": getToken() },
         }
-        return null;
+      );
+
+      if (response.status == 200) {
+        return response.data;
+      }
     }
-    catch{
-    }
-    
-    removeToken();
     return null;
+  } catch {}
+
+  removeToken();
+  return null;
 };
 
-
 export const getTokenEmailOnBackend = async () => {
-    try{
-        if(getToken())
+  try {
+    if (getToken()) {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
         {
-            const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
-            {
-                timeout: 13000,
-                headers:{"x-access-token":getToken()}
-            }
-            );
-    
-            if(response.status == 200){
-                return response.data.email;
-            }
+          timeout: 13000,
+          headers: { "x-access-token": getToken() },
         }
-        return null;
+      );
+
+      if (response.status == 200) {
+        return response.data.email;
+      }
     }
-    catch{
-    }
-    
-    removeToken();
     return null;
+  } catch {}
+
+  removeToken();
+  return null;
 };
 
 export const getTierPrices = async () => {
-    try{
-        const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
-        {
-            timeout: 13000
-        }
-        );
+  try {
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
+      {
+        timeout: 13000,
+      }
+    );
 
-        if(response.status == 200){
-            return [response.data.tier1, response.data.tier2, response.data.tier3];
-        }
+    if (response.status == 200) {
+      return [response.data.tier1, response.data.tier2, response.data.tier3];
     }
-    catch(error:any){
-        console.log(error);
-    }
-    
-    return [670, 990, 1990];
+  } catch (error: any) {
+    console.log(error);
+  }
+
+  return [670, 990, 1990];
 };

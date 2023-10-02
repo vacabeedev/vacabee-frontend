@@ -1,5 +1,9 @@
 "use client";
-import { getWalletConnectionType, saveToken, saveWalletConnectionType } from "@/util/auth";
+import {
+  getWalletConnectionType,
+  saveToken,
+  saveWalletConnectionType,
+} from "@/util/auth";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -243,12 +247,12 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
 
   if (!isWalletDataLoaded) {
     const tmpWallet = getWalletConnectionType();
-    if(tmpWallet){
+    if (tmpWallet) {
       setConnectionType(tmpWallet);
     }
     isWalletDataLoaded = true;
   }
-  
+
   if (isActive) {
     return (
       <div className="signup--web3 w-1/2 mx-auto">

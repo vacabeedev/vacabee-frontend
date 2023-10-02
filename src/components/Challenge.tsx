@@ -86,7 +86,7 @@ export const Challenge = (objectIn: any) => {
     event?.preventDefault?.();
 
     let copiedTemp = false;
-    try{
+    try {
       const clipboardItem = new ClipboardItem({
         "text/plain": dummyAsyncTemp().then((result) => {
           /**
@@ -98,7 +98,7 @@ export const Challenge = (objectIn: any) => {
               resolve(new Blob([], { type: "text/plain" }));
             });
           }
-  
+
           const copyText = `${output}`;
           return new Promise(async (resolve) => {
             resolve(new Blob([copyText], { type: "text/plain" }));
@@ -108,12 +108,13 @@ export const Challenge = (objectIn: any) => {
       // Now, we can write to the clipboard in Safari
       await navigator.clipboard.write([clipboardItem]);
       copiedTemp = true;
-    }catch{
-      try{
+    } catch {
+      try {
         dummyAsyncTemp().then((result) => {
-          navigator.clipboard.writeText(`${output}`)});
+          navigator.clipboard.writeText(`${output}`);
+        });
         copiedTemp = true;
-      }catch{}
+      } catch {}
     }
 
     setCopied(copiedTemp);

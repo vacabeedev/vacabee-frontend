@@ -15,17 +15,16 @@ export default function CheckoutFiatLoading(params: any) {
     params && params.searchParams && params.searchParams.redirect_status
       ? params.searchParams.redirect_status
       : null;
-      
-  const sourceType =
-  params && params.searchParams && params.searchParams.source_type
-    ? params.searchParams.source_type
-    : null;
 
-    
+  const sourceType =
+    params && params.searchParams && params.searchParams.source_type
+      ? params.searchParams.source_type
+      : null;
+
   const paypalIntent =
-  params && params.searchParams && params.searchParams.paypalIntent
-    ? params.searchParams.paypalIntent
-    : null;
+    params && params.searchParams && params.searchParams.paypalIntent
+      ? params.searchParams.paypalIntent
+      : null;
 
   useEffect(() => {
     let allok = false;
@@ -40,10 +39,10 @@ export default function CheckoutFiatLoading(params: any) {
         validateTokenData.hasNft
       ) {
         router.push("/home");
-      }else{
-        if(redirectStatus && (redirectStatus == 'failed')){
+      } else {
+        if (redirectStatus && redirectStatus == "failed") {
           let lastTier = -1;
-          try{
+          try {
             const response = await axios.get(
               `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-user-tier-payment-intent`,
               {
@@ -52,15 +51,15 @@ export default function CheckoutFiatLoading(params: any) {
               }
             );
 
-            if(response.status == 200){
+            if (response.status == 200) {
               lastTier = response.data.tier;
             }
-          }catch{}
+          } catch {}
 
           allok = true;
-          if(lastTier > -1 && lastTier < 3){
+          if (lastTier > -1 && lastTier < 3) {
             router.push(`/checkout-fiat?tier=${lastTier}`);
-          }else{
+          } else {
             router.push(`/membership`);
           }
         }
@@ -70,7 +69,7 @@ export default function CheckoutFiatLoading(params: any) {
 
     const makePaymentStatusFetch = async () => {
       try {
-        if(!paypalIntent){
+        if (!paypalIntent) {
           const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
             {
@@ -90,10 +89,10 @@ export default function CheckoutFiatLoading(params: any) {
               router.push("/checkout-error");
               break;
           }
-        }else{
+        } else {
           const response = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal`,
-            {paypalIntent:paypalIntent},
+            { paypalIntent: paypalIntent },
             {
               timeout: 5000,
               headers: { "x-access-token": getToken() },

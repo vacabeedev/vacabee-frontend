@@ -1,42 +1,53 @@
-"use client"
-import { Web3ReactProvider } from '@web3-react/core'
-import { Connector } from '@web3-react/types'
-import React, { ReactNode, useEffect } from 'react'
+"use client";
+import { Web3ReactProvider } from "@web3-react/core";
+import { Connector } from "@web3-react/types";
+import React, { ReactNode, useEffect } from "react";
 
-import { ConnectionType, getConnection, PRIORITIZED_CONNECTORS } from '../connections'
-import { getWalletConnectionType } from '@/util/auth'
+import {
+  ConnectionType,
+  getConnection,
+  PRIORITIZED_CONNECTORS,
+} from "../connections";
+import { getWalletConnectionType } from "@/util/auth";
 
 async function connect(connector: Connector) {
   try {
     if (connector.connectEagerly) {
-      await connector.connectEagerly()
+      await connector.connectEagerly();
     } else {
-      await connector.activate()
+      await connector.activate();
     }
   } catch (error) {
-    console.debug(`web3-react eager connection error: ${error}`)
+    console.debug(`web3-react eager connection error: ${error}`);
   }
 }
 
 const connectEagerly = async () => {
   // await connect(getConnection(ConnectionType.INJECTED).connector)
   const connectionTypeTmp = getWalletConnectionType();
-  if(connectionTypeTmp){
-    await connect(getConnection(connectionTypeTmp).connector)
+  if (connectionTypeTmp) {
+    await connect(getConnection(connectionTypeTmp).connector);
     //await connect(getConnection(ConnectionType.GNOSIS_SAFE).connector)
   }
-}
+};
 
-export const Web3ContextProviderNsfw = ({ children }: { children: ReactNode }) => {
+export const Web3ContextProviderNsfw = ({
+  children,
+}: {
+  children: ReactNode;
+}) => {
   useEffect(() => {
-    connectEagerly()
-  }, [])
+    connectEagerly();
+  }, []);
 
   return (
     <Web3ReactProvider
-      connectors={Object.values(PRIORITIZED_CONNECTORS).map((connector) => [connector.connector, connector.hooks])}
+      connectors={Object.values(PRIORITIZED_CONNECTORS).map((connector) => [
+        connector.connector,
+        connector.hooks,
+      ])}
     >
       {children}
     </Web3ReactProvider>
-  )
-}
+  );
+};

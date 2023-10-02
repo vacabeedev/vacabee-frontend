@@ -1,12 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
-import { CoinbaseCommerceButton } from '@iofate/react-coinbase-commerce';
-import { getCoinbaseChargeCodeCourse } from '../web3-stuff/hooks/getCoinbaseCharge';
+import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
+import { getCoinbaseChargeCodeCourse } from "../web3-stuff/hooks/getCoinbaseCharge";
 
 export default function TravelPointsPurchase() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const id = params.get('courseId') || "";
+    const id = params.get("courseId") || "";
     setCourseId(id);
     setLoading(false);
   }, []);
@@ -25,21 +25,24 @@ export default function TravelPointsPurchase() {
   return (
     <div>
       <div className="w-full h-full bg-cover bg-center">
-        {
-          loading ? <div> LOADING </div> :         
+        {loading ? (
+          <div> LOADING </div>
+        ) : (
           <div>
             <div>{courseId}</div>
-            <button
-              onClick={handleCheckout}
-              className="text-center m-2 w-full"
-            >
+            <button onClick={handleCheckout} className="text-center m-2 w-full">
               Proceed to Checkout
             </button>
-        </div>
-        }
+          </div>
+        )}
       </div>
-      <div className='coinbaseWrapper'>
-        {showCoinbaseButton ? <CoinbaseCommerceButton chargeId={coinbaseChargeId} className='w-full h-full text-center' /> : null}
+      <div className="coinbaseWrapper">
+        {showCoinbaseButton ? (
+          <CoinbaseCommerceButton
+            chargeId={coinbaseChargeId}
+            className="w-full h-full text-center"
+          />
+        ) : null}
       </div>
     </div>
   );

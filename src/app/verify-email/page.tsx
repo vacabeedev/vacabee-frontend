@@ -1,70 +1,76 @@
-'use client';
-import '../../styles/pages/_verify-email.scss'
-import '../../styles/_button.scss'
-import Image from 'next/image'
-import vacabeeLogo from '../../public/images/vacabe-logo-white.png'
-import checkVerify from '../../public/images/check-verify.png'
+"use client";
+import "../../styles/pages/_verify-email.scss";
+import "../../styles/_button.scss";
+import Image from "next/image";
+import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
+import checkVerify from "../../public/images/check-verify.png";
 
-import axios from 'axios';
-import { useEffect } from 'react';
+import axios from "axios";
+import { useEffect } from "react";
 
-import Link from 'next/link'
+import Link from "next/link";
 
-export default function VerifyEmail(params:any) {  
+export default function VerifyEmail(params: any) {
+  const emailVerificationCode = params.searchParams.emailVerificationCode;
 
-    const emailVerificationCode = params.searchParams.emailVerificationCode;
-    
   useEffect(() => {
     const verifyTemp = async () => {
-        const requestBody = {
-            emailVerificationCode: emailVerificationCode
-        };
-    
-        const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
-            requestBody,
-            {
-                timeout: 5000
-            }
-        );
-    }
+      const requestBody = {
+        emailVerificationCode: emailVerificationCode,
+      };
+
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
+        requestBody,
+        {
+          timeout: 5000,
+        }
+      );
+    };
     verifyTemp();
   }, [emailVerificationCode]);
 
   return (
     <div>
-        <div className="container w-full h-full   bg-cover bg-center">
-            <div className="verify h-screen w-full">
-                
-                <div className="verify--content flex flex-col  h-screen justify-center items-center">
-                    <div className="verify--logo mx-auto justify-center pb-20  ">
-                    <Image 
-                        src={vacabeeLogo}
-                        width={280}
-                        height={90}
-                        alt='Logo Vacabee'/>
-                    </div>
-                    <div className="verify--box flex justify-center items-center gap-x-8">
-                        <div className="verify--info  text-center">
-                            <h1 className='text-white font-bold text-4xl '>You are ready for a <br/> new experience!</h1>
-                            <h3 className='text-white py-5'>Your email has been verified.</h3>
-                        </div>
-                        <div className='verify--check'>
-                        <Image 
-                        src={checkVerify}
-                        width={180}
-                        height={180}
-                        alt='Check Verify'/>
-                        </div>
-                    </div>
-                    <div className="verify--cta pt-10 ">                    
-                        <div className='btn'>
-                            <Link href='/sign-in' className='btn'>Start new experience</Link>
-                        </div>
-                    </div>
-                </div>
+      <div className="container w-full h-full   bg-cover bg-center">
+        <div className="verify h-screen w-full">
+          <div className="verify--content flex flex-col  h-screen justify-center items-center">
+            <div className="verify--logo mx-auto justify-center pb-20  ">
+              <Image
+                src={vacabeeLogo}
+                width={280}
+                height={90}
+                alt="Logo Vacabee"
+              />
             </div>
+            <div className="verify--box flex justify-center items-center gap-x-8">
+              <div className="verify--info  text-center">
+                <h1 className="text-white font-bold text-4xl ">
+                  You are ready for a <br /> new experience!
+                </h1>
+                <h3 className="text-white py-5">
+                  Your email has been verified.
+                </h3>
+              </div>
+              <div className="verify--check">
+                <Image
+                  src={checkVerify}
+                  width={180}
+                  height={180}
+                  alt="Check Verify"
+                />
+              </div>
+            </div>
+            <div className="verify--cta pt-10 ">
+              <div className="btn">
+                <Link href="/sign-in" className="btn">
+                  Start new experience
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-  )
+  );
 }

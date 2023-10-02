@@ -18,7 +18,13 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
 import { getTierPrices, getToken } from "@/util/auth";
 
-import { PayPalScriptProvider, PayPalButtons, ReactPayPalScriptOptions, FUNDING, PayPalMessages } from "@paypal/react-paypal-js";
+import {
+  PayPalScriptProvider,
+  PayPalButtons,
+  ReactPayPalScriptOptions,
+  FUNDING,
+  PayPalMessages,
+} from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 
 export const CheckoutWeb2 = (objectIn: any) => {
@@ -40,9 +46,16 @@ export const CheckoutWeb2 = (objectIn: any) => {
   let paypalIntentId = "";
 
   const initialPayPalOptions: ReactPayPalScriptOptions = {
-    clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : "",
-    enableFunding: [FUNDING.PAYPAL, FUNDING.VENMO, FUNDING.PAYLATER, FUNDING.CREDIT],
-    components: ["messages", "buttons"]
+    clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID
+      ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID
+      : "",
+    enableFunding: [
+      FUNDING.PAYPAL,
+      FUNDING.VENMO,
+      FUNDING.PAYLATER,
+      FUNDING.CREDIT,
+    ],
+    components: ["messages", "buttons"],
   };
 
   const handleSubmit = async (e: any) => {
@@ -68,7 +81,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
           }
         );
       }
-    } catch { }
+    } catch {}
 
     const { error } = await stripe.confirmPayment({
       elements,
@@ -102,7 +115,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
     getTierPricesTemp();
   }, []);
 
-  const style = {"layout":"text"};
+  const style = { layout: "text" };
 
   return (
     <div className="checkout ">
@@ -239,7 +252,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
                       }
                     );
                   }
-                } catch { }
+                } catch {}
 
                 router.push(
                   `/checkout-fiat-loading?paypalIntent=${paypalIntentId}`
@@ -253,8 +266,8 @@ export const CheckoutWeb2 = (objectIn: any) => {
             }}
           />
           <PayPalMessages
-            style={{ layout: "text"}}
-            forceReRender={[{ layout: "text"}]}
+            style={{ layout: "text" }}
+            forceReRender={[{ layout: "text" }]}
           />
         </PayPalScriptProvider>
 

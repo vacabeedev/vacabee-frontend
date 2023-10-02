@@ -21,7 +21,7 @@ const useWeb3Provider = () => {
 
   //const toast = useToast();
   const [state, setState] = useState<IWeb3State>(initialWeb3State);
-  
+
   const connectWallet = useCallback(async () => {
     if (state.isAuthenticated) return;
 
@@ -50,7 +50,7 @@ const useWeb3Provider = () => {
 
         localStorage.setItem("isAuthenticated", "true");
       }
-    } catch (error){
+    } catch (error) {
       return error;
       // console.log("Please check that you have installed wallet extension or opened website in correct browser.");
       // return toast({
@@ -62,7 +62,7 @@ const useWeb3Provider = () => {
     }
 
     return null;
-  }, [state]) as (() => Promise<string | undefined>);
+  }, [state]) as () => Promise<string | undefined>;
 
   const disconnect = () => {
     setState(initialWeb3State);

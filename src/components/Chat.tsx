@@ -83,8 +83,7 @@ export const Chat = (objectIn: any) => {
 
       const response = await chatWithBee(userPreferences, newStringMain);
 
-      const cleanedResponse = response
-        ?.replace(/\\n/g, "");
+      const cleanedResponse = response?.replace(/\\n/g, "");
 
       //console.log(cleanedResponse);
 
@@ -99,7 +98,8 @@ export const Chat = (objectIn: any) => {
           time: new Date(),
         };
         const newString =
-          travelerString + `\n MrBee:\n${responseObj.action_content.replace(/\\"/g, '"')}`;
+          travelerString +
+          `\n MrBee:\n${responseObj.action_content.replace(/\\"/g, '"')}`;
         setTravelerString(newString);
 
         const updatedMessages2 = [...updatedMessages, assistantMessage];
@@ -121,8 +121,7 @@ export const Chat = (objectIn: any) => {
         //setTravelerString(newSystemString);
 
         const response2 = await chatWithBee(userPreferences, newSystemString);
-        const cleanedResponse2 = response2
-          ?.replace(/\\n/g, "");
+        const cleanedResponse2 = response2?.replace(/\\n/g, "");
         const responseObj2 = JSON.parse(
           cleanedResponse2 ? cleanedResponse2 : ""
         );
@@ -134,12 +133,13 @@ export const Chat = (objectIn: any) => {
         };
 
         const newString2 =
-          travelerString + `\n MrBee:\n${responseObj2.action_content.replace(/\\"/g, '"')}`;
+          travelerString +
+          `\n MrBee:\n${responseObj2.action_content.replace(/\\"/g, '"')}`;
         setTravelerString(newString2);
 
         const updatedMessages2 = [...updatedMessages, assistantMessage2];
         setMessages(updatedMessages2);
-      }else{
+      } else {
         //console.log(responseObj);
       }
 
@@ -211,7 +211,7 @@ export const Chat = (objectIn: any) => {
               </Link> 
             </div>
           </div>*/}
-        </div> 
+        </div>
 
         <div className="chat-contentBox flex flex-col flex-grow w-full  overflow-hidden">
           <div className="chat-content flex flex-col flex-grow h-0 p-4 overflow-auto ">
