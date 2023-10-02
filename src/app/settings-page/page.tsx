@@ -18,7 +18,7 @@ export default function SettingsPage() {
   const [error, setError] = useState("");
 
   function isValidPassword(event: any) {
-    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,16}$/;
+    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,}$/;
     return pw.test(event);
   }
 

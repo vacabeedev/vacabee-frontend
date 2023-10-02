@@ -33,9 +33,10 @@ export default function PasswordReset(params: any) {
   };
 
   function isValidPassword(event: any) {
-    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,16}$/;
+    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,}$/;
     return pw.test(event);
   }
+  
   const [resetEnabled, setResetEnabled] = useState(true);
 
   const resetPasswordFunction = async () => {
