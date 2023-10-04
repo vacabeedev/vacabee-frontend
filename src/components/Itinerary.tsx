@@ -262,7 +262,7 @@ export const Itinerary = (objectIn: any) => {
                 className="itinerary--inputLocation  border  rounded-3xl  placeholder-gray-500 "
               />
             </div>
-            <div className="itinerary--btn  justify-center mx-auto">
+            <div className="itinerary--btn content-center items-center justify-center mx-auto">
               <button
                 type="submit"
                 disabled={!submitEnabled}

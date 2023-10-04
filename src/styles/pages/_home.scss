@@ -125,7 +125,13 @@ width: 350px;
 .btn2:hover{
   background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
 }
-
+@media only screen and (min-width: 1050px) and (max-width: 1190px) {
+  .home{
+    &--cardDesc{
+      font-size: 13px;
+    }
+  }
+}
 @media only screen and (min-width: 150px) and (max-width: 900px) {
 .home{
     &--header{
@@ -182,6 +188,9 @@ width: 350px;
     &--actions{
       font-size: 14px;
       
+    }
+    &--cardDesc{
+      font-size: 12px;
     }
     &--cartItem{
       img{

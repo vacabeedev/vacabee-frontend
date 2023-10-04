@@ -125,9 +125,8 @@ export default function Membership(params: any) {
                     <h1>${tier1price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ $7 processing fee</p>
-                    <p>+ 1% use tax</p>
-                    <p>+ 6% sales tax</p>
+                  <p>+ 7$ processing fee</p>
+                  <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -305,7 +304,6 @@ export default function Membership(params: any) {
                     <p>Rewards on flights</p>
                   </li>
                 </ul>
-                <h4 className="text-center font-light mt-4">Lifetime Access</h4>
                 <div className="membership--buyBtn text-center mb-2 p-4">
                   {currentUser ? (
                     <Link
@@ -361,9 +359,8 @@ export default function Membership(params: any) {
                     <h1>${tier2price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ $7 processing fee</p>
-                    <p>+ 1% use tax</p>
-                    <p>+ 6% sales tax</p>
+                  <p>+ 7$ processing fee</p>
+                  <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -493,36 +490,7 @@ export default function Membership(params: any) {
                     </svg>
                     <p>Sailing Yacht Cruises</p>
                   </li>
-                  <li className="flex items-center content-center">
-                    <svg
-                      width="8"
-                      height="6"
-                      viewBox="0 0 15 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
-                        fill="#000000"
-                      />
-                    </svg>
-                    <p>Vacation Homes</p>
-                  </li>
-                  <li className="flex items-center content-center">
-                    <svg
-                      width="8"
-                      height="6"
-                      viewBox="0 0 15 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
-                        fill="#000000"
-                      />
-                    </svg>
-                    <p>Lounges and Transportation</p>
-                  </li>
+                 
                   <li className="flex items-center content-center">
                     <svg
                       width="8"
@@ -609,7 +577,7 @@ export default function Membership(params: any) {
                       />
                     </svg>
                     <p>
-                      Boomerang 50 links{" "}
+                      Boomerang 250 links{" "}
                       <span className="italic font-normal">
                         (50% of benefits)
                       </span>
@@ -646,7 +614,6 @@ export default function Membership(params: any) {
                     <p>Rewards on flights</p>
                   </li>
                 </ul>
-                <h4 className="text-center font-light mt-4">Lifetime Access</h4>
                 <div className="membership--buyBtn text-center mb-2 p-4">
                   {currentUser ? (
                     <Link
@@ -707,9 +674,8 @@ export default function Membership(params: any) {
                     <h1>${tier3price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ $7 processing fee</p>
-                    <p>+ 1% use tax</p>
-                    <p>+ 6% sales tax</p>
+                  <p>+ 7$ processing fee</p>
+                  <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -867,6 +833,36 @@ export default function Membership(params: any) {
                         fill="#000000"
                       />
                     </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
                     <p>Lounges and Transportation</p>
                   </li>
                   <li className="flex items-center content-center">
@@ -955,7 +951,7 @@ export default function Membership(params: any) {
                       />
                     </svg>
                     <p>
-                      Boomerang 50 links{" "}
+                      Boomerang 250 links{" "}
                       <span className="italic font-normal">
                         (50% of benefits)
                       </span>
@@ -1006,7 +1002,6 @@ export default function Membership(params: any) {
                     </svg>
                   </li>
                 </ul>
-                <h4 className="text-center font-light mt-4">Lifetime Access</h4>
                 <div className="membership--buyBtn text-center mb-2 p-4">
                   {/* {currentUser ? (
                   <Link

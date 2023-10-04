@@ -180,6 +180,10 @@ export default function MrBee(params: any) {
                             </Link> */}
             </div>
             <div className="mrbeemenu--item2 basis-1/5 text-center">
+            <div className="group relative  flex justify-center">
+                <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                  ✨ Travel Itinerary!
+                </span>
               <button onClick={handleOptionItenerary}>
                 <Image
                   className="mx-auto "
@@ -189,8 +193,13 @@ export default function MrBee(params: any) {
                   alt="Arrow back"
                 />
               </button>
+              </div>
             </div>
             <div className="mrbeemenu--item3 basis-1/5 text-center">
+            <div className="group relative  flex justify-center">
+                <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                  ✨ Mrbee Chat!
+                </span>
               <button onClick={handleOptionChat}>
                 <Image
                   className="mx-auto "
@@ -200,9 +209,13 @@ export default function MrBee(params: any) {
                   alt="Arrow back"
                 />
               </button>
+              </div>
             </div>
             <div className="mrbeemenu--item4   basis-1/5 text-center">
-              <div>
+              <div className="group relative  flex justify-center">
+                <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                  ✨ Vibe Suggestions!
+                </span>
                 <button onClick={handleOptionVibes}>
                   <Image
                     className="mx-auto "
@@ -216,6 +229,10 @@ export default function MrBee(params: any) {
               {/* <div className='text-white'>Vibe</div> */}
             </div>
             <div className="mrbeemenu--item5 basis-1/5 text-center">
+            <div className="group relative  flex justify-center">
+                <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
+                  ✨ Quiz!
+                </span>
               <button onClick={handleOptionQuiz}>
                 <Image
                   className="mx-auto"
@@ -225,6 +242,7 @@ export default function MrBee(params: any) {
                   alt="Arrow back"
                 />
               </button>
+              </div>
             </div>
           </div>
         </div>
