@@ -6,7 +6,7 @@ import { Web3ContextProviderNsfw } from "./web3-stuff/libs/components/Web3Contex
 import UserPreferencesContextProvider from "../util/mrbeeContext";
 
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import CookieBanner from '@/components/CookieBanner';
+import CookieBanner from "@/components/CookieBanner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,12 +24,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS as string}/>
+      <GoogleAnalytics
+        GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS as string}
+      />
       <body className={inter.className}>
         <Web3ContextProviderNsfw>
           <UserPreferencesContextProvider>
             {children}
-            <CookieBanner/>
+            <CookieBanner />
           </UserPreferencesContextProvider>
         </Web3ContextProviderNsfw>
       </body>
