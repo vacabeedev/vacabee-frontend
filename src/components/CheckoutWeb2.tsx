@@ -118,8 +118,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 ${tier1price},00
               </h1>
               <p>+ 7$ processing fee</p>
-              <p>+ 1% use tax</p>
-              <p>+ 6% sales tax</p>
+              <p>+ 7% taxes</p>
             </div>
           </div>
 
@@ -145,8 +144,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 ${tier2price},00
               </h1>
               <p>+ 7$ processing fee</p>
-              <p>+ 1% use tax</p>
-              <p>+ 6% sales tax</p>
+              <p>+ 7% taxes</p>
             </div>
           </div>
 
@@ -172,8 +170,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 ${tier3price},00
               </h1>
               <p>+ 7$ processing fee</p>
-              <p>+ 1% use tax</p>
-              <p>+ 6% sales tax</p>
+              <p>+ 7% taxes</p>
             </div>
           </div>
 

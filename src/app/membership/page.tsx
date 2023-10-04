@@ -126,8 +126,7 @@ export default function Membership(params: any) {
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 7$ processing fee</p>
-                    <p>+ 1% use tax</p>
-                    <p>+ 6% sales tax</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -362,8 +361,7 @@ export default function Membership(params: any) {
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 7$ processing fee</p>
-                    <p>+ 1% use tax</p>
-                    <p>+ 6% sales tax</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -708,8 +706,7 @@ export default function Membership(params: any) {
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 7$ processing fee</p>
-                    <p>+ 1% use tax</p>
-                    <p>+ 6% sales tax</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
