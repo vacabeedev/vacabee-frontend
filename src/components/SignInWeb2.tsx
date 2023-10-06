@@ -42,6 +42,8 @@ export const SignInWeb2 = () => {
     return pw.test(event);
   }
 
+  let turnstileId = "";
+
   const loginFunction = async (e: any) => {
     e.preventDefault();
 
@@ -78,6 +80,12 @@ export const SignInWeb2 = () => {
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
 
+        if(turnstileId){
+          try{
+            turnstile.remove(turnstileId);
+          }catch{}
+        }
+
         if (response.data.hasNft) {
           router.push("/home");
         } else {
@@ -102,7 +110,7 @@ export const SignInWeb2 = () => {
 
     try{
       setLoginEnabled(false);
-      turnstile.render('#captcha-container', {
+      turnstileId = turnstile.render('#captcha-container', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
         callback: async function(token: string) {
