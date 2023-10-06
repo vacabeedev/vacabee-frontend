@@ -34,6 +34,7 @@ export default function SignUp(params: any) {
     { name: "Checkout", href: "#", status: "" },
   ];
   return (
+    
     <div
       className={
         activeTab === "web2"
@@ -156,6 +157,7 @@ export default function SignUp(params: any) {
           </div>
         </div>
       </div>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     </div>
   );
 }
