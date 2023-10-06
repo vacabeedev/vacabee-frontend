@@ -11,9 +11,13 @@ import Image from "next/image";
 import eyeIcon from "../public/icons/password_eye.svg";
 import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
+import Turnstile, { useTurnstile } from "react-turnstile";
+
 export const SignUpWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralIdIn = objectIn.obj1.referralId; //TODO:
+
+  const turnstile = useTurnstile();
 
   const router = useRouter();
   const [error, setError] = useState("");
@@ -237,6 +241,36 @@ export const SignUpWeb2 = (objectIn: any) => {
     }
   };
 
+  function verifyCaptchaToken(e: any) {
+    e.preventDefault();
+
+    turnstile.render('#captcha-container', {
+      sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+      theme: 'light',
+      callback: async function(token: string) {
+          console.log(`Challenge Success ${token}`);
+
+          const captchaStatusResponse = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+            {token: token},
+            {
+              timeout: 5000,
+            }
+          );
+
+          const captchaStatus = await captchaStatusResponse.data;
+
+          if (captchaStatus.success) {
+            console.log("verification ok")
+            signUpFunction(e);
+          } else {
+            setError("Invalid captcha.")
+          }
+      },
+    });
+
+  }
+
   if (!forgotPassword) {
     return (
       <div className="signup--web2  mx-auto">
@@ -344,11 +378,16 @@ export const SignUpWeb2 = (objectIn: any) => {
           {error && (
             <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
           )}
+
+      <div id="captcha-container" className="p-2" >
+        
+        </div>
+        
           <div className="signup--cta">
             <button
               type="submit"
               onClick={
-                verificationVisible ? verifyEmailFunction : signUpFunction
+                verificationVisible ? verifyEmailFunction : verifyCaptchaToken
               }
               className="btn "
               disabled={!(signUpEnabled && isChecked)}

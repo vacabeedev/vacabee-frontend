@@ -102,6 +102,7 @@ export const SignInWeb2 = () => {
 
     turnstile.render('#captcha-container', {
       sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+      theme: 'light',
       callback: async function(token: string) {
           console.log(`Challenge Success ${token}`);
 
