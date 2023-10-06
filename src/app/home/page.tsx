@@ -61,6 +61,8 @@ export default function Home() {
 
   const nftCustodyContract = useNftCustodyContract();
 
+  const [isUserWhitelisted, setIsUserWhitelisted] = useState(false);
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -78,6 +80,7 @@ export default function Home() {
         setValidated(true);
         setAriviaLoading(false);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        setIsUserWhitelisted(validateTokenData.isWhitelisted);
         if (
           !validateTokenData.phoneNumberVerified &&
           validateTokenData.phoneNumber
@@ -515,7 +518,7 @@ export default function Home() {
                   </a> */}
 
                   <button
-                    disabled={!ariviaEnabled}
+                    disabled={(!ariviaEnabled && !isUserWhitelisted)}
                     onClick={loginToAriviaFunction}
                     className="btnHome mt-5 w-full mb-10"
                   >
@@ -546,8 +549,8 @@ export default function Home() {
                       trusted AI Travel companion.
                     </p>
                   </a>
-                  <Link href="/mrbee-home" passHref={true} legacyBehavior>
-                    <a>
+                  <Link href={isUserWhitelisted ? "/mrbee-home" : {}} passHref={true} legacyBehavior>
+                    <a onClick={(event) => !isUserWhitelisted ? event.preventDefault() : null}>
                       <button className="btnHome mt-5 w-full mb-10 ">
                         Open
                       </button>
@@ -579,7 +582,7 @@ export default function Home() {
                   </a>
                   <button
                     className="btnHome mt-5 mb-10 w-full "
-                    disabled={!eduhiveEnabled}
+                    disabled={(!eduhiveEnabled && !isUserWhitelisted)}
                     onClick={eduhiveSignOn}
                   >
                     Open
@@ -588,9 +591,13 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="flex justify-center items-center content-center">
+          {
+            isUserWhitelisted 
+            &&
+            <div className="flex justify-center items-center content-center">
               <p className="text-gray-300 text-sm">Platform access starts in October, 2023.</p>
             </div>
+          }
         </div>
       
       </div>
