@@ -592,7 +592,7 @@ export default function Home() {
             </div>
           </div>
           {
-            isUserWhitelisted 
+            !isUserWhitelisted 
             &&
             <div className="flex justify-center items-center content-center">
               <p className="text-gray-300 text-sm">Platform access starts in October, 2023.</p>
