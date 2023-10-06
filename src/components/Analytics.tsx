@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-sync-scripts */
 import Head from 'next/head';
 import { FC } from 'react';
 import Script from 'next/script';
@@ -19,7 +20,7 @@ export const Analytics: FC = () => {
                 integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" 
                 crossOrigin="anonymous"></Script>
         <Script id="google-analytics" strategy="afterInteractive">
-            {` $(function() {
+            src={` $(function() {
                 
                 var array = document.querySelectorAll("a");
                 for (let i=0; i<array.length; i++) {
@@ -38,7 +39,15 @@ export const Analytics: FC = () => {
             });
             `}
         </Script>
-        <Script id="google-analytics" strategy="afterInteractive">
+        {/* <Script id="google-analytics" strategy="afterInteractive"
+            src={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'Script','dataLayer','GTM-KX9DCSZ');`}></Script> */}
+
+   
+  <Script id="google-analytics" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
                 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -46,7 +55,8 @@ export const Analytics: FC = () => {
                 })(window,document,'Script','dataLayer','GTM-KX9DCSZ');`}
         </Script>
 
-
     </>
+   
   );
 };
+    
