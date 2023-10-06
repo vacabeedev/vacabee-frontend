@@ -142,7 +142,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const coinbaseChargeSuccess = (messageData: any) => {
     console.log("Coinbase success " + messageData);
     router.push(
-      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}`
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${tier}`
     );
   };
   const coinbaseChargeFailed = (messageData: any) => {
@@ -153,7 +153,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const coinbaseChargePayment = (messageData: any) => {
     console.log("Coinbase payment " + messageData);
     router.push(
-      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}`
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${tier}`
     );
   };
   useEffect(() => {

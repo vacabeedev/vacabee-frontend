@@ -88,7 +88,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
       },
     });
 
@@ -252,7 +252,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 } catch {}
 
                 router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}`
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}`
                 );
               } catch (error) {
                 console.error(error);
