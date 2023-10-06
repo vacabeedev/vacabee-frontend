@@ -389,7 +389,8 @@ export const SignUpWeb2 = (objectIn: any) => {
             <button
               type="submit"
               onClick={
-                verificationVisible ? verifyEmailFunction : verifyCaptchaToken
+                // verificationVisible ? verifyEmailFunction : verifyCaptchaToken
+                verificationVisible ? verifyEmailFunction : signUpFunction
               }
               className="btn "
               disabled={!(signUpEnabled && isChecked)}
