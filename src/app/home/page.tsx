@@ -542,7 +542,7 @@ export default function Home() {
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
-                      Experience coach
+                      AI Experience coach
                     </h5>
                     <p className="home--cardDesc mb-4   text-gray-300">
                       Experience hassle-free travel planning with Mr. Bee, your
