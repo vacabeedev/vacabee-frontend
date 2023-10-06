@@ -11,6 +11,11 @@ import axios from "axios";
 export default function CheckoutCoinbaseLoading(params: any) {
   const router = useRouter();
 
+  let tier =
+    params && params.searchParams && params.searchParams.tier
+      ? params.searchParams.tier
+      : 0;
+
   const coinbaseIntentId =
     params && params.searchParams && params.searchParams.coinbaseIntentId
       ? params.searchParams.coinbaseIntentId
@@ -67,6 +72,14 @@ export default function CheckoutCoinbaseLoading(params: any) {
         switch (response.data.status) {
           case "completed":
             allok = true;
+
+            try{
+              (window as any).dataLayer.push({
+                'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
+                'event': 'purchase'
+                });
+            }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+
             router.push("/home");
             break;
           case "incomplete":
