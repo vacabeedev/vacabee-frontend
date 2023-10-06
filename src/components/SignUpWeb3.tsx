@@ -274,33 +274,36 @@ export const SignUpWeb3 = (objectIn: any) => {
   function verifyCaptchaToken(e: any) {
     e.preventDefault();
 
-    setSignUpEnabled(false);
-    turnstile.render('#captcha-container', {
-      sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
-      theme: 'light',
-      callback: async function(token: string) {
-          console.log(`Challenge Success ${token}`);
+    try{
+      setSignUpEnabled(false);
+      turnstile.render('#captcha-container', {
+        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+        theme: 'light',
+        callback: async function(token: string) {
+            console.log(`Challenge Success ${token}`);
 
-          const captchaStatusResponse = await axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
-            {token: token},
-            {
-              timeout: 5000,
+            const captchaStatusResponse = await axios.post(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+              {token: token},
+              {
+                timeout: 5000,
+              }
+            );
+
+            const captchaStatus = await captchaStatusResponse.data;
+
+            if (captchaStatus.success) {
+              console.log("verification ok")
+              signUpFunction(e);
+            } else {
+              setError("Invalid captcha.")
+              setSignUpEnabled(true);
             }
-          );
-
-          const captchaStatus = await captchaStatusResponse.data;
-
-          if (captchaStatus.success) {
-            console.log("verification ok")
-            signUpFunction(e);
-          } else {
-            setError("Invalid captcha.")
-            setSignUpEnabled(true);
-          }
-      },
-    });
-
+        },
+      });
+    }catch{
+      signUpFunction(e);
+    }
   }
 
   if (isActive) {
