@@ -105,30 +105,21 @@ export const SignInWeb2 = () => {
       callback: async function(token: string) {
           console.log(`Challenge Success ${token}`);
 
-          let formData = new FormData();
-          formData.append('secret', `${process.env.NEXT_PUBLIC_CAPTCHA_SECRETKEY}`);
-          formData.append('response', token);
-
-          try {
-            const captchaStatusResponse = await axios.post(
-              `${process.env.NEXT_PUBLIC_CAPTCHA_API}`,
-              formData,
-              {
-                timeout: 5000,
-              }
-            );
-
-            const captchaStatus = await captchaStatusResponse.data;
-            
-            if (captchaStatus.success) {
-              console.log("verification ok")
-              loginFunction(e);
-            } else {
-              setError("Invalid captcha.")
+          const captchaStatusResponse = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+            {token: token},
+            {
+              timeout: 5000,
             }
-          } catch (e: any) {
-            setError("Invalid captcha verification.")
-            console.log(e.message)
+          );
+
+          const captchaStatus = await captchaStatusResponse.data;
+
+          if (captchaStatus.success) {
+            console.log("verification ok")
+            loginFunction(e);
+          } else {
+            setError("Invalid captcha.")
           }
       },
     });
