@@ -518,7 +518,7 @@ export default function Home() {
                   </a> */}
 
                   <button
-                    disabled={(!ariviaEnabled && !isUserWhitelisted)}
+                    disabled={(!ariviaEnabled || !isUserWhitelisted)}
                     onClick={loginToAriviaFunction}
                     className="btnHome mt-5 w-full mb-10"
                   >
@@ -582,7 +582,7 @@ export default function Home() {
                   </a>
                   <button
                     className="btnHome mt-5 mb-10 w-full "
-                    disabled={(!eduhiveEnabled && !isUserWhitelisted)}
+                    disabled={(!eduhiveEnabled || !isUserWhitelisted)}
                     onClick={eduhiveSignOn}
                   >
                     Open
