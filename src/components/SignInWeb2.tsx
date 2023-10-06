@@ -175,9 +175,9 @@ export const SignInWeb2 = () => {
         )}
 
         
-        <div id="captcha-container" className="p-2" >
+        {/* <div id="captcha-container" className="p-2" >
         
-        </div>
+        </div> */}
 
         <button
           type="submit"
