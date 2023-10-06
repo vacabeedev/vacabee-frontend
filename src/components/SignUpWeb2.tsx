@@ -81,6 +81,8 @@ export const SignUpWeb2 = (objectIn: any) => {
 
   const [signUpEnabled, setSignUpEnabled] = useState(true);
 
+  let turnstileId = ""; 
+
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
@@ -119,6 +121,12 @@ export const SignUpWeb2 = (objectIn: any) => {
           timeout: 5000,
         }
       );
+
+      if(turnstileId){
+        try{
+          turnstile.remove(turnstileId);
+        }catch{}
+      }
 
       setVerificationVisible(true);
       setSignUpEnabled(true);
@@ -246,7 +254,7 @@ export const SignUpWeb2 = (objectIn: any) => {
 
     try{
       setSignUpEnabled(false);
-      turnstile.render('#captcha-container', {
+      turnstileId = turnstile.render('#captcha-container', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
         callback: async function(token: string) {
