@@ -185,8 +185,8 @@ export const SignInWeb2 = () => {
         <button
           type="submit"
           disabled={!loginEnabled}
-          onClick={loginFunction}
-          //onClick={verifyCaptchaToken}
+          //onClick={loginFunction}
+          onClick={verifyCaptchaToken}
           className="btn "
         >
           Login
