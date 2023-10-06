@@ -226,7 +226,6 @@ export default function MrBee(params: any) {
                   />
                 </button>
               </div>
-              {/* <div className='text-white'>Vibe</div> */}
             </div>
             <div className="mrbeemenu--item5 basis-1/5 text-center">
             <div className="group relative  flex justify-center">

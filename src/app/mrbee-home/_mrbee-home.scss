@@ -43,7 +43,7 @@
     &--menu{
 
         position: fixed;
-        bottom: 5px;
+        bottom: 1px;
         width: 100%;
        
 
@@ -73,7 +73,28 @@
   }
   
 
+  @media only screen and (min-height: 1200px) and (max-height: 1600px) {
+    .mrbeehome{
+        &--content{
+            margin-top: 10rem;
+        }
+    }
+  }
+  @media only screen and (min-height: 990px) and (max-height: 1200px) {
+    .mrbeehome{
+        &--content{
+            margin-top: 5rem;
+        }
+    }
+}
+    @media only screen and (min-height: 820px) and (max-height: 990px) {
+        .mrbeehome{
+            &--content{
+                margin-top: 1rem;
+            }
+        }
 
+     }
   @media only screen and (min-width: 500px) and (max-width: 850px) {
     .mascot-logo{
         display: inline;
@@ -127,7 +148,9 @@
         display: inline;
         width: 75px !important;
     }
-    
+    .mrbeemenu{
+        padding: 0px;
+    }
     .btnCard{
         padding: 7px 20px;
         font-size: 12px; 

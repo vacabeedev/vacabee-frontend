@@ -588,7 +588,11 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <div className="flex justify-center items-center content-center">
+              <p className="text-gray-300 text-sm">Platform access starts in October, 2023.</p>
+            </div>
         </div>
+      
       </div>
 
       {showModalPhone ? (
@@ -902,7 +906,9 @@ export default function Home() {
               </button>
             </div> */}
           </div>
-          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black">
+           
+          </div>
         </>
       ) : null}
     </>

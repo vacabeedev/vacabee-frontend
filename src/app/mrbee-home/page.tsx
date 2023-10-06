@@ -257,7 +257,7 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          <div className="mrbeehome--card basis-1/4">
+          {/* <div className="mrbeehome--card basis-1/4">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -298,7 +298,7 @@ export default function MrbeeHome(params: any) {
                 <a className="btnCard">Get vibe suggestions</a>
               </Link>
             </div>
-          </div>
+          </div> */}
           <div className="mrbeehome--card cardQuiz basis-1/4">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
@@ -343,6 +343,7 @@ export default function MrbeeHome(params: any) {
             </div>
           </div>
         </div>
+        
         <div className="mrbeehome--menu  mt-6 flex justify-center">
           <div className="mrbeemenu p-2">
             <div className="mrbeemenu--box flex justify-center gap-x-6 p-2 items-center align-middle">
@@ -422,7 +423,7 @@ export default function MrbeeHome(params: any) {
                   </Link>
                 </div>
               </div>
-              <div className="mrbeemenu--item4   basis-1/5">
+              {/* <div className="mrbeemenu--item4   basis-1/5">
                 <div>
                   <div className="group relative  flex justify-center">
                     <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
@@ -445,8 +446,7 @@ export default function MrbeeHome(params: any) {
                     </Link>
                   </div>
                 </div>
-                {/* <div className='text-white'>Vibe</div> */}
-              </div>
+              </div> */}
               <div className="mrbeemenu--item5 basis-1/5">
                 <div className="group relative  flex justify-center">
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
