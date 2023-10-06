@@ -539,7 +539,7 @@ export default function Membership(params: any) {
                     </svg>
                     <p>
                       {" "}
-                      Family members 2{" "}
+                      Family members 4{" "}
                       <span className="italic font-normal">
                         (100% of benefits)
                       </span>
@@ -913,7 +913,7 @@ export default function Membership(params: any) {
                     </svg>
                     <p>
                       {" "}
-                      Family members 2{" "}
+                      Family members 4{" "}
                       <span className="italic font-normal">
                         (100% of benefits)
                       </span>
