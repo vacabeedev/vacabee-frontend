@@ -114,8 +114,9 @@ export default function MrbeeHome(params: any) {
         </div>
       </div>
 
-      <div className="mrbeehome--content py-10">
-        <div className="mrbeehome--first mx-8 flex flex-row gap-4 flex-wrap justify-center">
+      <div className="mrbeehome--content flex justify-center items-center py-10">
+        <div className="mrbeehome--contentBox flex flex-col basis-3/4">
+        <div className="mrbeehome--first flex flex-row gap-4 flex-wrap justify-center">
           <div className="mrbeehome--card  basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
@@ -146,11 +147,11 @@ export default function MrbeeHome(params: any) {
               </div>
             </div>
             <div className="mrbeehome--cardContent px-8 pt-2 ">
-              <h1 className="mrbeehome--cardtitle">
-                Ready for a<br /> travel challenge?
+              <h1 className="mrbeehome--cardtitle text-cente">
+                Challenge
               </h1>
             </div>
-            <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
+            <div className="mrbeehome--cardbtn  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=challenge&data=${data}`}
                 passHref={true}
@@ -160,7 +161,7 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          <div className="mrbeehome--card basis-1/4">
+          <div className="mrbeehome--card basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -190,7 +191,7 @@ export default function MrbeeHome(params: any) {
               </div>
             </div>
             <div className="mrbeehome--cardContent   px-8 pt-2  ">
-              <h1 className="mrbeehome--cardtitle  text-center">CHAT</h1>
+              <h1 className="mrbeehome--cardtitle  text-center">Chat</h1>
             </div>
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
@@ -202,17 +203,9 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          <div className="mrbeehome--mascot flex items-center  basis-1/4">
-            <Image
-              className="mx-auto pr-6"
-              src={mrBeev1}
-              width={220}
-              height={140}
-              alt="Card Icon Challenge"
-            />
-          </div>
+          
         </div>
-        <div className="mrbeehome--second mx-8 mt-4 gap-4 flex-wrap flex flex-row justify-center">
+        <div className="mrbeehome--second  mt-4 gap-4 flex-wrap flex flex-row justify-center">
           <div className="mrbeehome--card basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
@@ -244,10 +237,10 @@ export default function MrbeeHome(params: any) {
             </div>
             <div className="mrbeehome--cardContent px-8 pt-2 ">
               <h1 className="mrbeehome--cardtitle">
-                Want to create a <br /> perfect trip?
+                Plan
               </h1>
             </div>
-            <div className="mrbeehome--cardbtnWide  mt-2 mb-2  flex justify-center ">
+            <div className="mrbeehome--cardbtn  mt-2 mb-2  flex justify-center ">
               <Link
                 href={`/mrbee?option=itinerary&data=${data}`}
                 passHref={true}
@@ -299,7 +292,7 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div> */}
-          <div className="mrbeehome--card cardQuiz basis-1/4">
+          <div className="mrbeehome--card cardQuiz  basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -329,7 +322,7 @@ export default function MrbeeHome(params: any) {
               </div>
             </div>
             <div className="mrbeehome--cardContent  px-8 pt-2  ">
-              <h1 className="mrbeehome--cardtitle text-center">QUIZ</h1>
+              <h1 className="mrbeehome--cardtitle text-center">Quiz</h1>
             </div>
             <div className="mrbeehome--cardbtn mt-2 mb-2 flex justify-center ">
               <Link
@@ -342,6 +335,16 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
+        </div>
+        </div>
+        <div className="mrbeehome--mascot flex items-center ">
+            <Image
+              className="mx-auto pr-6"
+              src={mrBeev1}
+              width={200}
+              height={140}
+              alt="Card Icon Challenge"
+            />
         </div>
         
         <div className="mrbeehome--menu  mt-6 flex justify-center">

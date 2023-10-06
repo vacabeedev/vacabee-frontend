@@ -12,12 +12,13 @@
     }
     &--card{
         min-width: 100px;
-        min-height: 250px;
+        min-height: 200px;
         background-color: rgb(46 45 45 / 48%);
-        border-radius: 40px;
+        border-radius: 20px;
+        padding-bottom: 10px;
         --tw-backdrop-blur: blur(16px);
         backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
-        --tw-drop-shadow: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
+        --tw-drop-shadow: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.9));
         filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
     
     }
@@ -33,7 +34,7 @@
         text-align: center;
     }
     &--cardbtn{
-       margin-top:54px;
+       margin-top:40px;
         
     }
     &--logoMobile{
@@ -95,6 +96,12 @@
         }
 
      }
+     @media only screen and (min-height: 300px) and (max-height: 790px) and (min-width:850px) {
+        .mrbeehome{
+            &--menu{display: none;}
+        }
+
+     }
   @media only screen and (min-width: 500px) and (max-width: 850px) {
     .mascot-logo{
         display: inline;
@@ -109,6 +116,13 @@
             flex-direction: row;
             padding: 15px 10px;
            
+        }
+        &--content{
+            padding-bottom: 100px;
+            margin-top: 10px;
+        }
+        &--contentBox{
+            flex-basis: 85%;
         }
         &--headerTxt{
             span{
@@ -125,7 +139,7 @@
             
         }
         &--cardbtn{
-            margin-top:53px;
+            margin-top:40px;
          }
         &--first{
             flex-direction: column;
@@ -161,6 +175,13 @@
             flex-direction: row;
             padding: 15px 10px;
            
+        }
+        &--content{
+            padding-bottom: 100px;
+            margin-top: 0px;
+        }
+        &--contentBox{
+            flex-basis: 95%;
         }
         &--logoMobile{
             display: flex;

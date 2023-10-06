@@ -211,7 +211,7 @@ export default function MrBee(params: any) {
               </button>
               </div>
             </div>
-            <div className="mrbeemenu--item4   basis-1/5 text-center">
+            {/* <div className="mrbeemenu--item4   basis-1/5 text-center">
               <div className="group relative  flex justify-center">
                 <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                   ✨ Vibe Suggestions!
@@ -226,7 +226,7 @@ export default function MrBee(params: any) {
                   />
                 </button>
               </div>
-            </div>
+            </div> */}
             <div className="mrbeemenu--item5 basis-1/5 text-center">
             <div className="group relative  flex justify-center">
                 <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
