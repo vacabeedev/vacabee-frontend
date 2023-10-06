@@ -551,7 +551,7 @@ export default function Home() {
                   </a>
                   <Link href={isUserWhitelisted ? "/mrbee-home" : {}} passHref={true} legacyBehavior>
                     <a onClick={(event) => !isUserWhitelisted ? event.preventDefault() : null}>
-                      <button className="btnHome mt-5 w-full mb-10 ">
+                      <button className={isUserWhitelisted ? "btnHome mt-5 w-full mb-10 " : "btnHomeDisabled mt-5 w-full mb-10 "}>
                         Open
                       </button>
                     </a>
