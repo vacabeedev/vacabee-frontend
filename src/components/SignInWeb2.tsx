@@ -100,6 +100,7 @@ export const SignInWeb2 = () => {
   function verifyCaptchaToken(e: any) {
     e.preventDefault();
 
+    setLoginEnabled(false);
     turnstile.render('#captcha-container', {
       sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
       theme: 'light',
@@ -121,6 +122,7 @@ export const SignInWeb2 = () => {
             loginFunction(e);
           } else {
             setError("Invalid captcha.")
+            setLoginEnabled(true);
           }
       },
     });

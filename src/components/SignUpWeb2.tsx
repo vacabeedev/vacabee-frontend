@@ -244,6 +244,7 @@ export const SignUpWeb2 = (objectIn: any) => {
   function verifyCaptchaToken(e: any) {
     e.preventDefault();
 
+    setSignUpEnabled(false);
     turnstile.render('#captcha-container', {
       sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
       theme: 'light',
@@ -265,6 +266,7 @@ export const SignUpWeb2 = (objectIn: any) => {
             signUpFunction(e);
           } else {
             setError("Invalid captcha.")
+            setSignUpEnabled(true);
           }
       },
     });
