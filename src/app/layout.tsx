@@ -6,6 +6,7 @@ import { Web3ContextProviderNsfw } from "./web3-stuff/libs/components/Web3Contex
 import UserPreferencesContextProvider from "../util/mrbeeContext";
 import Head from "next/head";
 import { Analytics } from "@/components/Analytics";
+import Script from "next/script";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -23,7 +24,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-       <Analytics />
+  
+    
+       
+  <Script id="google-analytics" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'Script','dataLayer','GTM-KX9DCSZ');`}
+        </Script>
+        <Analytics /> 
+    
       <body className={inter.className}>
         <Web3ContextProviderNsfw>
           <UserPreferencesContextProvider>
