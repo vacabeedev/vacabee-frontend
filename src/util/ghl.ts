@@ -47,7 +47,24 @@ export const openGhlOpportunity = async (responseGHLid:string, title:string) => 
     {
       title: title,
       status: 'open',
-      contactId: responseGHLid
+      contactId: responseGHLid,
+      stageId: 'e2e27372-016a-4bf2-96ea-b4c2a3fb3d19'
+    },
+    { 
+      headers: {
+        'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2NhdGlvbl9pZCI6IlVoSlRweUU0VG14amF1Vlpadkl6IiwiY29tcGFueV9pZCI6ImhESjdSQ05qcDBrWVREQ2hiZzA4IiwidmVyc2lvbiI6MSwiaWF0IjoxNjk1MjQ1OTgxMzM1LCJzdWIiOiJ1c2VyX2lkIn0.p-gYnljBf8Vd_YEfVkTClCu42JDlDcXXlo8ZZlcaQeA`
+        //'Authorization': `Bearer ${process.env.NEXT_PUBLIC_GHL_BEARER}`,
+      },
+      timeout: 5000
+    }
+  );
+};
+
+export const priceGhlOpportunity = async (oppGhl:string, price:number) => {
+  return await axios.put(
+    `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/${oppGhl}`,
+    {
+      monetaryValue: price
     },
     { 
       headers: {

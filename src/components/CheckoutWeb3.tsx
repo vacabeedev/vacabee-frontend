@@ -20,6 +20,7 @@ import { useWeb3React } from "@web3-react/core";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { Loading } from "./Loading";
+import { priceGhlOpportunity } from "@/util/ghl";
 
 let priceCalculated = false;
 
@@ -163,6 +164,10 @@ export const CheckoutWeb3 = (objectIn: any) => {
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
+      
+      try{
+        await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
+      }catch{}
     };
     getTierPricesTemp();
   }, []);
