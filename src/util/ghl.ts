@@ -64,6 +64,8 @@ export const priceGhlOpportunity = async (oppGhl:string, price:number) => {
   return await axios.put(
     `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/${oppGhl}`,
     {
+      title: 'Checkout',
+      status: 'open',
       monetaryValue: price
     },
     { 
@@ -80,6 +82,7 @@ export const wonGhlOpportunity = async (oppGhl:string) => {
   return await axios.put(
     `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/${oppGhl}`,
     {
+      title: 'Bought',
       status: 'won'
     },
     { 
