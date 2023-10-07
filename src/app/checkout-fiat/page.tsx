@@ -39,7 +39,7 @@ export default function CheckoutFiat(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  const obj1 = { tier: tier, referralId: referralId, oppGhl };
+  const obj1 = { tier: tier, referralId: referralId, oppGhl, email:"" };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -52,6 +52,8 @@ export default function CheckoutFiat(params: any) {
         validateTokenData.hasNft
       ) {
         router.push("/home");
+      }else{
+        obj1.email = validateTokenData.email;
       }
       setValidated(true);
     };

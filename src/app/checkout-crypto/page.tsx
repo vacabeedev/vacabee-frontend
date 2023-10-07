@@ -33,7 +33,7 @@ export default function CheckoutCrypto(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  const obj1 = { tier: tier, referralId: referralId, oppGhl };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:"" };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -44,6 +44,7 @@ export default function CheckoutCrypto(params: any) {
         !validateTokenData.hasNft
       ) {
         setValidated(true);
+        obj1.email = validateTokenData.email;
       } else if (
         validateTokenData &&
         validateTokenData.tokenValid &&
