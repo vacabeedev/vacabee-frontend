@@ -319,7 +319,7 @@ export const SignUpWeb2 = (objectIn: any) => {
               <label htmlFor="privacy-check" className="font-light text-xs  ">
                 I accept{" "}
                 <Link
-                  href="/privacy-policy"
+                  href="/terms-and-conditions"
                   className="underline font-semibold hover:text-amber-400"
                   target="_blank"
                 >
