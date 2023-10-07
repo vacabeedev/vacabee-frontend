@@ -12,6 +12,7 @@ import eyeIcon from "../public/icons/password_eye.svg";
 import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
 import Turnstile, { useTurnstile } from "react-turnstile";
+import { createGhlContact, openGhlOpportunity } from "@/util/ghl";
 
 export const SignUpWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
@@ -211,62 +212,11 @@ export const SignUpWeb2 = (objectIn: any) => {
       let ghlOportunityId = "";
 
       try{
-        const bodyGHL = {
-          "email": email,
-          "name": fullname,
-          "customField":[
-            {
-              "id": "7wX3z6bw57YafycxC1qL",
-              "value": utm1
-            },
-            {
-              "id": "SbX4ToCP4cs8QINGMMpD",
-              "value": utm2
-            },
-            {
-              "id": "2HRcstTJAEsoqnzrEui8",
-              "value": utm3
-            },
-            {
-              "id": "aOVZbrg0wiBSEPbEvuNE",
-              "value": utm4
-            },
-            {
-              "id": "P7RR4ySB4Yf37D7zh9Kx",
-              "value": utm5
-            }
-          ],
-        };
-
-        const responseGHL = await axios.post(
-          `https://rest.gohighlevel.com/v1/contacts/`,
-          bodyGHL,
-          { 
-            headers: {
-              'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2NhdGlvbl9pZCI6IlVoSlRweUU0VG14amF1Vlpadkl6IiwiY29tcGFueV9pZCI6ImhESjdSQ05qcDBrWVREQ2hiZzA4IiwidmVyc2lvbiI6MSwiaWF0IjoxNjk1MjQ1OTgxMzM1LCJzdWIiOiJ1c2VyX2lkIn0.p-gYnljBf8Vd_YEfVkTClCu42JDlDcXXlo8ZZlcaQeA`
-              //'Authorization': `Bearer ${process.env.NEXT_PUBLIC_GHL_BEARER}`,
-            },
-            timeout: 5000
-          }
-        );
+        const responseGHL = await createGhlContact(email, fullname, utm1, utm2, utm3, utm4, utm5);
         if(responseGHL.data.contact){
-          const responseGHLoppor = await axios.post(
-            `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/`,
-            {
-              title: 'Sign Up Web2',
-              status: 'open',
-              contactId: responseGHL.data.contact.id
-            },
-            { 
-              headers: {
-                'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2NhdGlvbl9pZCI6IlVoSlRweUU0VG14amF1Vlpadkl6IiwiY29tcGFueV9pZCI6ImhESjdSQ05qcDBrWVREQ2hiZzA4IiwidmVyc2lvbiI6MSwiaWF0IjoxNjk1MjQ1OTgxMzM1LCJzdWIiOiJ1c2VyX2lkIn0.p-gYnljBf8Vd_YEfVkTClCu42JDlDcXXlo8ZZlcaQeA`
-                //'Authorization': `Bearer ${process.env.NEXT_PUBLIC_GHL_BEARER}`,
-              },
-              timeout: 5000
-            }
-          );
-          if(responseGHL.data.id){
-            ghlOportunityId = 'oppGhl=' + responseGHL.data.id;
+          const responseGHLoppor = await openGhlOpportunity(responseGHL.data.contact.id, 'Sign Up Web2');
+          if(responseGHLoppor.data.id){
+            ghlOportunityId = 'oppGhl=' + responseGHLoppor.data.id;
           }
         }
       }catch{}
