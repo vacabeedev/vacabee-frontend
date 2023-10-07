@@ -80,22 +80,6 @@ export const CheckoutWeb3 = (objectIn: any) => {
     if (!isActive) return;
     if ((await mint(chosenToken)) != 1) {
     } else {
-      try {
-        if (referralId) {
-          const requestBody = {
-            referral: referralId,
-          };
-          const response = await axios.put(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-            requestBody,
-            {
-              timeout: 5000,
-              headers: { "x-access-token": getToken() },
-            }
-          );
-        }
-      } catch {}
-
       router.push("/home");
     }
   };
@@ -169,6 +153,22 @@ export const CheckoutWeb3 = (objectIn: any) => {
       try{
         await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)], emailTmp);
       }catch{}
+      
+      try {
+        if (referralId) {
+          const requestBody = {
+            referral: referralId,
+          };
+          const response = await axios.put(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+            requestBody,
+            {
+              timeout: 5000,
+              headers: { "x-access-token": getToken() },
+            }
+          );
+        }
+      } catch {}
     };
     getTierPricesTemp();
   }, []);
