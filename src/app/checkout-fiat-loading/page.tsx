@@ -43,6 +43,8 @@ export default function CheckoutFiatLoading(params: any) {
       ? params.searchParams.oppGhl
       : 0;
 
+  let emailTmp = "";
+
   useEffect(() => {
     let allok = false;
 
@@ -57,6 +59,7 @@ export default function CheckoutFiatLoading(params: any) {
       ) {
         router.push("/home");
       } else {
+        emailTmp = validateTokenData.email;
         if (redirectStatus && redirectStatus == "failed") {
           let lastTier = -1;
           try {
@@ -106,7 +109,7 @@ export default function CheckoutFiatLoading(params: any) {
               }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
 
               try{
-                await wonGhlOpportunity(oppGhl);
+                await wonGhlOpportunity(oppGhl, emailTmp);
               }catch{}
 
               router.push("/home");

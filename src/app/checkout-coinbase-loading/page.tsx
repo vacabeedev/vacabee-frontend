@@ -33,6 +33,8 @@ export default function CheckoutCoinbaseLoading(params: any) {
     ? params.searchParams.oppGhl
     : 0;
 
+  let emailTmp = "";
+
   useEffect(() => {
     let allok = false;
 
@@ -46,6 +48,8 @@ export default function CheckoutCoinbaseLoading(params: any) {
         validateTokenData.hasNft
       ) {
         router.push("/home");
+      }else{
+        emailTmp = validateTokenData.email;
       }
     };
     validateTokenTemp();
@@ -93,7 +97,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
             }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
 
             try{
-              await wonGhlOpportunity(oppGhl);
+              await wonGhlOpportunity(oppGhl, emailTmp);
             }catch{}
 
             router.push("/home");

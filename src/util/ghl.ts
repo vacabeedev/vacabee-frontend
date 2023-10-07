@@ -60,11 +60,11 @@ export const openGhlOpportunity = async (responseGHLid:string, title:string) => 
   );
 };
 
-export const priceGhlOpportunity = async (oppGhl:string, price:number) => {
+export const priceGhlOpportunity = async (oppGhl:string, price:number, email:string) => {
   return await axios.put(
     `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/${oppGhl}`,
     {
-      title: 'Checkout',
+      title: `${email} - Checkout`,
       status: 'open',
       monetaryValue: price
     },
@@ -78,11 +78,11 @@ export const priceGhlOpportunity = async (oppGhl:string, price:number) => {
   );
 };
 
-export const wonGhlOpportunity = async (oppGhl:string) => {
+export const wonGhlOpportunity = async (oppGhl:string, email:string) => {
   return await axios.put(
     `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/${oppGhl}`,
     {
-      title: 'Bought',
+      title: `${email} - Bought`,
       status: 'won'
     },
     { 

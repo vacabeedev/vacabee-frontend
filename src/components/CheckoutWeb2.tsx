@@ -32,6 +32,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
   const oppGhl = objectIn.obj1.oppGhl;
+  const emailTmp = objectIn.obj1.email; //TODO:
 
   const stripe = useStripe();
   const elements = useElements();
@@ -115,7 +116,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       setTier3price(tierPrices[2]);
 
       try{
-        await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
+        await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)], emailTmp);
       }catch{}
     };
     getTierPricesTemp();
