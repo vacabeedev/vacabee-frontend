@@ -599,7 +599,6 @@ export default function Home() {
             </div>
           }
         </div>
-      
       </div>
 
       {showModalPhone ? (
@@ -831,7 +830,7 @@ export default function Home() {
                     >
                       I accept{" "}
                       <Link
-                        href="/privacy-policy"
+                        href="/terms-and-conditions"
                         className="underline font-semibold hover:text-amber-400"
                         target="_blank"
                       >
@@ -913,9 +912,7 @@ export default function Home() {
               </button>
             </div> */}
           </div>
-          <div className="opacity-25 fixed inset-0 z-40 bg-black">
-           
-          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
     </>
