@@ -26,6 +26,7 @@ let priceCalculated = false;
 export const CheckoutWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
+  const oppGhl = objectIn.obj1.oppGhl; //TODO:
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -153,7 +154,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const coinbaseChargePayment = (messageData: any) => {
     console.log("Coinbase payment " + messageData);
     router.push(
-      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${tier}`
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${tier}&oppGhl=${oppGhl}`
     );
   };
   useEffect(() => {

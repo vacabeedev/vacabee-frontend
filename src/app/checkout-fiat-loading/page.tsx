@@ -8,6 +8,12 @@ import { useRouter } from "next/navigation";
 import { LoadingPayment } from "@/components/LoadingPayment";
 import axios from "axios";
 
+type WindowWithDataLayer = Window & {
+  dataLayer: Record<string, any>[];
+};
+
+declare const window: WindowWithDataLayer;
+
 export default function CheckoutFiatLoading(params: any) {
   const router = useRouter();
 
@@ -29,6 +35,11 @@ export default function CheckoutFiatLoading(params: any) {
   let tier =
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
+      : 0;
+      
+  let oppGhl =
+    params && params.searchParams && params.searchParams.oppGhl
+      ? params.searchParams.oppGhl
       : 0;
 
   useEffect(() => {
@@ -85,13 +96,29 @@ export default function CheckoutFiatLoading(params: any) {
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
-              
-            try{
-              (window as any).dataLayer.push({
-                'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
-                'event': 'purchase'
-                });
-            }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+                
+              try{
+                window.dataLayer.push({
+                  'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
+                  'event': 'purchase'
+                  });
+              }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+
+              try{
+                const responseGHLoppor = await axios.put(
+                  `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/${oppGhl}`,
+                  {
+                    status: 'won'
+                  },
+                  { 
+                    headers: {
+                      'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2NhdGlvbl9pZCI6IlVoSlRweUU0VG14amF1Vlpadkl6IiwiY29tcGFueV9pZCI6ImhESjdSQ05qcDBrWVREQ2hiZzA4IiwidmVyc2lvbiI6MSwiaWF0IjoxNjk1MjQ1OTgxMzM1LCJzdWIiOiJ1c2VyX2lkIn0.p-gYnljBf8Vd_YEfVkTClCu42JDlDcXXlo8ZZlcaQeA`
+                      //'Authorization': `Bearer ${process.env.NEXT_PUBLIC_GHL_BEARER}`,
+                    },
+                    timeout: 5000
+                  }
+                );
+              }catch{}
 
               router.push("/home");
               break;

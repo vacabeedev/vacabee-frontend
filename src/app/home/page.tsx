@@ -137,10 +137,10 @@ export default function Home() {
 
   const sendSmsFunction = async (e: any) => {
     e.preventDefault();
-    if (!isValidPhoneNumber(phoneNumber)) {
-      setError("Phone number is invalid");
-      return;
-    }
+    // if (!isValidPhoneNumber(phoneNumber)) {
+    //   setError("Phone number is invalid");
+    //   return;
+    // }
     setError("");
 
     try {
@@ -301,10 +301,10 @@ export default function Home() {
 
   const resendVerificationFunction = async (e: any) => {
     e.preventDefault();
-    if (!isValidPhoneNumber(phoneNumber)) {
-      setError("Phone number is invalid");
-      return;
-    }
+    // if (!isValidPhoneNumber(phoneNumber)) {
+    //   setError("Phone number is invalid");
+    //   return;
+    // }
     setError("");
 
     try {

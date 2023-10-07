@@ -17,6 +17,12 @@ export const SignUpWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralIdIn = objectIn.obj1.referralId; //TODO:
 
+  const utm1 = objectIn.obj1.utm1; //TODO:
+  const utm2 = objectIn.obj1.utm2; //TODO:
+  const utm3 = objectIn.obj1.utm3; //TODO:
+  const utm4 = objectIn.obj1.utm4; //TODO:
+  const utm5 = objectIn.obj1.utm5; //TODO:
+
   const turnstile = useTurnstile();
 
   const router = useRouter();
@@ -202,10 +208,73 @@ export const SignUpWeb2 = (objectIn: any) => {
 
       const referralId = referralIdIn ? `ref=${referralIdIn}` : "";
 
-      if (tier) {
-        router.push(`/checkout-fiat?tier=${tier}&${referralId}`);
+      let ghlOportunityId = "";
+
+      try{
+        const bodyGHL = {
+          "email": email,
+          "name": fullname,
+          "customField":[
+            {
+              "id": "7wX3z6bw57YafycxC1qL",
+              "value": utm1
+            },
+            {
+              "id": "SbX4ToCP4cs8QINGMMpD",
+              "value": utm2
+            },
+            {
+              "id": "2HRcstTJAEsoqnzrEui8",
+              "value": utm3
+            },
+            {
+              "id": "aOVZbrg0wiBSEPbEvuNE",
+              "value": utm4
+            },
+            {
+              "id": "P7RR4ySB4Yf37D7zh9Kx",
+              "value": utm5
+            }
+          ],
+        };
+
+        const responseGHL = await axios.post(
+          `https://rest.gohighlevel.com/v1/contacts/`,
+          bodyGHL,
+          { 
+            headers: {
+              'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2NhdGlvbl9pZCI6IlVoSlRweUU0VG14amF1Vlpadkl6IiwiY29tcGFueV9pZCI6ImhESjdSQ05qcDBrWVREQ2hiZzA4IiwidmVyc2lvbiI6MSwiaWF0IjoxNjk1MjQ1OTgxMzM1LCJzdWIiOiJ1c2VyX2lkIn0.p-gYnljBf8Vd_YEfVkTClCu42JDlDcXXlo8ZZlcaQeA`
+              //'Authorization': `Bearer ${process.env.NEXT_PUBLIC_GHL_BEARER}`,
+            },
+            timeout: 5000
+          }
+        );
+        if(responseGHL.data.contact){
+          const responseGHLoppor = await axios.post(
+            `https://rest.gohighlevel.com/v1/pipelines/Jp67ptqFVjAzWX1DHxrS/opportunities/`,
+            {
+              title: 'Sign Up Web2',
+              status: 'open',
+              contactId: responseGHL.data.contact.id
+            },
+            { 
+              headers: {
+                'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJsb2NhdGlvbl9pZCI6IlVoSlRweUU0VG14amF1Vlpadkl6IiwiY29tcGFueV9pZCI6ImhESjdSQ05qcDBrWVREQ2hiZzA4IiwidmVyc2lvbiI6MSwiaWF0IjoxNjk1MjQ1OTgxMzM1LCJzdWIiOiJ1c2VyX2lkIn0.p-gYnljBf8Vd_YEfVkTClCu42JDlDcXXlo8ZZlcaQeA`
+                //'Authorization': `Bearer ${process.env.NEXT_PUBLIC_GHL_BEARER}`,
+              },
+              timeout: 5000
+            }
+          );
+          if(responseGHL.data.id){
+            ghlOportunityId = 'oppGhl=' + responseGHL.data.id;
+          }
+        }
+      }catch{}
+
+      if (tier>=0) {
+        router.push(`/checkout-fiat?tier=${tier}&${referralId}&${ghlOportunityId}`);
       } else {
-        router.push(`/membership?${referralId}`);
+        router.push(`/membership?${referralId}&${ghlOportunityId}`);
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {

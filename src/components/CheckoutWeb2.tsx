@@ -30,6 +30,7 @@ import { useRouter } from "next/navigation";
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
+  const oppGhl = objectIn.obj1.oppGhl;
 
   const stripe = useStripe();
   const elements = useElements();
@@ -88,7 +89,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&oppGhl=${oppGhl}` || "",
       },
     });
 
