@@ -97,16 +97,19 @@ export const SignUpWeb3 = (objectIn: any) => {
     e.preventDefault();
     if (fullname === "") {
       setError("Full name is required");
+      setSignUpEnabled(true);
       return;
     }
     if (!isValidEmail(email)) {
       setError("Email is invalid");
+      setSignUpEnabled(true);
       return;
     }
 
     setError("");
     try {
       if (!email || !fullname || !account) {
+        setSignUpEnabled(true);
         return;
       }
 
