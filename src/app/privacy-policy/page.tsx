@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
         </div>
       </div>
       <div className="privacy--title mb-4">
-        <h1>PRIVACY POLICY</h1>
+        <h1>Privacy Police</h1>
       </div>
       <div className="privacy--content w-auto mx-10">
         <h2 className="text-white">Updated June, 2023</h2>
