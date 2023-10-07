@@ -39,7 +39,7 @@ export default function CheckoutFiat(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  const obj1 = { tier: tier, referralId: referralId, oppGhl, email:"" };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:"" };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
