@@ -123,6 +123,7 @@ export const SignUpWeb2 = (objectIn: any) => {
         email: email,
         fullname: fullname,
         password: password,
+        referral: referralIdIn
       };
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web2`,

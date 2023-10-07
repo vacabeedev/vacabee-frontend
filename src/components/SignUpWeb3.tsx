@@ -121,6 +121,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         address: account,
         signature: signature,
         fullname: fullname,
+        referral: referralIdIn
       };
 
       const response = await axios.post(

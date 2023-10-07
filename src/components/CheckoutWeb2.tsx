@@ -103,21 +103,21 @@ export const CheckoutWeb2 = (objectIn: any) => {
         await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)], emailTmp);
       }catch{}
       
-      try {
-        if (referralId) {
-          const requestBody = {
-            referral: referralId,
-          };
-          const response = await axios.put(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-            requestBody,
-            {
-              timeout: 5000,
-              headers: { "x-access-token": getToken() },
-            }
-          );
-        }
-      } catch {}
+      // try {
+      //   if (referralId) {
+      //     const requestBody = {
+      //       referral: referralId,
+      //     };
+      //     const response = await axios.put(
+      //       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+      //       requestBody,
+      //       {
+      //         timeout: 5000,
+      //         headers: { "x-access-token": getToken() },
+      //       }
+      //     );
+      //   }
+      // } catch {}
     };
     getTierPricesTemp();
   }, []);

@@ -58,22 +58,22 @@ export default function Membership(params: any) {
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
 
-      try {
-        if (referralId) {
-          const requestBody = {
-            referral: referralId,
-          };
-          const response = await axios.put(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-            requestBody,
-            {
-              timeout: 5000,
-              headers: { "x-access-token": getToken() },
-            }
-          );
-        }
-      } catch {}
-      
+      // try {
+      //   if (referralId) {
+      //     const requestBody = {
+      //       referral: referralId,
+      //     };
+      //     const response = await axios.put(
+      //       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+      //       requestBody,
+      //       {
+      //         timeout: 5000,
+      //         headers: { "x-access-token": getToken() },
+      //       }
+      //     );
+      //   }
+      // } catch {}
+
       setValidated(true);
     };
     validateTokenTemp();
