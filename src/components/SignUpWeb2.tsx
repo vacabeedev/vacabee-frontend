@@ -94,10 +94,12 @@ export const SignUpWeb2 = (objectIn: any) => {
     e.preventDefault();
     if (fullname === "") {
       setError("Full name is required");
+      setSignUpEnabled(true);
       return;
     }
     if (!isValidEmail(email)) {
       setError("Email is invalid");
+      setSignUpEnabled(true);
       return;
     }
 
@@ -105,13 +107,14 @@ export const SignUpWeb2 = (objectIn: any) => {
       setError(
         "Password must contain at least 8 characters, one uppercase and one lowercase letter, at least one number, at least one character."
       );
-
+      setSignUpEnabled(true);
       return;
     }
     setError("");
 
     try {
       if (!email || !fullname || !password) {
+        setSignUpEnabled(true);
         return;
       }
 

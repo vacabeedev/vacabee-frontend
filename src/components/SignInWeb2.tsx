@@ -49,17 +49,20 @@ export const SignInWeb2 = () => {
 
     if (!isValidEmail(email)) {
       setError("Email is invalid");
+      setLoginEnabled(true);
       return;
     }
 
     if (!isValidPassword(password)) {
       setError("Password is invalid");
+      setLoginEnabled(true);
       return;
     }
     setError("");
 
     try {
       if (!email || !password) {
+        setLoginEnabled(true);
         return;
       }
       setLoginEnabled(false);
