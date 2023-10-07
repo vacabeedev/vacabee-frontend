@@ -15,6 +15,8 @@ type WindowWithDataLayer = Window & {
 
 declare const window: WindowWithDataLayer;
 
+let emailTmp = "";
+
 export default function CheckoutFiatLoading(params: any) {
   const router = useRouter();
 
@@ -43,7 +45,6 @@ export default function CheckoutFiatLoading(params: any) {
       ? params.searchParams.oppGhl
       : 0;
 
-  let emailTmp = "";
 
   useEffect(() => {
     let allok = false;
