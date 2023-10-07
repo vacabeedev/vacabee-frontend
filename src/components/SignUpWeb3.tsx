@@ -215,7 +215,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       try{
         const responseGHL = await createGhlContact(email, fullname, utm1, utm2, utm3, utm4, utm5);
         if(responseGHL.data.contact){
-          const responseGHLoppor = await openGhlOpportunity(responseGHL.data.contact.id, 'Sign Up Web3');
+          const responseGHLoppor = await openGhlOpportunity(responseGHL.data.contact.id, `${email} - Sign Up Web3`);
           if(responseGHLoppor.data.id){
             ghlOportunityId = 'oppGhl=' + responseGHLoppor.data.id;
           }

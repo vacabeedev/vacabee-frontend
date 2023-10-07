@@ -26,6 +26,7 @@ import {
   PayPalMessages,
 } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
+import { priceGhlOpportunity } from "@/util/ghl";
 
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
@@ -107,11 +108,15 @@ export const CheckoutWeb2 = (objectIn: any) => {
   };
 
   useEffect(() => {
-    const getTierPricesTemp = async () => {
+    const getTierPricesTemp = async () => {     
       const tierPrices = await getTierPrices();
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
+
+      try{
+        await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
+      }catch{}
     };
     getTierPricesTemp();
   }, []);
