@@ -26,6 +26,11 @@ export default function CheckoutFiatLoading(params: any) {
       ? params.searchParams.paypalIntent
       : null;
 
+  let tier =
+    params && params.searchParams && params.searchParams.tier
+      ? params.searchParams.tier
+      : 0;
+
   useEffect(() => {
     let allok = false;
 
@@ -80,6 +85,14 @@ export default function CheckoutFiatLoading(params: any) {
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
+              
+            try{
+              (window as any).dataLayer.push({
+                'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
+                'event': 'purchase'
+                });
+            }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+
               router.push("/home");
               break;
             case "init":

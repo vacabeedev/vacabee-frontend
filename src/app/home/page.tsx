@@ -61,6 +61,8 @@ export default function Home() {
 
   const nftCustodyContract = useNftCustodyContract();
 
+  const [isUserWhitelisted, setIsUserWhitelisted] = useState(false);
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
@@ -78,6 +80,7 @@ export default function Home() {
         setValidated(true);
         setAriviaLoading(false);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+        setIsUserWhitelisted(validateTokenData.isWhitelisted);
         if (
           !validateTokenData.phoneNumberVerified &&
           validateTokenData.phoneNumber
@@ -515,7 +518,7 @@ export default function Home() {
                   </a> */}
 
                   <button
-                    disabled={!ariviaEnabled}
+                    disabled={(!ariviaEnabled || !isUserWhitelisted)}
                     onClick={loginToAriviaFunction}
                     className="btnHome mt-5 w-full mb-10"
                   >
@@ -527,7 +530,7 @@ export default function Home() {
 
             <div className="home--card mt-4">
               <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <a href="#">
+                <div>
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={experienceImg}
@@ -535,9 +538,9 @@ export default function Home() {
                     height={350}
                     alt="Travel Vacabee"
                   />
-                </a>
+                </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
-                  <a href="#">
+                  <div>
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       AI Experience coach
                     </h5>
@@ -545,10 +548,10 @@ export default function Home() {
                       Experience hassle-free travel planning with Mr. Bee, your
                       trusted AI Travel companion.
                     </p>
-                  </a>
-                  <Link href="/mrbee-home" passHref={true} legacyBehavior>
-                    <a>
-                      <button className="btnHome mt-5 w-full mb-10 ">
+                  </div>
+                  <Link href={isUserWhitelisted ? "/mrbee-home" : {}} passHref={true} legacyBehavior>
+                    <a onClick={(event) => !isUserWhitelisted ? event.preventDefault() : null}>
+                      <button className={isUserWhitelisted ? "btnHome mt-5 w-full mb-10 " : "btnHomeDisabled mt-5 w-full mb-10 "}>
                         Open
                       </button>
                     </a>
@@ -558,7 +561,7 @@ export default function Home() {
             </div>
             <div className="home--card  mt-4">
               <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <a href="#">
+                <div>
                   <Image
                     className="rounded-t-lg mx-auto"
                     src={educationImg}
@@ -566,9 +569,9 @@ export default function Home() {
                     height={350}
                     alt="Travel Vacabee"
                   />
-                </a>
+                </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
-                  <a href="#">
+                  <div>
                     <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
                       Education
                     </h5>
@@ -576,10 +579,10 @@ export default function Home() {
                       Join our learning journey to unlock a lifestyle where
                       travel and earning blend together.
                     </p>
-                  </a>
+                  </div>
                   <button
                     className="btnHome mt-5 mb-10 w-full "
-                    disabled={!eduhiveEnabled}
+                    disabled={(!eduhiveEnabled || !isUserWhitelisted)}
                     onClick={eduhiveSignOn}
                   >
                     Open
@@ -588,11 +591,13 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="flex justify-center items-center content-center">
-            <p className="text-gray-300 text-sm">
-              Platform access starts in October, 2023.
-            </p>
-          </div>
+          {
+            !isUserWhitelisted 
+            &&
+            <div className="flex justify-center items-center content-center">
+              <p className="text-gray-300 text-sm">Platform access starts in October, 2023.</p>
+            </div>
+          }
         </div>
       </div>
 

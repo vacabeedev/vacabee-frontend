@@ -99,6 +99,7 @@ export default function SignIn() {
 
   return (
     <div>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
       <div className="container1 w-full h-full mx-auto flex bg-cover bg-center  ">
         <div className="signin w-full   pt-2 justify-center items-center  ">
           <div className="signin--header flex items-center justify-between p-8 ">

@@ -3,7 +3,7 @@ import { saveToken } from "@/util/auth";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import React from "react";
 import "../styles/pages/_sign-in.scss";
 import "../styles/_button.scss";
 
@@ -11,9 +11,14 @@ import Image from "next/image";
 import eyeIcon from "../public/icons/password_eye.svg";
 import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
+import Turnstile, { useTurnstile } from "react-turnstile";
+
 export const SignInWeb2 = () => {
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
+
+  const turnstile = useTurnstile();
+
   const handleChangeEmail = (event: any) => {
     setEmail(event.target.value);
   };
@@ -36,6 +41,8 @@ export const SignInWeb2 = () => {
     let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!.@#$%^&*_=+-]).{8,}$/;
     return pw.test(event);
   }
+
+  let turnstileId = "";
 
   const loginFunction = async (e: any) => {
     e.preventDefault();
@@ -73,6 +80,12 @@ export const SignInWeb2 = () => {
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
 
+        if(turnstileId){
+          try{
+            turnstile.remove(turnstileId);
+          }catch{}
+        }
+
         if (response.data.hasNft) {
           router.push("/home");
         } else {
@@ -92,6 +105,42 @@ export const SignInWeb2 = () => {
     }
   };
 
+  function verifyCaptchaToken(e: any) {
+    e.preventDefault();
+
+    try{
+      setLoginEnabled(false);
+      turnstileId = turnstile.render('#captcha-container', {
+        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+        theme: 'light',
+        callback: async function(token: string) {
+            console.log(`Challenge Success ${token}`);
+  
+            const captchaStatusResponse = await axios.post(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+              {token: token},
+              {
+                timeout: 5000,
+              }
+            );
+  
+            const captchaStatus = await captchaStatusResponse.data;
+  
+            if (captchaStatus.success) {
+              console.log("verification ok")
+              loginFunction(e);
+            } else {
+              setError("Invalid captcha.")
+              setLoginEnabled(true);
+            }
+        },
+      });
+    }catch{
+      loginFunction(e);
+    }
+
+  }
+
   const [loginEnabled, setLoginEnabled] = useState(true);
 
   const router = useRouter();
@@ -99,6 +148,7 @@ export const SignInWeb2 = () => {
   return (
     <>
       <h2 className="pb-2">Login with email</h2>
+
       <form>
         <input
           type="email"
@@ -138,14 +188,22 @@ export const SignInWeb2 = () => {
         {error && (
           <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
         )}
+
+        
+        <div id="captcha-container" className="p-2" >
+        
+        </div>
+
         <button
           type="submit"
           disabled={!loginEnabled}
-          onClick={loginFunction}
+          //onClick={loginFunction}
+          onClick={verifyCaptchaToken}
           className="btn "
         >
           Login
         </button>
+
       </form>
     </>
   );
