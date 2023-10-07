@@ -242,22 +242,6 @@ export const CheckoutWeb2 = (objectIn: any) => {
             }}
             onApprove={async (data, actions) => {
               try {
-                try {
-                  if (referralId) {
-                    const requestBody = {
-                      referral: referralId,
-                    };
-                    const response = await axios.put(
-                      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-                      requestBody,
-                      {
-                        timeout: 5000,
-                        headers: { "x-access-token": getToken() },
-                      }
-                    );
-                  }
-                } catch {}
-
                 router.push(
                   `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}`
                 );
