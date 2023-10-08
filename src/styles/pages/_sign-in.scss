@@ -8,6 +8,12 @@
     
 }
 
+#captcha-container{
+  iframe{
+    width: 100% !important;
+  }
+}
+
 .signin{
   min-height: 100vh;
   max-width: 100%;

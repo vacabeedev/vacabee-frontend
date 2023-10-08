@@ -16,6 +16,8 @@ import { getTokenEmailOnBackend } from "@/util/auth";
 
 import digiWallet from "../public/icons/digital-wallet.svg";
 
+import Turnstile, { useTurnstile } from "react-turnstile";
+
 import "../styles/pages/_sign-up.scss";
 import "../styles/_button.scss";
 import Image from "next/image";
@@ -33,6 +35,8 @@ export const SignUpWeb3 = (objectIn: any) => {
   const referralIdIn = objectIn.obj1.referralId; //TODO:
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
+
+  const turnstile = useTurnstile();
 
   // const {
   // 	connectWallet,
@@ -80,6 +84,8 @@ export const SignUpWeb3 = (objectIn: any) => {
     setCheckbox(!isChecked);
   };
 
+  let turnstileId = "";
+  
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
@@ -114,6 +120,12 @@ export const SignUpWeb3 = (objectIn: any) => {
           timeout: 5000,
         }
       );
+
+      if(turnstileId){
+        try{
+          turnstile.remove(turnstileId);
+        }catch{}
+      }
 
       setVerificationVisible(true);
       setSignUpEnabled(true);
@@ -267,6 +279,41 @@ export const SignUpWeb3 = (objectIn: any) => {
     isWalletDataLoaded = true;
   }
 
+  function verifyCaptchaToken(e: any) {
+    e.preventDefault();
+
+    try{
+      setSignUpEnabled(false);
+      turnstileId = turnstile.render('#captcha-container', {
+        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+        theme: 'light',
+        callback: async function(token: string) {
+            console.log(`Challenge Success ${token}`);
+
+            const captchaStatusResponse = await axios.post(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+              {token: token},
+              {
+                timeout: 5000,
+              }
+            );
+
+            const captchaStatus = await captchaStatusResponse.data;
+
+            if (captchaStatus.success) {
+              console.log("verification ok")
+              signUpFunction(e);
+            } else {
+              setError("Invalid captcha.")
+              setSignUpEnabled(true);
+            }
+        },
+      });
+    }catch{
+      signUpFunction(e);
+    }
+  }
+
   if (isActive) {
     return (
       <div className="signup--web3 w-1/2 mx-auto">
@@ -381,12 +428,18 @@ export const SignUpWeb3 = (objectIn: any) => {
           )}
 
           {correctNetwork ? (
+            
             <div className="signup--cta">
+              <div id="captcha-container" className="p-2" >
+        
+        </div>
+
               {(account?.length || 0) > 0 ? (
                 <button
                   type="submit"
                   onClick={
-                    verificationVisible ? verifyEmailFunction : signUpFunction
+                    verificationVisible ? verifyEmailFunction : verifyCaptchaToken
+                    //verificationVisible ? verifyEmailFunction : signUpFunction
                   }
                   className="btn "
                   disabled={!(signUpEnabled && isChecked)}
