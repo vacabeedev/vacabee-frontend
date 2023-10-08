@@ -1,4 +1,4 @@
-import { saveToken } from "@/util/auth";
+import { getTapfClickId, saveToken } from "@/util/auth";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -123,7 +123,8 @@ export const SignUpWeb2 = (objectIn: any) => {
         email: email,
         fullname: fullname,
         password: password,
-        referral: referralIdIn
+        referral: referralIdIn,
+        tapf_click_id: getTapfClickId()
       };
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web2`,
