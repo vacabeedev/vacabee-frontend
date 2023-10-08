@@ -31,8 +31,6 @@ import { priceGhlOpportunity } from "@/util/ghl";
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
-  const oppGhl = objectIn.obj1.oppGhl;
-  const emailTmp = objectIn.obj1.email; //TODO:
 
   const stripe = useStripe();
   const elements = useElements();
@@ -75,7 +73,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&oppGhl=${oppGhl}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
       },
     });
 
@@ -100,7 +98,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
       setTier3price(tierPrices[2]);
 
       try{
-        await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)], emailTmp);
+        await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
       }catch{}
       
       // try {

@@ -7,7 +7,6 @@ import { getToken, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { LoadingCoinbase } from "@/components/LoadingCoinbase";
 import axios from "axios";
-import { wonGhlOpportunity } from "@/util/ghl";
 
 type WindowWithDataLayer = Window & {
   dataLayer: Record<string, any>[];
@@ -29,12 +28,6 @@ export default function CheckoutCoinbaseLoading(params: any) {
     params && params.searchParams && params.searchParams.coinbaseIntentId
       ? params.searchParams.coinbaseIntentId
       : null;
-  
-  let oppGhl =
-  params && params.searchParams && params.searchParams.oppGhl
-    ? params.searchParams.oppGhl
-    : 0;
-
 
   useEffect(() => {
     let allok = false;
@@ -96,10 +89,6 @@ export default function CheckoutCoinbaseLoading(params: any) {
                 'event': 'purchase'
                 });
             }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
-
-            try{
-              await wonGhlOpportunity(oppGhl, emailTmp);
-            }catch{}
 
             router.push("/home");
             break;
