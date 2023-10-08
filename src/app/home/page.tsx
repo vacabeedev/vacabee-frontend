@@ -24,6 +24,7 @@ import useNftCustodyContract from "../web3-stuff/hooks/web3react/useCustodyContr
 
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCode } from "../web3-stuff/hooks/getCoinbaseCharge";
+import { InfoModal } from "@/components/InfoModal";
 
 export default function Home() {
   const router = useRouter();
@@ -925,10 +926,9 @@ export default function Home() {
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
-
       {
         (showModalPlatformAccess && !showModalPhone) &&
-        <></>
+        <InfoModal />
       }
     </>
   );
