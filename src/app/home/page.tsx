@@ -927,7 +927,7 @@ export default function Home() {
       ) : null}
 
       {
-        showModalPlatformAccess &&
+        (showModalPlatformAccess && !showModalPhone) &&
         <></>
       }
     </>
