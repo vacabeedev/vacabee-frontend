@@ -22,7 +22,7 @@ export default function TermsAndConditions() {
           </div>
         </div>
         <div className="termAndCond--headerAction">
-          <p className="hover:text-amber-300 pt-2" onClick={() => router.back()}>Back</p>
+          <p className="hover:text-amber-300 hover:cursor-pointer pt-2" onClick={() => router.back()}>Back</p>
         </div>
       </div>
       <div className="termAndCond--title mb-4">
