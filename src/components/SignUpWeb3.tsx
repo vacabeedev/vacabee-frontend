@@ -2,6 +2,7 @@
 import {
   getTapfClickId,
   getWalletConnectionType,
+  removeTapfClickId,
   saveToken,
   saveWalletConnectionType,
 } from "@/util/auth";
@@ -139,6 +140,8 @@ export const SignUpWeb3 = (objectIn: any) => {
           turnstile.remove(turnstileId);
         }catch{}
       }
+
+      removeTapfClickId();
 
       setVerificationVisible(true);
       setSignUpEnabled(true);
