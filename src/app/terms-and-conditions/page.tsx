@@ -1,9 +1,10 @@
+"use client";
 /* eslint-disable react/no-unescaped-entities */
 import Link from "next/link";
 import Image from "next/image";
 import "./_terms-and-conditions.scss";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/navigation'
 
 export default function TermsAndConditions() {
   const router = useRouter();
