@@ -3,13 +3,14 @@ import "../../styles/pages/_sign-up.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Link from "next/link";
 import { SignUpWeb2 } from "@/components/SignUpWeb2";
 import { SignUpWeb3 } from "@/components/SignUpWeb3";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { Web3ContextProviderNsfw } from "../web3-stuff/libs/components/Web3ContextProviderNsfw";
+import axios from "axios";
 
 export default function SignUp(params: any) {
   const tier =
@@ -55,6 +56,27 @@ export default function SignUp(params: any) {
     { name: "Sign up", href: "#", status: "current" },
     { name: "Checkout", href: "#", status: "" },
   ];
+
+  useEffect(() => {
+    const tapfiliateClickTemp = async () => {      
+    try {
+      if (referralId) {
+        await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
+          {
+            referral:referralId
+          },
+          {
+            timeout: 5000
+          }
+        );
+      }
+    } catch {}
+    };
+    
+    tapfiliateClickTemp();
+  }, [referralId]);
+
   return (
     
     <div
