@@ -606,7 +606,8 @@ export default function Home() {
             !isUserWhitelisted 
             &&
             <div className="flex justify-center items-center content-center">
-              <p className="text-gray-300 text-sm">Platform access starts in October, 2023.</p>
+              <p className="text-gray-300 text-sm">
+              Your membership and contracted benefits will be available before October, 31st.</p>
             </div>
           }
         </div>
@@ -928,7 +929,9 @@ export default function Home() {
       ) : null}
       {
         (showModalPlatformAccess && !showModalPhone) &&
-        <InfoModal />
+        <InfoModal closeModal={hideModalPlatformAccess} 
+          message="Your membership and contracted benefits will be available before October, 31st."
+        />
       }
     </>
   );
