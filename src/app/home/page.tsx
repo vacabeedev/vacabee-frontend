@@ -479,7 +479,7 @@ export default function Home() {
                 </a>
               ) : null}
 
-              {!walletAttached ? (
+              {(!walletAttached && isUserWhitelisted) ? (
                 <a
                   onClick={showShowModalExtractNft}
                   style={{ cursor: "pointer" }}
