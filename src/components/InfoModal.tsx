@@ -21,10 +21,10 @@ export const InfoModal = ({
               height={80}
               alt="Travel Vacabee"
             />
-            <h1 className="text-white text-center">INFO</h1>
+            {/* <h1 className="text-white text-center">INFO</h1> */}
           </div>
           <div className="infomodal--message py-6">
-            <h4 className="text-white text-center px-2 font-bold">
+            <h4 className="text-center px-2 font-bold">
               {/* {message} */}
               Your membership and contracted benefits will be available
               <br />
