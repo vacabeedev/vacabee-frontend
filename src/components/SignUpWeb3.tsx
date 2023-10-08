@@ -28,7 +28,7 @@ import Link from "next/link";
 import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
-import { createGhlContact, openGhlOpportunity } from "@/util/ghl";
+import { createGhlContact } from "@/util/ghl";
 
 let isWalletDataLoaded = false;
 export const SignUpWeb3 = (objectIn: any) => {
@@ -121,7 +121,8 @@ export const SignUpWeb3 = (objectIn: any) => {
         address: account,
         signature: signature,
         fullname: fullname,
-        referral: referralIdIn
+        referral: referralIdIn, 
+        utm1, utm2, utm3, utm4, utm5
       };
 
       const response = await axios.post(
@@ -217,13 +218,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       let ghlOportunityId = "";
 
       try{
-        const responseGHL = await createGhlContact(email, fullname, utm1, utm2, utm3, utm4, utm5);
-        if(responseGHL.data.contact){
-          const responseGHLoppor = await openGhlOpportunity(responseGHL.data.contact.id, `${email} - Sign Up Web3`);
-          if(responseGHLoppor.data.id){
-            ghlOportunityId = 'oppGhl=' + responseGHLoppor.data.id;
-          }
-        }
+        await createGhlContact(utm1, utm2, utm3, utm4, utm5);
       }catch{}
 
       if (tier) {

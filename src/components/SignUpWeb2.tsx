@@ -12,7 +12,7 @@ import eyeIcon from "../public/icons/password_eye.svg";
 import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
 import Turnstile, { useTurnstile } from "react-turnstile";
-import { createGhlContact, openGhlOpportunity } from "@/util/ghl";
+import { createGhlContact } from "@/util/ghl";
 
 export const SignUpWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
@@ -216,13 +216,7 @@ export const SignUpWeb2 = (objectIn: any) => {
       let ghlOportunityId = "";
 
       try{
-        const responseGHL = await createGhlContact(email, fullname, utm1, utm2, utm3, utm4, utm5);
-        if(responseGHL.data.contact){
-          const responseGHLoppor = await openGhlOpportunity(responseGHL.data.contact.id,  `${email} - Sign Up Web2`);
-          if(responseGHLoppor.data.id){
-            ghlOportunityId = 'oppGhl=' + responseGHLoppor.data.id;
-          }
-        }
+        await createGhlContact(utm1, utm2, utm3, utm4, utm5);
       }catch{}
 
       if (tier>=0) {
