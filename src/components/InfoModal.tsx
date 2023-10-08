@@ -33,11 +33,11 @@ export const InfoModal = ({
           </div>
           <div className="infomodal--footer">
             <button
-              className="btn font-bold uppercase text-sm px-2 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+              className="btn font-bold text-sm px-2 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
               type="button"
               onClick={closeModal}
             >
-              Close Modal
+              Close
             </button>
           </div>
         </div>
