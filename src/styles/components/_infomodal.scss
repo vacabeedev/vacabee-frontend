@@ -1,0 +1,33 @@
+.infomodal{
+    
+    &--content{
+        padding: 20px;
+        border: 1px solid #fff;
+        border-radius: 10px;
+        // background-color: #2a2a2a;
+        background-color: #fff;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+       z-index: 1000;
+       overflow-y: hidden;
+       
+    }
+    &--footer{
+        .btn{
+            margin: auto;
+            padding: 6px 25px;
+            font-size: 14px;
+        }
+    }
+}
+
+@media only screen and (min-width: 150px) and (max-width: 800px) {
+    .infomodal{
+        &--content{
+            width: 86%;
+            top: 55%;
+        }
+    }
+    }
