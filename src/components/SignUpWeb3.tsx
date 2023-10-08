@@ -422,7 +422,6 @@ export const SignUpWeb3 = (objectIn: any) => {
                   <Link
                     href="/terms-and-conditions"
                     className="underline font-semibold hover:text-amber-400"
-                    target="_blank"
                   >
                     Terms & Conditions
                   </Link>

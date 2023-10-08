@@ -3,25 +3,25 @@ import Link from "next/link";
 import Image from "next/image";
 import "./_terms-and-conditions.scss";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
+import { useRouter } from 'next/router'
 
 export default function TermsAndConditions() {
+  const router = useRouter();
   return (
     <div className="container w-full bg-cover ">
       <div className="termAndCond--header flex justify-between pt-6 px-8  ">
         <div className="termAndCond--headerLogo">
-          <Link href={"/sign-up"}>
+          <div>
             <Image
               src={vacabeeLogo}
               width={180}
               height={70}
               alt="Logo Vacabee"
             />
-          </Link>
+          </div>
         </div>
         <div className="termAndCond--headerAction">
-          <Link href={"/sign-up"}>
-            <p className="hover:text-amber-300 pt-2">Back</p>
-          </Link>
+          <p className="hover:text-amber-300 pt-2" onClick={() => router.back()}>Back</p>
         </div>
       </div>
       <div className="termAndCond--title mb-4">
