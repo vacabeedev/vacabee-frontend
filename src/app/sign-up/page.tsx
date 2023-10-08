@@ -11,6 +11,7 @@ import { SignUpWeb3 } from "@/components/SignUpWeb3";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { Web3ContextProviderNsfw } from "../web3-stuff/libs/components/Web3ContextProviderNsfw";
 import axios from "axios";
+import { getTapfClickId } from "@/util/auth";
 
 export default function SignUp(params: any) {
   const tier =
@@ -81,8 +82,9 @@ export default function SignUp(params: any) {
       }
     } catch {}
     };
-    
-    tapfiliateClickTemp();
+    if(!getTapfClickId()){
+      tapfiliateClickTemp();
+    }
   }, [referralId]);
 
   return (
