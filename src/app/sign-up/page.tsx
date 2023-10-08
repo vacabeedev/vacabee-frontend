@@ -61,7 +61,7 @@ export default function SignUp(params: any) {
     const tapfiliateClickTemp = async () => {      
     try {
       if (referralId) {
-        await axios.post(
+        const tapfResp = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
           {
             referral:referralId
@@ -70,6 +70,14 @@ export default function SignUp(params: any) {
             timeout: 5000
           }
         );
+
+        if(tapfResp.status == 200){          
+          try {
+            localStorage.setItem("tapf_click_id", tapfResp.data.click_id);
+          } catch (e: any) {
+            console.log(e.message);
+          }
+        }
       }
     } catch {}
     };

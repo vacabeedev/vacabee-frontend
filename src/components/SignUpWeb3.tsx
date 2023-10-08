@@ -1,5 +1,6 @@
 "use client";
 import {
+  getTapfClickId,
   getWalletConnectionType,
   saveToken,
   saveWalletConnectionType,
@@ -121,8 +122,8 @@ export const SignUpWeb3 = (objectIn: any) => {
         address: account,
         signature: signature,
         fullname: fullname,
-        referral: referralIdIn, 
-        utm1, utm2, utm3, utm4, utm5
+        referral: referralIdIn,
+        tapf_click_id: getTapfClickId()
       };
 
       const response = await axios.post(
