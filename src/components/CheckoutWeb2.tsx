@@ -26,10 +26,13 @@ import {
   PayPalMessages,
 } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
+import { priceGhlOpportunity } from "@/util/ghl";
 
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
+  const oppGhl = objectIn.obj1.oppGhl;
+  const emailTmp = objectIn.obj1.email; //TODO:
 
   const stripe = useStripe();
   const elements = useElements();
@@ -67,28 +70,12 @@ export const CheckoutWeb2 = (objectIn: any) => {
 
     setIsLoading(true);
 
-    try {
-      if (referralId) {
-        const requestBody = {
-          referral: referralId,
-        };
-        const response = await axios.put(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-          requestBody,
-          {
-            timeout: 5000,
-            headers: { "x-access-token": getToken() },
-          }
-        );
-      }
-    } catch {}
-
     const { error } = await stripe.confirmPayment({
       elements,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&oppGhl=${oppGhl}` || "",
       },
     });
 
@@ -106,11 +93,31 @@ export const CheckoutWeb2 = (objectIn: any) => {
   };
 
   useEffect(() => {
-    const getTierPricesTemp = async () => {
+    const getTierPricesTemp = async () => {     
       const tierPrices = await getTierPrices();
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
+
+      try{
+        await priceGhlOpportunity(oppGhl, tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)], emailTmp);
+      }catch{}
+      
+      // try {
+      //   if (referralId) {
+      //     const requestBody = {
+      //       referral: referralId,
+      //     };
+      //     const response = await axios.put(
+      //       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+      //       requestBody,
+      //       {
+      //         timeout: 5000,
+      //         headers: { "x-access-token": getToken() },
+      //       }
+      //     );
+      //   }
+      // } catch {}
     };
     getTierPricesTemp();
   }, []);
@@ -235,22 +242,6 @@ export const CheckoutWeb2 = (objectIn: any) => {
             }}
             onApprove={async (data, actions) => {
               try {
-                try {
-                  if (referralId) {
-                    const requestBody = {
-                      referral: referralId,
-                    };
-                    const response = await axios.put(
-                      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-                      requestBody,
-                      {
-                        timeout: 5000,
-                        headers: { "x-access-token": getToken() },
-                      }
-                    );
-                  }
-                } catch {}
-
                 router.push(
                   `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}`
                 );

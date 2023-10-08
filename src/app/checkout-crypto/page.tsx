@@ -12,6 +12,8 @@ import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 
+let emailTmp = "";
+
 export default function CheckoutCrypto(params: any) {
   const router = useRouter();
   const [validated, setValidated] = useState(false);
@@ -28,7 +30,12 @@ export default function CheckoutCrypto(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
-  const obj1 = { tier: tier, referralId: referralId };
+      
+  const oppGhl =
+  params && params.searchParams && params.searchParams.oppGhl
+    ? params.searchParams.oppGhl
+    : "";
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -39,6 +46,8 @@ export default function CheckoutCrypto(params: any) {
         !validateTokenData.hasNft
       ) {
         setValidated(true);
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
       } else if (
         validateTokenData &&
         validateTokenData.tokenValid &&

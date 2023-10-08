@@ -82,6 +82,11 @@ export default function Home() {
         setAriviaLoading(false);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
         setIsUserWhitelisted(validateTokenData.isWhitelisted);
+
+        if(!validateTokenData.isWhitelisted){
+          setShowModalPlatformAccess(true);
+        }
+
         if (
           !validateTokenData.phoneNumberVerified &&
           validateTokenData.phoneNumber
@@ -138,10 +143,10 @@ export default function Home() {
 
   const sendSmsFunction = async (e: any) => {
     e.preventDefault();
-    if (!isValidPhoneNumber(phoneNumber)) {
-      setError("Phone number is invalid");
-      return;
-    }
+    // if (!isValidPhoneNumber(phoneNumber)) {
+    //   setError("Phone number is invalid");
+    //   return;
+    // }
     setError("");
 
     try {
@@ -302,10 +307,10 @@ export default function Home() {
 
   const resendVerificationFunction = async (e: any) => {
     e.preventDefault();
-    if (!isValidPhoneNumber(phoneNumber)) {
-      setError("Phone number is invalid");
-      return;
-    }
+    // if (!isValidPhoneNumber(phoneNumber)) {
+    //   setError("Phone number is invalid");
+    //   return;
+    // }
     setError("");
 
     try {
@@ -437,6 +442,11 @@ export default function Home() {
     };
 
     setTimeout(makeCoinbasePaymentStatusFetch, 100);
+  };
+  
+  const [showModalPlatformAccess, setShowModalPlatformAccess] = useState(false);
+  const hideModalPlatformAccess = () => {
+    setShowModalPlatformAccess(false);
   };
 
   if (!validated || ariviaLoading || eduhiveLoading) {
@@ -916,7 +926,10 @@ export default function Home() {
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
-      <InfoModal />
+      {
+        (showModalPlatformAccess && !showModalPhone) &&
+        <InfoModal />
+      }
     </>
   );
 }

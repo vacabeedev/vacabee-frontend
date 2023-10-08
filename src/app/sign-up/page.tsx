@@ -20,7 +20,29 @@ export default function SignUp(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
-  const obj1 = { tier: tier, referralId: referralId };
+
+  const utm1 =
+  params && params.searchParams && params.searchParams.utm_source
+    ? params.searchParams.utm_source
+    : "";
+  const utm2 =
+  params && params.searchParams && params.searchParams.utm_campaign
+    ? params.searchParams.utm_campaign
+    : "";
+  const utm3 =
+  params && params.searchParams && params.searchParams.utm_name
+    ? params.searchParams.utm_name
+    : "";
+  const utm4 =
+  params && params.searchParams && params.searchParams.utm_term
+    ? params.searchParams.utm_term
+    : "";
+  const utm5 =
+  params && params.searchParams && params.searchParams.utm_content
+    ? params.searchParams.utm_content
+    : "";
+
+  const obj1 = { tier: tier, referralId: referralId, utm1, utm2, utm3, utm4, utm5};
 
   const [activeTab, setActiveTab] = useState("web2");
   const handleWeb2 = () => {

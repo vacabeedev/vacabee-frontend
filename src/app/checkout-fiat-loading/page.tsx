@@ -7,6 +7,15 @@ import { getToken, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { LoadingPayment } from "@/components/LoadingPayment";
 import axios from "axios";
+import { wonGhlOpportunity } from "@/util/ghl";
+
+type WindowWithDataLayer = Window & {
+  dataLayer: Record<string, any>[];
+};
+
+declare const window: WindowWithDataLayer;
+
+let emailTmp = "";
 
 export default function CheckoutFiatLoading(params: any) {
   const router = useRouter();
@@ -30,6 +39,12 @@ export default function CheckoutFiatLoading(params: any) {
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
       : 0;
+      
+  let oppGhl =
+    params && params.searchParams && params.searchParams.oppGhl
+      ? params.searchParams.oppGhl
+      : 0;
+
 
   useEffect(() => {
     let allok = false;
@@ -45,6 +60,7 @@ export default function CheckoutFiatLoading(params: any) {
       ) {
         router.push("/home");
       } else {
+        emailTmp = validateTokenData.email;
         if (redirectStatus && redirectStatus == "failed") {
           let lastTier = -1;
           try {
@@ -85,13 +101,17 @@ export default function CheckoutFiatLoading(params: any) {
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
-              
-            try{
-              (window as any).dataLayer.push({
-                'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
-                'event': 'purchase'
-                });
-            }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+                
+              try{
+                window.dataLayer.push({
+                  'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
+                  'event': 'purchase'
+                  });
+              }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+
+              try{
+                await wonGhlOpportunity(oppGhl, emailTmp);
+              }catch{}
 
               router.push("/home");
               break;

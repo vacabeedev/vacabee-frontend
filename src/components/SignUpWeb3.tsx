@@ -28,11 +28,18 @@ import Link from "next/link";
 import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
+import { createGhlContact, openGhlOpportunity } from "@/util/ghl";
 
 let isWalletDataLoaded = false;
 export const SignUpWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const referralIdIn = objectIn.obj1.referralId; //TODO:
+
+  const utm1 = objectIn.obj1.utm1; //TODO:
+  const utm2 = objectIn.obj1.utm2; //TODO:
+  const utm3 = objectIn.obj1.utm3; //TODO:
+  const utm4 = objectIn.obj1.utm4; //TODO:
+  const utm5 = objectIn.obj1.utm5; //TODO:
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -90,16 +97,19 @@ export const SignUpWeb3 = (objectIn: any) => {
     e.preventDefault();
     if (fullname === "") {
       setError("Full name is required");
+      setSignUpEnabled(true);
       return;
     }
     if (!isValidEmail(email)) {
       setError("Email is invalid");
+      setSignUpEnabled(true);
       return;
     }
 
     setError("");
     try {
       if (!email || !fullname || !account) {
+        setSignUpEnabled(true);
         return;
       }
 
@@ -111,6 +121,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         address: account,
         signature: signature,
         fullname: fullname,
+        referral: referralIdIn
       };
 
       const response = await axios.post(
@@ -203,10 +214,22 @@ export const SignUpWeb3 = (objectIn: any) => {
 
       const referralId = referralIdIn ? `ref=${referralIdIn}` : "";
 
+      let ghlOportunityId = "";
+
+      try{
+        const responseGHL = await createGhlContact(email, fullname, utm1, utm2, utm3, utm4, utm5);
+        if(responseGHL.data.contact){
+          const responseGHLoppor = await openGhlOpportunity(responseGHL.data.contact.id, `${email} - Sign Up Web3`);
+          if(responseGHLoppor.data.id){
+            ghlOportunityId = 'oppGhl=' + responseGHLoppor.data.id;
+          }
+        }
+      }catch{}
+
       if (tier) {
-        router.push(`/checkout-crypto?tier=${tier}&${referralId}`);
+        router.push(`/checkout-crypto?tier=${tier}&${referralId}&${ghlOportunityId}`);
       } else {
-        router.push(`/membership?${referralId}`);
+        router.push(`/membership?${referralId}&${ghlOportunityId}`);
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {
