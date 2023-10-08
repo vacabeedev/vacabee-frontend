@@ -1,4 +1,4 @@
-import { getTapfClickId, saveToken } from "@/util/auth";
+import { getTapfClickId, removeTapfClickId, saveToken } from "@/util/auth";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -140,6 +140,8 @@ export const SignUpWeb2 = (objectIn: any) => {
         }catch{}
       }
 
+      removeTapfClickId();
+      
       setVerificationVisible(true);
       setSignUpEnabled(true);
     } catch (err: any) {
