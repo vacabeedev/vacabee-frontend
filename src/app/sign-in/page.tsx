@@ -14,7 +14,6 @@ import { Web3ContextProviderNsfw } from "../web3-stuff/libs/components/Web3Conte
 import { SignInWeb2 } from "@/components/SignInWeb2";
 import { SignInWeb3 } from "@/components/SignInWeb3";
 import { Loading } from "@/components/Loading";
-import { CookieBanner } from "@/components/CookieBanner";
 
 export default function SignIn() {
   const router = useRouter();
@@ -223,8 +222,6 @@ export default function SignIn() {
             </div>
           </div>
         </div>
-
-        <CookieBanner />
       </div>
     </div>
   );
