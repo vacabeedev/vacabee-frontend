@@ -248,7 +248,7 @@ export const SignInWeb2 = () => {
           </>
         )}
         
-        <div id="captcha-container" className="p-2" >
+        <div id="captcha-container" className="px-2" >
         
         </div>
 

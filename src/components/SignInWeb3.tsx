@@ -249,7 +249,7 @@ export const SignInWeb3 = () => {
         </div>
       ) : null}
       
-      <div id="captcha-container-1" className="p-2" >
+      <div id="captcha-container-1" className="px-2" >
         
         </div>
 
