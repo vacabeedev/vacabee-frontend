@@ -7,6 +7,7 @@ import UserPreferencesContextProvider from "../util/mrbeeContext";
 import Head from "next/head";
 import { Analytics } from "@/components/Analytics";
 import Script from "next/script";
+import { CookieBanner } from "@/components/CookieBanner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -40,6 +41,7 @@ export default function RootLayout({
         <Web3ContextProviderNsfw>
           <UserPreferencesContextProvider>
             {children}
+            <CookieBanner/>
           </UserPreferencesContextProvider>
         </Web3ContextProviderNsfw>
       </body>
