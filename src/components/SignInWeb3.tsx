@@ -232,7 +232,7 @@ export const SignInWeb3 = () => {
       {error && (<>
           <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
           {emailResend && (
-            <p className="pt-1 text-sm text-center" style={{ cursor: "pointer"}}
+            <p className="pt-1 text-sm text-center hover:cursor-pointer hover:underline" 
             onClick={captchaResendEmail}>Resend email?</p>
           )}
           </>
