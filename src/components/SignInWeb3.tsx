@@ -25,6 +25,7 @@ import useSignMessage from "@/app/web3-stuff/hooks/web3react/signMessageWeb3Reac
 import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { useWeb3React } from "@web3-react/core";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
+import { useTurnstile } from "react-turnstile";
 
 let isWalletDataLoaded = false;
 
@@ -36,6 +37,11 @@ export const SignInWeb3 = () => {
   const router = useRouter();
 
   const [error, setError] = useState("");
+
+  const [emailResend, setEmailResend] = useState("");
+
+  const turnstile = useTurnstile();
+  let turnstileId = "";
 
   const closeModalAndLogin = (e: any) => {
     //console.log("CLOSE MODAL");
@@ -99,6 +105,9 @@ export const SignInWeb3 = () => {
     } catch (err: any) {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
+        if(err.response?.data?.email){
+          setEmailResend(err.response?.data?.email);
+        }
       } else {
         setError("Unknown error occured.");
       }
@@ -140,6 +149,52 @@ export const SignInWeb3 = () => {
     } catch {}
   };
 
+  
+  function captchaResendEmail(e: any) {
+    e.preventDefault();
+
+    try{
+      setError("");
+      turnstileId = turnstile.render('#captcha-container', {
+        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+        theme: 'light',
+        callback: async function(token: string) {
+            console.log(`Challenge Success ${token}`);
+  
+            const captchaStatusResponse = await axios.post(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+              {token: token},
+              {
+                timeout: 5000,
+              }
+            );
+  
+            const captchaStatus = await captchaStatusResponse.data;
+  
+            if (captchaStatus.success) {              
+              await axios.post(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
+                {email: emailResend},
+                {
+                  timeout: 5000,
+                }
+              );
+              
+              if(turnstileId){
+                try{
+                  turnstile.remove(turnstileId);
+                }catch{}
+              }
+              setEmailResend("");
+            } else {
+              setError("Invalid captcha.");
+            }
+        },
+      });
+    }catch{
+    }
+  }
+
   return (
     <>
       <button
@@ -173,9 +228,16 @@ export const SignInWeb3 = () => {
           <Image src={digiWallet} width={25} height={25} alt="backtolanding" />
         )}
       </button>
-      {error && (
-        <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
-      )}
+      
+      {error && (<>
+          <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+          {emailResend && (
+            <p className="pt-1 text-sm text-center hover:cursor-pointer hover:underline" 
+            onClick={captchaResendEmail}>Resend email?</p>
+          )}
+          </>
+        )}
+
       {isActive ? (
         <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
           <a
