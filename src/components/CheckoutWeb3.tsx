@@ -211,6 +211,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--btnCoinbase">
                   <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
                 </div>
+                <div className="pt-2">
+                  <Link
+                    href={`/checkout-fiat?tier=${tier}`}
+                    className="underline text-center font-semibold hover:text-amber-400"
+                  >
+                    or Pay using Fiat
+                  </Link>
+                </div>
               </>
             ) : null}
 
@@ -237,6 +245,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className="checkout--btnCoinbase">
                   <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
+                </div>
+                <div className="pt-2">
+                  <Link
+                    href={`/checkout-fiat?tier=${tier}`}
+                    className="underline text-center font-semibold hover:text-amber-400"
+                  >
+                    or Pay using Fiat
+                  </Link>
                 </div>
               </>
             ) : null}
