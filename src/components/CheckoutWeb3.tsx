@@ -214,7 +214,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="pt-2">
                   <Link
                     href={`/checkout-fiat?tier=${tier}`}
-                    className="underline text-center font-semibold hover:text-amber-400"
+                    className="underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
                   </Link>
@@ -249,7 +249,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="pt-2">
                   <Link
                     href={`/checkout-fiat?tier=${tier}`}
-                    className="underline text-center font-semibold hover:text-amber-400"
+                    className="underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
                   </Link>
@@ -284,7 +284,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="pt-2">
                   <Link
                     href={`/checkout-fiat?tier=${tier}`}
-                    className="underline text-center font-semibold hover:text-amber-400"
+                    className="underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
                   </Link>
