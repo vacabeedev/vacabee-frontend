@@ -84,6 +84,21 @@ export const getToken = () => {
   return null;
 };
 
+export const getTapfClickId = () => {
+  if (localStorage && localStorage.getItem("tapf_click_id")) {
+    let tmpClick = localStorage.getItem("tapf_click_id");
+    return tmpClick ? tmpClick : null;
+  }
+
+  return null;
+};
+
+export const removeTapfClickId = () => {
+  if (localStorage) {
+    localStorage.removeItem("tapf_click_id");
+  }
+};
+
 export const removeToken = () => {
   localStorage.removeItem("user");
   //localStorage.removeItem('isAuthenticated');

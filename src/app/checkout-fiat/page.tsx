@@ -17,6 +17,8 @@ import { Loading } from "@/components/Loading";
 const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
 const stripePromise = loadStripe(stripeKey);
 
+let emailTmp = "";
+
 export default function CheckoutFiat(params: any) {
   const router = useRouter();
   const [clientSecret, setClientSecret] = useState("");
@@ -34,7 +36,12 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
-  const obj1 = { tier: tier, referralId: referralId };
+      
+  const oppGhl =
+  params && params.searchParams && params.searchParams.oppGhl
+    ? params.searchParams.oppGhl
+    : "";
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -47,6 +54,9 @@ export default function CheckoutFiat(params: any) {
         validateTokenData.hasNft
       ) {
         router.push("/home");
+      }else{
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
       }
       setValidated(true);
     };

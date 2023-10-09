@@ -8,6 +8,14 @@ import { useRouter } from "next/navigation";
 import { LoadingCoinbase } from "@/components/LoadingCoinbase";
 import axios from "axios";
 
+type WindowWithDataLayer = Window & {
+  dataLayer: Record<string, any>[];
+};
+
+declare const window: WindowWithDataLayer;
+
+let emailTmp = "";
+
 export default function CheckoutCoinbaseLoading(params: any) {
   const router = useRouter();
 
@@ -34,6 +42,8 @@ export default function CheckoutCoinbaseLoading(params: any) {
         validateTokenData.hasNft
       ) {
         router.push("/home");
+      }else{
+        emailTmp = validateTokenData.email;
       }
     };
     validateTokenTemp();
@@ -74,7 +84,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
             allok = true;
 
             try{
-              (window as any).dataLayer.push({
+              window.dataLayer.push({
                 'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
                 'event': 'purchase'
                 });

@@ -3,13 +3,15 @@ import "../../styles/pages/_sign-up.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Link from "next/link";
 import { SignUpWeb2 } from "@/components/SignUpWeb2";
 import { SignUpWeb3 } from "@/components/SignUpWeb3";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { Web3ContextProviderNsfw } from "../web3-stuff/libs/components/Web3ContextProviderNsfw";
+import axios from "axios";
+import { getTapfClickId } from "@/util/auth";
 
 export default function SignUp(params: any) {
   const tier =
@@ -20,7 +22,29 @@ export default function SignUp(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
-  const obj1 = { tier: tier, referralId: referralId };
+
+  const utm1 =
+  params && params.searchParams && params.searchParams.utm_source
+    ? params.searchParams.utm_source
+    : "";
+  const utm2 =
+  params && params.searchParams && params.searchParams.utm_campaign
+    ? params.searchParams.utm_campaign
+    : "";
+  const utm3 =
+  params && params.searchParams && params.searchParams.utm_name
+    ? params.searchParams.utm_name
+    : "";
+  const utm4 =
+  params && params.searchParams && params.searchParams.utm_term
+    ? params.searchParams.utm_term
+    : "";
+  const utm5 =
+  params && params.searchParams && params.searchParams.utm_content
+    ? params.searchParams.utm_content
+    : "";
+
+  const obj1 = { tier: tier, referralId: referralId, utm1, utm2, utm3, utm4, utm5};
 
   const [activeTab, setActiveTab] = useState("web2");
   const handleWeb2 = () => {
@@ -33,6 +57,36 @@ export default function SignUp(params: any) {
     { name: "Sign up", href: "#", status: "current" },
     { name: "Checkout", href: "#", status: "" },
   ];
+
+  useEffect(() => {
+    const tapfiliateClickTemp = async () => {      
+    try {
+      if (referralId) {
+        const tapfResp = await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
+          {
+            referral:referralId
+          },
+          {
+            timeout: 5000
+          }
+        );
+
+        if(tapfResp.status == 200){          
+          try {
+            localStorage.setItem("tapf_click_id", tapfResp.data.click_id);
+          } catch (e: any) {
+            console.log(e.message);
+          }
+        }
+      }
+    } catch {}
+    };
+    if(!getTapfClickId()){
+      tapfiliateClickTemp();
+    }
+  }, [referralId]);
+
   return (
     
     <div

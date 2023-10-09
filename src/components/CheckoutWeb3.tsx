@@ -20,6 +20,7 @@ import { useWeb3React } from "@web3-react/core";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { Loading } from "./Loading";
+import { priceGhlOpportunity } from "@/util/ghl";
 
 let priceCalculated = false;
 
@@ -77,22 +78,6 @@ export const CheckoutWeb3 = (objectIn: any) => {
     if (!isActive) return;
     if ((await mint(chosenToken)) != 1) {
     } else {
-      try {
-        if (referralId) {
-          const requestBody = {
-            referral: referralId,
-          };
-          const response = await axios.put(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-            requestBody,
-            {
-              timeout: 5000,
-              headers: { "x-access-token": getToken() },
-            }
-          );
-        }
-      } catch {}
-
       router.push("/home");
     }
   };
@@ -162,6 +147,26 @@ export const CheckoutWeb3 = (objectIn: any) => {
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
+      
+      try{
+        await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
+      }catch{}
+      
+      // try {
+      //   if (referralId) {
+      //     const requestBody = {
+      //       referral: referralId,
+      //     };
+      //     const response = await axios.put(
+      //       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
+      //       requestBody,
+      //       {
+      //         timeout: 5000,
+      //         headers: { "x-access-token": getToken() },
+      //       }
+      //     );
+      //   }
+      // } catch {}
     };
     getTierPricesTemp();
   }, []);
