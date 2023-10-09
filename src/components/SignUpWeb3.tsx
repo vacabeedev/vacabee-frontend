@@ -450,7 +450,7 @@ export const SignUpWeb3 = (objectIn: any) => {
           {correctNetwork ? (
             
             <div className="signup--cta">
-              <div id="captcha-container" className="px-2" >
+              <div id="captcha-container" className="px-2 pb-2" >
         
         </div>
 
