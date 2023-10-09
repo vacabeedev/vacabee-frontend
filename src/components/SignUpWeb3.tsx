@@ -135,12 +135,6 @@ export const SignUpWeb3 = (objectIn: any) => {
         }
       );
 
-      if(turnstileId){
-        try{
-          turnstile.remove(turnstileId);
-        }catch{}
-      }
-
       removeTapfClickId();
 
       setVerificationVisible(true);
@@ -323,7 +317,12 @@ export const SignUpWeb3 = (objectIn: any) => {
             const captchaStatus = await captchaStatusResponse.data;
 
             if (captchaStatus.success) {
-              console.log("verification ok")
+              console.log("verification ok")              
+              if(turnstileId){
+                try{
+                  turnstile.remove(turnstileId);
+                }catch{}
+              }
               signUpFunction(e);
             } else {
               setError("Invalid captcha.")
