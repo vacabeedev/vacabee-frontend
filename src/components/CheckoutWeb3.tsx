@@ -209,7 +209,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
-                  <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
+                  <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
                 <div className="pt-2">
                   <Link
@@ -244,7 +244,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
-                  <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
+                  <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
                 <div className="pt-2">
                   <Link
@@ -279,7 +279,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
-                  <a onClick={showShowModalCoinbase}>Pay using Coinbase</a>
+                  <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
                 <div className="pt-2">
                   <Link
@@ -335,7 +335,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 style={{ cursor: "pointer" }}
                 className="hover:underline  pt-4 text-black"
               >
-                or Pay using Coinbase
+                or Pay using Crypto
               </a>
             </div>
 
@@ -360,7 +360,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                       onPaymentDetected={coinbaseChargePayment}
                       className="btn font-bold mx-4 h-full text-center"
                     >
-                      Proceed to Coinbase
+                      Proceed to Crypto payment
                     </CoinbaseCommerceButton>
                   </div>
                 </div>
