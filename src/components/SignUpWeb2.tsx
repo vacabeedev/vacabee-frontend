@@ -412,7 +412,7 @@ export const SignUpWeb2 = (objectIn: any) => {
             <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
           )}
 
-      <div id="captcha-container" className="px-2" >
+      <div id="captcha-container" className="px-2 pb-2" >
         
         </div>
         
