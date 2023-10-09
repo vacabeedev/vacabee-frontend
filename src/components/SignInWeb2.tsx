@@ -16,6 +16,7 @@ import Turnstile, { useTurnstile } from "react-turnstile";
 export const SignInWeb2 = () => {
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
+  const [emailResend, setEmailResend] = useState("");
 
   const turnstile = useTurnstile();
 
@@ -83,12 +84,6 @@ export const SignInWeb2 = () => {
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
 
-        if(turnstileId){
-          try{
-            turnstile.remove(turnstileId);
-          }catch{}
-        }
-
         if (response.data.hasNft) {
           router.push("/home");
         } else {
@@ -101,6 +96,9 @@ export const SignInWeb2 = () => {
     } catch (err: any) {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
+        if(err.response?.data?.email){
+          setEmailResend(err.response?.data?.email);
+        }
       } else {
         setError("Unknown error occured.");
       }
@@ -131,6 +129,13 @@ export const SignInWeb2 = () => {
   
             if (captchaStatus.success) {
               console.log("verification ok")
+
+              if(turnstileId){
+                try{
+                  turnstile.remove(turnstileId);
+                }catch{}
+              }
+              
               loginFunction(e);
             } else {
               setError("Invalid captcha.")
@@ -142,6 +147,52 @@ export const SignInWeb2 = () => {
       loginFunction(e);
     }
 
+  }
+
+  
+  function captchaResendEmail(e: any) {
+    e.preventDefault();
+
+    try{
+      setError("");
+      turnstileId = turnstile.render('#captcha-container', {
+        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
+        theme: 'light',
+        callback: async function(token: string) {
+            console.log(`Challenge Success ${token}`);
+  
+            const captchaStatusResponse = await axios.post(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
+              {token: token},
+              {
+                timeout: 5000,
+              }
+            );
+  
+            const captchaStatus = await captchaStatusResponse.data;
+  
+            if (captchaStatus.success) {              
+              await axios.post(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
+                {email: emailResend},
+                {
+                  timeout: 5000,
+                }
+              );
+              
+              if(turnstileId){
+                try{
+                  turnstile.remove(turnstileId);
+                }catch{}
+              }
+              setEmailResend("");
+            } else {
+              setError("Invalid captcha.");
+            }
+        },
+      });
+    }catch{
+    }
   }
 
   const [loginEnabled, setLoginEnabled] = useState(true);
@@ -188,10 +239,14 @@ export const SignInWeb2 = () => {
           />
         </i>
 
-        {error && (
+        {error && (<>
           <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
+          {emailResend && (
+            <p className="pt-1 text-sm text-center" style={{ cursor: "pointer"}}
+            onClick={captchaResendEmail}>Resend email?</p>
+          )}
+          </>
         )}
-
         
         <div id="captcha-container" className="p-2" >
         
