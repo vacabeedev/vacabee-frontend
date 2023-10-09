@@ -155,7 +155,7 @@ export const SignInWeb3 = () => {
 
     try{
       setError("");
-      turnstileId = turnstile.render('#captcha-container', {
+      turnstileId = turnstile.render('#captcha-container-1', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
         callback: async function(token: string) {
@@ -237,7 +237,7 @@ export const SignInWeb3 = () => {
           )}
           </>
         )}
-
+      
       {isActive ? (
         <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
           <a
@@ -248,6 +248,10 @@ export const SignInWeb3 = () => {
           </a>
         </div>
       ) : null}
+      
+      <div id="captcha-container-1" className="p-2" >
+        
+        </div>
 
       {showModalWallets ? (
         <>
