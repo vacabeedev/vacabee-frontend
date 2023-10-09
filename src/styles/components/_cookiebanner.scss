@@ -1,0 +1,34 @@
+.cookie{
+    &--container{
+        padding: 20px 30px;
+        position: fixed;
+        bottom: 0px;
+        left: 0;
+        right: 0;
+        background: rgb(0,0,0);
+background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(62,58,58,0.8225884103641457) 56%, rgba(0,0,0,1) 100%);
+    }
+    &--content{
+        text-align: center;
+    }
+    &--btnn {
+        padding: 5px 20px;
+        font-size: 16px;
+        font-weight: 500;
+        background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+        border-radius: 40px;
+        color: black;
+        margin: auto;
+        white-space: nowrap;
+      }
+      .btn:hover{
+        background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+      }
+      .btn:disabled, .btn[disabled]{
+        background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
+        color: #fff;
+      }
+      
+}
+
+
