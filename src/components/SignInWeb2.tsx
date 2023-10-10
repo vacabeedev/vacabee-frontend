@@ -111,6 +111,7 @@ export const SignInWeb2 = () => {
 
     try{
       setLoginEnabled(false);
+      setError("");
       turnstileId = turnstile.render('#captcha-container', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
@@ -238,7 +239,7 @@ export const SignInWeb2 = () => {
             alt="eye"
           />
         </i>
-
+       
         {error && (<>
           <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
           {emailResend && (

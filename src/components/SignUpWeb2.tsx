@@ -62,6 +62,11 @@ export const SignUpWeb2 = (objectIn: any) => {
   const handleChangePassword = (event: any) => {
     setPassword(event.target.value);
   };
+  
+  const [passwordVerification, setPasswordVerification] = useState("");
+  const handleChangePasswordVerification = (event: any) => {
+    setPasswordVerification(event.target.value);
+  };
 
   const [verificationcode, setVerificationCode] = useState("");
   const handleChangeVerification = (event: any) => {
@@ -83,8 +88,7 @@ export const SignUpWeb2 = (objectIn: any) => {
   };
 
   const [verificationVisible, setVerificationVisible] = useState(false);
-  const [verificationResendVisible, setVerificationResendVisible] =
-    useState(true);
+  const [verificationResendVisible, setVerificationResendVisible] = useState(true);
 
   const [signUpEnabled, setSignUpEnabled] = useState(true);
 
@@ -160,6 +164,7 @@ export const SignUpWeb2 = (objectIn: any) => {
 
     try {
       setSignUpEnabled(false);
+      setPasswordVisible(false);
       setVerificationVisible(false);
       setVerificationResendVisible(false);
 
@@ -267,7 +272,16 @@ export const SignUpWeb2 = (objectIn: any) => {
     e.preventDefault();
 
     try{
+
+      if(password != passwordVerification){
+        setError('Passwords do not match.');
+        return;
+      }
+      setError("");
+
       setSignUpEnabled(false);
+      setPasswordVisible(false);
+
       turnstileId = turnstile.render('#captcha-container', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
@@ -341,6 +355,38 @@ export const SignUpWeb2 = (objectIn: any) => {
               disabled={verificationVisible}
               required
               placeholder="Password"
+              className="signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+            />
+
+            <i
+              style={{
+                cursor: "pointer",
+                marginLeft: "-35px",
+                position: "absolute",
+                top: "8px",
+              }}
+              onMouseDown={handleOnClickPassword}
+            >
+              <Image
+                className="mx-auto"
+                style={{ display: "inline-block" }}
+                src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+                width={23}
+                height={20}
+                alt="eye"
+              />
+            </i>
+          </div>
+          
+          <div className="singup--web2pw relative">
+            <input
+              type={passwordVisible ? "text" : "password"}
+              id="password-verification"
+              name="passwordVerification"
+              onChange={handleChangePasswordVerification}
+              disabled={verificationVisible}
+              required
+              placeholder="Confirm Password"
               className="signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
             />
 
