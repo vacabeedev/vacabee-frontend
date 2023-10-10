@@ -300,6 +300,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
     try{
       setSignUpEnabled(false);
+      setError("");
       turnstileId = turnstile.render('#captcha-container', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
