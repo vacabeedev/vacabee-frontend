@@ -11,9 +11,12 @@ background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(62,58,58,0.8225884103
     &--content{
         text-align: center;
     }
+    &--actions{
+      column-gap: 5px !important;
+    }
     &--btnn {
-        padding: 5px 20px;
-        font-size: 16px;
+        padding: 5px 15px;
+        font-size: 14px;
         font-weight: 500;
         background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
         border-radius: 40px;
@@ -21,14 +24,77 @@ background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(62,58,58,0.8225884103
         margin: auto;
         white-space: nowrap;
       }
-      .btn:hover{
+      &--btnn:hover{
         background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
       }
-      .btn:disabled, .btn[disabled]{
+      &--btnn:disabled, .btn[disabled]{
         background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
         color: #fff;
       }
-      
+        
 }
 
+.cookieModal{
+  
+  &--content{
+    padding: 40px;
+    border: 1px solid #fff;
+    border-radius: 30px;
+    // background-color: #2a2a2a;
+    background-image: url(../../public/images/dark-gray-vacabee.jpg);
+    background-repeat: no-repeat; 
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    width: 70%;
+    height: 80%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    overflow: hidden;
+     
+  }
+  &--title{
+    h1{
+      color: #fff;
+      font-size: 32px;
+      font-weight: 600;
+    }
+  }
+  &--message{
+    overflow-y: scroll;
+    text-align: left;
+    p{
+      font-weight: 300;
+    }
+
+  }
+  &--footer{
+      .btn{
+          margin: auto;
+          padding: 6px 25px;
+          font-size: 14px;
+      }
+  }
+}
+
+@media only screen and (min-width: 150px) and (max-width: 800px) {
+  .cookieModal{
+    
+      &--content{
+          width: 95%;
+          height: 90%;
+          top: 52%;
+      }
+      &--title{
+        h1{
+          color: #fff;
+          font-size: 24px;
+          font-weight: 600;
+        }
+      }
+  }
+  }
 

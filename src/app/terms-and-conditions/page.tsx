@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import "./_terms-and-conditions.scss";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
-import { useRouter } from 'next/navigation'
+import { useRouter } from "next/navigation";
 
 export default function TermsAndConditions() {
   const router = useRouter();
@@ -22,7 +22,12 @@ export default function TermsAndConditions() {
           </div>
         </div>
         <div className="termAndCond--headerAction">
-          <p className="hover:text-amber-300 hover:cursor-pointer pt-2" onClick={() => router.back()}>Back</p>
+          <p
+            className="hover:text-amber-300 hover:cursor-pointer pt-2"
+            onClick={() => router.back()}
+          >
+            Back
+          </p>
         </div>
       </div>
       <div className="termAndCond--title mb-4">
@@ -188,9 +193,7 @@ export default function TermsAndConditions() {
           membership: Public Retail Price: $970 $9.95/monthly , Launch Price:
           $670 $0.00/monthly, Pre-launch (IMO) $470 $0.00/monthly; Premium
           membership: Public Retail Price: $1,680 $14.95/monthly, Launch Price:
-          $990 $0.00/monthly, Pre-launch (IMO) $790 $0.00/monthly; First
-          membership, Public Retail Price: $3,490 $24.95/monthly, Launch Price:
-          $1,990 $0.00/monthly, Pre-launch (IMO) $1,590 $0.00/monthly. All
+          $990 $0.00/monthly, Pre-launch (IMO) $790 $0.00/monthly. All
           Membership Fees are stated and payable in U.S. Dollars. Membership
           Fees are subject to change in our discretion. We will notify you of
           any changes to Membership Fees at least 30 days before these changes
@@ -230,8 +233,8 @@ export default function TermsAndConditions() {
         <p className=" pt-2 pb-4">
           Memberships sold in pre-launch and launch phase will have a yearly
           renewal of $99. Memberships sold in retail will be exempt from the
-          yearly renewal fee and pay instead a monthly fee of $9.95 for
-          Standard, $14.95 for Premium and $24.95 for First Membership.
+          yearly renewal fee and pay instead a monthly fee of $9.95 for Standard
+          and $14.95 for Premium Membership.
         </p>
         <p className=" pt-2 pb-4">
           In the event you allow your Membership to lapse due to non-payment of
