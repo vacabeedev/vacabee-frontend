@@ -62,7 +62,7 @@ export const CookieBanner = () => {
         </div>
       )}
       {showModal && (
-        <div className="cookieModal--container">
+        <div className="cookieModal--container justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50">
           <div className="cookieModal--content flex flex-col justify-center items-center content-center">
             <div className="cookieModal--title">
               <h1>Cookies Policy for Vacabee</h1>

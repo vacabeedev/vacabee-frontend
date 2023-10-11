@@ -171,11 +171,10 @@ export default function CheckoutFiat(params: any) {
                 showInfoStripeModal={setShowInfoModalStripe} 
                 setInfoStripeModalError={setInfoModalError} />
             </Elements>
+            {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
           </div>
         </div>
       </div>
-      
-      {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
     </>
   );
 }

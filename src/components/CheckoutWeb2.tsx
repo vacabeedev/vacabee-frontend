@@ -26,7 +26,6 @@ import {
 } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
-import { InfoModalStripe } from "./InfoModalStripe";
 
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
@@ -92,7 +91,7 @@ export const CheckoutWeb2 = ({objectIn,
     }
 
     if(error){
-      setInfoStripeModalError(error);
+      setInfoStripeModalError(error.message);
       showInfoStripeModal(true);
     }
 
@@ -252,7 +251,8 @@ export const CheckoutWeb2 = ({objectIn,
                 setMessage(
                   `${error}`
                 );
-                setInfoStripeModalError(error);
+                //console.log(error);
+                setInfoStripeModalError('An error occured while processing PayPal intent.');
                 showInfoStripeModal(true);
               }
             }}
@@ -266,16 +266,21 @@ export const CheckoutWeb2 = ({objectIn,
                 setMessage(
                   `${error}`
                 );
-                setInfoStripeModalError(error);
+                console.log(error);
+                setInfoStripeModalError('An error occured while processing PayPal intent.');
                 showInfoStripeModal(true);
               }
             }}
             onError={async (error) => {
-              setMessage(
-                `${error}`
-              );
-              setInfoStripeModalError(error);
-              showInfoStripeModal(true);
+              console.log(error);
+              if(!`${error}`.includes("popup")){
+                setMessage(
+                  `${error}`
+                );
+                setInfoStripeModalError('An error occured while processing PayPal intent.');
+                showInfoStripeModal(true);
+
+              }
             }}
           />
           <PayPalMessages
