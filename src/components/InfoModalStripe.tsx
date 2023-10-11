@@ -23,9 +23,9 @@ export const InfoModalStripe = ({
           {/* <h1 className="text-white text-center">INFO</h1> */}
         </div>
         <div className="infomodal--message py-6 flex flex-col">
-          <div className="text-rose-600 pt-2 text-sm text-center">
+          {/* <div className="text-rose-600 pt-2 text-sm text-center">
             {message}
-          </div>
+          </div> */}
           <h4 className="text-center px-2 font-bold">
             There was an error with your payment. 
             <br />

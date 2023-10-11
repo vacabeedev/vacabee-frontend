@@ -70,10 +70,18 @@ export default function TermsAndConditions() {
           Benefits, Travel Benefits, and a Travel Coach, as more particularly
           described in these Terms and Conditions. Membership in the Program is
           available to individuals who have reached the age of majority in their
-          state or country of residence, <i>provided that</i>, Membership in the
+          state or country of residence, provided that, Membership in the
           Program and certain Member Benefits are void where prohibited by law.
-          By enrolling in the Program, you certify that you meet the eligibility
-          requirements set forth in these Terms and Conditions.
+          Without limiting the generality of the foregoing, residents of the
+          following U.S. states are ineligible for Membership in the Program,
+          and any enrollment or attempted enrollment for Membership in the
+          Program by such persons shall be null and void: California, Florida,
+          Hawaii, Kentucky, Minnesota, Missouri, Nevada, New Hampshire,
+          Virginia, and Washington. Any use of a virtual private network (
+          <b>“VPN”</b>) for purposes of circumventing the eligibility
+          restrictions set forth herein is strictly prohibited. By enrolling in
+          the Program, you certify that you meet the eligibility requirements
+          set forth in these Terms and Conditions.
         </p>
         <br />
         <p className="text-white ">
@@ -230,12 +238,7 @@ export default function TermsAndConditions() {
           Benefits, and MSG may terminate your Membership upon written notice to
           you.
         </p>
-        <p className=" pt-2 pb-4">
-          Memberships sold in pre-launch and launch phase will have a yearly
-          renewal of $99. Memberships sold in retail will be exempt from the
-          yearly renewal fee and pay instead a monthly fee of $9.95 for Standard
-          and $14.95 for Premium Membership.
-        </p>
+
         <p className=" pt-2 pb-4">
           In the event you allow your Membership to lapse due to non-payment of
           Membership Fees, a reinstatement fee of $100 will be due to MSG before
@@ -742,6 +745,103 @@ export default function TermsAndConditions() {
             indebtedness executed by you will be canceled by MSG and
             arrangements will be made to relieve you of any further obligation
             to pay the same.
+          </p>
+        </div>
+        <h3 className="text-white text-center font-bold underline pt-6 ">
+          MEMBERSHIP FEE STATEMENT{" "}
+        </h3>
+        <h3 className="text-white text-center font-bold  py-4 ">
+          Updated as of October 11, 2023
+        </h3>
+
+        <div className="relative overflow-x-auto">
+          <table className="w-full text-sm text-left border-b border-gray-600  text-gray-100 ">
+            <thead className="text-xs text-gray-700 uppercase   bg-gray-50 ">
+              <tr className="border border-gray-600">
+                <th
+                  rowSpan={3}
+                  scope="col"
+                  className="px-6 text-center py-4 row-span-2"
+                >
+                  MEMBERSHIP TIER
+                </th>
+              </tr>
+              <th
+                colSpan={3}
+                className="text-center py-2  border border-gray-800  "
+              >
+                MEMBERSHIP FEES
+              </th>
+              <tr className="row-span-2">
+                <th
+                  scope="col"
+                  className="px-6 text-center py-4  border-slate-500 border"
+                >
+                  Tier 1 - Pre-Launch Phase
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 text-center py-4  border-slate-500 border"
+                >
+                  Tier 2 - Launch Phase
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 text-center py-4  border-slate-500 border"
+                >
+                  Tier 3 - Public Retail Phase
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className=" bg-gray-700 ">
+                <th
+                  scope="row"
+                  className="px-6 py-4 font-bold text-white whitespace-wrap "
+                >
+                  Standard Membership
+                </th>
+                <td className="px-6 py-4 border-gray-600 border">
+                  - $470 due at initial enrollment <br /> - Renews annually at
+                  $99 per year after initial enrollment date
+                </td>
+                <td className="px-6 py-4 border-gray-600 border">
+                  - $670 due at initial enrollment <br /> - Renews annually at
+                  $99 per year after initial enrollment date
+                </td>
+                <td className="px-6 py-4 border-gray-600 border">
+                  - $970 due at initial enrollment <br /> - Renews monthly at
+                  $9.95 per month after initial enrollment date
+                </td>
+              </tr>
+              <tr className=" border-gray-600 border bg-gray-800 ">
+                <th
+                  scope="row"
+                  className="px-6 py-4 font-bold  whitespace-wrap text-white"
+                >
+                  Premium Membership
+                </th>
+                <td className="px-6 py-4 border-gray-600 border">
+                  - $790 due at initial enrollment
+                  <br />- Renews annually at $99 per year after initial
+                  enrollment date
+                </td>
+                <td className="px-6 py-4 border-gray-600 border">
+                  - $990 due at initial enrollment
+                  <br />- Renews annually at $99 per year after initial
+                  enrollment date
+                </td>
+                <td className="px-6 py-4 border-gray-600 border">
+                  - 1,680 due at initial enrollment
+                  <br />- Renews monthly at $14.95 per month after initial
+                  enrollment date
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="text-xs text-center p-1">
+            Tier 1 and Tier 2 pricing will be available only to the first 10,000
+            members to enroll in the Program
           </p>
         </div>
       </div>
