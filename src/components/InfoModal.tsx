@@ -10,8 +10,7 @@ export const InfoModal = ({
   closeModal: (e: any) => void;
 }) => {
   return (
-    <div className="infomodal--container">
-      <div className="infomodal--container">
+      <div className="infomodal--container justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 focus:outline-none">
         <div className="infomodal--content flex flex-col justify-center items-center content-center">
           <div className="infomodal--title">
             <Image
@@ -42,6 +41,5 @@ export const InfoModal = ({
           </div>
         </div>
       </div>
-    </div>
   );
 };

@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import tierStandard from "../public/images/vacabee-nft-standard.png";
 import tierPremium from "../public/images/vacabee-nft-premium.png";
@@ -28,7 +27,15 @@ import {
 import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
 
-export const CheckoutWeb2 = (objectIn: any) => {
+export const CheckoutWeb2 = ({objectIn, 
+  showInfoStripeModal,
+  setInfoStripeModalError}
+  : {
+    objectIn: any;
+    showInfoStripeModal:(e: any) => void;
+    setInfoStripeModalError:(e: any) => void;
+  }) => {
+
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
 
@@ -83,6 +90,11 @@ export const CheckoutWeb2 = (objectIn: any) => {
       setMessage("An unexpected error occurred.");
     }
 
+    if(error){
+      setInfoStripeModalError(error.message);
+      showInfoStripeModal(true);
+    }
+
     setIsLoading(false);
   };
 
@@ -123,6 +135,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
   const style = { layout: "text" };
 
   return (
+    <>
     <div className="checkout ">
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Fiat Payment Options
@@ -235,7 +248,12 @@ export const CheckoutWeb2 = (objectIn: any) => {
                   return orderData.id;
                 }
               } catch (error) {
-                setMessage(`Could not initiate PayPal Checkout...${error}`);
+                setMessage(
+                  `${error}`
+                );
+                //console.log(error);
+                setInfoStripeModalError('An error occured while processing PayPal intent.');
+                showInfoStripeModal(true);
               }
             }}
             onApprove={async (data, actions) => {
@@ -246,8 +264,22 @@ export const CheckoutWeb2 = (objectIn: any) => {
               } catch (error) {
                 console.error(error);
                 setMessage(
-                  `Sorry, your transaction could not be processed...${error}`
+                  `${error}`
                 );
+                console.log(error);
+                setInfoStripeModalError('An error occured while processing PayPal intent.');
+                showInfoStripeModal(true);
+              }
+            }}
+            onError={async (error) => {
+              console.log(error);
+              if(!`${error}`.includes("popup")){
+                setMessage(
+                  `${error}`
+                );
+                setInfoStripeModalError('An error occured while processing PayPal intent.');
+                showInfoStripeModal(true);
+
               }
             }}
           />
@@ -275,9 +307,10 @@ export const CheckoutWeb2 = (objectIn: any) => {
             </span>
           </button>
           {/* Show any error or success messages */}
-          {message && <div id="payment-message">{message}</div>}
+          {message && <div id="payment-message" className="text-rose-600 text-sm text-center">{message}</div>}
         </form>
       </div>
     </div>
+    </>
   );
 };
