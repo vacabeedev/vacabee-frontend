@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import tierStandard from "../public/images/vacabee-nft-standard.png";
 import tierPremium from "../public/images/vacabee-nft-premium.png";
@@ -29,7 +28,15 @@ import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
 import { InfoModalStripe } from "./InfoModalStripe";
 
-export const CheckoutWeb2 = (objectIn: any) => {
+export const CheckoutWeb2 = ({objectIn, 
+  showInfoStripeModal,
+  setInfoStripeModalError}
+  : {
+    objectIn: any;
+    showInfoStripeModal:(e: any) => void;
+    setInfoStripeModalError:(e: any) => void;
+  }) => {
+
   const tier = objectIn.obj1.tier; //TODO:
   const referralId = objectIn.obj1.referralId; //TODO:
 
@@ -40,7 +47,6 @@ export const CheckoutWeb2 = (objectIn: any) => {
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showInfoModal, setShowInfoModal] = useState(false);
 
   const [tier1price, setTier1price] = useState(670);
   const [tier2price, setTier2price] = useState(990);
@@ -86,7 +92,8 @@ export const CheckoutWeb2 = (objectIn: any) => {
     }
 
     if(error){
-      setShowInfoModal(true);
+      setInfoStripeModalError(error);
+      showInfoStripeModal(true);
     }
 
     setIsLoading(false);
@@ -242,10 +249,11 @@ export const CheckoutWeb2 = (objectIn: any) => {
                   return orderData.id;
                 }
               } catch (error) {
-                setMessage(`Could not initiate PayPal Checkout...${error}`);
-                if(error){
-                  setShowInfoModal(true);
-                }
+                setMessage(
+                  `${error}`
+                );
+                setInfoStripeModalError(error);
+                showInfoStripeModal(true);
               }
             }}
             onApprove={async (data, actions) => {
@@ -258,18 +266,16 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 setMessage(
                   `${error}`
                 );
-                if(error){
-                  setShowInfoModal(true);
-                }
+                setInfoStripeModalError(error);
+                showInfoStripeModal(true);
               }
             }}
             onError={async (error) => {
               setMessage(
                 `${error}`
               );
-              if(error){
-                setShowInfoModal(true);
-              }
+              setInfoStripeModalError(error);
+              showInfoStripeModal(true);
             }}
           />
           <PayPalMessages
@@ -300,7 +306,6 @@ export const CheckoutWeb2 = (objectIn: any) => {
         </form>
       </div>
     </div>
-    {showInfoModal && <InfoModalStripe message={message} closeModal={() => {setShowInfoModal(false);}}/>}
     </>
   );
 };
