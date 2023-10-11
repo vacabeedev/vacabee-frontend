@@ -17,7 +17,7 @@ export default function SignUp(params: any) {
   const tier =
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
-      : 0;
+      : "";
   const referralId =
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
