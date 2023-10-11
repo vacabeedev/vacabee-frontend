@@ -27,6 +27,7 @@ import {
 } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
+import { InfoModalStripe } from "./InfoModalStripe";
 
 export const CheckoutWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
@@ -39,6 +40,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showInfoModal, setShowInfoModal] = useState(false);
 
   const [tier1price, setTier1price] = useState(670);
   const [tier2price, setTier2price] = useState(990);
@@ -83,6 +85,10 @@ export const CheckoutWeb2 = (objectIn: any) => {
       setMessage("An unexpected error occurred.");
     }
 
+    if(error){
+      setShowInfoModal(true);
+    }
+
     setIsLoading(false);
   };
 
@@ -123,6 +129,7 @@ export const CheckoutWeb2 = (objectIn: any) => {
   const style = { layout: "text" };
 
   return (
+    <>
     <div className="checkout ">
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Fiat Payment Options
@@ -275,9 +282,11 @@ export const CheckoutWeb2 = (objectIn: any) => {
             </span>
           </button>
           {/* Show any error or success messages */}
-          {message && <div id="payment-message">{message}</div>}
+          {message && <div id="payment-message" className="text-rose-600 text-sm text-center">{message}</div>}
         </form>
       </div>
     </div>
+    {showInfoModal && <InfoModalStripe message={message} closeModal={() => {setShowInfoModal(false);}}/>}
+    </>
   );
 };
