@@ -243,6 +243,9 @@ export const CheckoutWeb2 = (objectIn: any) => {
                 }
               } catch (error) {
                 setMessage(`Could not initiate PayPal Checkout...${error}`);
+                if(error){
+                  setShowInfoModal(true);
+                }
               }
             }}
             onApprove={async (data, actions) => {
@@ -253,8 +256,19 @@ export const CheckoutWeb2 = (objectIn: any) => {
               } catch (error) {
                 console.error(error);
                 setMessage(
-                  `Sorry, your transaction could not be processed...${error}`
+                  `${error}`
                 );
+                if(error){
+                  setShowInfoModal(true);
+                }
+              }
+            }}
+            onError={async (error) => {
+              setMessage(
+                `${error}`
+              );
+              if(error){
+                setShowInfoModal(true);
               }
             }}
           />
