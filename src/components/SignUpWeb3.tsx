@@ -219,7 +219,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         await createGhlContact(utm1, utm2, utm3, utm4, utm5);
       }catch{}
 
-      if (tier) {
+      if (tier>=0) {
         router.push(`/checkout-crypto?tier=${tier}&${referralId}&${ghlOportunityId}`);
       } else {
         router.push(`/membership?${referralId}&${ghlOportunityId}`);
