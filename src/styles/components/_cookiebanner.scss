@@ -10,6 +10,9 @@ background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(62,58,58,0.8225884103
     }
     &--content{
         text-align: center;
+        p{
+          font-size: 14px;
+        }
     }
     &--actions{
       column-gap: 5px !important;
@@ -82,11 +85,14 @@ background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(62,58,58,0.8225884103
 
 @media only screen and (min-width: 150px) and (max-width: 800px) {
   .cookieModal{
-    
+      
       &--content{
           width: 95%;
           height: 90%;
           top: 52%;
+          p{
+            font-size: 14px;
+          }
       }
       &--title{
         h1{
@@ -95,6 +101,24 @@ background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(62,58,58,0.8225884103
           font-weight: 600;
         }
       }
+      &--actions{
+        flex-direction: column;
+        
+      }
+      &--btnn{
+        font-size: 12px;
+        margin-top: 5px;
+      }
+  }
+  .cookie{
+    &--actions{
+      flex-direction: column;
+      
+    }
+    &--btnn{
+      font-size: 12px;
+      margin-top: 5px;
+    }
   }
   }
 
