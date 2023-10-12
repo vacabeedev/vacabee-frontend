@@ -43,6 +43,7 @@ export default function SignUp(params: any) {
   params && params.searchParams && params.searchParams.utm_content
     ? params.searchParams.utm_content
     : "";
+
   const tapfiliateId =
     params && params.searchParams && params.searchParams.tapfiliateId
       ? params.searchParams.tapfiliateId
@@ -65,6 +66,7 @@ export default function SignUp(params: any) {
   useEffect(() => {
     const tapfiliateClickTemp = async () => {      
     try {
+      //console.log(tapfiliateId);
       if (referralId && !tapfiliateId) {
         const tapfResp = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
@@ -93,7 +95,7 @@ export default function SignUp(params: any) {
       }
     } catch {}
     };
-    if(!getTapfClickId()){
+    if(!tapfiliateId || (tapfiliateId && getTapfClickId() != tapfiliateId)){
       tapfiliateClickTemp();
     }
   }, [referralId]);
