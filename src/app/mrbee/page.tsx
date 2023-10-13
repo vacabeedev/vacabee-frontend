@@ -230,12 +230,12 @@ export default function MrBee(params: any) {
             <div className="mrbeemenu--item5 basis-1/5 text-center">
             <div className="group relative  flex justify-center">
                 <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
-                  ✨ Quiz!
+                  ✨ Vibes
                 </span>
-              <button onClick={handleOptionQuiz}>
+              <button onClick={handleOptionVibes}>
                 <Image
                   className="mx-auto"
-                  src={quizIcon}
+                  src={vibesIcon}
                   width={40}
                   height={40}
                   alt="Arrow back"
