@@ -250,7 +250,7 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          {/* <div className="mrbeehome--card basis-1/4">
+          <div className="mrbeehome--card basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -291,8 +291,8 @@ export default function MrbeeHome(params: any) {
                 <a className="btnCard">Get vibe suggestions</a>
               </Link>
             </div>
-          </div> */}
-          <div className="mrbeehome--card cardQuiz  basis-2/5">
+          </div>
+          {/* <div className="mrbeehome--card cardQuiz  basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -334,7 +334,7 @@ export default function MrbeeHome(params: any) {
                 <a className="btnCard">Take a travel quiz</a>
               </Link>
             </div>
-          </div>
+          </div> */}
         </div>
         </div>
         <div className="mrbeehome--mascot flex items-center ">
@@ -426,7 +426,7 @@ export default function MrbeeHome(params: any) {
                   </Link>
                 </div>
               </div>
-              {/* <div className="mrbeemenu--item4   basis-1/5">
+              <div className="mrbeemenu--item4   basis-1/5">
                 <div>
                   <div className="group relative  flex justify-center">
                     <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
@@ -449,8 +449,8 @@ export default function MrbeeHome(params: any) {
                     </Link>
                   </div>
                 </div>
-              </div> */}
-              <div className="mrbeemenu--item5 basis-1/5">
+              </div>
+              {/* <div className="mrbeemenu--item5 basis-1/5">
                 <div className="group relative  flex justify-center">
                   <span className="absolute bottom-12 scale-0 rounded bg-gray-800 p-2 text-xs text-white group-hover:scale-100">
                     ✨ Quiz!
@@ -471,7 +471,7 @@ export default function MrbeeHome(params: any) {
                     </a>
                   </Link>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
