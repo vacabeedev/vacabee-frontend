@@ -250,7 +250,7 @@ export default function MrbeeHome(params: any) {
               </Link>
             </div>
           </div>
-          {/* <div className="mrbeehome--card basis-1/4">
+          <div className="mrbeehome--card basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -291,8 +291,8 @@ export default function MrbeeHome(params: any) {
                 <a className="btnCard">Get vibe suggestions</a>
               </Link>
             </div>
-          </div> */}
-          <div className="mrbeehome--card cardQuiz  basis-2/5">
+          </div>
+          {/* <div className="mrbeehome--card cardQuiz  basis-2/5">
             <div className="mrbeehome--cardHeader px-6 pt-6  flex items-center justify-between">
               <div className="mrbeehome--cardicon">
                 <Image
@@ -334,7 +334,7 @@ export default function MrbeeHome(params: any) {
                 <a className="btnCard">Take a travel quiz</a>
               </Link>
             </div>
-          </div>
+          </div> */}
         </div>
         </div>
         <div className="mrbeehome--mascot flex items-center ">
