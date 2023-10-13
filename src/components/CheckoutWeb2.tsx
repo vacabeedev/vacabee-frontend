@@ -50,6 +50,7 @@ export const CheckoutWeb2 = ({objectIn,
   const [tier1price, setTier1price] = useState(670);
   const [tier2price, setTier2price] = useState(990);
   const [tier3price, setTier3price] = useState(1990);
+  const [tiersLoaded, setTiersLoaded] = useState(false);
 
   let paypalIntentId = "";
 
@@ -109,6 +110,8 @@ export const CheckoutWeb2 = ({objectIn,
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
 
+      setTiersLoaded(true);
+
       try{
         await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
       }catch{}
@@ -147,7 +150,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                ${tier1price},00
+                {tiersLoaded ? <>${tier1price},00</> : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -173,7 +176,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                ${tier2price},00
+                {tiersLoaded ? <>${tier2price},00</> : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -199,7 +202,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                ${tier3price},00
+                {tiersLoaded ? <>${tier3price},00</> : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
