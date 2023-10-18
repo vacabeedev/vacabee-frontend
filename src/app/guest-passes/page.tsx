@@ -4,7 +4,7 @@ import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import Link from "next/link";
 
-export default function Page404() {
+export default function GuestPasses() {
   return (
     <div className="container h-full  ">
       <div className="page404 flex gap-7 h-screen  flex-col justify-center item-center ">
