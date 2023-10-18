@@ -20,7 +20,7 @@ export default function GuestPasses() {
         <div className="page404--text">
           <h1 className="page404--404 text-8xl font-bold py-10">Work in progress!</h1>
           <h2 className="page404--title text-6xl font-bold py-5">
-            We're currently working on this.
+            We are currently working on this.
           </h2>
           <h3 className="page404--subtitle text-4xl py-4 ">
             Sorry for the inconvenience. We hope to see you back in a day or two.
