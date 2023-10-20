@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 import { CheckoutWeb3 } from "@/components/CheckoutWeb3";
 
-import { getToken, validateToken } from "@/util/auth";
+import { getToken, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
@@ -40,19 +40,11 @@ export default function CheckoutCrypto(params: any) {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      if (shouldUserPay(validateTokenData)) {
         setValidated(true);
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        validateTokenData.hasNft
-      ) {
+      } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
       } else {
         router.push("/sign-in");

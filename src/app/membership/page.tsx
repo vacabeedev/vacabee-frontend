@@ -13,6 +13,8 @@ import {
   getToken,
   removeToken,
   getTierPrices,
+  shouldUserHaveAccess,
+  shouldUserPay,
 } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
@@ -38,18 +40,10 @@ export default function Membership(params: any) {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       //console.log(validateTokenData);
-      if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      if (shouldUserPay(validateTokenData)) {
         setCurrentUser(getToken());
         setIsWeb3(validateTokenData.isWeb3);
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        validateTokenData.hasNft
-      ) {
+      } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
       }
 

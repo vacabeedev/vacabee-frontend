@@ -166,3 +166,31 @@ export const getTierPrices = async () => {
 
   return [670, 990, 1990];
 };
+
+// TODO: Create a type for token
+export type AccessToken = {
+  tokenValid: boolean,
+  hasNft: boolean,
+  isBoomerang: boolean
+}
+
+/**
+ * 
+ * @param token 
+ */
+export function shouldUserHaveAccess(token: any): boolean {
+  if (!token) {
+    return false;
+  }
+  const { tokenValid, hasNft, isBoomerang } = token;
+  return tokenValid && (hasNft || isBoomerang)
+}
+
+export function shouldUserPay(token: any): boolean {
+  if (!token) {
+    return false;
+  }
+
+  const { tokenValid, hasNft, isBoomerang } = token;
+  return tokenValid && (!hasNft && !isBoomerang);
+}

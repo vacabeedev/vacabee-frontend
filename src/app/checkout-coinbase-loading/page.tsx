@@ -3,7 +3,7 @@ import "../../styles/pages/_sign-up.scss";
 import "../../styles/_button.scss";
 import { useEffect } from "react";
 
-import { getToken, validateToken } from "@/util/auth";
+import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { LoadingCoinbase } from "@/components/LoadingCoinbase";
 import axios from "axios";
@@ -36,11 +36,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        validateTokenData.hasNft
-      ) {
+      } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
       }else{
         emailTmp = validateTokenData.email;

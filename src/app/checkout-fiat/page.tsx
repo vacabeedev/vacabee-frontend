@@ -10,7 +10,7 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getToken, validateToken } from "@/util/auth";
+import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -49,11 +49,7 @@ export default function CheckoutFiat(params: any) {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        validateTokenData.hasNft
-      ) {
+      } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
       }else{
         emailTmp =  validateTokenData.email;
@@ -74,10 +70,22 @@ export default function CheckoutFiat(params: any) {
         body: JSON.stringify({ tier }),
       }
     )
-      .then((res1) => res1.json())
+      .then(async (res1) => {
+          if(res1.status == 200){
+            return res1.json();
+          }else{
+            throw new Error((await res1.json()).errors[0]);
+          }
+        })
       .then((data1) => {
         setClientSecret(data1.clientSecret);
+      })
+      .catch(error => {
+        setInfoModalError(error.message);
+        setShowInfoModal(true);
+        //return Promise.reject();
       });
+
   }, [tier, router]);
 
   const appearance = {
@@ -101,7 +109,10 @@ export default function CheckoutFiat(params: any) {
   }
 
   if (!validated || !clientSecret) {
-    return <Loading />;
+    return <>
+      <Loading />
+      {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
+    </>;
   }
 
   return (
