@@ -28,8 +28,6 @@ export const InfoModalStripe = ({
               {message}
             </div> */}
             <h4 className="text-center px-2 font-bold">
-              {message} 
-              <br />
               Coming soon to your region,  too!
               <br />
               For more information, contact our customer service: 

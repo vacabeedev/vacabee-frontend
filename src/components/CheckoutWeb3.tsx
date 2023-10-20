@@ -231,7 +231,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">error</div>}
+                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
               </>
             ) : null}
 
@@ -267,7 +267,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">error</div>}
+                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
               </>
             ) : null}
 
@@ -303,7 +303,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">error</div>}
+                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
               </>
             ) : null}
           </div>

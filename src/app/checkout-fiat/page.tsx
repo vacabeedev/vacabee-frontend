@@ -85,10 +85,11 @@ export default function CheckoutFiat(params: any) {
         setClientSecret(data1.clientSecret);
       })
       .catch(error => {
-        setInfoModalError(error);
+        setInfoModalError(error.message);
         setShowInfoModal(true);
-        return Promise.reject();
+        //return Promise.reject();
       });
+
   }, [tier, router]);
 
   const appearance = {
@@ -112,7 +113,10 @@ export default function CheckoutFiat(params: any) {
   }
 
   if (!validated || !clientSecret) {
-    return <Loading />;
+    return <>
+      <Loading />
+      {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
+    </>;
   }
 
   return (
