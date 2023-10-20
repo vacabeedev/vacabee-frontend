@@ -184,6 +184,6 @@ export function shouldUserHaveAccess(token: any): boolean {
 }
 
 export function shouldUserPay(token: any): boolean {
-  const { tokenValid, hasNft } = token;
-  return token && tokenValid && !hasNft;
+  const { tokenValid, hasNft, isBoomerang } = token;
+  return token && tokenValid && (!hasNft && !isBoomerang);
 }
