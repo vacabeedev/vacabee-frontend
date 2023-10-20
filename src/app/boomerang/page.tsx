@@ -318,7 +318,7 @@ export default function Boomerang() {
               </div>
               <div className="boomerang--saving2">
                 <h4>
-                  You save : <span>$250</span>
+                  You earn : <span>$250</span>
                 </h4>
               </div>
             </div>

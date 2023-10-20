@@ -118,10 +118,18 @@ export const CheckoutWeb3 = (objectIn: any) => {
     setShowCoinbaseButton(false);
   };
   const showShowModalCoinbase = async () => {
-    const chargeCode = await getCoinbaseChargeCodeMembership(tier);
-    setCoinbaseChargeId(chargeCode);
-    setShowCoinbaseButton(true);
-    setShowModalCoinbase(true);
+    try{
+      const chargeCode = await getCoinbaseChargeCodeMembership(tier);
+      setCoinbaseChargeId(chargeCode);
+      setShowCoinbaseButton(true);
+      setShowModalCoinbase(true);
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
+        setError(err.response?.data?.errors[0]);
+      } else {
+        setError("Unknown error occured.");
+      }
+    }
   };
 
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
@@ -223,6 +231,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
+                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
               </>
             ) : null}
 
@@ -258,6 +267,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
+                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
               </>
             ) : null}
 
@@ -293,6 +303,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
+                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
               </>
             ) : null}
           </div>

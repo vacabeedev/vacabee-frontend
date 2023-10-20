@@ -74,10 +74,22 @@ export default function CheckoutFiat(params: any) {
         body: JSON.stringify({ tier }),
       }
     )
-      .then((res1) => res1.json())
+      .then(async (res1) => {
+          if(res1.status == 200){
+            return res1.json();
+          }else{
+            throw new Error((await res1.json()).errors[0]);
+          }
+        })
       .then((data1) => {
         setClientSecret(data1.clientSecret);
+      })
+      .catch(error => {
+        setInfoModalError(error.message);
+        setShowInfoModal(true);
+        //return Promise.reject();
       });
+
   }, [tier, router]);
 
   const appearance = {
@@ -101,7 +113,10 @@ export default function CheckoutFiat(params: any) {
   }
 
   if (!validated || !clientSecret) {
-    return <Loading />;
+    return <>
+      <Loading />
+      {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
+    </>;
   }
 
   return (
