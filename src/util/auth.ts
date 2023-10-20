@@ -179,11 +179,18 @@ export type AccessToken = {
  * @param token 
  */
 export function shouldUserHaveAccess(token: any): boolean {
+  if (!token) {
+    return false;
+  }
   const { tokenValid, hasNft, isBoomerang } = token;
-  return token && tokenValid && (hasNft || isBoomerang)
+  return tokenValid && (hasNft || isBoomerang)
 }
 
 export function shouldUserPay(token: any): boolean {
+  if (!token) {
+    return false;
+  }
+
   const { tokenValid, hasNft, isBoomerang } = token;
-  return token && tokenValid && (!hasNft && !isBoomerang);
+  return tokenValid && (!hasNft && !isBoomerang);
 }
