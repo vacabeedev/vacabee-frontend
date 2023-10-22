@@ -77,13 +77,12 @@ export default function TermsAndConditions() {
           and any enrollment or attempted enrollment for Membership in the
           Program by such persons shall be null and void: California, Florida,
           Hawaii, Kentucky, Minnesota, Missouri, Nevada, New Hampshire,
-          Virginia, and Washington. In addition to these American countries, the
-          following countries also do not meet the requirements for membership
-          in the program: Cuba, Iran, North Korea, Russia, Syria. The following
-          regions of Ukraine: Crimea, Donetsk and Luhansk. Any use of a virtual
-          private network (<b>“VPN”</b>) for purposes of circumventing the
-          eligibility restrictions set forth herein is strictly prohibited. By
-          enrolling in the Program, you certify that you meet the eligibility
+          Virginia, and Washington. The same rules apply with the countries from
+          the OFAC list: Cuba, Iran, North Korea, Russia, Syria, and the
+          following regions of Ukraine: Crimea, Donetsk and Luhansk. Any use of
+          a virtual private network (<b>“VPN”</b>) for purposes of circumventing
+          the eligibility restrictions set forth herein is strictly prohibited.
+          By enrolling in the Program, you certify that you meet the eligibility
           requirements set forth in these Terms and Conditions.
         </p>
         <br />
