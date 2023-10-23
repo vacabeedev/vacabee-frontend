@@ -124,7 +124,8 @@ export default function Home() {
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
   const [ariviaToken, setAriviaToken] = useState("");
-  const [eduhiveEnabled, setEduhiveEnabled] = useState(true);
+  // const [eduhiveEnabled, setEduhiveEnabled] = useState(true);
+  const [eduhiveEnabled, setEduhiveEnabled] = useState(false);
   const [eduhiveLoading, setEduhiveLoading] = useState(false);
 
   const [extractEnabled, setExtractEnabled] = useState(true);
@@ -588,7 +589,8 @@ export default function Home() {
                     disabled={(!eduhiveEnabled || !isUserWhitelisted)}
                     onClick={eduhiveSignOn}
                   >
-                    Open
+                    {/* Open */}
+                    Coming soon...
                   </button>
                 </div>
               </div>
