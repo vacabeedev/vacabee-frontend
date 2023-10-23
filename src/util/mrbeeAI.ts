@@ -9,7 +9,7 @@ export const chatWithAI = async (messages: any) => {
         messages: messages,
       },
       {
-        timeout: 30000,
+        timeout: 120000,
         headers: { "x-access-token": getToken() },
       }
     );
@@ -35,7 +35,7 @@ export const chatWithBee = async (
         existingMessages: existingMessages,
       },
       {
-        timeout: 30000,
+        timeout: 120000,
         headers: { "x-access-token": getToken() },
       }
     );
@@ -57,7 +57,7 @@ export const chatWithAI4k = async (messages: any) => {
         messages: messages,
       },
       {
-        timeout: 30000,
+        timeout: 120000,
         headers: { "x-access-token": getToken() },
       }
     );
@@ -80,7 +80,7 @@ export const newChatAI = async (messages: any) => {
         messages: messages,
       },
       {
-        timeout: 30000,
+        timeout: 120000,
         headers: { "x-access-token": getToken() },
       }
     );
@@ -106,7 +106,7 @@ export const userListener = async (
         preferencesJsonLText: preferencesJsonLText,
       },
       {
-        timeout: 30000,
+        timeout: 120000,
         headers: { "x-access-token": getToken() },
       }
     );

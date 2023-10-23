@@ -774,7 +774,7 @@ export default function Home() {
                             onPaymentDetected={coinbaseChargePayment}
                             className="btnHome font-bold w-full h-full text-center"
                           >
-                            Proceed to Coinbase
+                            Proceed to Payment
                           </CoinbaseCommerceButton>
                         )}
                       </div>
