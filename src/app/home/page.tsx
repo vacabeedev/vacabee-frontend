@@ -26,6 +26,8 @@ import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCode } from "../web3-stuff/hooks/getCoinbaseCharge";
 import { InfoModal } from "@/components/InfoModal";
 
+import {isMobile} from 'react-device-detect';
+
 export default function Home() {
   const router = useRouter();
 
@@ -774,6 +776,15 @@ export default function Home() {
                             {coinbaseStatus}
                           </div>
                         ) : (
+                          isMobile ? 
+                          (
+                            <div className="text-center px-2 font-bold">
+                                This feature is currently only available on desktop. 
+                                <br/>
+                                Mobile version coming soon.
+                            </div>
+                          )
+                          :(
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}
                             onPaymentDetected={coinbaseChargePayment}
@@ -781,7 +792,7 @@ export default function Home() {
                           >
                             Proceed to Payment
                           </CoinbaseCommerceButton>
-                        )}
+                        ))}
                       </div>
                     </div>
                   </>
