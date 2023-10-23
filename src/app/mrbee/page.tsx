@@ -21,7 +21,7 @@ import { Chat } from "@/components/Chat";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
-import { validateToken } from "@/util/auth";
+import { shouldUserPay, validateToken } from "@/util/auth";
 import {
   IUserPreferencesContext,
   useUserPreferencesContext,
@@ -54,11 +54,7 @@ export default function MrBee(params: any) {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         if (!option) {

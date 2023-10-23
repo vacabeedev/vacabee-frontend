@@ -9,7 +9,7 @@ import surfIcon from "../../public/icons/surfing.svg";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getToken, getTokenEmailOnBackend, validateToken } from "@/util/auth";
+import { getToken, getTokenEmailOnBackend, shouldUserPay, validateToken } from "@/util/auth";
 import axios from "axios";
 import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -32,11 +32,7 @@ export default function Boomerang() {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         setValidated(true);

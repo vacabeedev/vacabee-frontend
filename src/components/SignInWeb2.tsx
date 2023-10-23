@@ -84,7 +84,7 @@ export const SignInWeb2 = () => {
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
 
-        if (response.data.hasNft) {
+        if (response.data.hasNft || response.data.isBoomerang) {
           router.push("/home");
         } else {
           router.push("/membership");
