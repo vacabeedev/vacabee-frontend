@@ -874,7 +874,7 @@ export default function Home() {
                     className="btnDigiMem font-bold py-5 text-sm outline-none focus:outline-none mb-1 ease-linear transition-all duration-150 w-full justify-center items-center text-center"
                     onClick={extractNftFunction}
                   >
-                    {extractEnabled ? (
+                    {!extractEnabled ? (
                       <>
                       {/* Get Digital Membership */}
                       Coming soon ...
