@@ -279,7 +279,7 @@ export default function MrbeeHome(params: any) {
                   legacyBehavior
                   passHref={true}
                 >
-                  <a className="btnCard">Get vibe suggestions</a>
+                  <a className="btnCard">Get Vibe suggestions</a>
                 </Link>
               </div>
             </div>
