@@ -26,6 +26,8 @@ import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCode } from "../web3-stuff/hooks/getCoinbaseCharge";
 import { InfoModal } from "@/components/InfoModal";
 
+import {isMobile} from 'react-device-detect';
+
 export default function Home() {
   const router = useRouter();
 
@@ -712,7 +714,7 @@ export default function Home() {
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
             <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
               {/*content*/}
-              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none mx-auto">
                 {/*header*/}
                 {!showCoinbaseButton ? (
                   <div className="w-full h-full bg-cover bg-center">
@@ -774,6 +776,15 @@ export default function Home() {
                             {coinbaseStatus}
                           </div>
                         ) : (
+                          isMobile ? 
+                          (
+                            <div className="text-center px-2 font-bold">
+                                This feature is currently only available on desktop. 
+                                <br/>
+                                Mobile version coming soon.
+                            </div>
+                          )
+                          :(
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}
                             onPaymentDetected={coinbaseChargePayment}
@@ -781,7 +792,7 @@ export default function Home() {
                           >
                             Proceed to Payment
                           </CoinbaseCommerceButton>
-                        )}
+                        ))}
                       </div>
                     </div>
                   </>
