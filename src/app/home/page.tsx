@@ -128,7 +128,8 @@ export default function Home() {
   const [eduhiveEnabled, setEduhiveEnabled] = useState(false);
   const [eduhiveLoading, setEduhiveLoading] = useState(false);
 
-  const [extractEnabled, setExtractEnabled] = useState(true);
+  // const [extractEnabled, setExtractEnabled] = useState(true);
+  const [extractEnabled, setExtractEnabled] = useState(false);
 
   const [error, setError] = useState("");
   const [errorWallet, setErrorWallet] = useState("");
@@ -220,7 +221,8 @@ export default function Home() {
       }
 
       hideModalExtractNft();
-      setExtractEnabled(true);
+      
+      //setExtractEnabled(true);
     } catch (err: any) {
       if (err.response?.data?.errors) {
         setErrorWallet(err.response?.data?.errors[0]);
@@ -228,7 +230,8 @@ export default function Home() {
         // setErrorWallet("Unknown error occured.");
         setErrorWallet(err);
       }
-      setExtractEnabled(true);
+
+      //setExtractEnabled(true);
     }
   };
 
@@ -861,7 +864,10 @@ export default function Home() {
                     onClick={extractNftFunction}
                   >
                     {extractEnabled ? (
-                      <>Get Digital Membership</>
+                      <>
+                      {/* Get Digital Membership */}
+                      Coming soon ...
+                      </>
                     ) : (
                       <div className="mx-auto flex w-full justify-center items-center text-center">
                         <svg

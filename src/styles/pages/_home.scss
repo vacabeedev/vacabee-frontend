@@ -93,6 +93,10 @@ width: 350px;
   background: linear-gradient(90deg, #000 0%, #999 100%);
 }
 
+.btnDigiMem:disabled{
+  background: linear-gradient(90deg, #000 0%, #999 100%);
+}
+
 
 .btnHomeDisabled{
   padding: 8px 35px;
