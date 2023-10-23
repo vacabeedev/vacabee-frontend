@@ -714,7 +714,7 @@ export default function Home() {
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
             <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
               {/*content*/}
-              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none mx-auto">
                 {/*header*/}
                 {!showCoinbaseButton ? (
                   <div className="w-full h-full bg-cover bg-center">
