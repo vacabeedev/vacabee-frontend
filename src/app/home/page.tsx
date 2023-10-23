@@ -8,7 +8,7 @@ import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
 
 import Link from "next/link";
-import { getToken, removeToken, validateToken } from "@/util/auth";
+import { getToken, removeToken, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
@@ -213,11 +213,7 @@ export default function Home() {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         setIsWeb3(validateTokenData.isWeb3);
