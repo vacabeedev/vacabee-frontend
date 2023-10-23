@@ -23,7 +23,7 @@ export default function GuestPasses() {
             We are currently working on this.
           </h2>
           <h3 className="page404--subtitle text-4xl py-4 ">
-            Sorry for the inconvenience. We hope to see you back in a day or two.
+            We are excited to go live with this benefit soon.
           </h3>
         </div>
         <div className="page404--cta mx-auto">

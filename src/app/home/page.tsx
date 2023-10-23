@@ -8,7 +8,7 @@ import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
 
 import Link from "next/link";
-import { getToken, removeToken, validateToken } from "@/util/auth";
+import { getToken, removeToken, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
@@ -69,11 +69,7 @@ export default function Home() {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         setIsWeb3(validateTokenData.isWeb3);
@@ -128,7 +124,8 @@ export default function Home() {
   const [ariviaEnabled, setAriviaEnabled] = useState(true);
   const [ariviaLoading, setAriviaLoading] = useState(false);
   const [ariviaToken, setAriviaToken] = useState("");
-  const [eduhiveEnabled, setEduhiveEnabled] = useState(true);
+  // const [eduhiveEnabled, setEduhiveEnabled] = useState(true);
+  const [eduhiveEnabled, setEduhiveEnabled] = useState(false);
   const [eduhiveLoading, setEduhiveLoading] = useState(false);
 
   const [extractEnabled, setExtractEnabled] = useState(true);
@@ -213,11 +210,7 @@ export default function Home() {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         setIsWeb3(validateTokenData.isWeb3);
@@ -596,7 +589,8 @@ export default function Home() {
                     disabled={(!eduhiveEnabled || !isUserWhitelisted)}
                     onClick={eduhiveSignOn}
                   >
-                    Open
+                    {/* Open */}
+                    Coming soon...
                   </button>
                 </div>
               </div>
@@ -782,7 +776,7 @@ export default function Home() {
                             onPaymentDetected={coinbaseChargePayment}
                             className="btnHome font-bold w-full h-full text-center"
                           >
-                            Proceed to Coinbase
+                            Proceed to Payment
                           </CoinbaseCommerceButton>
                         )}
                       </div>

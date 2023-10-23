@@ -24,7 +24,7 @@ import quizIcon from "../../public/icons/quiz-icon.svg";
 // import { MrbeeMenu } from '@/components/layout/mrbeeMenu'
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { validateToken } from "@/util/auth";
+import { shouldUserPay, validateToken } from "@/util/auth";
 import { Loading } from "@/components/Loading";
 
 export default function MrbeeHome(params: any) {
@@ -42,11 +42,7 @@ export default function MrbeeHome(params: any) {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)){
         router.push("/membership");
       } else {
         setFullname(validateTokenData.fullname);
@@ -283,7 +279,7 @@ export default function MrbeeHome(params: any) {
                   legacyBehavior
                   passHref={true}
                 >
-                  <a className="btnCard">Get vibe suggestions</a>
+                  <a className="btnCard">Get Vibe suggestions</a>
                 </Link>
               </div>
             </div>

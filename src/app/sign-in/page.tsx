@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import { validateToken } from "@/util/auth";
+import { shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { Web3ContextProviderNsfw } from "../web3-stuff/libs/components/Web3ContextProviderNsfw";
 import { SignInWeb2 } from "@/components/SignInWeb2";
@@ -23,17 +23,9 @@ export default function SignIn() {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        validateTokenData.hasNft
-      ) {
+      if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         setValidated(true);
