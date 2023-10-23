@@ -69,11 +69,7 @@ export default function Home() {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (
-        validateTokenData &&
-        validateTokenData.tokenValid &&
-        !validateTokenData.hasNft
-      ) {
+      } else if (shouldUserPay(validateTokenData)) {
         router.push("/membership");
       } else {
         setIsWeb3(validateTokenData.isWeb3);
