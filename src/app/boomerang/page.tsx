@@ -359,7 +359,7 @@ export default function Boomerang() {
                   height={90}
                   alt="surf icon"
                 />
-                <h4 className="text-center">Car</h4>
+                <h4 className="text-center">Activities</h4>
               </div>
             </div>
           </div>
