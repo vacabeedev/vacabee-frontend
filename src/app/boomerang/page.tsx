@@ -339,7 +339,7 @@ export default function Boomerang() {
                   height={90}
                   alt="car icon"
                 />
-                <h4 className="text-center">Car</h4>
+                <h4 className="text-center">Cars</h4>
               </div>
               <div className="boomerang--access2">
                 <Image
