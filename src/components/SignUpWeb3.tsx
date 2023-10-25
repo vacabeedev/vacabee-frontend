@@ -31,6 +31,7 @@ import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
 import { createGhlContact } from "@/util/ghl";
+import { getVerifyCaptchaToken } from "@/captcha";
 
 let isWalletDataLoaded = false;
 export const SignUpWeb3 = (objectIn: any) => {
@@ -93,7 +94,9 @@ export const SignUpWeb3 = (objectIn: any) => {
     setCheckbox(!isChecked);
   };
 
-  let turnstileId = "";
+  const turnstileIdWrapper = {
+    turnstileId: ""
+  };
   
   const signUpFunction = async (e: any) => {
     e.preventDefault();
@@ -295,45 +298,17 @@ export const SignUpWeb3 = (objectIn: any) => {
     isWalletDataLoaded = true;
   }
 
+  const implementationVerifyCaptchaToken = getVerifyCaptchaToken(
+    setSignUpEnabled, 
+    setError, 
+    signUpFunction, 
+    turnstile, 
+    turnstileIdWrapper, 
+    process.env.NEXT_PUBLIC_ENABLE_CAPTCHA == "true"
+  );
+
   function verifyCaptchaToken(e: any) {
-    e.preventDefault();
-
-    try{
-      setSignUpEnabled(false);
-      setError("");
-      turnstileId = turnstile.render('#captcha-container', {
-        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
-        theme: 'light',
-        callback: async function(token: string) {
-            console.log(`Challenge Success ${token}`);
-
-            const captchaStatusResponse = await axios.post(
-              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
-              {token: token},
-              {
-                timeout: 5000,
-              }
-            );
-
-            const captchaStatus = await captchaStatusResponse.data;
-
-            if (captchaStatus.success) {
-              console.log("verification ok")              
-              if(turnstileId){
-                try{
-                  turnstile.remove(turnstileId);
-                }catch{}
-              }
-              signUpFunction(e);
-            } else {
-              setError("Invalid captcha.")
-              setSignUpEnabled(true);
-            }
-        },
-      });
-    }catch{
-      signUpFunction(e);
-    }
+    implementationVerifyCaptchaToken(e);
   }
 
   if (isActive) {

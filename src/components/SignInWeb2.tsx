@@ -12,6 +12,7 @@ import eyeIcon from "../public/icons/password_eye.svg";
 import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
 import Turnstile, { useTurnstile } from "react-turnstile";
+import { getVerifyCaptchaToken } from "@/captcha";
 
 export const SignInWeb2 = () => {
   const [error, setError] = useState("");
@@ -33,6 +34,10 @@ export const SignInWeb2 = () => {
     setPasswordVisible(!passwordVisible);
   };
 
+  const [loginEnabled, setLoginEnabled] = useState(true);
+
+  const router = useRouter();
+
   function isValidEmail(event: any) {
     let em =
       /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -43,7 +48,9 @@ export const SignInWeb2 = () => {
     return pw.test(event);
   }
 
-  let turnstileId = "";
+  const turnstileWrapper = {
+    turnstileId: ""
+  }
 
   const loginFunction = async (e: any) => {
     e.preventDefault();
@@ -106,48 +113,17 @@ export const SignInWeb2 = () => {
     }
   };
 
+  const implementationVerifyCaptchaToken = getVerifyCaptchaToken(
+    setLoginEnabled, 
+    setError, 
+    loginFunction, 
+    turnstile, 
+    turnstileWrapper, 
+    process.env.NEXT_PUBLIC_ENABLE_CAPTCHA == "true"
+  );
+
   function verifyCaptchaToken(e: any) {
-    e.preventDefault();
-
-    try{
-      setLoginEnabled(false);
-      setError("");
-      turnstileId = turnstile.render('#captcha-container', {
-        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
-        theme: 'light',
-        callback: async function(token: string) {
-            console.log(`Challenge Success ${token}`);
-  
-            const captchaStatusResponse = await axios.post(
-              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
-              {token: token},
-              {
-                timeout: 5000,
-              }
-            );
-  
-            const captchaStatus = await captchaStatusResponse.data;
-  
-            if (captchaStatus.success) {
-              console.log("verification ok")
-
-              if(turnstileId){
-                try{
-                  turnstile.remove(turnstileId);
-                }catch{}
-              }
-
-              loginFunction(e);
-            } else {
-              setError("Invalid captcha.")
-              setLoginEnabled(true);
-            }
-        },
-      });
-    }catch{
-      loginFunction(e);
-    }
-
+    implementationVerifyCaptchaToken(e);
   }
 
   
@@ -156,7 +132,7 @@ export const SignInWeb2 = () => {
 
     try{
       setError("");
-      turnstileId = turnstile.render('#captcha-container', {
+      turnstileWrapper.turnstileId = turnstile.render('#captcha-container', {
         sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
         theme: 'light',
         callback: async function(token: string) {
@@ -181,9 +157,9 @@ export const SignInWeb2 = () => {
                 }
               );
               
-              if(turnstileId){
+              if(turnstileWrapper.turnstileId){
                 try{
-                  turnstile.remove(turnstileId);
+                  turnstile.remove(turnstileWrapper.turnstileId);
                 }catch{}
               }
               setEmailResend("");
@@ -195,10 +171,6 @@ export const SignInWeb2 = () => {
     }catch{
     }
   }
-
-  const [loginEnabled, setLoginEnabled] = useState(true);
-
-  const router = useRouter();
 
   return (
     <>
