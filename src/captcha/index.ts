@@ -8,6 +8,8 @@ export type TurnstileIdeWrapper = {
   turnstileId: string
 }
 /**
+ * Prevents default. If @param shouldVerify is false, calls the protected function and returns.
+ * 
  * Big Boy Abstraction. Happy refactoring, motherfucker. 
  * 
  * Let me know how it goes at: damir@vacabee.com
@@ -29,11 +31,13 @@ export function getVerifyCaptchaToken(
   shouldVerify: boolean
   ) {
   return function verifyCaptchaToken(e: any) {
+    e.preventDefault();
+
     if (!shouldVerify) {
+      protectedFunction(e);
       return;
     }
 
-    e.preventDefault();
 
     try {
       setField(false);
