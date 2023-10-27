@@ -32,11 +32,6 @@ export function getVerifyCaptchaToken(
   ) {
   return function verifyCaptchaToken(e: any) {
     e.preventDefault();
-    console.log("CALLED VERIFY CAPTCHA TOKEN");
-    console.log("SHOULD VERIFY", shouldVerify);
-    console.log(setField.name);
-    console.log(setError.name);
-    console.log(protectedFunction.name);
 
     if (!shouldVerify) {
       protectedFunction(e);
