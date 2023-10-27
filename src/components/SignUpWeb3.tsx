@@ -31,7 +31,7 @@ import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
 import { useWeb3React } from "@web3-react/core";
 import { createGhlContact } from "@/util/ghl";
-import { getVerifyCaptchaToken } from "@/captcha";
+import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 
 let isWalletDataLoaded = false;
 export const SignUpWeb3 = (objectIn: any) => {
@@ -94,7 +94,7 @@ export const SignUpWeb3 = (objectIn: any) => {
     setCheckbox(!isChecked);
   };
 
-  const turnstileIdWrapper = {
+  const turnstileIdWrapper: TurnstileIdWrapper = {
     turnstileId: ""
   };
   

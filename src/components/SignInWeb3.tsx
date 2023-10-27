@@ -26,7 +26,7 @@ import { WalletChoice } from "@/app/web3-stuff/libs/components/WalletChoice";
 import { useWeb3React } from "@web3-react/core";
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
 import { useTurnstile } from "react-turnstile";
-import { getVerifyCaptchaToken } from "@/captcha";
+import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 
 let isWalletDataLoaded = false;
 
@@ -43,7 +43,7 @@ export const SignInWeb3 = () => {
 
   const turnstile = useTurnstile();
 
-  const turnstileIdWrapper = {
+  const turnstileIdWrapper: TurnstileIdWrapper = {
     turnstileId: ""
   };
 

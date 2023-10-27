@@ -12,7 +12,7 @@ import eyeIcon from "../public/icons/password_eye.svg";
 import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
 import Turnstile, { useTurnstile } from "react-turnstile";
-import { getVerifyCaptchaToken } from "@/captcha";
+import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 
 export const SignInWeb2 = () => {
   const [error, setError] = useState("");
@@ -48,7 +48,7 @@ export const SignInWeb2 = () => {
     return pw.test(event);
   }
 
-  const turnstileWrapper = {
+  const turnstileWrapper: TurnstileIdWrapper = {
     turnstileId: ""
   }
 

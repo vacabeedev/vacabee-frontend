@@ -13,7 +13,7 @@ import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 
 import Turnstile, { useTurnstile } from "react-turnstile";
 import { createGhlContact } from "@/util/ghl";
-import { getVerifyCaptchaToken } from "@/captcha";
+import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 
 export const SignUpWeb2 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
@@ -93,7 +93,7 @@ export const SignUpWeb2 = (objectIn: any) => {
 
   const [signUpEnabled, setSignUpEnabled] = useState(true);
 
-  const turnstileIdWrapper = {
+  const turnstileIdWrapper: TurnstileIdWrapper = {
     turnstileId: "" 
   };
 

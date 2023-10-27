@@ -4,7 +4,7 @@ import { TurnstileObject } from "turnstile-types";
 
 export type StateSetter<T> = (value: React.SetStateAction<T>) => void;
 export type PromiseFunction = (e: any) => Promise<void>;
-export type TurnstileIdeWrapper = {
+export type TurnstileIdWrapper = {
   turnstileId: string
 }
 /**
@@ -27,7 +27,7 @@ export function getVerifyCaptchaToken(
   setError: StateSetter<string>, 
   protectedFunction: PromiseFunction,
   turnstile: TurnstileObject,
-  tunrstileIdWrapper: TurnstileIdeWrapper,
+  tunrstileIdWrapper: TurnstileIdWrapper,
   shouldVerify: boolean
   ) {
   return function verifyCaptchaToken(e: any) {
