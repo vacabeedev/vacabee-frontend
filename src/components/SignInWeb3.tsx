@@ -40,6 +40,7 @@ export const SignInWeb3 = () => {
   const [error, setError] = useState("");
 
   const [emailResend, setEmailResend] = useState(false);
+  const [email, setEmail] = useState("");
 
   const turnstile = useTurnstile();
 
@@ -110,6 +111,7 @@ export const SignInWeb3 = () => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
         if(err.response?.data?.email){
+          setEmail(err.response?.data?.email);
           setEmailResend(true);
         }
       } else {
@@ -156,7 +158,7 @@ export const SignInWeb3 = () => {
   const resendEmailFunction = async (e: any) => {
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
-      {email: emailResend},
+      {email: email},
       {
         timeout: 5000,
       }
