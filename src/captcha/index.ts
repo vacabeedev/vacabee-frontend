@@ -32,12 +32,16 @@ export function getVerifyCaptchaToken(
   ) {
   return function verifyCaptchaToken(e: any) {
     e.preventDefault();
+    console.log("CALLED VERIFY CAPTCHA TOKEN");
+    console.log("SHOULD VERIFY", shouldVerify);
+    console.log(setField.name);
+    console.log(setError.name);
+    console.log(protectedFunction.name);
 
     if (!shouldVerify) {
       protectedFunction(e);
       return;
     }
-
 
     try {
       setField(false);
@@ -56,7 +60,7 @@ export function getVerifyCaptchaToken(
             }
           );
 
-          const captchaStatus = await captchaStatusResponse.data;
+          const captchaStatus = captchaStatusResponse.data;
 
           if (captchaStatus.success) {
             console.log("verification ok")

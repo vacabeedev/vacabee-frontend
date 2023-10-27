@@ -17,7 +17,7 @@ import { getVerifyCaptchaToken } from "@/captcha";
 export const SignInWeb2 = () => {
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
-  const [emailResend, setEmailResend] = useState("");
+  const [emailResend, setEmailResend] = useState(false);
 
   const turnstile = useTurnstile();
 
@@ -104,7 +104,7 @@ export const SignInWeb2 = () => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
         if(err.response?.data?.email){
-          setEmailResend(err.response?.data?.email);
+          setEmailResend(true);
         }
       } else {
         setError("Unknown error occured.");
@@ -112,6 +112,18 @@ export const SignInWeb2 = () => {
       setLoginEnabled(true);
     }
   };
+
+  const resendEmailFunction = async (e: any) => {
+    e.preventDefault();
+
+    await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
+      {email: email},
+      {
+        timeout: 5000,
+      }
+    );
+  }
 
   const implementationVerifyCaptchaToken = getVerifyCaptchaToken(
     setLoginEnabled, 
@@ -126,50 +138,18 @@ export const SignInWeb2 = () => {
     implementationVerifyCaptchaToken(e);
   }
 
+  const implementationCaptchaResendEmail = getVerifyCaptchaToken(
+    setEmailResend,
+    setError,
+    resendEmailFunction,
+    turnstile,
+    turnstileWrapper,
+    process.env.NEXT_PUBLIC_ENABLE_CAPTCHA == "true"
+  );
+
   
   function captchaResendEmail(e: any) {
-    e.preventDefault();
-
-    try{
-      setError("");
-      turnstileWrapper.turnstileId = turnstile.render('#captcha-container', {
-        sitekey: `${process.env.NEXT_PUBLIC_CAPTCHA_SITEKEY}`,
-        theme: 'light',
-        callback: async function(token: string) {
-            console.log(`Challenge Success ${token}`);
-  
-            const captchaStatusResponse = await axios.post(
-              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
-              {token: token},
-              {
-                timeout: 5000,
-              }
-            );
-  
-            const captchaStatus = await captchaStatusResponse.data;
-  
-            if (captchaStatus.success) {              
-              await axios.post(
-                `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
-                {email: emailResend},
-                {
-                  timeout: 5000,
-                }
-              );
-              
-              if(turnstileWrapper.turnstileId){
-                try{
-                  turnstile.remove(turnstileWrapper.turnstileId);
-                }catch{}
-              }
-              setEmailResend("");
-            } else {
-              setError("Invalid captcha.");
-            }
-        },
-      });
-    }catch{
-    }
+    implementationCaptchaResendEmail(e);
   }
 
   return (
