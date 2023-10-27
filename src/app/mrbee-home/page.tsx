@@ -53,7 +53,7 @@ export default function MrbeeHome(params: any) {
     validateTokenTemp();
   }, [router]);
 
-  const [showInfoModal, setShowInfoModal] = useState(true);
+  const [showInfoModal, setShowInfoModal] = useState(false);
 
   if (!validated) {
     return <Loading />;
