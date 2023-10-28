@@ -189,13 +189,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
         //saveWalletConnectionType(connectionType);
       }
 
-      const referralId = referralIdIn ? `ref=${referralIdIn}` : "";
-
-      if (tier) {
-        router.push(`/checkout-crypto?tier=${tier}&${referralId}`);
-      } else {
-        router.push(`/membership?${referralId}`);
-      }
+      router.push("/home");
     } catch (err: any) {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
