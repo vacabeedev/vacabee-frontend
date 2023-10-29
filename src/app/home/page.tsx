@@ -8,7 +8,7 @@ import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
 
 import Link from "next/link";
-import { getToken, removeToken, shouldUserPay, validateToken } from "@/util/auth";
+import { getAxiosConfig, getTokenLocalStorage, removeToken, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
@@ -157,10 +157,7 @@ export default function Home() {
       const response = await axios.put(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
         requestBody,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       setVerificationVisible(true);
@@ -191,10 +188,7 @@ export default function Home() {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nft-extraction-signature`,
         { userAddress: account },
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
       //console.log(response);
 
@@ -253,10 +247,7 @@ export default function Home() {
       const response = await axios.put(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-phone-number`,
         requestBody,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       if (response.status == 200) {
@@ -284,10 +275,7 @@ export default function Home() {
 
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/single-sign-on-token`,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       if (response.status == 200) {
@@ -321,10 +309,7 @@ export default function Home() {
       const response = await axios.put(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/update-phone-number`,
         requestBody,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       setVerificationVisible(true);
@@ -383,10 +368,7 @@ export default function Home() {
       setEduhiveLoading(true);
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       window.location.href = response.data.url;
@@ -413,10 +395,7 @@ export default function Home() {
       try {
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseChargeId}`,
-          {
-            timeout: 5000,
-            headers: { "x-access-token": getToken() },
-          }
+          getAxiosConfig(5000)
         );
 
         switch (response.data.status) {

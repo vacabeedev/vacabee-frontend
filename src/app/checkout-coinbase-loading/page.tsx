@@ -3,7 +3,7 @@ import "../../styles/pages/_sign-up.scss";
 import "../../styles/_button.scss";
 import { useEffect } from "react";
 
-import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
+import { getAxiosConfig, getTokenLocalStorage, shouldUserHaveAccess, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { LoadingCoinbase } from "@/components/LoadingCoinbase";
 import axios from "axios";
@@ -69,10 +69,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
 
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseIntentId}`,
-          {
-            timeout: 5000,
-            headers: { "x-access-token": getToken() },
-          }
+          getAxiosConfig(5000)
         );
 
         switch (response.data.status) {

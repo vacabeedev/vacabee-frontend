@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   validateToken,
-  getToken,
+  getTokenLocalStorage,
   removeToken,
   getTierPrices,
   shouldUserHaveAccess,
@@ -26,7 +26,7 @@ export default function Membership(params: any) {
       ? params.searchParams.ref
       : "";
 
-  const [currentUser, setCurrentUser] = useState();
+  const [currentUser, setCurrentUser] = useState<string | null>();
 
   const [isWeb3, setIsWeb3] = useState(false);
 
@@ -40,8 +40,8 @@ export default function Membership(params: any) {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       //console.log(validateTokenData);
-      if (shouldUserPay(validateTokenData)) {
-        setCurrentUser(getToken());
+      if (validateTokenData && shouldUserPay(validateTokenData)) {
+        setCurrentUser(getTokenLocalStorage());
         setIsWeb3(validateTokenData.isWeb3);
       } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");

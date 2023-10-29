@@ -3,7 +3,7 @@ import "../../styles/pages/_sign-up.scss";
 import "../../styles/_button.scss";
 import { useEffect } from "react";
 
-import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
+import { getAxiosConfig, getTokenLocalStorage, shouldUserHaveAccess, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { LoadingPayment } from "@/components/LoadingPayment";
 import axios from "axios";
@@ -55,10 +55,7 @@ export default function CheckoutFiatLoading(params: any) {
           try {
             const response = await axios.get(
               `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-user-tier-payment-intent`,
-              {
-                timeout: 5000,
-                headers: { "x-access-token": getToken() },
-              }
+              getAxiosConfig(5000)
             );
 
             if (response.status == 200) {
@@ -82,10 +79,7 @@ export default function CheckoutFiatLoading(params: any) {
         if (!paypalIntent) {
           const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
-            {
-              timeout: 5000,
-              headers: { "x-access-token": getToken() },
-            }
+            getAxiosConfig(5000)
           );
           switch (response.data.payment_status) {
             case "succeeded":
@@ -111,10 +105,7 @@ export default function CheckoutFiatLoading(params: any) {
           const response = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal`,
             { paypalIntent: paypalIntent },
-            {
-              timeout: 5000,
-              headers: { "x-access-token": getToken() },
-            }
+            getAxiosConfig(5000)
           );
           switch (response.data.payment_status) {
             case "succeeded":

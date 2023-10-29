@@ -15,7 +15,7 @@ import useSignMessage from "../app/web3-stuff/hooks/web3react/signMessageWeb3Rea
 import useMint from "../app/web3-stuff/hooks/web3react/useMintWeb3React";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { getTierPrices, getToken } from "@/util/auth";
+import { getTierPrices, getTokenLocalStorage } from "@/util/auth";
 import { useWeb3React } from "@web3-react/core";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";

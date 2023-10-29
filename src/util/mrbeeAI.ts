@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getToken } from "./auth";
+import { getAxiosConfig, getTokenLocalStorage } from "./auth";
 
 export const chatWithAI = async (messages: any) => {
   try {
@@ -8,10 +8,7 @@ export const chatWithAI = async (messages: any) => {
       {
         messages: messages,
       },
-      {
-        timeout: 120000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(120000)
     );
 
     if (response.status == 200) {
@@ -34,10 +31,7 @@ export const chatWithBee = async (
         userPreferencesFront: userPreferences,
         existingMessages: existingMessages,
       },
-      {
-        timeout: 120000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(120000)
     );
 
     if (response.status == 200) {
@@ -56,10 +50,7 @@ export const chatWithAI4k = async (messages: any) => {
       {
         messages: messages,
       },
-      {
-        timeout: 120000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(120000)
     );
 
     // console.log(response);
@@ -79,10 +70,7 @@ export const newChatAI = async (messages: any) => {
       {
         messages: messages,
       },
-      {
-        timeout: 120000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(120000)
     );
 
     if (response.status == 200) {
@@ -105,10 +93,7 @@ export const userListener = async (
         usermessage: usermessage,
         preferencesJsonLText: preferencesJsonLText,
       },
-      {
-        timeout: 120000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(120000)
     );
 
     if (response.status == 200) {

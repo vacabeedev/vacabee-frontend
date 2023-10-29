@@ -5,15 +5,15 @@ import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import { useEffect, useState } from "react";
 
-import Link from "next/link";
 import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
+import { getAxiosConfig, shouldUserHaveAccess, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
+import axios from "axios";
 
 const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
 const stripePromise = loadStripe(stripeKey);
@@ -29,6 +29,7 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
       : 0;
+      
   if (tier > 1) {
     tier = 1;
   }
@@ -59,22 +60,15 @@ export default function CheckoutFiat(params: any) {
     };
     validateTokenTemp();
 
-    fetch(
+    axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-access-token": getToken(),
-        },
-        body: JSON.stringify({ tier }),
-      }
-    )
-      .then(async (res1) => {
+      { tier },
+      getAxiosConfig(7000)
+    ).then(async (res1) => {
           if(res1.status == 200){
-            return res1.json();
-          }else{
-            throw new Error((await res1.json()).errors[0]);
+            return res1.data;
+          } else {
+            throw new Error(res1.data.errors[0]);
           }
         })
       .then((data1) => {

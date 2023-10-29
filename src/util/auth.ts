@@ -1,5 +1,5 @@
 import { ConnectionType } from "@/app/web3-stuff/libs/connections";
-import axios from "axios";
+import axios, { AxiosRequestConfig } from "axios";
 
 export const saveToken = (token: string) => {
   try {
@@ -24,45 +24,11 @@ export const getWalletConnectionType = () => {
   return null;
 };
 
+type UserBackendData = {
+
+}
+
 export const validateToken = async () => {
-  // TODO: delete before production - Web2 user
-  // return {
-  //     tokenValid: true,
-  //     isWeb3: false,
-  //     walletAttached: true,
-  //     hasNft: true,
-  //     email: 'luka@luka.com',
-  //     phoneNumberVerified: true,
-  //     fullname: 'Luka Mejic',
-  // };
-
-  // TODO: delete before production - Web3 user
-  // return {
-  //     tokenValid: true,
-  //     isWeb3: true,
-  //     walletAttached: true,
-  //     hasNft: true,
-  //     email: 'luka@luka.com',
-  //     phoneNumberVerified: true,
-  //     fullname: 'Luka Mejic',
-  // };
-
-  // TODO: delete before production - Web2 Checkout
-  // return {
-  //     tokenValid: true,
-  //     isWeb3: false,
-  //     email: 'luka@luka.com',
-  //     fullname: 'Luka Mejic',
-  // };
-
-  // TODO: delete before production - Web3 Checkout
-  // return {
-  //     tokenValid: true,
-  //     isWeb3: true,
-  //     email: 'luka@luka.com',
-  //     fullname: 'Luka Mejic',
-  // };
-
   if (localStorage && localStorage.getItem("user")) {
     const userDataFromBackend = await validateTokenOnBackend();
     if (userDataFromBackend && userDataFromBackend.tokenValid) {
@@ -74,7 +40,11 @@ export const validateToken = async () => {
   return null;
 };
 
-export const getToken = () => {
+/**
+ * 
+ * @returns A token from the local storage, or null, if the user item isn't present.
+ */
+export const getTokenLocalStorage = (): string | null => {
   if (localStorage && localStorage.getItem("user")) {
     let tmpUser = localStorage.getItem("user");
     let currentUserTmp = tmpUser ? JSON.parse(tmpUser) : null;
@@ -104,15 +74,30 @@ export const removeToken = () => {
   //localStorage.removeItem('isAuthenticated');
 };
 
-const validateTokenOnBackend = async () => {
+type UserTokenData = {
+  tokenValid: boolean,
+  isWeb3: boolean,
+  walletAttached: boolean
+  hasNft: boolean,
+  email: string,
+  fullname: string,
+  phoneNumberVerified: boolean,
+  phoneNumber: string,
+  isWhitelisted: boolean,
+  isBoomerang: boolean,
+  isGuestPass: boolean
+}
+
+/**
+ * Checks if the token that the user claims is valid is actually valid.
+ * @returns Validated user data or null on error.
+ */
+const validateTokenOnBackend = async (): Promise<UserTokenData | null> => {
   try {
-    if (getToken()) {
+    if (getTokenLocalStorage()) {
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
-        {
-          timeout: 15000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(15000)
       );
 
       if (response.status == 200) {
@@ -120,21 +105,32 @@ const validateTokenOnBackend = async () => {
       }
     }
     return null;
-  } catch {}
-
-  removeToken();
-  return null;
+  } catch {
+    removeToken();
+    return null;
+  }
 };
 
-export const getTokenEmailOnBackend = async () => {
+/**
+ * Sets the `x-access-token` header. 
+ * 
+ * Relies on the token being present in the local storage.
+ * @param timeout Request timeout in ms.
+ * @returns 
+ */
+export function getAxiosConfig(timeout: number): AxiosRequestConfig {
+  return {
+    timeout,
+    headers: { "x-access-token": getTokenLocalStorage() },
+  }
+}
+
+export const getTokenEmailOnBackend = async (): Promise<string | null> => {
   try {
-    if (getToken()) {
+    if (getTokenLocalStorage()) {
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
-        {
-          timeout: 13000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(13000)
       );
 
       if (response.status == 200) {
@@ -142,10 +138,10 @@ export const getTokenEmailOnBackend = async () => {
       }
     }
     return null;
-  } catch {}
-
-  removeToken();
-  return null;
+  } catch {
+    removeToken();
+    return null;
+  }
 };
 
 export const getTierPrices = async () => {

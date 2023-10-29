@@ -9,7 +9,7 @@ import surfIcon from "../../public/icons/surfing.svg";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getToken, getTokenEmailOnBackend, shouldUserPay, validateToken } from "@/util/auth";
+import { getTokenLocalStorage, getTokenEmailOnBackend, shouldUserPay, validateToken, getAxiosConfig } from "@/util/auth";
 import axios from "axios";
 import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -75,10 +75,7 @@ export default function Boomerang() {
       await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/boomerang-invite`,
         data,
-        {
-          timeout: 15000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(15000)
       );
       setStatus(`Invitation to ${inviteeEmail} sent.`);
     } catch (e: any) {

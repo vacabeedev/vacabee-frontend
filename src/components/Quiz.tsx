@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getQuestions } from "@/util/mrbeeHelpers";
-import { getToken } from "@/util/auth";
+import { getAxiosConfig } from "@/util/auth";
 import axios from "axios";
 
 export const Quiz = (objectIn: any) => {
@@ -40,10 +40,7 @@ export const Quiz = (objectIn: any) => {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postAnswer`,
         { questionId: questionId, answer: answer },
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       if (questions && questionIndex < questions.length - 1) {
