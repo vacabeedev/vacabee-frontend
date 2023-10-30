@@ -128,7 +128,12 @@ export const Chat = (objectIn: any) => {
         const newSystemString = newStringMain + `\n SYSTEM:\n${systemMessage}`;
         //setTravelerString(newSystemString);
 
-        const response2 = await chatWithBee(userPreferences, newSystemString);
+        const response2Tmp = await chatWithBee(userPreferences, newSystemString);
+        if(!response2Tmp || !response2Tmp.validToken){
+          router.push('/sign-in');
+          return;
+        }
+        const response2 = response2Tmp.messageContent;
         const cleanedResponse2 = response2?.replace(/\\n/g, "");
         const responseObj2 = JSON.parse(
           cleanedResponse2 ? cleanedResponse2 : ""
