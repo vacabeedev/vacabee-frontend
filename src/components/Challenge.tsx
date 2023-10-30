@@ -10,9 +10,12 @@ import { useEffect, useState } from "react";
 import { chatWithAI4k } from "@/util/mrbeeAI";
 import { LoadingMrBee } from "./LoadingMrBee";
 // import { chatWithAI4k } from "@/util/mrbeeAI-on-front";
+import { useRouter } from "next/navigation";
 
 export const Challenge = (objectIn: any) => {
   const data = objectIn.data; //TODO:
+
+  const router = useRouter();
 
   const [location, setLocation] = useState("");
   const handleChangeLocation = (event: any) => {
@@ -46,7 +49,13 @@ export const Challenge = (objectIn: any) => {
       const newMessages = [...messages, { role: "user", content: location }];
       setMessages(newMessages as []);
 
-      const aiResponse1 = await chatWithAI4k(newMessages);
+      const aiResponse1Tmp = await chatWithAI4k(newMessages);
+      if(!aiResponse1Tmp || !aiResponse1Tmp.validToken){
+        router.push('/sign-in');
+        return;
+      }
+      const aiResponse1 = aiResponse1Tmp.messageContent;
+      
       setAiResponse(aiResponse1 ? aiResponse1 : ""); // split the aiResponse into an array by newline
       setOutput(aiResponse1 ? aiResponse1 : ""); // split the aiResponse into an array by newline
 
