@@ -1,74 +1,103 @@
-.boomerang {
+.guestPasses {
   background-image: url(../../public/images/boomerang-bckg.webp);
   background-repeat: no-repeat;
   background-size: cover;
   min-width: 100%;
   min-height: 100vh;
   background-position: center center;
-  box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.3);
+//   box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.133);
 
-  &--title{
-      
-      h1{
-          font-size: 2.9rem;
-          font-weight: 900;
-          text-align: center;
-          font-style:italic;
-          // -webkit-text-stroke-width: 0.1px;
-          // -webkit-text-stroke-color: #fff;
-      }
-      h3{
-          text-align: center;
-          font-size: 2.1rem;
-          color: #fff;
-      }
+  &--contentBox{
+    background-color: #ffffffb6;
+    padding: 20px;
+    border-radius: 10px;
+    width: 60%;
+  }
+  &--content{
+    h1{
+        text-align: center;
+        font-size: 26px;
+        color: #232323;
+        margin: 10px 0px;
+    }
+   
+  }
+  &--logo{
+    background-color: #fff;
+    border-radius: 40px;
+    width: 40px;
+    margin: auto;
+    img{
+        margin: auto;
+    }
+  
+  }
+  &--logo:hover{
+    background-color: #c1c1c1;
+  }
+  &--text{
+
+    p{
+        padding: 10px 30px;
+        text-wrap: wrap;
+        font-weight: 600;
+    }
+  }
+  ul{
+    padding: 10px 30px;
+    li{
+        padding: 5px 10px;
+        background-color: #ffffff7b;
+        border-radius: 5px;
+       
+    }
   }
 
-  // ---------BOX1---------
-  &--box1{
-      width: 80%;
-      background-color: rgba(0, 0, 0, 0.452);;
-      border: 1px solid #fff;
-      border-radius: 10px;
-      
+  &--action{
+    padding: 10px 30px;
   }
-  &--listbox{
-      width: 50%;
-      padding: 30px 10px;
-      border-right: 1px solid #8b8b8b6e;
-      h3{
-          text-align: center;
-          color: #fff;
-          font-size: 1.5rem;
-          font-weight: bold;
-          span{
-              color: #FFB800;
-          }
-      }
-      ul{
-          padding-left: 3rem;
-          padding-top: 2rem;
-          padding-bottom: 2rem;
-          li{
-              color: #fff;
-              list-style-image: url('../../public//icons/right-arrow.svg');
-              font-size: 1.3rem;
-              align-items: center;
-              padding-left: 3px;
-          }
-      }
+&--total{
+    padding: 10px 30px;
+}
+  &--btn{
+    padding: 5px 40px;
+    font-size: 14px;
+    font-weight: 600;
+    background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+    border-radius: 10px;
+    color: black;
+    margin: auto;
+    white-space: nowrap;
   }
-  &--copyClip{
-      color: #fff;
+  &--btn:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
+  &--btn:disabled{
+  background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
+  color: #fff;
+  box-shadow: none;
+}
+  &--xBtn{
+    color: #343434;
+    font-size: 25px;
+    font-weight: 300;
+    z-index: 10000;
+  
+    }
+    &--xBtn:hover{
+        color: #f3a719;
+    }
+
+
   &--formbox{
-      width: 50%;
-      padding: 30px 10px;
+      width: 95%;
+      padding: 20px 10px;
       h3{
           text-align: center;
-          color: #fff;
+          color: #343434;
           font-size: 1.1rem;
-          font-weight: bold;
+          font-weight: 600;
+          padding-bottom: 20px;
       }
   }
   &--form{
@@ -110,7 +139,8 @@
   &--formTerms{
       h4{
           text-align: center;
-          color: #fff;
+          color: #343434;
+          font-size: 14px;
           span{
               color: #FFB800;
               
@@ -122,6 +152,7 @@
   }
   &--formBtn{
       margin-top: 20px;
+      margin-bottom: 10px;
       button{
           padding: 7px 30px;
           font-size: 14px;
@@ -141,168 +172,15 @@
       }
   }
 
-  // ---------BOX2---------
-    &--box2{
-      width: 80%;
-      padding: 30px 10px;
-      background-image: url(../../public/images/vacabee-boomerang-hotels.png);
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center center;
-      min-height: 300px;
-      border: 1px solid #fff;
-      border-radius: 10px;
-      
-      h2{
-          margin-bottom: 10px;
-          color: #fff;
-          text-align: center;
-          font-weight: 900;
-          font-size: 2.9rem;
-          span{
-              color: #FFB800;
-          }
-      }
-      h4{
-          color: #fff;
-          text-align: center;
-          font-weight: 500;
-          font-size: 1.4rem;
-      }
-      h3{
-          margin: 20px 0px 0px 10px;
-          color: #FFB800;
-          text-align: center;
-          font-weight: 900;
-          font-size: 2rem;
-      }
-  }
-  &--saving{
-      width: 85%;
-      margin: auto;
-      background-color: rgba(217, 217, 217, 0.452);;
-      border: 1px solid #fff;
-      border-radius: 6px;
-      h3{
-          text-align: center;
-          padding: 10px 20px;
-          color:#252525;
-          font-weight: 600;
-          font-size: 1.6rem;
-      }
-  }
-  &--saving1, &--saving2{
-      padding: 12px;
-      background-color: rgba(72, 72, 72, 0.852);
-      border-radius: 6px;
-      width: 300px;
-      min-width: 180px;
-      h4{
-          text-align: center;
-          padding: 20px 20px;
-          color:#fff;
-          font-weight: 600;
-          font-size: 1.3rem;
-      }
-      span{
-          color:#FFB800;
-      }
 
-  }
-  // ---------BOX3---------
-  &--box3{
-      width: 80%;
-      padding: 30px 10px;
-      background-image: url(../../public/images/vacabee-boomerang-friends.png);
-      background-repeat: no-repeat;
-      background-size: cover;
-      background-position: center center;
-      min-height: 300px;
-      border: 1px solid #fff;
-      border-radius: 10px;
-      
-      h2{
-          margin-bottom: 10px;
-          color: #fff;
-          text-align: center;
-          font-weight: 900;
-          font-size: 2.9rem;
-          span{
-              color: #FFB800;
-          }
-      }
-      h4{
-          color: #fff;
-          text-align: center;
-          font-weight: 500;
-          font-size: 1.4rem;
-      }
-      h3{
-          margin: 20px 0px 0px 10px;
-          color: #FFB800;
-          text-align: center;
-          font-weight: 900;
-          font-size: 2rem;
-      }
-  }
-  &--access{
-      width: 85%;
-      margin: auto;
-      background-color: rgba(217, 217, 217, 0.452);;
-      border: 1px solid #fff;
-      border-radius: 6px;
-      padding: 20px 0px;
-      h4{
-          color: #000;
-          font-weight: 900;
-      }
-  }
-    // ---------BOX4---------
-    &--box4{
-      
-      h2{
-          margin: 40px 0px 0px 0px;
-          color: #f7f7f7;
-          text-align: center;
-          font-weight: 900;
-          font-size: 2rem;
-          
-      }
-    }
-    &--videoBox{
-    width: 80%;
-    }
 }
 
 
-@media only screen and (min-width: 950px) and (max-width: 1050px) {
-  .boomerang{
-      &--videoBox{
-          margin-top: -50px;
-      }
-  }
-}
+
 @media only screen and (min-width: 650px) and (max-width: 950px) {
-  .boomerang{
-      &--box2{
-          h2{
-              font-size: 2.2rem;
-          }
-          h4{
-              font-size: 1.4rem;
-          }
-          h3{
-              font-size: 1.6rem;
-          }
-      }
-      &--saving1, &--saving2{
-          width: 220px;
-          min-width: 100px;
-          h4{
-              font-size: 1rem;
-              padding: 15px 15px;
-          }
-      }
+  .guestPasses{
+
+     
       &--formName{
           width: 100%;
           grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -319,44 +197,48 @@
   }
 }
 @media only screen and (min-width: 150px) and (max-width: 650px) {
-  .boomerang{
-      &--title{
-      
-          h1{
-              font-size: 1.9rem;
-          }
-          h3{
-              font-size: 1.3rem;
-          }
-      }
-      &--box1{
-          width: 90%;
-          flex-direction: column;
-      }
-    
-      &--listbox{
-          width: 100%;
-          padding: 10px 10px;
-          h3{
-              font-size: 1.2rem;
-          }
-          ul{
-              padding: 5px 5px 5px 25px;
-              li{
-                  font-size: 1rem;
-              }
-          }
+   
+  .guestPasses{
+
+  &--contentBox{
+    width: 97%;
+    text-align: center;
+  }
+  &--content{
+    h1{
+        text-align: center;
+        font-size: 20px;
+    }
+  }
+  &--list{
+    flex-direction: column;
+  }
+  &--text{
+    p{
+        padding: 10px 20px;
+        text-align: center;
+        font-size: 14px;
+    }
+  }
+    &--modal{
+        padding: 5px;
+    }
+    &--form{
+        input,select{
+            font-size: 12px;
+        }
+        input::placeholder{
+        font-size: 12px;
+        }
       }
       &--formbox{
           padding: 10px 10px;
 
-          width: 100%;
+          width: 95%;
           h3{
-              font-size: 1.2rem;
+              font-size: 1rem;
           }
-          h4{
-              font-size: 0.9rem;
-          }
+         
       }
       &--formName{
           width: 100%;
@@ -368,77 +250,19 @@
       &--formCountry{
           grid-template-columns: repeat(1, minmax(0, 1fr));
       }
-      &--box2{
-          width: 90%;
-          h2{
-              font-size: 2rem;
-          }
-          h4{
-              font-size: 1rem;
-          }
-          h3{
-              font-size: 1.3rem;
-              padding-bottom: 5px;
-          }
+     
+      &--formTerms{
+        h4{
+            font-size: 12px;
+        }
       }
-      &--saving{
-          width: 95%;
-          h3{
-              padding: 10px;
-          }
-          div{
-              flex-direction: column;
-              gap: 10px;
-              justify-content: center;
-          }
-      }
-      &--box3{
-          width: 90%;
-          h2{
-              font-size: 2rem;
-          }
-          h4{
-              font-size: 1rem;
-          }
-          h3{
-              font-size: 1.3rem;
-              padding-bottom: 5px;
-          }
-      }
-      &--access{
-          width: 95%;
-          h3{
-              padding: 10px;
-          }
-          div{
-              flex-direction: column;
-              gap: 10px;
-              justify-content: center;
-              img{
-                  width: 70px;
-              }
-          }
+      &--formBtn{
+        button{
+            padding: 5px 30px;
+            font-size: 12px;
+        }
       }
       
-      &--saving1, &--saving2{
-          width: 220px;
-          min-width: 100px;
-        
-          h4{
-              font-size: 1rem;
-              padding: 10px 15px;
-          }
-      }
-      &--box4{
-          h2{
-              font-size: 1.4rem;
-          }
-      }
-      &--videoBox{
-
-        width: 90%;
-        margin-top: -150px;
-        
-      }
+      
   }
 }
