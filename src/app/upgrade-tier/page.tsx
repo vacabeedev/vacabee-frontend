@@ -1,0 +1,1059 @@
+"use client";
+import "../../styles/pages/_membership.scss";
+import "../../styles/_button.scss";
+import Image from "next/image";
+import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
+import standard from "../../public/images/vacabee-nft-standard.png";
+import premium from "../../public/images/vacabee-nft-premium.png";
+import first from "../../public/images/vacabee-nft-first.png";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  validateToken,
+  getToken,
+  removeToken,
+  getTierPrices,
+  shouldUserHaveAccess,
+  shouldUserPay,
+} from "@/util/auth";
+import { useRouter } from "next/navigation";
+import { Loading } from "@/components/Loading";
+import axios from "axios";
+
+export default function UpgradeTier(params: any) {
+  const referralId =
+    params && params.searchParams && params.searchParams.ref
+      ? params.searchParams.ref
+      : "";
+ 
+  const [currentUser, setCurrentUser] = useState();
+
+  const [isWeb3, setIsWeb3] = useState(false);
+
+  const [validated, setValidated] = useState(false);
+  const [tier1price, setTier1price] = useState(670);
+  const [tier2price, setTier2price] = useState(990);
+  const [tier3price, setTier3price] = useState(1990);
+
+  const router = useRouter();
+  useEffect(() => {
+    const validateTokenTemp = async () => {
+      const validateTokenData = await validateToken();
+      setCurrentUser(getToken());
+      setIsWeb3(validateTokenData.isWeb3);
+      
+      if (validateTokenData) {
+        setCurrentUser(getToken());
+        setIsWeb3(validateTokenData.isWeb3);
+      } 
+
+      const tierPrices = await getPricesForUpgrade();
+      setTier1price(tierPrices[0]);
+      setTier2price(tierPrices[1]);
+      setTier3price(tierPrices[2]);
+
+      setValidated(true);
+    };
+    
+    validateTokenTemp();
+
+  }, [router]);
+
+  const logoutFunction = async () => {
+    try {
+      removeToken();
+      router.push("/sign-in");
+    } catch {}
+  };
+
+  const getPricesForUpgrade = async () => {
+    const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        }
+      );
+
+    return response.data;   
+  }
+
+  if (!validated) {
+    return <Loading />;
+  }
+
+  return (
+    <div className="container w-full  mx-auto   bg-cover bg-center">
+      <div className="membership  ">
+        <div className="flex pt-6 px-8  justify-between membership--header ">
+          <div className="membership--headerLogo">
+            <Image
+              src={vacabeeLogo}
+              width={180}
+              height={70}
+              alt="Logo Vacabee"
+            />
+          </div>
+          <div className="membership--headerBtn ">
+            {currentUser ? null : (
+              <Link href="/sign-in" className="btn">
+                Login
+              </Link>
+            )}
+            {!currentUser ? null : (
+              <button onClick={logoutFunction} className="btn">
+                Logout
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="membership--title text-center pt-5 pb-5 ">
+          <h4>
+            Choose the best option for you from our offer and start a new
+            experience!
+          </h4>
+        </div>
+        <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
+          <div className="membership--box1" hidden={!tier1price}>
+            <h2 className="membership--cardTitle1 text-center ">Standard</h2>
+            <div className="membership--standard max-w-sm rounded-3xl shadow">
+              <div className="membership--passImage mx-auto ">
+                <a href="#">
+                  <Image
+                    src={standard}
+                    width={350}
+                    height={50}
+                    alt="Standard Vacabee"
+                  />
+                </a>
+              </div>
+              <div className="membership--cardPrice text-center ">
+                <p>Pre-launch Price:</p>
+                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                  <div>
+                    <h1>${tier1price}</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                  <p>+ 7$ processing fee</p>
+                  <p>+ 7% taxes</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="membership--standardList ">
+                <h2 className="bold">BENEFITS</h2>
+                <p className="italic">Travel</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Hotels</p>
+                  </li>
+
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Car rentals</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Activities</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>AI Travel Coach</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Learn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      {" "}
+                      Family members 2{" "}
+                      <span className="italic font-normal">
+                        (100% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Edu Hive</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Earn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      Boomerang 50 links{" "}
+                      <span className="italic font-normal">
+                        (50% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on travel</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on flights</p>
+                  </li>
+                </ul>
+                <div className="membership--buyBtn text-center mb-2 p-4">
+                  {currentUser ? (
+                    <Link
+                      href={
+                        isWeb3
+                          ? "/checkout-crypto?tier=" +
+                            0 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                          : "/checkout-fiat?tier=" +
+                            0 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  ) : (
+                    <Link
+                      href={
+                        "/sign-up?tier=" +
+                        0 +
+                        (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="membership--box2" hidden={!tier2price}>
+            <h2 className="membership--cardTitle2 text-center ">Premium</h2>
+
+            <div className="membership--premium max-w-sm bg-white rounded-3xl shadow">
+              <div className="membership--passImage mx-auto">
+                <a href="#">
+                  <Image
+                    src={premium}
+                    width={350}
+                    height={50}
+                    alt="Premium Vacabee"
+                  />
+                </a>
+              </div>
+              <div className="membership--cardPrice text-center ">
+                <p>Pre-launch Price:</p>
+                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                  <div>
+                    <h1>${tier2price}</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                  <p>+ 7$ processing fee</p>
+                  <p>+ 7% taxes</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="membership--premiumList ">
+                <h2 className="bold">BENEFITS</h2>
+                <p className="italic">Travel</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Hotels</p>
+                  </li>
+
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Car rentals</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Activities</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>AI Travel Coach</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Worldwide Tours</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Ocean and River Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Sailing Yacht Cruises</p>
+                  </li>
+                 
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lifestyle</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Interactive Inventory</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Learn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      {" "}
+                      Family members 4{" "}
+                      <span className="italic font-normal">
+                        (100% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Edu Hive</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Earn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      Boomerang 250 links{" "}
+                      <span className="italic font-normal">
+                        (50% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on travel</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on flights</p>
+                  </li>
+                </ul>
+                <div className="membership--buyBtn text-center mb-2 p-4">
+                  {currentUser ? (
+                    <Link
+                      href={
+                        isWeb3
+                          ? "/checkout-crypto?tier=" +
+                            1 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                          : "/checkout-fiat?tier=" +
+                            1 +
+                            (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  ) : (
+                    <Link
+                      href={
+                        "/sign-up?tier=" +
+                        1 +
+                        (referralId === "" ? "" : `&ref=${referralId}`)
+                      }
+                      passHref={true}
+                      legacyBehavior
+                    >
+                      <a className="btn">Buy Now</a>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="membership--box3" hidden={!tier3price}>
+            <h2 className="membership--cardTitle3 text-center ">FIRST</h2>
+            <h1 className="membership--comingSoon">COMING SOON</h1>
+            <div className="membership--first max-w-sm bg-white  rounded-3xl shadow">
+              <div className="membership--passImage mx-auto ">
+                <a href="#">
+                  <Image
+                    src={first}
+                    width={350}
+                    height={50}
+                    alt="First Vacabee"
+                  />
+                </a>
+              </div>
+              <div className="membership--cardPrice text-center ">
+                <p>Pre-launch Price:</p>
+                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                  <div>
+                    <h1>${tier3price}</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                  <p>+ 7$ processing fee</p>
+                  <p>+ 7% taxes</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="membership--firstList ">
+                <h2 className="bold">BENEFITS</h2>
+                <p className="italic">Travel</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Hotels</p>
+                  </li>
+
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Car rentals</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Activities</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>AI Travel Coach</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Worldwide Tours</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Ocean and River Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Sailing Yacht Cruises</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Vacation Homes</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lounges and Transportation</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Lifestyle</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#000000"
+                      />
+                    </svg>
+                    <p>Interactive Inventory</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Learn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      {" "}
+                      Family members 4{" "}
+                      <span className="italic font-normal">
+                        (100% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Edu Hive</p>
+                  </li>
+                </ul>
+                <p className="italic">Share and Earn</p>
+                <ul role="list">
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>
+                      Boomerang 250 links{" "}
+                      <span className="italic font-normal">
+                        (50% of benefits)
+                      </span>
+                    </p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on travel</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                    <p>Rewards on flights</p>
+                  </li>
+                  <li className="flex items-center content-center">
+                    <svg
+                      width="8"
+                      height="6"
+                      viewBox="0 0 15 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.10262 11.8023C0.724005 10.575 -0.0325499 8.80966 0.00107475 6.96031C-0.0325499 5.07732 0.724005 3.2784 2.10262 2.00067C3.51485 0.672492 5.31378 0 7.533 0C9.70179 0 11.4839 0.672492 12.8961 2.00067C14.2747 3.2784 15.0481 5.07732 14.9977 6.96031C15.0313 8.80966 14.2579 10.575 12.8961 11.8023C11.4839 13.1136 9.70179 13.7693 7.533 13.7693C5.31378 13.7693 3.51485 13.1136 2.10262 11.8023Z"
+                        fill="#7d7d7d"
+                      />
+                    </svg>
+                  </li>
+                </ul>
+                <div className="membership--buyBtn text-center mb-2 p-4">
+                  {/* {currentUser ? (
+                  <Link
+                    href={
+                      isWeb3
+                        ? "/checkout-crypto?tier=" +
+                          2 +
+                          (referralId === "" ? "" : `&ref=${referralId}`)
+                        : "/checkout-fiat?tier=" +
+                          0 +
+                          (referralId === "" ? "" : `&ref=${referralId}`)
+                    }
+                    passHref={true}
+                    legacyBehavior
+                  >
+                    <a className="btn">Buy Now</a>
+                  </Link>
+                ) : (
+                  <Link
+                    href={
+                      "/sign-up?tier=" +
+                      2 +
+                      (referralId === "" ? "" : `&ref=${referralId}`)
+                    }
+                    passHref={true}
+                    legacyBehavior
+                  >
+                    <a className="btn">Buy Now</a>
+                  </Link>
+                )} */}
+                  <button className="" disabled>
+                    Buy Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="signup--support flex justify-center">
+        <a
+          href="mailto:support@vacabee.com"
+          className="text-gray-300 text-center text-xs  mb-2 pt-1 pb-2 hover:underline"
+        >
+          support@vacabee.com
+        </a>
+      </div>
+    </div>
+  );
+}
