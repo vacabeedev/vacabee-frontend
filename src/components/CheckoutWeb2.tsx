@@ -37,6 +37,7 @@ export const CheckoutWeb2 = ({objectIn,
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
+  const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
 
   const stripe = useStripe();
@@ -81,7 +82,7 @@ export const CheckoutWeb2 = ({objectIn,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&type=${paymentType}` || "",
       },
     });
 
@@ -105,7 +106,12 @@ export const CheckoutWeb2 = ({objectIn,
 
   useEffect(() => {
     const getTierPricesTemp = async () => {     
-      const tierPrices = await getTierPrices();
+      const tierPrices = await getTierPrices(paymentType);
+
+      if (!(tierPrices && tierPrices.length <= 3)) {
+        return;
+      }
+
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
@@ -240,7 +246,7 @@ export const CheckoutWeb2 = ({objectIn,
                       "Content-Type": "application/json",
                       "x-access-token": getToken(),
                     },
-                    body: JSON.stringify({ tier: tier }),
+                    body: JSON.stringify({ tier: tier, type: paymentType }),
                   }
                 );
 
@@ -262,7 +268,7 @@ export const CheckoutWeb2 = ({objectIn,
             onApprove={async (data, actions) => {
               try {
                 router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}`
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}&type=${paymentType}`
                 );
               } catch (error) {
                 console.error(error);

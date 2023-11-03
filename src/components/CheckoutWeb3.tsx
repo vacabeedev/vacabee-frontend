@@ -27,6 +27,7 @@ let priceCalculated = false;
 
 export const CheckoutWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
+  const type = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
@@ -119,7 +120,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   const showShowModalCoinbase = async () => {
     try{
-      const chargeCode = await getCoinbaseChargeCodeMembership(tier);
+      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type);
       setCoinbaseChargeId(chargeCode);
       setShowCoinbaseButton(true);
       setShowModalCoinbase(true);
@@ -154,7 +155,12 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   useEffect(() => {
     const getTierPricesTemp = async () => {
-      const tierPrices = await getTierPrices();
+      const tierPrices = await getTierPrices("MEMBERSHIP");
+
+      if (!(tierPrices && tierPrices.length <= 3)) {
+        return;
+      }
+
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
@@ -297,7 +303,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className="pt-2">
                   <Link
-                    href={`/checkout-fiat?tier=${tier}`}
+                    href={`/checkout-fiat?tier=${tier}&type=${type}`}
                     className="underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat

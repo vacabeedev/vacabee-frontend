@@ -35,7 +35,13 @@ export default function CheckoutCrypto(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
+
+  const paymentType =
+    params && params.searchParams && params.searchParams.type
+      ? params.searchParams.type
+      : "";
+      
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
 
   useEffect(() => {
     const validateTokenTemp = async () => {

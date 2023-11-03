@@ -37,21 +37,31 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
+
+  const paymentType =
+  params && params.searchParams && params.searchParams.type
+    ? params.searchParams.type
+    : "";
+  console.log("payment type " + paymentType)
       
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
+      console.log(validateTokenData)
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData)) {
-        router.push("/home");
-      }else{
+        // ako je true redirektujemo se na home?? wtf
+      } else if (shouldUserHaveAccess(validateTokenData)) {   // NOTE: pogledati ovo za upgrade
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
+        //router.push("/home");
+      } else{
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
       }
@@ -67,7 +77,7 @@ export default function CheckoutFiat(params: any) {
           "Content-Type": "application/json",
           "x-access-token": getToken(),
         },
-        body: JSON.stringify({ tier }),
+        body: JSON.stringify({ tier: tier, type: paymentType }),
       }
     )
       .then(async (res1) => {

@@ -223,7 +223,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       }catch{}
 
       if (tier>=0) {
-        router.push(`/checkout-crypto?tier=${tier}&${referralId}&${ghlOportunityId}`);
+        router.push(`/checkout-crypto?tier=${tier}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`);
       } else {
         router.push(`/membership?${referralId}&${ghlOportunityId}`);
       }

@@ -54,7 +54,7 @@ export default function UpgradeTier(params: any) {
 
       setValidated(true);
     };
-    
+
     validateTokenTemp();
 
   }, [router]);
@@ -314,15 +314,16 @@ export default function UpgradeTier(params: any) {
                   </li>
                 </ul>
                 <div className="membership--buyBtn text-center mb-2 p-4">
-                  {currentUser ? (
                     <Link
                       href={
                         isWeb3
                           ? "/checkout-crypto?tier=" +
                             0 +
+                            `&type=UPGRADE_TIER`
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
-                            0 +
+                            0 + `&type=UPGRADE_TIER` +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -330,19 +331,6 @@ export default function UpgradeTier(params: any) {
                     >
                       <a className="btn">Buy Now</a>
                     </Link>
-                  ) : (
-                    <Link
-                      href={
-                        "/sign-up?tier=" +
-                        0 +
-                        (referralId === "" ? "" : `&ref=${referralId}`)
-                      }
-                      passHref={true}
-                      legacyBehavior
-                    >
-                      <a className="btn">Buy Now</a>
-                    </Link>
-                  )}
                 </div>
               </div>
             </div>
@@ -624,15 +612,16 @@ export default function UpgradeTier(params: any) {
                   </li>
                 </ul>
                 <div className="membership--buyBtn text-center mb-2 p-4">
-                  {currentUser ? (
                     <Link
                       href={
                         isWeb3
                           ? "/checkout-crypto?tier=" +
-                            1 +
+                            1 + 
+                            `&type=UPGRADE_TIER`
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
-                            1 +
+                            1 + `&type=UPGRADE_TIER` +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -640,19 +629,6 @@ export default function UpgradeTier(params: any) {
                     >
                       <a className="btn">Buy Now</a>
                     </Link>
-                  ) : (
-                    <Link
-                      href={
-                        "/sign-up?tier=" +
-                        1 +
-                        (referralId === "" ? "" : `&ref=${referralId}`)
-                      }
-                      passHref={true}
-                      legacyBehavior
-                    >
-                      <a className="btn">Buy Now</a>
-                    </Link>
-                  )}
                 </div>
               </div>
             </div>
@@ -1008,15 +984,16 @@ export default function UpgradeTier(params: any) {
                   </li>
                 </ul>
                 <div className="membership--buyBtn text-center mb-2 p-4">
-                  {/* {currentUser ? (
+                  {/* 
                   <Link
                     href={
                       isWeb3
                         ? "/checkout-crypto?tier=" +
-                          2 +
+                          2 + `&type=UPGRADE_TIER`
+                            +
                           (referralId === "" ? "" : `&ref=${referralId}`)
                         : "/checkout-fiat?tier=" +
-                          0 +
+                          2 + + `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
                     }
                     passHref={true}
@@ -1024,19 +1001,7 @@ export default function UpgradeTier(params: any) {
                   >
                     <a className="btn">Buy Now</a>
                   </Link>
-                ) : (
-                  <Link
-                    href={
-                      "/sign-up?tier=" +
-                      2 +
-                      (referralId === "" ? "" : `&ref=${referralId}`)
-                    }
-                    passHref={true}
-                    legacyBehavior
-                  >
-                    <a className="btn">Buy Now</a>
-                  </Link>
-                )} */}
+                )  */}
                   <button className="" disabled>
                     Buy Now
                   </button>
