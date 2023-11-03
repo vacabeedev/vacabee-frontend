@@ -186,7 +186,7 @@ export const SignInWeb3 = () => {
         disabled={!loginEnabled}
         className="btn2 inline-flex text-center gap-2 justify-center"
       >
-        {!isActive ? <>Connect wallet</> : <>Login using wallet</>}
+        {!isActive ? <>Connect wallet</> : <>Log in using wallet</>}
 
         {!loginEnabled ? (
           <>
