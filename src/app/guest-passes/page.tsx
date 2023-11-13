@@ -285,8 +285,8 @@ export default function GuestPasses() {
       {showGuestModal ? (
         <>
           <div className="guestPasses--modal justify-center items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className=" relative w-auto my-6 mx-auto max-w-3xl">
-              <div className=" border-0 rounded-lg shadow-lg relative flex justify-center flex-col w-full bg-gray-100  outline-none focus:outline-none">
+            <div className=" relative w-auto my-6 mx-auto ">
+              <div className="guestPasses--modalBox border-0 rounded-lg shadow-lg relative flex justify-center flex-col  bg-gray-100  outline-none focus:outline-none">
                 <div className="flex items-center justify-center ">
                   <button
                     className="p-1 ml-auto bg-transparent border-0 text-black  float-right  leading-none font-semibold outline-none focus:outline-none"
@@ -297,11 +297,11 @@ export default function GuestPasses() {
                     </span>
                   </button>
                 </div>
-                <div className="guestPasses--formbox justify-center items-center content-center mx-auto ">
+                <div className="guestPasses--formbox justify-center items-center content-center mx-auto">
                   <h3>Send an email. Invite friends to join for free.</h3>
                   <div className="guestPasses--form flex items-center content-center   justify-center">
                     <form>
-                      <div className="guestPasses--formName grid grid-cols-2   gap-2 my-2 px-4">
+                      <div className="guestPasses--formName grid grid-cols-2   gap-2 my-2 ">
                         <input
                           type="text"
                           placeholder="First Name"
@@ -315,7 +315,7 @@ export default function GuestPasses() {
                           required
                         />
                       </div>
-                      <div className="guestPasses--formEmail grid grid-cols-2 gap-2 my-2 px-4">
+                      <div className="guestPasses--formEmail grid grid-cols-2 gap-2 my-2 ">
                         <input
                           type="email"
                           placeholder="Email"
@@ -330,7 +330,7 @@ export default function GuestPasses() {
                           required
                         />
                       </div>
-                      <div className="guestPasses--formCountry grid grid-cols-1 gap-2 my-2 px-4">
+                      <div className="guestPasses--formCountry grid grid-cols-1 gap-2 my-2 ">
                         <select
                           id="default"
                           onChange={handleCountryChange}
