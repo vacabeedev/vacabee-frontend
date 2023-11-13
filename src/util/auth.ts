@@ -115,9 +115,10 @@ const validateTokenOnBackend = async () => {
         }
       );
 
-      if (response.status == 200) {
+      /*if (response.status == 200) {
         return response.data;
-      }
+      }*/
+      return response.data;
     }
     return null;
   } catch {}

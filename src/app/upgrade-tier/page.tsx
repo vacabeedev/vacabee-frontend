@@ -39,6 +39,9 @@ export default function UpgradeTier(params: any) {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
+      if (validateTokenData == null) {
+        router.push("/sign-in");
+      }
       setCurrentUser(getToken());
       setIsWeb3(validateTokenData.isWeb3);
       
