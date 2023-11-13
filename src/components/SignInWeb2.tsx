@@ -84,7 +84,7 @@ export const SignInWeb2 = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web2`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
