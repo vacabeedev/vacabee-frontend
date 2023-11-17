@@ -155,19 +155,28 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   useEffect(() => {
     const getTierPricesTemp = async () => {
-      const tierPrices = await getTierPrices("MEMBERSHIP");
+      const tierPrices = await getTierPrices(type);
 
       if (!(tierPrices && tierPrices.length <= 3)) {
         return;
       }
 
-      setTier1price(tierPrices[0]);
-      setTier2price(tierPrices[1]);
-      setTier3price(tierPrices[2]);
+      let formattedPrices = tierPrices.map(price => {
+        return price ? price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) : price;
+      });
+      
+
+      setTier1price(formattedPrices[0]);
+      setTier2price(formattedPrices[1]);
+      setTier3price(formattedPrices[2]);
       
       setTiersLoaded(true);
       
       try{
+        // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
         await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
       }catch{}
       
@@ -221,7 +230,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier1price},00</> : <>Loading...</>}
+                    {tiersLoaded ? <>${tier1price}</> : <>Loading...</>}
                   </h1>
                   <p>+ 7$ processing fee</p>
                   <p>+ 7% taxes</p>
@@ -231,7 +240,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className="pt-2">
                   <Link
-                    href={`/checkout-fiat?tier=${tier}`}
+                    href={`/checkout-fiat?tier=${tier}&type=${type}`}
                     className="underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
@@ -257,7 +266,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier2price},00</> : <>Loading...</>}
+                    {tiersLoaded ? <>${tier2price}</> : <>Loading...</>}
                   </h1>
                   <p>+ 7$ processing fee</p>
                   <p>+ 7% taxes</p>
@@ -267,7 +276,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className="pt-2">
                   <Link
-                    href={`/checkout-fiat?tier=${tier}`}
+                    href={`/checkout-fiat?tier=${tier}&type=${type}`}
                     className="underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
@@ -293,7 +302,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier3price},00</> : <>Loading...</>}
+                    {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
                   </h1>
                   <p>+ 7$ processing fee</p>
                   <p>+ 7% taxes</p>

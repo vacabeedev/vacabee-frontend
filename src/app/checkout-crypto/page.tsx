@@ -50,9 +50,14 @@ export default function CheckoutCrypto(params: any) {
         setValidated(true);
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
-      } else if (shouldUserHaveAccess(validateTokenData)) {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "MEMBERSHIP") {
         router.push("/home");
-      } else {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "UPGRADE_TIER") {
+        setValidated(true);
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
+      } 
+      else {
         router.push("/sign-in");
       }
     };

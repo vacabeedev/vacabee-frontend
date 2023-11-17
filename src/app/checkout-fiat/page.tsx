@@ -56,14 +56,14 @@ export default function CheckoutFiat(params: any) {
       console.log(validateTokenData)
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-        // ako je true redirektujemo se na home?? wtf
-      } else if (shouldUserHaveAccess(validateTokenData)) {   // NOTE: pogledati ovo za upgrade
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+        router.push("/home");
+      } else if (shouldUserHaveAccess(validateTokenData)&& paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
-        //router.push("/home");
-      } else{
-        emailTmp =  validateTokenData.email;
-        obj1.email = emailTmp;
+      }
+      else{
+        router.push("/sign-in");
       }
       setValidated(true);
     };

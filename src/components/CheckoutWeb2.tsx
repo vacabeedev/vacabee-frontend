@@ -112,9 +112,16 @@ export const CheckoutWeb2 = ({objectIn,
         return;
       }
 
-      setTier1price(tierPrices[0]);
-      setTier2price(tierPrices[1]);
-      setTier3price(tierPrices[2]);
+      let formattedPrices = tierPrices.map(price => {
+        return price ? price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) : price;
+      });
+
+      setTier1price(formattedPrices[0]);
+      setTier2price(formattedPrices[1]);
+      setTier3price(formattedPrices[2]);
 
       setTiersLoaded(true);
 
@@ -156,7 +163,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier1price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier1price}</>  : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -182,7 +189,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier2price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier2price}</>  : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -208,7 +215,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier3price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
