@@ -10,7 +10,7 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
+import { getToken, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -54,8 +54,9 @@ export default function CheckoutFiat(params: any) {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       console.log(validateTokenData)
-      if (!(validateTokenData && validateTokenData.tokenValid)) {
-        router.push("/sign-in");
+      if (shouldUserPay(validateTokenData)) {
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
       } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
         router.push("/home");
       } else if (shouldUserHaveAccess(validateTokenData)&& paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
