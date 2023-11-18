@@ -47,7 +47,11 @@ export default function Membership(params: any) {
         router.push("/home");
       }
 
-      const tierPrices = await getTierPrices();
+      const tierPrices = await getTierPrices("MEMBERSHIP");
+
+      if (!(tierPrices && tierPrices.length <= 3)) {
+          return;
+      }
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
       setTier3price(tierPrices[2]);
@@ -323,9 +327,13 @@ export default function Membership(params: any) {
                         isWeb3
                           ? "/checkout-crypto?tier=" +
                             0 +
+                            `&type=MEMBERSHIP`
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
                             0 +
+                            `&type=MEMBERSHIP`
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -633,9 +641,11 @@ export default function Membership(params: any) {
                         isWeb3
                           ? "/checkout-crypto?tier=" +
                             1 +
+                            `&type=MEMBERSHIP`
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
-                            1 +
+                            1 + `&type=MEMBERSHIP` +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -1021,6 +1031,8 @@ export default function Membership(params: any) {
                       isWeb3
                         ? "/checkout-crypto?tier=" +
                           2 +
+                            `&type=MEMBERSHIP`
+                            +
                           (referralId === "" ? "" : `&ref=${referralId}`)
                         : "/checkout-fiat?tier=" +
                           0 +
@@ -1035,7 +1047,7 @@ export default function Membership(params: any) {
                   <Link
                     href={
                       "/sign-up?tier=" +
-                      2 +
+                      2 + `&type=MEMBERSHIP` +
                       (referralId === "" ? "" : `&ref=${referralId}`)
                     }
                     passHref={true}

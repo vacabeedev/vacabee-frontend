@@ -37,6 +37,7 @@ export const CheckoutWeb2 = ({objectIn,
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
+  const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
 
   const stripe = useStripe();
@@ -81,7 +82,7 @@ export const CheckoutWeb2 = ({objectIn,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&type=${paymentType}` || "",
       },
     });
 
@@ -105,10 +106,22 @@ export const CheckoutWeb2 = ({objectIn,
 
   useEffect(() => {
     const getTierPricesTemp = async () => {     
-      const tierPrices = await getTierPrices();
-      setTier1price(tierPrices[0]);
-      setTier2price(tierPrices[1]);
-      setTier3price(tierPrices[2]);
+      const tierPrices = await getTierPrices(paymentType);
+
+      if (!(tierPrices && tierPrices.length <= 3)) {
+        return;
+      }
+
+      let formattedPrices = tierPrices.map(price => {
+        return price ? price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) : price;
+      });
+
+      setTier1price(formattedPrices[0]);
+      setTier2price(formattedPrices[1]);
+      setTier3price(formattedPrices[2]);
 
       setTiersLoaded(true);
 
@@ -150,7 +163,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier1price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier1price}</>  : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -176,7 +189,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier2price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier2price}</>  : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -202,7 +215,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier3price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -240,7 +253,7 @@ export const CheckoutWeb2 = ({objectIn,
                       "Content-Type": "application/json",
                       "x-access-token": getToken(),
                     },
-                    body: JSON.stringify({ tier: tier }),
+                    body: JSON.stringify({ tier: tier, type: paymentType }),
                   }
                 );
 
@@ -262,7 +275,7 @@ export const CheckoutWeb2 = ({objectIn,
             onApprove={async (data, actions) => {
               try {
                 router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}`
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}&type=${paymentType}`
                 );
               } catch (error) {
                 console.error(error);
