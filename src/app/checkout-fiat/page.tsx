@@ -10,7 +10,7 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getToken, shouldUserHaveAccess, validateToken } from "@/util/auth";
+import { getToken, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -37,23 +37,34 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
+
+  const paymentType =
+  params && params.searchParams && params.searchParams.type
+    ? params.searchParams.type
+    : "";
+  console.log("payment type " + paymentType)
       
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!(validateTokenData && validateTokenData.tokenValid)) {
-        router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData)) {
-        router.push("/home");
-      }else{
+      console.log(validateTokenData)
+      if (shouldUserPay(validateTokenData)) {
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+        router.push("/home");
+      } else if (shouldUserHaveAccess(validateTokenData)&& paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
+      }
+      else{
+        router.push("/sign-in");
       }
       setValidated(true);
     };
@@ -67,7 +78,7 @@ export default function CheckoutFiat(params: any) {
           "Content-Type": "application/json",
           "x-access-token": getToken(),
         },
-        body: JSON.stringify({ tier }),
+        body: JSON.stringify({ tier: tier, type: paymentType }),
       }
     )
       .then(async (res1) => {

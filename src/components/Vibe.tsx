@@ -15,9 +15,12 @@ import { useEffect, useRef, useState } from "react";
 // import { chatWithAI } from "@/util/mrbeeAI-on-front";
 import { chatWithAI } from "@/util/mrbeeAI";
 import { LoadingMrBee } from "./LoadingMrBee";
+import { useRouter } from "next/navigation";
 
 export const Vibe = (objectIn: any) => {
   const data = objectIn.data;
+  
+  const router = useRouter();
 
   const smileys = [
     smile1,
@@ -70,7 +73,12 @@ export const Vibe = (objectIn: any) => {
       setEmotionValue("");
       setLocationValue("");
 
-      const aiResponse = await chatWithAI(newMessages);
+      const aiResponseTmp = await chatWithAI(newMessages);
+      if(!aiResponseTmp || !aiResponseTmp.validToken){
+        router.push('/sign-in');
+        return;
+      }
+      const aiResponse = aiResponseTmp.messageContent;
       setAiResponse(aiResponse);
       //console.log(aiResponse);
 

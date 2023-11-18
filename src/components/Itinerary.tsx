@@ -11,9 +11,12 @@ import { useEffect, useState } from "react";
 import { chatWithAI } from "@/util/mrbeeAI";
 import { LoadingMrBee } from "./LoadingMrBee";
 // import { chatWithAI } from '@/util/mrbeeAI-on-front'
+import { useRouter } from "next/navigation";
 
 export const Itinerary = (objectIn: any) => {
   const data = objectIn.data; //TODO:
+
+  const router = useRouter();
 
   const [location, setLocation] = useState("");
   const handleChangeLocation = (event: any) => {
@@ -48,7 +51,12 @@ export const Itinerary = (objectIn: any) => {
       setMessages(newMessages as []);
 
       setAiResponse([]);
-      const aiResponse = await chatWithAI(newMessages);
+      const aiResponseTmp = await chatWithAI(newMessages);
+      if(!aiResponseTmp || !aiResponseTmp.validToken){
+        router.push('/sign-in');
+        return;
+      }
+      const aiResponse = aiResponseTmp?.messageContent;
       setAiResponse(aiResponse ? aiResponse.split("\n") : []); // split the aiResponse into an array by newline
       setOutput(aiResponse ? aiResponse : ""); // split the aiResponse into an array by newline
 

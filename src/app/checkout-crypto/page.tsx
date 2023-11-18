@@ -35,7 +35,13 @@ export default function CheckoutCrypto(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
+
+  const paymentType =
+    params && params.searchParams && params.searchParams.type
+      ? params.searchParams.type
+      : "";
+      
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -44,9 +50,14 @@ export default function CheckoutCrypto(params: any) {
         setValidated(true);
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
-      } else if (shouldUserHaveAccess(validateTokenData)) {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "MEMBERSHIP") {
         router.push("/home");
-      } else {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "UPGRADE_TIER") {
+        setValidated(true);
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
+      } 
+      else {
         router.push("/sign-in");
       }
     };

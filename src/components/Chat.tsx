@@ -17,9 +17,12 @@ import { chatWithBee } from "@/util/mrbeeAI";
 // import { chatWithBee } from '@/util/mrbeeAI-on-front'
 import { setUserPreferencesBackend } from "@/util/mrbeeHelpers";
 import Head from "next/head";
+import { useRouter } from "next/navigation";
 
 export const Chat = (objectIn: any) => {
   const data = objectIn.data; //TODO:
+
+  const router = useRouter();
 
   const [messages, setMessages] = useState<any[]>([]);
   const messagesEndRef =
@@ -81,7 +84,12 @@ export const Chat = (objectIn: any) => {
         travelerString + `\n Traveler:\n${travelerMessage.content}`;
       setTravelerString(newStringMain);
 
-      const response = await chatWithBee(userPreferences, newStringMain);
+      const responseTmp = await chatWithBee(userPreferences, newStringMain);
+      if(!responseTmp || !responseTmp.validToken){
+        router.push('/sign-in');
+        return;
+      }
+      const response = responseTmp.messageContent;
 
       const cleanedResponse = response?.replace(/\\n/g, "");
 
@@ -120,7 +128,12 @@ export const Chat = (objectIn: any) => {
         const newSystemString = newStringMain + `\n SYSTEM:\n${systemMessage}`;
         //setTravelerString(newSystemString);
 
-        const response2 = await chatWithBee(userPreferences, newSystemString);
+        const response2Tmp = await chatWithBee(userPreferences, newSystemString);
+        if(!response2Tmp || !response2Tmp.validToken){
+          router.push('/sign-in');
+          return;
+        }
+        const response2 = response2Tmp.messageContent;
         const cleanedResponse2 = response2?.replace(/\\n/g, "");
         const responseObj2 = JSON.parse(
           cleanedResponse2 ? cleanedResponse2 : ""

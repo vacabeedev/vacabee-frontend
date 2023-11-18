@@ -28,6 +28,11 @@ export default function CheckoutCoinbaseLoading(params: any) {
     params && params.searchParams && params.searchParams.coinbaseIntentId
       ? params.searchParams.coinbaseIntentId
       : null;
+    
+  let paymentType =
+  params && params.searchParams && params.searchParams.type
+    ? params.searchParams.type
+    : 0;
 
   useEffect(() => {
     let allok = false;
@@ -36,7 +41,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData)) {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
         router.push("/home");
       }else{
         emailTmp = validateTokenData.email;

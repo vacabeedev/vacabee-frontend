@@ -60,9 +60,7 @@ export default function TermsAndConditions() {
           Suppliers, Member acknowledges and agrees to be bound by these Terms
           and Conditions and all Supplier
         </p>
-        <h3 className="text-white font-bold py-4">
-          Terms.Membership Eligibility{" "}
-        </h3>
+        <h3 className="text-white font-bold py-4">Membership Eligibility </h3>
         <p className="text-white  py-4">
           Your membership in the Program (<b>"Membership"</b>) includes access
           to certain benefits available exclusively to Members (collectively,
@@ -75,15 +73,14 @@ export default function TermsAndConditions() {
           Without limiting the generality of the foregoing, residents of the
           following U.S. states are ineligible for Membership in the Program,
           and any enrollment or attempted enrollment for Membership in the
-          Program by such persons shall be null and void: California, Florida,
-          Hawaii, Kentucky, Minnesota, Missouri, Nevada, New Hampshire,
-          Virginia, and Washington. The same rules apply with the countries from
-          the OFAC list: Cuba, Iran, North Korea, Russia, Syria, and the
-          following regions of Ukraine: Crimea, Donetsk and Luhansk. Any use of
-          a virtual private network (<b>“VPN”</b>) for purposes of circumventing
-          the eligibility restrictions set forth herein is strictly prohibited.
-          By enrolling in the Program, you certify that you meet the eligibility
-          requirements set forth in these Terms and Conditions.
+          Program by such persons shall be null and void: California, Hawaii,
+          Kentucky, Minnesota, Missouri, Nevada, New Hampshire, Virginia, and
+          Washington. The same rules apply with the countries from the OFAC
+          list. Any use of a virtual private network (<b>“VPN”</b>) for purposes
+          of circumventing the eligibility restrictions set forth herein is
+          strictly prohibited. By enrolling in the Program, you certify that you
+          meet the eligibility requirements set forth in these Terms and
+          Conditions.
         </p>
         <br />
         <p className="text-white ">
@@ -634,6 +631,12 @@ export default function TermsAndConditions() {
             </div>
           </div>
           <h3 className="text-white underline py-4 ">Florida Residents</h3>
+          <p className="font-bold pt-2 pb-4">
+            MSG is registered with the State of Florida as a Seller of Travel
+            under Registration No. ST44587.
+          </p>
+          <h3 className="text-white underline py-4 ">CANCELLATION POLICY</h3>
+
           <p className="font-bold pt-2 pb-4">
             YOU MAY CANCEL THIS CONTRACT WITHOUT ANY PENALTY OR OBLIGATION
             WITHIN 30 DAYS FROM THE DATE OF PURCHASE OR RECEIPT OF THE VACATION

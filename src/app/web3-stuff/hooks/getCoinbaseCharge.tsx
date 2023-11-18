@@ -36,12 +36,13 @@ export const getCoinbaseChargeCodeCourse = async (
 };
 
 export const getCoinbaseChargeCodeMembership = async (
-  tier: number
+  tier: number, type: string
 ): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-membership-coinbase-purchase`,
     {
       tier,
+      type
     },
     {
       timeout: 5000,

@@ -115,9 +115,10 @@ const validateTokenOnBackend = async () => {
         }
       );
 
-      if (response.status == 200) {
+      /*if (response.status == 200) {
         return response.data;
-      }
+      }*/
+      return response.data;
     }
     return null;
   } catch {}
@@ -148,7 +149,26 @@ export const getTokenEmailOnBackend = async () => {
   return null;
 };
 
-export const getTierPrices = async () => {
+export const getTierPrices = async (paymentType: string) => {
+
+  if (paymentType === "UPGRADE_TIER") {
+    try {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
+        {
+          timeout: 13000,
+          headers: { "x-access-token": getToken() },  // NOTE mogu da se dobiju cene i ako korisnik nije ulogovan?
+        }
+      );
+  
+      if (response.status == 200) {
+        return [response.data[0], response.data[1], response.data[2]];
+      } 
+    } catch (error: any) {
+      console.log(error);
+    }
+  }
+
   try {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
@@ -164,7 +184,7 @@ export const getTierPrices = async () => {
     console.log(error);
   }
 
-  return [670, 990, 1990];
+  return null;
 };
 
 // TODO: Create a type for token
@@ -180,10 +200,12 @@ export type AccessToken = {
  */
 export function shouldUserHaveAccess(token: any): boolean {
   if (!token) {
+    console.log("ne valja token:" + token)
     return false;
   }
-  const { tokenValid, hasNft, isBoomerang } = token;
-  return tokenValid && (hasNft || isBoomerang)
+  const { tokenValid, hasNft, isBoomerang, isGuestPass } = token;
+  console.log("has nft: ??" + hasNft)
+  return tokenValid && (hasNft || isBoomerang || isGuestPass)
 }
 
 export function shouldUserPay(token: any): boolean {
@@ -191,6 +213,6 @@ export function shouldUserPay(token: any): boolean {
     return false;
   }
 
-  const { tokenValid, hasNft, isBoomerang } = token;
-  return tokenValid && (!hasNft && !isBoomerang);
+  const { tokenValid, hasNft, isBoomerang, isGuestPass } = token;
+  return tokenValid && (!hasNft && !isBoomerang && !isGuestPass);
 }
