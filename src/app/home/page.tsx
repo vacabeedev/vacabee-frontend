@@ -477,6 +477,12 @@ export default function Home() {
                 </a>
               ) : null}
 
+                <Link href="/upgrade-tier">
+                  <p className="text-white pt-4  hover:text-amber-300">
+                    Upgrade tier
+                  </p>
+                </Link>
+
               {(!walletAttached && isUserWhitelisted) ? (
                 <a
                   onClick={showShowModalExtractNft}

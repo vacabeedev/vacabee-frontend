@@ -39,6 +39,11 @@ export default function CheckoutFiatLoading(params: any) {
       ? params.searchParams.tier
       : 0;
 
+  let paymentType =
+    params && params.searchParams && params.searchParams.type
+      ? params.searchParams.type
+      : 0;
+
   useEffect(() => {
     let allok = false;
 
@@ -46,7 +51,7 @@ export default function CheckoutFiatLoading(params: any) {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData)) {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
         router.push("/home");
       } else {
         emailTmp = validateTokenData.email;
@@ -81,7 +86,7 @@ export default function CheckoutFiatLoading(params: any) {
       try {
         if (!paypalIntent) {
           const response = await axios.get(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2`,
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2/${paymentType}`,
             {
               timeout: 5000,
               headers: { "x-access-token": getToken() },
@@ -109,7 +114,7 @@ export default function CheckoutFiatLoading(params: any) {
           }
         } else {
           const response = await axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal`,
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal/${paymentType}`,
             { paypalIntent: paypalIntent },
             {
               timeout: 5000,
