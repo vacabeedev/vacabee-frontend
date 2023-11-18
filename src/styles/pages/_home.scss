@@ -22,6 +22,14 @@
   width: 550px;
   
 }
+&--actionsMobile{
+  display: none;
+}
+&--upgradeBtn{
+  border: 1px solid #f3a719;
+  border-radius: 10px;
+  padding: 5px 10px;
+}
 &--rewardsContent{
 background-color: #f1f1f1;
 min-width: 400px;
@@ -166,12 +174,15 @@ min-width: 400px;
     &--logo{
       padding-top: 20px;
     }
-    &--actions{
+    &--actionsMobile{
+      display: flex;
       padding: 10px 0px 0px 0px;
       align-items: center;
       justify-content: center;
       column-gap: 1.1rem/* 4px */;
-
+    }
+    &--actions{
+      display: none;
     }
     &--card{
       margin-top: 25px;
@@ -233,3 +244,5 @@ min-width: 400px;
     font-size: 14px;
   }
 }
+
+

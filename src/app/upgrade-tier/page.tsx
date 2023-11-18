@@ -25,7 +25,7 @@ export default function UpgradeTier(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
- 
+
   const [currentUser, setCurrentUser] = useState();
 
   const [isWeb3, setIsWeb3] = useState(false);
@@ -44,11 +44,11 @@ export default function UpgradeTier(params: any) {
       }
       setCurrentUser(getToken());
       setIsWeb3(validateTokenData.isWeb3);
-      
+
       if (validateTokenData) {
         setCurrentUser(getToken());
         setIsWeb3(validateTokenData.isWeb3);
-      } 
+      }
 
       const tierPrices = await getPricesForUpgrade();
       setTier1price(tierPrices[0]);
@@ -59,7 +59,6 @@ export default function UpgradeTier(params: any) {
     };
 
     validateTokenTemp();
-
   }, [router]);
 
   const logoutFunction = async () => {
@@ -71,15 +70,15 @@ export default function UpgradeTier(params: any) {
 
   const getPricesForUpgrade = async () => {
     const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
-      );
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
+      {
+        timeout: 5000,
+        headers: { "x-access-token": getToken() },
+      }
+    );
 
-    return response.data;   
-  }
+    return response.data;
+  };
 
   if (!validated) {
     return <Loading />;
@@ -90,24 +89,19 @@ export default function UpgradeTier(params: any) {
       <div className="membership  ">
         <div className="flex pt-6 px-8  justify-between membership--header ">
           <div className="membership--headerLogo">
-            <Image
-              src={vacabeeLogo}
-              width={180}
-              height={70}
-              alt="Logo Vacabee"
-            />
+            <Link href={"/"}>
+              <Image
+                src={vacabeeLogo}
+                width={180}
+                height={70}
+                alt="Logo Vacabee"
+              />
+            </Link>
           </div>
           <div className="membership--headerBtn ">
-            {currentUser ? null : (
-              <Link href="/sign-in" className="btn">
-                Login
-              </Link>
-            )}
-            {!currentUser ? null : (
-              <button onClick={logoutFunction} className="btn">
-                Logout
-              </button>
-            )}
+            <a href={"/home"} className="text-white hover:underline ">
+              Back
+            </a>
           </div>
         </div>
         <div className="membership--title text-center pt-5 pb-5 ">
@@ -137,8 +131,8 @@ export default function UpgradeTier(params: any) {
                     <h1>${tier1price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                  <p>+ 7$ processing fee</p>
-                  <p>+ 7% taxes</p>
+                    <p>+ 7$ processing fee</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -317,23 +311,23 @@ export default function UpgradeTier(params: any) {
                   </li>
                 </ul>
                 <div className="membership--buyBtn text-center mb-2 p-4">
-                    <Link
-                      href={
-                        isWeb3
-                          ? "/checkout-crypto?tier=" +
-                            0 +
-                            `&type=UPGRADE_TIER`
-                            +
-                            (referralId === "" ? "" : `&ref=${referralId}`)
-                          : "/checkout-fiat?tier=" +
-                            0 + `&type=UPGRADE_TIER` +
-                            (referralId === "" ? "" : `&ref=${referralId}`)
-                      }
-                      passHref={true}
-                      legacyBehavior
-                    >
-                      <a className="btn">Buy Now</a>
-                    </Link>
+                  <Link
+                    href={
+                      isWeb3
+                        ? "/checkout-crypto?tier=" +
+                          0 +
+                          `&type=UPGRADE_TIER` +
+                          (referralId === "" ? "" : `&ref=${referralId}`)
+                        : "/checkout-fiat?tier=" +
+                          0 +
+                          `&type=UPGRADE_TIER` +
+                          (referralId === "" ? "" : `&ref=${referralId}`)
+                    }
+                    passHref={true}
+                    legacyBehavior
+                  >
+                    <a className="btn">Buy Now</a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -359,8 +353,8 @@ export default function UpgradeTier(params: any) {
                     <h1>${tier2price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                  <p>+ 7$ processing fee</p>
-                  <p>+ 7% taxes</p>
+                    <p>+ 7$ processing fee</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -490,7 +484,7 @@ export default function UpgradeTier(params: any) {
                     </svg>
                     <p>Sailing Yacht Cruises</p>
                   </li>
-                 
+
                   <li className="flex items-center content-center">
                     <svg
                       width="8"
@@ -615,28 +609,28 @@ export default function UpgradeTier(params: any) {
                   </li>
                 </ul>
                 <div className="membership--buyBtn text-center mb-2 p-4">
-                    <Link
-                      href={
-                        isWeb3
-                          ? "/checkout-crypto?tier=" +
-                            1 + 
-                            `&type=UPGRADE_TIER`
-                            +
-                            (referralId === "" ? "" : `&ref=${referralId}`)
-                          : "/checkout-fiat?tier=" +
-                            1 + `&type=UPGRADE_TIER` +
-                            (referralId === "" ? "" : `&ref=${referralId}`)
-                      }
-                      passHref={true}
-                      legacyBehavior
-                    >
-                      <a className="btn">Buy Now</a>
-                    </Link>
+                  <Link
+                    href={
+                      isWeb3
+                        ? "/checkout-crypto?tier=" +
+                          1 +
+                          `&type=UPGRADE_TIER` +
+                          (referralId === "" ? "" : `&ref=${referralId}`)
+                        : "/checkout-fiat?tier=" +
+                          1 +
+                          `&type=UPGRADE_TIER` +
+                          (referralId === "" ? "" : `&ref=${referralId}`)
+                    }
+                    passHref={true}
+                    legacyBehavior
+                  >
+                    <a className="btn">Buy Now</a>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
-          
+
           <div className="membership--box3" hidden={!tier3price}>
             <h2 className="membership--cardTitle3 text-center ">FIRST</h2>
             <h1 className="membership--comingSoon">COMING SOON</h1>
@@ -658,8 +652,8 @@ export default function UpgradeTier(params: any) {
                     <h1>${tier3price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                  <p>+ 7$ processing fee</p>
-                  <p>+ 7% taxes</p>
+                    <p>+ 7$ processing fee</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>

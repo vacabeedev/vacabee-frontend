@@ -8,7 +8,12 @@ import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
 
 import Link from "next/link";
-import { getToken, removeToken, shouldUserPay, validateToken } from "@/util/auth";
+import {
+  getToken,
+  removeToken,
+  shouldUserPay,
+  validateToken,
+} from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Loading } from "@/components/Loading";
@@ -26,7 +31,7 @@ import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCode } from "../web3-stuff/hooks/getCoinbaseCharge";
 import { InfoModal } from "@/components/InfoModal";
 
-import {isMobile} from 'react-device-detect';
+import { isMobile } from "react-device-detect";
 
 export default function Home() {
   const router = useRouter();
@@ -81,7 +86,7 @@ export default function Home() {
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
         setIsUserWhitelisted(validateTokenData.isWhitelisted);
 
-        if(!validateTokenData.isWhitelisted){
+        if (!validateTokenData.isWhitelisted) {
           setShowModalPlatformAccess(true);
         }
 
@@ -223,7 +228,7 @@ export default function Home() {
       }
 
       hideModalExtractNft();
-      
+
       //setExtractEnabled(true);
     } catch (err: any) {
       if (err.response?.data?.errors) {
@@ -441,7 +446,7 @@ export default function Home() {
 
     setTimeout(makeCoinbasePaymentStatusFetch, 100);
   };
-  
+
   const [showModalPlatformAccess, setShowModalPlatformAccess] = useState(false);
   const hideModalPlatformAccess = () => {
     setShowModalPlatformAccess(false);
@@ -466,28 +471,27 @@ export default function Home() {
                 />
               </Link>
             </div>
-            <div className="home--actions mt-2 flex gap-x-6 ">
+            <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
               {isWeb3 ? (
                 <a
                   onClick={showShowModalRewardPoints}
                   style={{ cursor: "pointer" }}
-                  className="hover:text-amber-300  pt-4 text-white"
+                  className="hover:text-amber-300   text-white"
                 >
                   Buy reward points
                 </a>
               ) : null}
+              <Link href="/upgrade-tier">
+                <p className="home--upgradeBtn text-white   hover:text-amber-300">
+                  Upgrade tier
+                </p>
+              </Link>
 
-                <Link href="/upgrade-tier">
-                  <p className="text-white pt-4  hover:text-amber-300">
-                    Upgrade tier
-                  </p>
-                </Link>
-
-              {(!walletAttached && isUserWhitelisted) ? (
+              {!walletAttached && isUserWhitelisted ? (
                 <a
                   onClick={showShowModalExtractNft}
                   style={{ cursor: "pointer" }}
-                  className="hover:text-amber-300  pt-4 text-white"
+                  className="hover:text-amber-300   text-white"
                 >
                   Get Digital Membership
                 </a>
@@ -495,14 +499,50 @@ export default function Home() {
 
               {!isWeb3 ? (
                 <Link href="/settings-page">
-                  <p className="text-white pt-4  hover:text-amber-300">
-                    Settings
-                  </p>
+                  <p className="text-white  hover:text-amber-300">Settings</p>
                 </Link>
               ) : null}
               <a onClick={logoutFunction} style={{ cursor: "pointer" }}>
-                <p className="text-white pt-4  hover:text-amber-300">Logout</p>
+                <p className="text-white   hover:text-amber-300">Logout</p>
               </a>
+            </div>
+            <div className="home--actionsMobile mt-2 flex flex-col gap-x-6  justify-center items-center content-center">
+              <div className="flex flex-row gap-x-3">
+                {isWeb3 ? (
+                  <a
+                    onClick={showShowModalRewardPoints}
+                    style={{ cursor: "pointer" }}
+                    className="hover:text-amber-300   text-white"
+                  >
+                    Buy reward points
+                  </a>
+                ) : null}
+
+                {!walletAttached && isUserWhitelisted ? (
+                  <a
+                    onClick={showShowModalExtractNft}
+                    style={{ cursor: "pointer" }}
+                    className="hover:text-amber-300   text-white"
+                  >
+                    Get Digital Membership
+                  </a>
+                ) : null}
+                {!isWeb3 ? (
+                  <Link href="/settings-page">
+                    <p className="text-white  hover:text-amber-300">Settings</p>
+                  </Link>
+                ) : null}
+                <a onClick={logoutFunction} style={{ cursor: "pointer" }}>
+                  <p className="text-white   hover:text-amber-300">Logout</p>
+                </a>
+              </div>
+              <div className="flex pt-2">
+                <Link href="/upgrade-tier">
+                  <p className="home--upgradeBtn text-white   hover:text-amber-300">
+                    Upgrade tier
+                  </p>
+                </Link>
+              </div>
             </div>
           </div>
           <div className="home--cardBox p-10 w-full flex justify-stretch  gap-x-6 ">
@@ -533,7 +573,7 @@ export default function Home() {
                   </a> */}
 
                   <button
-                    disabled={(!ariviaEnabled || !isUserWhitelisted)}
+                    disabled={!ariviaEnabled || !isUserWhitelisted}
                     onClick={loginToAriviaFunction}
                     className="btnHome mt-5 w-full mb-10"
                   >
@@ -564,9 +604,23 @@ export default function Home() {
                       trusted AI Travel companion.
                     </p>
                   </div>
-                  <Link href={isUserWhitelisted ? "/mrbee-home" : {}} passHref={true} legacyBehavior>
-                    <a onClick={(event) => !isUserWhitelisted ? event.preventDefault() : null}>
-                      <button className={isUserWhitelisted ? "btnHome mt-5 w-full mb-10 " : "btnHomeDisabled mt-5 w-full mb-10 "}>
+                  <Link
+                    href={isUserWhitelisted ? "/mrbee-home" : {}}
+                    passHref={true}
+                    legacyBehavior
+                  >
+                    <a
+                      onClick={(event) =>
+                        !isUserWhitelisted ? event.preventDefault() : null
+                      }
+                    >
+                      <button
+                        className={
+                          isUserWhitelisted
+                            ? "btnHome mt-5 w-full mb-10 "
+                            : "btnHomeDisabled mt-5 w-full mb-10 "
+                        }
+                      >
                         Open
                       </button>
                     </a>
@@ -597,7 +651,7 @@ export default function Home() {
                   </div>
                   <button
                     className="btnHome mt-5 mb-10 w-full "
-                    disabled={(!eduhiveEnabled || !isUserWhitelisted)}
+                    disabled={!eduhiveEnabled || !isUserWhitelisted}
                     onClick={eduhiveSignOn}
                   >
                     {/* Open */}
@@ -607,14 +661,14 @@ export default function Home() {
               </div>
             </div>
           </div>
-          {
-            !isUserWhitelisted 
-            &&
+          {!isUserWhitelisted && (
             <div className="flex justify-center items-center content-center">
               <p className="text-gray-300 text-sm">
-              Your membership and contracted benefits will be available before October, 31st.</p>
+                Your membership and contracted benefits will be available before
+                October, 31st.
+              </p>
             </div>
-          }
+          )}
         </div>
       </div>
 
@@ -781,16 +835,13 @@ export default function Home() {
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
+                        ) : isMobile ? (
+                          <div className="text-center px-2 font-bold">
+                            This feature is currently only available on desktop.
+                            <br />
+                            Mobile version coming soon.
+                          </div>
                         ) : (
-                          isMobile ? 
-                          (
-                            <div className="text-center px-2 font-bold">
-                                This feature is currently only available on desktop. 
-                                <br/>
-                                Mobile version coming soon.
-                            </div>
-                          )
-                          :(
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}
                             onPaymentDetected={coinbaseChargePayment}
@@ -798,7 +849,7 @@ export default function Home() {
                           >
                             Proceed to Payment
                           </CoinbaseCommerceButton>
-                        ))}
+                        )}
                       </div>
                     </div>
                   </>
@@ -905,11 +956,8 @@ export default function Home() {
                       </div>
                     )} */}
 
-                    
                     {!extractEnabled ? (
-                      <>
-                      Coming soon ...
-                      </>
+                      <>Coming soon ...</>
                     ) : (
                       <div className="mx-auto flex w-full justify-center items-center text-center">
                         <svg
@@ -969,12 +1017,12 @@ export default function Home() {
           <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
-      {
-        (showModalPlatformAccess && !showModalPhone) &&
-        <InfoModal closeModal={hideModalPlatformAccess} 
+      {showModalPlatformAccess && !showModalPhone && (
+        <InfoModal
+          closeModal={hideModalPlatformAccess}
           message="Your membership and contracted benefits will be available before October, 31st."
         />
-      }
+      )}
     </>
   );
 }
