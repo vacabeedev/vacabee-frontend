@@ -35,6 +35,67 @@ export default function Membership(params: any) {
   const [tier2price, setTier2price] = useState(990);
   const [tier3price, setTier3price] = useState(1990);
 
+  const [discountCode, setDiscountCode] = useState("");
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+
+  function handleDiscountCodeChange(event: any) {
+    setDiscountCode(event.target.value);
+  }
+
+  const PRODUCT_CATEGORY = "Vacabee Membership";
+
+  async function applyDiscountCode(discountCode: string) {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
+      {
+        discountCode
+      },
+      {
+        timeout: 5000,
+        headers: { "x-access-token": getToken() },
+      }
+    );
+
+    const { prices } = response.data;
+
+    const DISCOUNT_DESCRIPTION = "Fixed amount,b la bla change";
+
+    setStatus(`${discountCode} applied for ${DISCOUNT_DESCRIPTION}`);
+
+    setTier1price(prices[0]);
+    setTier2price(prices[1]);
+    // setTier3price(prices[2]);
+  }
+
+  async function checkDiscountCode(e: any) {
+    e.preventDefault();
+
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+      {
+        discountCode,
+        productCategory: PRODUCT_CATEGORY
+      },
+      {
+        timeout: 5000,
+        headers: { "x-access-token": getToken() },
+      });
+
+    console.log(response.data);
+
+    await applyDiscountCode(discountCode);
+
+    // TODO: Call an endpoint
+    // TODO: Handle the response
+
+    // setError("WRONG CODE");
+
+    // setTier1price(1);
+    // setTier2price(2);
+    // setTier3price(3);
+  }
+
   const router = useRouter();
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -120,6 +181,48 @@ export default function Membership(params: any) {
             experience!
           </h4>
         </div>
+        <div className="membership--title text-center pt-5 pb-5 ">
+          <h4>
+            Got a discount code? Enter it!
+          </h4>
+        </div>
+        <div>
+            <div className="boomerang--form py-4 grid grid-cols-1 justify-center">
+              <form>
+                <div className="boomerang--formName grid grid-cols-2 gap-2 my-2 px-4">
+                  <input
+                    type="text"
+                    placeholder="Discount Code"
+                    onChange={handleDiscountCodeChange}
+                    required
+                  />
+                </div>
+                
+                {error && (
+                  <div className="boomerang--formTerms">
+                    <p className="text-rose-600 pb-4 text-m font-bold text-center">
+                      {error}
+                    </p>
+                  </div>
+                )}
+                {status && (
+                  <div className="boomerang--formTerms">
+                    <p className="text-orange-600 pb-4 text-m font-bold text-center">
+                      {status}
+                    </p>
+                  </div>
+                )}
+                <div className="boomerang--formBtn flex justify-center">
+                  <button
+                    type="submit"
+                    onClick={checkDiscountCode}
+                  >
+                    Apply
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
         <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
           <div className="membership--box1">
             <h2 className="membership--cardTitle1 text-center ">Standard</h2>
@@ -329,10 +432,14 @@ export default function Membership(params: any) {
                             0 +
                             `&type=MEMBERSHIP`
                             +
+                            (discountCode === "" ? "" : `&discountCode=${discountCode}`)
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
                             0 +
                             `&type=MEMBERSHIP`
+                            +
+                            (discountCode === "" ? "" : `&discountCode=${discountCode}`)
                             +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
@@ -643,9 +750,13 @@ export default function Membership(params: any) {
                             1 +
                             `&type=MEMBERSHIP`
                             +
+                            (discountCode === "" ? "" : `&discountCode=${discountCode}`)
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
                             1 + `&type=MEMBERSHIP` +
+                            (discountCode === "" ? "" : `&discountCode=${discountCode}`)
+                            +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}

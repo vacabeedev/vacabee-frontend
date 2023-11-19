@@ -38,6 +38,11 @@ export default function CheckoutFiat(params: any) {
       ? params.searchParams.ref
       : "";
 
+  const discountCode = 
+    params && params.searchParams && params.searchParams.discountCode
+    ? params.searchParams.discountCode
+    : "";
+
   const paymentType =
   params && params.searchParams && params.searchParams.type
     ? params.searchParams.type
@@ -48,7 +53,7 @@ export default function CheckoutFiat(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -78,7 +83,7 @@ export default function CheckoutFiat(params: any) {
           "Content-Type": "application/json",
           "x-access-token": getToken(),
         },
-        body: JSON.stringify({ tier: tier, type: paymentType }),
+        body: JSON.stringify({ tier: tier, type: paymentType, discountCode }),
       }
     )
       .then(async (res1) => {
