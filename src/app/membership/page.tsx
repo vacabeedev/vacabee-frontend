@@ -71,29 +71,24 @@ export default function Membership(params: any) {
   async function checkDiscountCode(e: any) {
     e.preventDefault();
 
-    const response = await axios.post(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
-      {
-        discountCode,
-        productCategory: PRODUCT_CATEGORY
-      },
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      });
-
-    console.log(response.data);
-
-    await applyDiscountCode(discountCode);
-
-    // TODO: Call an endpoint
-    // TODO: Handle the response
-
-    // setError("WRONG CODE");
-
-    // setTier1price(1);
-    // setTier2price(2);
-    // setTier3price(3);
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+        {
+          discountCode,
+          productCategory: PRODUCT_CATEGORY
+        },
+        {
+          timeout: 5000,
+          headers: { "x-access-token": getToken() },
+        });
+  
+      console.log(response.data);
+  
+      await applyDiscountCode(discountCode);
+    } catch {
+      setError("The code is not active.");
+    }
   }
 
   const router = useRouter();
