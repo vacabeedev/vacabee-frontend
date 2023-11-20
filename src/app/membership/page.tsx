@@ -62,6 +62,7 @@ export default function Membership(params: any) {
 
   async function checkDiscountCode(e: any) {
     e.preventDefault();
+    setError("");
 
     try {
       const response = await axios.post(
@@ -79,6 +80,7 @@ export default function Membership(params: any) {
       setStatus(`${description}`);
     } catch {
       setError("The code is not active.");
+      setStatus("");
     }
   }
 
