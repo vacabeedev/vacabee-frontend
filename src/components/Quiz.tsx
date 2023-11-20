@@ -7,10 +7,13 @@ import { useEffect, useState } from "react";
 import { getQuestions } from "@/util/mrbeeHelpers";
 import { getAxiosConfig } from "@/util/auth";
 import axios from "axios";
+import { useRouter } from "next/navigation";
 
 export const Quiz = (objectIn: any) => {
   const data = objectIn.data;
 
+  const router = useRouter();
+  
   const [questions, setQuestions] = useState<Array<any>>();
 
   const [loading, setLoading] = useState(false);

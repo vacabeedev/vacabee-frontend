@@ -37,7 +37,10 @@ export const CheckoutWeb2 = ({objectIn,
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
+  const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
+  const discountCode = objectIn.obj1.discountCode;
+  console.log(objectIn);
 
   const stripe = useStripe();
   const elements = useElements();
@@ -47,9 +50,9 @@ export const CheckoutWeb2 = ({objectIn,
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const [tier1price, setTier1price] = useState(670);
-  const [tier2price, setTier2price] = useState(990);
-  const [tier3price, setTier3price] = useState(1990);
+  const [tier1price, setTier1price] = useState("670");
+  const [tier2price, setTier2price] = useState("990");
+  const [tier3price, setTier3price] = useState("1990");
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
   let paypalIntentId = "";
@@ -81,7 +84,7 @@ export const CheckoutWeb2 = ({objectIn,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&type=${paymentType}` || "",
       },
     });
 
@@ -103,12 +106,46 @@ export const CheckoutWeb2 = ({objectIn,
     layout: "tabs",
   };
 
+  async function applyDiscountCode(discountCode: string) {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
+      { discountCode },
+      getAxiosConfig(5000)
+    );
+
+    const { prices } = response.data;
+
+    return prices;
+  }
+
   useEffect(() => {
-    const getTierPricesTemp = async () => {     
-      const tierPrices = await getTierPrices();
-      setTier1price(tierPrices[0]);
-      setTier2price(tierPrices[1]);
-      setTier3price(tierPrices[2]);
+    const getTierPricesTemp = async () => {
+      console.log("CALLED GET TIER PRICES");
+      console.log("DISCOUNT", discountCode);
+      let tierPrices: Array<number> | null = null;
+      if (discountCode) {
+        console.log(discountCode, "ytes");
+        tierPrices = await applyDiscountCode(discountCode);
+      } else {
+        tierPrices = await getTierPrices(paymentType);
+      }
+
+      if (!(tierPrices && tierPrices.length <= 3)) {
+        return;
+      }
+
+      let formattedPrices = tierPrices.map(price => {
+        return price ? price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) : price;
+      });
+
+      console.log(formattedPrices);
+
+      setTier1price(formattedPrices[0] as string);
+      setTier2price(formattedPrices[1] as string);
+      setTier3price(formattedPrices[2] as string);
 
       setTiersLoaded(true);
 
@@ -150,7 +187,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier1price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier1price}</>  : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -176,7 +213,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier2price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier2price}</>  : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -202,7 +239,7 @@ export const CheckoutWeb2 = ({objectIn,
             <h2 className="">You are about to pay.</h2>
             <div className="checkout--priceBox">
               <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier3price},00</> : <>Loading...</>}
+                {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
               </h1>
               <p>+ 7$ processing fee</p>
               <p>+ 7% taxes</p>
@@ -234,7 +271,7 @@ export const CheckoutWeb2 = ({objectIn,
               try {
                 const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  { tier },
+                  { tier, type: paymentType, discountCode },
                   getAxiosConfig(7000)
                 );
 
@@ -256,7 +293,7 @@ export const CheckoutWeb2 = ({objectIn,
             onApprove={async (data, actions) => {
               try {
                 router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}`
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}&type=${paymentType}`
                 );
               } catch (error) {
                 console.error(error);

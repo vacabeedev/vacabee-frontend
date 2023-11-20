@@ -100,9 +100,10 @@ const validateTokenOnBackend = async (): Promise<UserTokenData | null> => {
         getAxiosConfig(15000)
       );
 
-      if (response.status == 200) {
+      /*if (response.status == 200) {
         return response.data;
-      }
+      }*/
+      return response.data;
     }
     return null;
   } catch {
@@ -144,7 +145,23 @@ export const getTokenEmailOnBackend = async (): Promise<string | null> => {
   }
 };
 
-export const getTierPrices = async () => {
+export const getTierPrices = async (paymentType: string) => {
+
+  if (paymentType === "UPGRADE_TIER") {
+    try {
+      const response = await axios.get(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
+        getAxiosConfig(13000)
+      );
+  
+      if (response.status == 200) {
+        return [response.data[0], response.data[1], response.data[2]];
+      } 
+    } catch (error: any) {
+      console.log(error);
+    }
+  }
+
   try {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
@@ -160,7 +177,7 @@ export const getTierPrices = async () => {
     console.log(error);
   }
 
-  return [670, 990, 1990];
+  return null;
 };
 
 // TODO: Create a type for token
@@ -176,9 +193,11 @@ export type AccessToken = {
  */
 export function shouldUserHaveAccess(token: any): boolean {
   if (!token) {
+    console.log("ne valja token:" + token)
     return false;
   }
   const { tokenValid, hasNft, isBoomerang, isGuestPass } = token;
+
   return tokenValid && (hasNft || isBoomerang || isGuestPass)
 }
 

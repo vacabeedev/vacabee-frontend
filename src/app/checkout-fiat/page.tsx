@@ -9,7 +9,7 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getAxiosConfig, shouldUserHaveAccess, validateToken } from "@/util/auth";
+import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -38,23 +38,42 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
+
+  const discountCode = 
+    params && params.searchParams && params.searchParams.discountCode
+    ? params.searchParams.discountCode
+    : "";
+
+  const paymentType =
+  params && params.searchParams && params.searchParams.type
+    ? params.searchParams.type
+    : "";
+  console.log("payment type " + paymentType)
       
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!(validateTokenData && validateTokenData.tokenValid)) {
-        router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData)) {
-        router.push("/home");
-      }else{
+      if (!validateTokenData) {
+        throw new Error("Invalid token data");
+      }
+      console.log(validateTokenData)
+      if (shouldUserPay(validateTokenData)) {
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+        router.push("/home");
+      } else if (shouldUserHaveAccess(validateTokenData)&& paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
+      }
+      else{
+        router.push("/sign-in");
       }
       setValidated(true);
     };
@@ -62,7 +81,7 @@ export default function CheckoutFiat(params: any) {
 
     axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-      { tier },
+      { tier, type: paymentType, discountCode },
       getAxiosConfig(7000)
     ).then(async (res1) => {
           if(res1.status == 200){

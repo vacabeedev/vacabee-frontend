@@ -12,9 +12,13 @@ export const chatWithAI = async (messages: any) => {
     );
 
     if (response.status == 200) {
-      return response.data.messageContent;
+      return {messageContent:response.data.messageContent, validToken: true};
     }
   } catch (error: any) {
+    if (error.response?.data?.errors) {
+      return {error: error.response?.data?.errors[0], 
+        validToken: !(error.response?.status == 401 || error.response?.status == 403 || error.response?.status == 404)};
+    }
     //throw new Error(error);
   }
   return null;
@@ -35,10 +39,13 @@ export const chatWithBee = async (
     );
 
     if (response.status == 200) {
-      return response.data.messageContent;
+      return {messageContent:response.data.messageContent, validToken: true};
     }
   } catch (error: any) {
-    //throw new Error(error);
+    if (error.response?.data?.errors) {
+      return {error: error.response?.data?.errors[0], 
+        validToken: !(error.response?.status == 401 || error.response?.status == 403 || error.response?.status == 404)};
+    }
   }
   return null;
 };
@@ -55,10 +62,13 @@ export const chatWithAI4k = async (messages: any) => {
 
     // console.log(response);
     if (response.status == 200) {
-      return response.data.messageContent;
+      return {messageContent:response.data.messageContent, validToken: true};
     }
   } catch (error: any) {
-    //throw new Error(error);
+    if (error.response?.data?.errors) {
+      return {error: error.response?.data?.errors[0], 
+        validToken: !(error.response?.status == 401 || error.response?.status == 403 || error.response?.status == 404)};
+    }
   }
   return null;
 };
@@ -74,10 +84,13 @@ export const newChatAI = async (messages: any) => {
     );
 
     if (response.status == 200) {
-      return response.data.messageContent;
+      return {messageContent:response.data.messageContent, validToken: true};
     }
   } catch (error: any) {
-    //throw new Error(error);
+    if (error.response?.data?.errors) {
+      return {error: error.response?.data?.errors[0], 
+        validToken: !(error.response?.status == 401 || error.response?.status == 403 || error.response?.status == 404)};
+    }
   }
   return null;
 };

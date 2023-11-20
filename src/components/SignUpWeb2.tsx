@@ -225,7 +225,7 @@ export const SignUpWeb2 = (objectIn: any) => {
       }catch{}
 
       if (tier>=0) {
-        router.push(`/checkout-fiat?tier=${tier}&${referralId}&${ghlOportunityId}`);
+        router.push(`/checkout-fiat?tier=${tier}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`);
       } else {
         router.push(`/membership?${referralId}&${ghlOportunityId}`);
       }

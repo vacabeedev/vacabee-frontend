@@ -94,7 +94,7 @@ export const SignInWeb3 = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web3`,
         requestBody1,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -186,7 +186,7 @@ export const SignInWeb3 = () => {
         disabled={!loginEnabled}
         className="btn2 inline-flex text-center gap-2 justify-center"
       >
-        {!isActive ? <>Connect wallet</> : <>Login using wallet</>}
+        {!isActive ? <>Connect wallet</> : <>Log in using wallet</>}
 
         {!loginEnabled ? (
           <>

@@ -31,22 +31,41 @@ export default function CheckoutCrypto(params: any) {
       ? params.searchParams.ref
       : "";
       
+  const discountCode = 
+    params && params.searchParams && params.searchParams.discountCode
+    ? params.searchParams.discountCode
+    : "";
+
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp };
+
+  const paymentType =
+    params && params.searchParams && params.searchParams.type
+      ? params.searchParams.type
+      : "";
+      
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
+      if (!validateTokenData) {
+        return false; // Ne valja token;
+      }
       if (validateTokenData && shouldUserPay(validateTokenData)) {
         setValidated(true);
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
-      } else if (shouldUserHaveAccess(validateTokenData)) {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "MEMBERSHIP") {
         router.push("/home");
-      } else {
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "UPGRADE_TIER") {
+        setValidated(true);
+        emailTmp =  validateTokenData.email;
+        obj1.email = emailTmp;
+      } 
+      else {
         router.push("/sign-in");
       }
     };
