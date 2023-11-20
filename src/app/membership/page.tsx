@@ -186,8 +186,11 @@ export default function Membership(params: any) {
             experience!
           </h4>
         </div>
-        <div className="membership--title text-center pt-2 pb-4 ">
-          <h4>Enter &quot;BLACKFRIDAY&quot; promo code for discounted prices.</h4>
+        <div className="membership--title text-center pb-2 ">
+          <h4>
+            <span className=" font-bold">Offer 1 - </span> Enter
+            &quot;BLACKFRIDAY&quot; promo code for discounted prices
+          </h4>
         </div>
         <div className="membership--form py-2  ">
           <form>
@@ -202,33 +205,41 @@ export default function Membership(params: any) {
                 />
               </div>
               <div className="membership--formBtn  justify-center">
-                { !showClearCode ? 
-                <button type="submit" onClick={checkDiscountCode}>
-                  Activate
-                </button>
-                :
-                <button type="submit" onClick={clearDiscountCode}>
-                  Clear Promo Code
-                </button>
-
-                }
+                {!showClearCode ? (
+                  <button type="submit" onClick={checkDiscountCode}>
+                    Activate
+                  </button>
+                ) : (
+                  <button type="submit" onClick={clearDiscountCode}>
+                    Clear Promo Code
+                  </button>
+                )}
               </div>
             </div>
             {error && (
               <div className="membership--formTerms">
-                <p className="text-red-600 pb-4 text-sm  text-center">
-                  {error}
-                </p>
+                <p className="text-red-600 pb-2 text-m  text-center">{error}</p>
               </div>
             )}
             {status && (
               <div className="membership--formTerms">
-                <p className="pb-4 text-sm  text-center" style={{color:'#ffb800'}}>
+                <p
+                  className="pb-2text-m  text-center"
+                  style={{ color: "#ffb800" }}
+                >
                   {status}
                 </p>
               </div>
             )}
           </form>
+        </div>
+        <div className="membership--title text-center  pb-2">
+          <p>OR</p>
+          <h4>
+            {" "}
+            <span className="text-white font-bold">Offer 2 - </span> Pay regular
+            price and get a 3-4 day trip included:
+          </h4>
         </div>
         <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
           <div className="membership--box1">
