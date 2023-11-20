@@ -177,7 +177,7 @@ export default function Membership(params: any) {
           </h4>
         </div>
         <div className="membership--title text-center pt-2 pb-4 ">
-          <h4>Enter "BLACKFRIDAY" promo code for discounted prices.</h4>
+          <h4>Enter &quotBLACKFRIDAY&quot promo code for discounted prices.</h4>
         </div>
         <div className="membership--form py-2  ">
           <form>
