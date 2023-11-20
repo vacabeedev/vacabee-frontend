@@ -39,9 +39,16 @@ export default function Membership(params: any) {
   const [discountCode, setDiscountCode] = useState("");
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  const [showClearCode, setShowClearCode] = useState(false);
 
   function handleDiscountCodeChange(event: any) {
     setDiscountCode(event.target.value);
+  }
+
+  function clearDiscountCode(event: any) {
+    event.preventDefault();
+    setShowClearCode(false);
+    setStatus("");
   }
 
   const PRODUCT_CATEGORY = "Vacabee Membership";
@@ -57,6 +64,7 @@ export default function Membership(params: any) {
 
     setTier1price(prices[0]);
     setTier2price(prices[1]);
+    setShowClearCode(true);
     // setTier3price(prices[2]);
   }
 
@@ -169,7 +177,7 @@ export default function Membership(params: any) {
           </h4>
         </div>
         <div className="membership--title text-center pt-2 pb-4 ">
-          <h4>Got a discount code? Enter it!</h4>
+          <h4>Enter "BLACKFRIDAY" promo code for discounted prices.</h4>
         </div>
         <div className="membership--form py-2  ">
           <form>
@@ -183,9 +191,16 @@ export default function Membership(params: any) {
                 />
               </div>
               <div className="membership--formBtn  justify-center">
+                { !showClearCode ? 
                 <button type="submit" onClick={checkDiscountCode}>
-                  Apply
+                  Activate
                 </button>
+                :
+                <button type="submit" onClick={clearDiscountCode}>
+                  Clear Promo Code
+                </button>
+
+                }
               </div>
             </div>
             {error && (
