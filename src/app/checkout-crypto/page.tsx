@@ -31,6 +31,11 @@ export default function CheckoutCrypto(params: any) {
       ? params.searchParams.ref
       : "";
       
+  const discountCode = 
+    params && params.searchParams && params.searchParams.discountCode
+    ? params.searchParams.discountCode
+    : "";
+
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
@@ -41,7 +46,7 @@ export default function CheckoutCrypto(params: any) {
       ? params.searchParams.type
       : "";
       
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
