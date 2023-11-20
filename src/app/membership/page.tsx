@@ -223,7 +223,7 @@ export default function Membership(params: any) {
             )}
             {status && (
               <div className="membership--formTerms">
-                <p className="pb-4 text-sm  text-center" style={{color:'ffb800'}}>
+                <p className="pb-4 text-sm  text-center" style={{color:'#ffb800'}}>
                   {status}
                 </p>
               </div>
