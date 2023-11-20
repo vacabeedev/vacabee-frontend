@@ -1,6 +1,6 @@
 "use client";
 
-import { getToken } from "@/util/auth";
+import { getAxiosConfig } from "@/util/auth";
 import axios from "axios";
 
 export const getCoinbaseChargeCode = async (
@@ -11,10 +11,7 @@ export const getCoinbaseChargeCode = async (
     {
       usdAmount,
     },
-    {
-      timeout: 5000,
-      headers: { "x-access-token": getToken() },
-    }
+    getAxiosConfig(5000)
   );
   return response.data.code;
 };
@@ -27,27 +24,22 @@ export const getCoinbaseChargeCodeCourse = async (
     {
       courseId,
     },
-    {
-      timeout: 5000,
-      headers: { "x-access-token": getToken() },
-    }
+    getAxiosConfig(5000)
   );
   return response.data.code;
 };
 
 export const getCoinbaseChargeCodeMembership = async (
-  tier: number, type: string
+  tier: number, type: string, discountCode?: string
 ): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-membership-coinbase-purchase`,
     {
       tier,
-      type
+      type,
+      discountCode
     },
-    {
-      timeout: 5000,
-      headers: { "x-access-token": getToken() },
-    }
+    getAxiosConfig(5000)
   );
   return response.data.code;
 };

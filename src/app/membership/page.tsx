@@ -10,11 +10,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   validateToken,
-  getToken,
+  getTokenLocalStorage,
   removeToken,
   getTierPrices,
   shouldUserHaveAccess,
   shouldUserPay,
+  getAxiosConfig,
 } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
@@ -26,7 +27,7 @@ export default function Membership(params: any) {
       ? params.searchParams.ref
       : "";
 
-  const [currentUser, setCurrentUser] = useState();
+  const [currentUser, setCurrentUser] = useState<string | null>();
 
   const [isWeb3, setIsWeb3] = useState(false);
 
@@ -35,13 +36,79 @@ export default function Membership(params: any) {
   const [tier2price, setTier2price] = useState(990);
   const [tier3price, setTier3price] = useState(1990);
 
+  const [discountCode, setDiscountCode] = useState("");
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [showClearCode, setShowClearCode] = useState(false);
+
+  function handleDiscountCodeChange(event: any) {
+    setDiscountCode(event.target.value);
+  }
+
+  async function clearDiscountCode(event: any) {
+    event.preventDefault();
+    setShowClearCode(false);
+    setStatus("");
+    setDiscountCode("");
+    const tierPrices = await getTierPrices("MEMBERSHIP");
+
+    if (!(tierPrices && tierPrices.length <= 3)) {
+      return;
+    }
+
+    setTier1price(tierPrices[0]);
+    setTier2price(tierPrices[1]);
+    setTier3price(tierPrices[2]);
+  }
+
+  const PRODUCT_CATEGORY = "Vacabee Membership";
+
+  async function applyDiscountCode(discountCode: string) {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
+      { discountCode },
+      getAxiosConfig(5000)
+    );
+
+    const { prices } = response.data;
+
+    setTier1price(prices[0]);
+    setTier2price(prices[1]);
+    setShowClearCode(true);
+    // setTier3price(prices[2]);
+  }
+
+  async function checkDiscountCode(e: any) {
+    e.preventDefault();
+    setError("");
+
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+        {
+          discountCode,
+          productCategory: PRODUCT_CATEGORY,
+        },
+        getAxiosConfig(5000)
+      );
+
+      const { description } = response.data;
+
+      await applyDiscountCode(discountCode);
+      setStatus(`${description}`);
+    } catch {
+      setError("The code is not active.");
+      setStatus("");
+    }
+  }
+
   const router = useRouter();
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       //console.log(validateTokenData);
-      if (shouldUserPay(validateTokenData)) {
-        setCurrentUser(getToken());
+      if (validateTokenData && shouldUserPay(validateTokenData)) {
+        setCurrentUser(getTokenLocalStorage());
         setIsWeb3(validateTokenData.isWeb3);
       } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
@@ -50,7 +117,7 @@ export default function Membership(params: any) {
       const tierPrices = await getTierPrices("MEMBERSHIP");
 
       if (!(tierPrices && tierPrices.length <= 3)) {
-          return;
+        return;
       }
       setTier1price(tierPrices[0]);
       setTier2price(tierPrices[1]);
@@ -75,7 +142,6 @@ export default function Membership(params: any) {
       setValidated(true);
     };
     validateTokenTemp();
-
   }, [router]);
 
   const logoutFunction = async () => {
@@ -120,6 +186,61 @@ export default function Membership(params: any) {
             experience!
           </h4>
         </div>
+        <div className="membership--title text-center pb-2 ">
+          <h4>
+            <span className=" font-bold">Offer 1 - </span> Enter
+            &quot;BLACKFRIDAY&quot; promo code for discounted prices
+          </h4>
+        </div>
+        <div className="membership--form py-2  ">
+          <form>
+            <div className="membership--discountBox flex justify-center content-center items-center">
+              <div className="membership--formName  gap-2 my-2 px-2">
+                <input
+                  type="text"
+                  placeholder="Discount Code"
+                  onChange={handleDiscountCodeChange}
+                  value={discountCode}
+                  required
+                />
+              </div>
+              <div className="membership--formBtn  justify-center">
+                {!showClearCode ? (
+                  <button type="submit" onClick={checkDiscountCode}>
+                    Activate
+                  </button>
+                ) : (
+                  <button type="submit" onClick={clearDiscountCode}>
+                    Clear Promo Code
+                  </button>
+                )}
+              </div>
+            </div>
+            {error && (
+              <div className="membership--formTerms">
+                <p className="text-red-600 pb-2 text-m  text-center">{error}</p>
+              </div>
+            )}
+            {status && (
+              <div className="membership--formTerms">
+                <p
+                  className="pb-2text-m  text-center"
+                  style={{ color: "#ffb800" }}
+                >
+                  {status}
+                </p>
+              </div>
+            )}
+          </form>
+        </div>
+        <div className="membership--title text-center  pb-2">
+          <p>OR</p>
+          <h4>
+            {" "}
+            <span className="text-white font-bold">Offer 2 - </span> Pay regular
+            price and get a 3-4 day trip included:
+          </h4>
+        </div>
         <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
           <div className="membership--box1">
             <h2 className="membership--cardTitle1 text-center ">Standard</h2>
@@ -141,8 +262,8 @@ export default function Membership(params: any) {
                     <h1>${tier1price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                  <p>+ 7$ processing fee</p>
-                  <p>+ 7% taxes</p>
+                    <p>+ 7$ processing fee</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -327,13 +448,17 @@ export default function Membership(params: any) {
                         isWeb3
                           ? "/checkout-crypto?tier=" +
                             0 +
-                            `&type=MEMBERSHIP`
-                            +
+                            `&type=MEMBERSHIP` +
+                            (discountCode === ""
+                              ? ""
+                              : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
                             0 +
-                            `&type=MEMBERSHIP`
-                            +
+                            `&type=MEMBERSHIP` +
+                            (discountCode === ""
+                              ? ""
+                              : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -379,8 +504,8 @@ export default function Membership(params: any) {
                     <h1>${tier2price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                  <p>+ 7$ processing fee</p>
-                  <p>+ 7% taxes</p>
+                    <p>+ 7$ processing fee</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>
@@ -510,7 +635,7 @@ export default function Membership(params: any) {
                     </svg>
                     <p>Sailing Yacht Cruises</p>
                   </li>
-                 
+
                   <li className="flex items-center content-center">
                     <svg
                       width="8"
@@ -641,11 +766,17 @@ export default function Membership(params: any) {
                         isWeb3
                           ? "/checkout-crypto?tier=" +
                             1 +
-                            `&type=MEMBERSHIP`
-                            +
+                            `&type=MEMBERSHIP` +
+                            (discountCode === ""
+                              ? ""
+                              : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                           : "/checkout-fiat?tier=" +
-                            1 + `&type=MEMBERSHIP` +
+                            1 +
+                            `&type=MEMBERSHIP` +
+                            (discountCode === ""
+                              ? ""
+                              : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -696,8 +827,8 @@ export default function Membership(params: any) {
                     <h1>${tier3price}</h1>
                   </div>
                   <div className="membership--priceTax">
-                  <p>+ 7$ processing fee</p>
-                  <p>+ 7% taxes</p>
+                    <p>+ 7$ processing fee</p>
+                    <p>+ 7% taxes</p>
                   </div>
                 </div>
               </div>

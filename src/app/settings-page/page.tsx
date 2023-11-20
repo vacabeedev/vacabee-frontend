@@ -6,7 +6,7 @@ import signBack from "../../public/images/sign-in-back.png";
 import Link from "next/link";
 import { useState } from "react";
 import axios from "axios";
-import { getToken } from "@/util/auth";
+import { getAxiosConfig } from "@/util/auth";
 import { useRouter } from "next/navigation";
 
 import Image from "next/image";
@@ -69,10 +69,7 @@ export default function SettingsPage() {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-user-web2`,
         requestBody,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       setSaveEnabled(true);

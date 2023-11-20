@@ -15,7 +15,7 @@ import useSignMessage from "../app/web3-stuff/hooks/web3react/signMessageWeb3Rea
 import useMint from "../app/web3-stuff/hooks/web3react/useMintWeb3React";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { getTierPrices, getToken } from "@/util/auth";
+import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 import { useWeb3React } from "@web3-react/core";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
@@ -29,6 +29,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const tier = objectIn.obj1.tier; //TODO:
   const type = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
+  const discountCode = objectIn.obj1.discountCode;
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -36,9 +37,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
   const router = useRouter();
 
-  const [tier1price, setTier1price] = useState(670);
-  const [tier2price, setTier2price] = useState(990);
-  const [tier3price, setTier3price] = useState(1990);
+  const [tier1price, setTier1price] = useState("670");
+  const [tier2price, setTier2price] = useState("990");
+  const [tier3price, setTier3price] = useState("1990");
   
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
@@ -113,6 +114,20 @@ export const CheckoutWeb3 = (objectIn: any) => {
     } catch {}
   };
 
+  async function applyDiscountCode(discountCode: string) {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
+      {
+        discountCode
+      },
+      getAxiosConfig(5000)
+    );
+
+    const { prices } = response.data;
+
+    return prices;
+  }
+
   const [showModalCoinbase, setShowModalCoinbase] = useState(false);
   const hideModalCoinbase = () => {
     setShowModalCoinbase(false);
@@ -120,7 +135,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   const showShowModalCoinbase = async () => {
     try{
-      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type);
+      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode);
       setCoinbaseChargeId(chargeCode);
       setShowCoinbaseButton(true);
       setShowModalCoinbase(true);
@@ -155,7 +170,13 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   useEffect(() => {
     const getTierPricesTemp = async () => {
-      const tierPrices = await getTierPrices(type);
+      let tierPrices: Array<number> | null = null;
+      if (discountCode) {
+        console.log(discountCode, "ytes");
+        tierPrices = await applyDiscountCode(discountCode);
+      } else {
+        tierPrices = await getTierPrices(type);
+      }
 
       if (!(tierPrices && tierPrices.length <= 3)) {
         return;
@@ -169,9 +190,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
       });
       
 
-      setTier1price(formattedPrices[0]);
-      setTier2price(formattedPrices[1]);
-      setTier3price(formattedPrices[2]);
+      setTier1price(formattedPrices[0] as string);
+      setTier2price(formattedPrices[1] as string);
+      setTier3price(formattedPrices[2] as string);
       
       setTiersLoaded(true);
       

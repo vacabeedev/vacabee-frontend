@@ -10,11 +10,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   validateToken,
-  getToken,
   removeToken,
   getTierPrices,
   shouldUserHaveAccess,
   shouldUserPay,
+  getTokenLocalStorage,
+  getAxiosConfig,
 } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
@@ -26,7 +27,7 @@ export default function UpgradeTier(params: any) {
       ? params.searchParams.ref
       : "";
 
-  const [currentUser, setCurrentUser] = useState();
+  const [currentUser, setCurrentUser] = useState("");
 
   const [isWeb3, setIsWeb3] = useState(false);
 
@@ -39,14 +40,16 @@ export default function UpgradeTier(params: any) {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (validateTokenData == null) {
+      const token = getTokenLocalStorage();
+      if (!validateTokenData || !token) {
         router.push("/sign-in");
+        return;
       }
-      setCurrentUser(getToken());
+      setCurrentUser(token);
       setIsWeb3(validateTokenData.isWeb3);
 
       if (validateTokenData) {
-        setCurrentUser(getToken());
+        setCurrentUser(token);
         setIsWeb3(validateTokenData.isWeb3);
       }
 
@@ -71,10 +74,7 @@ export default function UpgradeTier(params: any) {
   const getPricesForUpgrade = async () => {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(5000)
     );
 
     return response.data;

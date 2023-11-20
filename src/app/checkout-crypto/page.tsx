@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 import { CheckoutWeb3 } from "@/components/CheckoutWeb3";
 
-import { getToken, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
+import { getTokenLocalStorage, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
@@ -31,6 +31,11 @@ export default function CheckoutCrypto(params: any) {
       ? params.searchParams.ref
       : "";
       
+  const discountCode = 
+    params && params.searchParams && params.searchParams.discountCode
+    ? params.searchParams.discountCode
+    : "";
+
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
@@ -41,12 +46,15 @@ export default function CheckoutCrypto(params: any) {
       ? params.searchParams.type
       : "";
       
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (shouldUserPay(validateTokenData)) {
+      if (!validateTokenData) {
+        return false; // Ne valja token;
+      }
+      if (validateTokenData && shouldUserPay(validateTokenData)) {
         setValidated(true);
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;

@@ -15,7 +15,7 @@ import {
 
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
-import { getTierPrices, getToken } from "@/util/auth";
+import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import {
   PayPalScriptProvider,
@@ -39,6 +39,8 @@ export const CheckoutWeb2 = ({objectIn,
   const tier = objectIn.obj1.tier; //TODO:
   const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
+  const discountCode = objectIn.obj1.discountCode;
+  console.log(objectIn);
 
   const stripe = useStripe();
   const elements = useElements();
@@ -48,9 +50,9 @@ export const CheckoutWeb2 = ({objectIn,
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const [tier1price, setTier1price] = useState(670);
-  const [tier2price, setTier2price] = useState(990);
-  const [tier3price, setTier3price] = useState(1990);
+  const [tier1price, setTier1price] = useState("670");
+  const [tier2price, setTier2price] = useState("990");
+  const [tier3price, setTier3price] = useState("1990");
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
   let paypalIntentId = "";
@@ -104,9 +106,29 @@ export const CheckoutWeb2 = ({objectIn,
     layout: "tabs",
   };
 
+  async function applyDiscountCode(discountCode: string) {
+    const response = await axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
+      { discountCode },
+      getAxiosConfig(5000)
+    );
+
+    const { prices } = response.data;
+
+    return prices;
+  }
+
   useEffect(() => {
-    const getTierPricesTemp = async () => {     
-      const tierPrices = await getTierPrices(paymentType);
+    const getTierPricesTemp = async () => {
+      console.log("CALLED GET TIER PRICES");
+      console.log("DISCOUNT", discountCode);
+      let tierPrices: Array<number> | null = null;
+      if (discountCode) {
+        console.log(discountCode, "ytes");
+        tierPrices = await applyDiscountCode(discountCode);
+      } else {
+        tierPrices = await getTierPrices(paymentType);
+      }
 
       if (!(tierPrices && tierPrices.length <= 3)) {
         return;
@@ -119,9 +141,11 @@ export const CheckoutWeb2 = ({objectIn,
         }) : price;
       });
 
-      setTier1price(formattedPrices[0]);
-      setTier2price(formattedPrices[1]);
-      setTier3price(formattedPrices[2]);
+      console.log(formattedPrices);
+
+      setTier1price(formattedPrices[0] as string);
+      setTier2price(formattedPrices[1] as string);
+      setTier3price(formattedPrices[2] as string);
 
       setTiersLoaded(true);
 
@@ -245,19 +269,13 @@ export const CheckoutWeb2 = ({objectIn,
             }}
             createOrder={async () => {
               try {
-                const response = await fetch(
+                const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  {
-                    method: "POST",
-                    headers: {
-                      "Content-Type": "application/json",
-                      "x-access-token": getToken(),
-                    },
-                    body: JSON.stringify({ tier: tier, type: paymentType }),
-                  }
+                  { tier, type: paymentType, discountCode },
+                  getAxiosConfig(7000)
                 );
 
-                const orderData = await response.json();
+                const orderData = await response.data;
 
                 if (orderData.id) {
                   paypalIntentId = orderData.id;
