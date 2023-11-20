@@ -10,11 +10,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   validateToken,
-  getToken,
+  getTokenLocalStorage,
   removeToken,
   getTierPrices,
   shouldUserHaveAccess,
   shouldUserPay,
+  getAxiosConfig,
 } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
@@ -26,7 +27,7 @@ export default function Membership(params: any) {
       ? params.searchParams.ref
       : "";
 
-  const [currentUser, setCurrentUser] = useState();
+  const [currentUser, setCurrentUser] = useState<string | null>();
 
   const [isWeb3, setIsWeb3] = useState(false);
 
@@ -48,13 +49,8 @@ export default function Membership(params: any) {
   async function applyDiscountCode(discountCode: string) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
-      {
-        discountCode,
-      },
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      }
+      { discountCode },
+      getAxiosConfig(5000)
     );
 
     const { prices } = response.data;
@@ -78,10 +74,7 @@ export default function Membership(params: any) {
           discountCode,
           productCategory: PRODUCT_CATEGORY,
         },
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
 
       console.log(response.data);
@@ -97,8 +90,8 @@ export default function Membership(params: any) {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       //console.log(validateTokenData);
-      if (shouldUserPay(validateTokenData)) {
-        setCurrentUser(getToken());
+      if (validateTokenData && shouldUserPay(validateTokenData)) {
+        setCurrentUser(getTokenLocalStorage());
         setIsWeb3(validateTokenData.isWeb3);
       } else if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");

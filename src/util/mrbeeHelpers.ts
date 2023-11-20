@@ -1,14 +1,11 @@
 import axios from "axios";
-import { getToken } from "./auth";
+import { getAxiosConfig, getTokenLocalStorage } from "./auth";
 
 export async function getUserPreferencesBackend() {
   try {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/getProfileData`,
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(5000)
     );
 
     if (response.status == 200) {
@@ -31,10 +28,7 @@ export async function setUserPreferencesBackend(preferences?: any) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postProfileData`,
       { preferences: pref },
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(5000)
     );
 
     return JSON.parse(pref);
@@ -48,10 +42,7 @@ export const getQuestions = async () => {
   try {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/getQuestions`,
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      }
+      getAxiosConfig(5000)
     );
 
     return response.data;
@@ -80,10 +71,7 @@ export const postQuestion = async (
       questionOptions: questionOptions,
       questionAnswers: questionAnswers,
     },
-    {
-      timeout: 5000,
-      headers: { "x-access-token": getToken() },
-    }
+    getAxiosConfig(5000)
   );
 
   return response.status;

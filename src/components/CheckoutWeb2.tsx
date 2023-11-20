@@ -15,7 +15,7 @@ import {
 
 import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
-import { getTierPrices, getToken } from "@/util/auth";
+import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import {
   PayPalScriptProvider,
@@ -109,13 +109,8 @@ export const CheckoutWeb2 = ({objectIn,
   async function applyDiscountCode(discountCode: string) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
-      {
-        discountCode
-      },
-      {
-        timeout: 5000,
-        headers: { "x-access-token": getToken() },
-      }
+      { discountCode },
+      getAxiosConfig(5000)
     );
 
     const { prices } = response.data;
@@ -274,19 +269,13 @@ export const CheckoutWeb2 = ({objectIn,
             }}
             createOrder={async () => {
               try {
-                const response = await fetch(
+                const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  {
-                    method: "POST",
-                    headers: {
-                      "Content-Type": "application/json",
-                      "x-access-token": getToken(),
-                    },
-                    body: JSON.stringify({ tier: tier, type: paymentType, discountCode }),
-                  }
+                  { tier, type: paymentType, discountCode },
+                  getAxiosConfig(7000)
                 );
 
-                const orderData = await response.json();
+                const orderData = await response.data;
 
                 if (orderData.id) {
                   paypalIntentId = orderData.id;

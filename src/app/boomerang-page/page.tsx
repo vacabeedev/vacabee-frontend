@@ -1,5 +1,5 @@
 "use client";
-import { getToken } from "@/util/auth";
+import { getAxiosConfig, getTokenLocalStorage } from "@/util/auth";
 import axios from "axios";
 import { useState } from "react";
 
@@ -35,10 +35,7 @@ export default function BoomerangPage() {
       await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/boomerang-invite`,
         data,
-        {
-          timeout: 5000,
-          headers: { "x-access-token": getToken() },
-        }
+        getAxiosConfig(5000)
       );
     } catch (e: any) {
       setError(e.message);
