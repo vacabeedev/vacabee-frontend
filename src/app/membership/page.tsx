@@ -55,10 +55,6 @@ export default function Membership(params: any) {
 
     const { prices } = response.data;
 
-    const DISCOUNT_DESCRIPTION = "Fixed amount,b la bla change";
-
-    setStatus(`${discountCode} applied for ${DISCOUNT_DESCRIPTION}`);
-
     setTier1price(prices[0]);
     setTier2price(prices[1]);
     // setTier3price(prices[2]);
@@ -77,9 +73,10 @@ export default function Membership(params: any) {
         getAxiosConfig(5000)
       );
 
-      console.log(response.data);
+      const { description } = response.data;
 
       await applyDiscountCode(discountCode);
+      setStatus(`${description}`);
     } catch {
       setError("The code is not active.");
     }
