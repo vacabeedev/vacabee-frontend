@@ -49,12 +49,13 @@ export default function Membership(params: any) {
     event.preventDefault();
     setShowClearCode(false);
     setStatus("");
+    setDiscountCode("");
     const tierPrices = await getTierPrices("MEMBERSHIP");
 
     if (!(tierPrices && tierPrices.length <= 3)) {
       return;
     }
-    
+
     setTier1price(tierPrices[0]);
     setTier2price(tierPrices[1]);
     setTier3price(tierPrices[2]);
