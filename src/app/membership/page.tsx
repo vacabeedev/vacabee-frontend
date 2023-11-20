@@ -189,7 +189,10 @@ export default function Membership(params: any) {
         <div className="membership--title text-center pb-2 ">
           <h4>
             <span className=" font-bold">Offer 1 - </span> Enter
-            &quot;BLACKFRIDAY&quot; promo code for discounted prices
+            <span className="text-amber-400 font-bold">
+              &quot;BLACKFRIDAY&quot;{" "}
+            </span>
+            promo code for discounted prices
           </h4>
         </div>
         <div className="membership--form py-2  ">
@@ -224,7 +227,7 @@ export default function Membership(params: any) {
             {status && (
               <div className="membership--formTerms">
                 <p
-                  className="pb-2text-m  text-center"
+                  className="pb-2 text-m  text-center"
                   style={{ color: "#ffb800" }}
                 >
                   {status}
@@ -238,7 +241,9 @@ export default function Membership(params: any) {
           <h4>
             {" "}
             <span className="text-white font-bold">Offer 2 - </span> Pay regular
-            price and get a 3-4 day trip included:
+            price and get a{" "}
+            <span className="text-amber-400 font-bold">3-4 day trip </span>{" "}
+            included:
           </h4>
         </div>
         <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
@@ -256,7 +261,7 @@ export default function Membership(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                <p>Pre-launch Price:</p>
+                {status ? <p>Black Friday price:</p> : <p>Regular price:</p>}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier1price}</h1>
@@ -498,7 +503,7 @@ export default function Membership(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                <p>Pre-launch Price:</p>
+                {status ? <p>Black Friday price:</p> : <p>Regular price:</p>}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier2price}</h1>
