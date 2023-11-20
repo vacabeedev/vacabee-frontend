@@ -197,6 +197,7 @@ export default function Membership(params: any) {
                   type="text"
                   placeholder="Discount Code"
                   onChange={handleDiscountCodeChange}
+                  value={discountCode}
                   required
                 />
               </div>
