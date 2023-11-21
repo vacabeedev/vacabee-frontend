@@ -37,7 +37,7 @@ export const SignUpWeb2 = (objectIn: any) => {
     return em.test(event);
   }
   function isValidPassword(event: any) {
-    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,}$/;
+    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[.!@#$%^&*_=+-]).{8,}$/m;
     return pw.test(event);
   }
 
