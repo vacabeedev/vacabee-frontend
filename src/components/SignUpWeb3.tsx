@@ -43,6 +43,7 @@ export const SignUpWeb3 = (objectIn: any) => {
   const utm3 = objectIn.obj1.utm3; //TODO:
   const utm4 = objectIn.obj1.utm4; //TODO:
   const utm5 = objectIn.obj1.utm5; //TODO:
+  const discountCode = objectIn.obj1.discountCode;
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -95,9 +96,9 @@ export const SignUpWeb3 = (objectIn: any) => {
   };
 
   const turnstileIdWrapper: TurnstileIdWrapper = {
-    turnstileId: ""
+    turnstileId: "",
   };
-  
+
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
@@ -127,7 +128,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         signature: signature,
         fullname: fullname,
         referral: referralIdIn,
-        tapf_click_id: getTapfClickId()
+        tapf_click_id: getTapfClickId(),
       };
 
       const response = await axios.post(
@@ -218,14 +219,18 @@ export const SignUpWeb3 = (objectIn: any) => {
 
       let ghlOportunityId = "";
 
-      try{
+      try {
         await createGhlContact(utm1, utm2, utm3, utm4, utm5);
-      }catch{}
+      } catch {}
 
-      if (tier>=0) {
-        router.push(`/checkout-crypto?tier=${tier}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`);
+      if (tier >= 0) {
+        router.push(
+          `/checkout-crypto?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
+        );
       } else {
-        router.push(`/membership?${referralId}&${ghlOportunityId}`);
+        router.push(
+          `/membership?${referralId}&discountCode=${discountCode}&${ghlOportunityId}`
+        );
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {
@@ -299,11 +304,11 @@ export const SignUpWeb3 = (objectIn: any) => {
   }
 
   const implementationVerifyCaptchaToken = getVerifyCaptchaToken(
-    setSignUpEnabled, 
-    setError, 
-    signUpFunction, 
-    turnstile, 
-    turnstileIdWrapper, 
+    setSignUpEnabled,
+    setError,
+    signUpFunction,
+    turnstile,
+    turnstileIdWrapper,
     process.env.NEXT_PUBLIC_ENABLE_CAPTCHA == "true"
   );
 
@@ -424,17 +429,16 @@ export const SignUpWeb3 = (objectIn: any) => {
           )}
 
           {correctNetwork ? (
-            
             <div className="signup--cta">
-              <div id="captcha-container" className="px-2 pb-2" >
-        
-        </div>
+              <div id="captcha-container" className="px-2 pb-2"></div>
 
               {(account?.length || 0) > 0 ? (
                 <button
                   type="submit"
                   onClick={
-                    verificationVisible ? verifyEmailFunction : verifyCaptchaToken
+                    verificationVisible
+                      ? verifyEmailFunction
+                      : verifyCaptchaToken
                     //verificationVisible ? verifyEmailFunction : signUpFunction
                   }
                   className="btn "

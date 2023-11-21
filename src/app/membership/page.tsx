@@ -476,6 +476,9 @@ export default function Membership(params: any) {
                       href={
                         "/sign-up?tier=" +
                         0 +
+                        (discountCode === ""
+                          ? ""
+                          : `&discountCode=${discountCode}`) +
                         (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -794,6 +797,9 @@ export default function Membership(params: any) {
                       href={
                         "/sign-up?tier=" +
                         1 +
+                        (discountCode === ""
+                          ? ""
+                          : `&discountCode=${discountCode}`) +
                         (referralId === "" ? "" : `&ref=${referralId}`)
                       }
                       passHref={true}
@@ -1184,6 +1190,9 @@ export default function Membership(params: any) {
                     href={
                       "/sign-up?tier=" +
                       2 + `&type=MEMBERSHIP` +
+                        (discountCode === ""
+                          ? ""
+                          : `&discountCode=${discountCode}`) +
                       (referralId === "" ? "" : `&ref=${referralId}`)
                     }
                     passHref={true}
