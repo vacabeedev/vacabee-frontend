@@ -105,11 +105,20 @@ export default function UpgradeTier(params: any) {
           </div>
         </div>
         <div className="membership--title text-center pt-5 pb-5 ">
-          <h4>
-            Choose the best option for you from our offer and start a new
-            experience!
-          </h4>
+          {tier3price ? (
+            <h4>
+              Choose the best option for you from our offer and start a new
+              experience!
+            </h4>
+          ) : (
+            <h4 className="membership--topMemberTitle ">
+              It appears that you&apos;re already enjoying the benefits of our
+              top-tier membership. <br /> However, stay tuned, as exciting
+              updates are on the horizon! 🐝🚀
+            </h4>
+          )}
         </div>
+
         <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
           <div className="membership--box1" hidden={!tier1price}>
             <h2 className="membership--cardTitle1 text-center ">Standard</h2>
@@ -125,7 +134,7 @@ export default function UpgradeTier(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                <p>Pre-launch Price:</p>
+                <p>Upgrade Price:</p>
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier1price}</h1>
@@ -347,7 +356,7 @@ export default function UpgradeTier(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                <p>Pre-launch Price:</p>
+                <p>Upgrade Price:</p>
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier2price}</h1>
@@ -646,7 +655,7 @@ export default function UpgradeTier(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                <p>Pre-launch Price:</p>
+                <p>Upgrade Price:</p>
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier3price}</h1>
