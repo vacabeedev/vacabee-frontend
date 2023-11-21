@@ -43,7 +43,7 @@ export const SignUpWeb3 = (objectIn: any) => {
   const utm3 = objectIn.obj1.utm3; //TODO:
   const utm4 = objectIn.obj1.utm4; //TODO:
   const utm5 = objectIn.obj1.utm5; //TODO:
-  const discountCode = objectIn.obj.discountCode;
+  const discountCode = objectIn.obj1.discountCode;
 
   const chainIdNetwork = process.env.NEXT_PUBLIC_CHAIN_ID;
 
