@@ -65,7 +65,7 @@ export default function PasswordReset(params: any) {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-web2`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 

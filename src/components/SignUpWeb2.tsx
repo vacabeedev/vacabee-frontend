@@ -137,7 +137,7 @@ export const SignUpWeb2 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web2`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -178,7 +178,7 @@ export const SignUpWeb2 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -208,7 +208,7 @@ export const SignUpWeb2 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -255,7 +255,7 @@ export const SignUpWeb2 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-request-web2`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 

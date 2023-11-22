@@ -69,7 +69,7 @@ export default function SignIn() {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-request-web2`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
