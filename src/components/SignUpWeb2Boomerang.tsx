@@ -263,10 +263,10 @@ export const SignUpWeb2Boomerang = (objectIn: any) => {
             placeholder="Your Email"
             className="signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
           />
-          <input type="email" id='referring-email' name='referring-email' 
+          {/* <input type="email" id='referring-email' name='referring-email' 
           disabled={true}
           value={referringTravelEmail} 
-          required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+          required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
           <div className="singup--web2pw relative">
             <input
               type={passwordVisible ? "text" : "password"}

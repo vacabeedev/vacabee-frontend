@@ -11,7 +11,7 @@ export const getCoinbaseChargeCode = async (
     {
       usdAmount,
     },
-    getAxiosConfig(5000)
+    getAxiosConfig(15000)
   );
   return response.data.code;
 };
@@ -24,7 +24,7 @@ export const getCoinbaseChargeCodeCourse = async (
     {
       courseId,
     },
-    getAxiosConfig(5000)
+    getAxiosConfig(15000)
   );
   return response.data.code;
 };
@@ -39,7 +39,7 @@ export const getCoinbaseChargeCodeMembership = async (
       type,
       discountCode
     },
-    getAxiosConfig(5000)
+    getAxiosConfig(15000)
   );
   return response.data.code;
 };

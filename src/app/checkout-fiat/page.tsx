@@ -82,7 +82,7 @@ export default function CheckoutFiat(params: any) {
     axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
       { tier, type: paymentType, discountCode },
-      getAxiosConfig(7000)
+      getAxiosConfig(17000)
     ).then(async (res1) => {
           if(res1.status == 200){
             return res1.data;

@@ -67,7 +67,7 @@ export default function Membership(params: any) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
       { discountCode },
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     const { prices } = response.data;
@@ -89,7 +89,7 @@ export default function Membership(params: any) {
           discountCode,
           productCategory: PRODUCT_CATEGORY,
         },
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
 
       const { description } = response.data;

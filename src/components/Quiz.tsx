@@ -43,7 +43,7 @@ export const Quiz = (objectIn: any) => {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postAnswer`,
         { questionId: questionId, answer: answer },
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
 
       if (questions && questionIndex < questions.length - 1) {

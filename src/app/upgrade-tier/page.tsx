@@ -74,7 +74,7 @@ export default function UpgradeTier(params: any) {
   const getPricesForUpgrade = async () => {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     return response.data;

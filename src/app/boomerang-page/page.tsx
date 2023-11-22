@@ -35,7 +35,7 @@ export default function BoomerangPage() {
       await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/boomerang-invite`,
         data,
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
     } catch (e: any) {
       setError(e.message);

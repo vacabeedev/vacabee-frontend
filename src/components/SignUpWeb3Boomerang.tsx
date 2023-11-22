@@ -303,7 +303,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
             placeholder="Your email"
             className="signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
           />
-          <input  type="email" id='referring-email' name='referring-email' value={referringTravelEmail} disabled={true} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' />
+          {/* <input  type="email" id='referring-email' name='referring-email' value={referringTravelEmail} disabled={true} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
 
           {verificationVisible ? (
             <input

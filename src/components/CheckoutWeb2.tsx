@@ -110,7 +110,7 @@ export const CheckoutWeb2 = ({objectIn,
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
       { discountCode },
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     const { prices } = response.data;
@@ -272,7 +272,7 @@ export const CheckoutWeb2 = ({objectIn,
                 const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
                   { tier, type: paymentType, discountCode },
-                  getAxiosConfig(7000)
+                  getAxiosConfig(17000)
                 );
 
                 const orderData = await response.data;

@@ -131,7 +131,7 @@ export const getTokenEmailOnBackend = async (): Promise<string | null> => {
     if (getTokenLocalStorage()) {
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/check-token`,
-        getAxiosConfig(13000)
+        getAxiosConfig(15000)
       );
 
       if (response.status == 200) {
@@ -151,7 +151,7 @@ export const getTierPrices = async (paymentType: string) => {
     try {
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
-        getAxiosConfig(13000)
+        getAxiosConfig(15000)
       );
   
       if (response.status == 200) {

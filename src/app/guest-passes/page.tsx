@@ -74,7 +74,7 @@ export default function GuestPasses() {
     try {
       const resp = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/guest-passes`,
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
 
       console.log(resp.data);
@@ -92,7 +92,7 @@ export default function GuestPasses() {
     try {
       const resp = await axios.get(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/guest-pass-invites-remaining`,
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
 
       console.log(resp.data);
@@ -111,7 +111,7 @@ export default function GuestPasses() {
       const resp = await axios.put(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/remove-guest-pass-invite`,
         { inviteeEmail: email },
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
 
       setSendEnabled(true);
