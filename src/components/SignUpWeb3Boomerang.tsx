@@ -85,6 +85,10 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
       setError("Full name is required");
       return;
     }
+    if (referringTravelEmail === "") {
+      setError("Referring email is required");
+      return;
+    }
     if (!isValidEmail(email)) {
       setError("Email is invalid");
       return;
@@ -111,7 +115,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web3-boomerang`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -121,7 +125,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -149,7 +153,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -159,7 +163,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -180,7 +184,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -194,7 +198,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -299,7 +303,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
             placeholder="Your email"
             className="signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
           />
-          {/* <input  type="email" id='referring-email' name='referring-email' value={referringTravelEmail} autoComplete='email' disabled={true} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
+          {/* <input  type="email" id='referring-email' name='referring-email' value={referringTravelEmail} disabled={true} required placeholder='Referring User Email' className='signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3' /> */}
 
           {verificationVisible ? (
             <input

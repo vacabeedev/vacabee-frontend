@@ -8,7 +8,7 @@ export const createGhlContact = async (utm1: string, utm2: string, utm3: string,
       {
         utm1, utm2, utm3, utm4, utm5
       },
-      getAxiosConfig(7000)
+      getAxiosConfig(17000)
     );
   }catch(error:any){console.log(error);}
 };
@@ -20,7 +20,7 @@ export const priceGhlOpportunity = async (price:number) => {
       {
         price
       },
-      getAxiosConfig(7000)
+      getAxiosConfig(17000)
     );
   }catch(error:any){console.log(error);}
 };

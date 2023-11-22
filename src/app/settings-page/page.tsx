@@ -69,7 +69,7 @@ export default function SettingsPage() {
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/reset-password-user-web2`,
         requestBody,
-        getAxiosConfig(5000)
+        getAxiosConfig(15000)
       );
 
       setSaveEnabled(true);

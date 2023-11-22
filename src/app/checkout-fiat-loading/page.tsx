@@ -60,7 +60,7 @@ export default function CheckoutFiatLoading(params: any) {
           try {
             const response = await axios.get(
               `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-user-tier-payment-intent`,
-              getAxiosConfig(5000)
+              getAxiosConfig(15000)
             );
 
             if (response.status == 200) {
@@ -84,7 +84,7 @@ export default function CheckoutFiatLoading(params: any) {
         if (!paypalIntent) {
           const response = await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2/${paymentType}`,
-            getAxiosConfig(5000)
+            getAxiosConfig(15000)
           );
           switch (response.data.payment_status) {
             case "succeeded":
@@ -110,7 +110,7 @@ export default function CheckoutFiatLoading(params: any) {
           const response = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal/${paymentType}`,
             { paypalIntent: paypalIntent },
-            getAxiosConfig(5000)
+            getAxiosConfig(15000)
           );
           switch (response.data.payment_status) {
             case "succeeded":

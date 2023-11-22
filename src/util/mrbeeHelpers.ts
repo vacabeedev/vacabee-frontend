@@ -5,7 +5,7 @@ export async function getUserPreferencesBackend() {
   try {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/getProfileData`,
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     if (response.status == 200) {
@@ -28,7 +28,7 @@ export async function setUserPreferencesBackend(preferences?: any) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/postProfileData`,
       { preferences: pref },
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     return JSON.parse(pref);
@@ -42,7 +42,7 @@ export const getQuestions = async () => {
   try {
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/mrbee/getQuestions`,
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     return response.data;
@@ -71,7 +71,7 @@ export const postQuestion = async (
       questionOptions: questionOptions,
       questionAnswers: questionAnswers,
     },
-    getAxiosConfig(5000)
+    getAxiosConfig(15000)
   );
 
   return response.status;

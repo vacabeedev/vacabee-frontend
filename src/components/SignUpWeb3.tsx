@@ -135,7 +135,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web3`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -147,7 +147,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -175,7 +175,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -185,7 +185,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -206,7 +206,7 @@ export const SignUpWeb3 = (objectIn: any) => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
 
@@ -236,7 +236,7 @@ export const SignUpWeb3 = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }

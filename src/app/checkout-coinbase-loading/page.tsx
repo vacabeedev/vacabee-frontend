@@ -74,7 +74,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
 
         const response = await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseIntentId}`,
-          getAxiosConfig(5000)
+          getAxiosConfig(15000)
         );
 
         switch (response.data.status) {

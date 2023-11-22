@@ -120,7 +120,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
       {
         discountCode
       },
-      getAxiosConfig(5000)
+      getAxiosConfig(15000)
     );
 
     const { prices } = response.data;

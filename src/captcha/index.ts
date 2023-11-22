@@ -51,7 +51,7 @@ export function getVerifyCaptchaToken(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-captcha`,
             { token: token },
             {
-              timeout: 5000,
+              timeout: 15000,
             }
           );
 

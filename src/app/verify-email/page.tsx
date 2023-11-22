@@ -23,7 +23,7 @@ export default function VerifyEmail(params: any) {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/verify-email-manually`,
         requestBody,
         {
-          timeout: 5000,
+          timeout: 15000,
         }
       );
     };

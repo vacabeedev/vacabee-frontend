@@ -107,7 +107,7 @@ export const SignInWeb2 = () => {
           setEmailResend(true);
         }
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setLoginEnabled(true);
     }
@@ -120,7 +120,7 @@ export const SignInWeb2 = () => {
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/resend-verification-email`,
       {email: email},
       {
-        timeout: 5000,
+        timeout: 15000,
       }
     );
   }
