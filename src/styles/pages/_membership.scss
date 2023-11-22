@@ -82,6 +82,9 @@
         font-weight: 500;
     } 
    }
+   &--topMemberTitle{
+    margin-top: 20%;
+   }
    &--priceTax{
     p{
         font-size: 10px;
@@ -250,7 +253,7 @@
     }
     &--title{
         font-size: 18px;
-        padding: 40px 20px 10px 20px;
+        padding: 20px 20px 10px 20px;
     }
     &--headerBtn{
         .btn{
@@ -268,6 +271,9 @@
 
 @media only screen and (max-width: 600px) {
 .membership{
+    &--topMemberTitle{
+        margin-top: 35%;
+       }
     &--discountBox{
         flex-direction: column;
     }

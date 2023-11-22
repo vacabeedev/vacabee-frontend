@@ -24,32 +24,46 @@ export default function SignUp(params: any) {
       : "";
 
   const utm1 =
-  params && params.searchParams && params.searchParams.utm_source
-    ? params.searchParams.utm_source
-    : "";
+    params && params.searchParams && params.searchParams.utm_source
+      ? params.searchParams.utm_source
+      : "";
   const utm2 =
-  params && params.searchParams && params.searchParams.utm_campaign
-    ? params.searchParams.utm_campaign
-    : "";
+    params && params.searchParams && params.searchParams.utm_campaign
+      ? params.searchParams.utm_campaign
+      : "";
   const utm3 =
-  params && params.searchParams && params.searchParams.utm_name
-    ? params.searchParams.utm_name
-    : "";
+    params && params.searchParams && params.searchParams.utm_name
+      ? params.searchParams.utm_name
+      : "";
   const utm4 =
-  params && params.searchParams && params.searchParams.utm_term
-    ? params.searchParams.utm_term
-    : "";
+    params && params.searchParams && params.searchParams.utm_term
+      ? params.searchParams.utm_term
+      : "";
   const utm5 =
-  params && params.searchParams && params.searchParams.utm_content
-    ? params.searchParams.utm_content
-    : "";
+    params && params.searchParams && params.searchParams.utm_content
+      ? params.searchParams.utm_content
+      : "";
 
   const tapfiliateId =
     params && params.searchParams && params.searchParams.tapfiliateId
       ? params.searchParams.tapfiliateId
       : null;
 
-  const obj1 = { tier: tier, referralId: referralId, utm1, utm2, utm3, utm4, utm5};
+  const discountCode =
+    params && params.searchParams && params.searchParams.discountCode
+      ? params.searchParams.discountCode
+      : "";
+
+  const obj1 = {
+    tier: tier,
+    referralId: referralId,
+    utm1,
+    utm2,
+    utm3,
+    utm4,
+    utm5,
+    discountCode,
+  };
 
   const [activeTab, setActiveTab] = useState("web2");
   const handleWeb2 = () => {
@@ -64,44 +78,42 @@ export default function SignUp(params: any) {
   ];
 
   useEffect(() => {
-    const tapfiliateClickTemp = async () => {      
-    try {
-      //console.log(tapfiliateId);
-      if (referralId && !tapfiliateId) {
-        const tapfResp = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
-          {
-            referral:referralId
-          },
-          {
-            timeout: 5000
-          }
-        );
+    const tapfiliateClickTemp = async () => {
+      try {
+        //console.log(tapfiliateId);
+        if (referralId && !tapfiliateId) {
+          const tapfResp = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
+            {
+              referral: referralId,
+            },
+            {
+              timeout: 5000,
+            }
+          );
 
-        if(tapfResp.status == 200){          
+          if (tapfResp.status == 200) {
+            try {
+              localStorage.setItem("tapf_click_id", tapfResp.data.click_id);
+            } catch (e: any) {
+              console.log(e.message);
+            }
+          }
+        } else if (tapfiliateId) {
           try {
-            localStorage.setItem("tapf_click_id", tapfResp.data.click_id);
+            localStorage.setItem("tapf_click_id", tapfiliateId);
           } catch (e: any) {
             console.log(e.message);
           }
         }
-      }
-      else if(tapfiliateId){       
-        try {
-          localStorage.setItem("tapf_click_id", tapfiliateId);
-        } catch (e: any) {
-          console.log(e.message);
-        }
-      }
-    } catch {}
+      } catch {}
     };
-    if(!tapfiliateId || (tapfiliateId && getTapfClickId() != tapfiliateId)){
+    if (!tapfiliateId || (tapfiliateId && getTapfClickId() != tapfiliateId)) {
       tapfiliateClickTemp();
     }
   }, [referralId]);
 
   return (
-    
     <div
       className={
         activeTab === "web2"
@@ -224,7 +236,11 @@ export default function SignUp(params: any) {
           </div>
         </div>
       </div>
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+      ></script>
     </div>
   );
 }

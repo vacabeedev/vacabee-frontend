@@ -24,6 +24,7 @@ export const SignUpWeb2 = (objectIn: any) => {
   const utm3 = objectIn.obj1.utm3; //TODO:
   const utm4 = objectIn.obj1.utm4; //TODO:
   const utm5 = objectIn.obj1.utm5; //TODO:
+  const discountCode = objectIn.obj1.discountCode;
 
   const turnstile = useTurnstile();
 
@@ -36,7 +37,7 @@ export const SignUpWeb2 = (objectIn: any) => {
     return em.test(event);
   }
   function isValidPassword(event: any) {
-    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*_=+-]).{8,}$/;
+    let pw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[.!@#$%^&*_=+-]).{8,}$/m;
     return pw.test(event);
   }
 
@@ -63,7 +64,7 @@ export const SignUpWeb2 = (objectIn: any) => {
   const handleChangePassword = (event: any) => {
     setPassword(event.target.value);
   };
-  
+
   const [passwordVerification, setPasswordVerification] = useState("");
   const handleChangePasswordVerification = (event: any) => {
     setPasswordVerification(event.target.value);
@@ -89,12 +90,13 @@ export const SignUpWeb2 = (objectIn: any) => {
   };
 
   const [verificationVisible, setVerificationVisible] = useState(false);
-  const [verificationResendVisible, setVerificationResendVisible] = useState(true);
+  const [verificationResendVisible, setVerificationResendVisible] =
+    useState(true);
 
   const [signUpEnabled, setSignUpEnabled] = useState(true);
 
   const turnstileIdWrapper: TurnstileIdWrapper = {
-    turnstileId: "" 
+    turnstileId: "",
   };
 
   const signUpFunction = async (e: any) => {
@@ -131,7 +133,7 @@ export const SignUpWeb2 = (objectIn: any) => {
         fullname: fullname,
         password: password,
         referral: referralIdIn,
-        tapf_click_id: getTapfClickId()
+        tapf_click_id: getTapfClickId(),
       };
       const response = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/signup-web2`,
@@ -142,7 +144,7 @@ export const SignUpWeb2 = (objectIn: any) => {
       );
 
       removeTapfClickId();
-      
+
       setVerificationVisible(true);
       setSignUpEnabled(true);
     } catch (err: any) {
@@ -220,14 +222,18 @@ export const SignUpWeb2 = (objectIn: any) => {
 
       let ghlOportunityId = "";
 
-      try{
+      try {
         await createGhlContact(utm1, utm2, utm3, utm4, utm5);
-      }catch{}
+      } catch {}
 
-      if (tier>=0) {
-        router.push(`/checkout-fiat?tier=${tier}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`);
+      if (tier >= 0) {
+        router.push(
+          `/checkout-fiat?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
+        );
       } else {
-        router.push(`/membership?${referralId}&${ghlOportunityId}`);
+        router.push(
+          `/membership?${referralId}&discountCode=${discountCode}&${ghlOportunityId}`
+        );
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {
@@ -272,19 +278,19 @@ export const SignUpWeb2 = (objectIn: any) => {
   };
 
   const implementationVerifyCaptchaToken = getVerifyCaptchaToken(
-    setSignUpEnabled, 
-    setError, 
-    signUpFunction, 
-    turnstile, 
-    turnstileIdWrapper, 
+    setSignUpEnabled,
+    setError,
+    signUpFunction,
+    turnstile,
+    turnstileIdWrapper,
     process.env.NEXT_PUBLIC_ENABLE_CAPTCHA == "true"
   );
 
   function verifyCaptchaToken(e: any) {
     e.preventDefault();
 
-    if(password != passwordVerification){
-      setError('Passwords do not match.');
+    if (password != passwordVerification) {
+      setError("Passwords do not match.");
       return;
     }
 
@@ -350,7 +356,7 @@ export const SignUpWeb2 = (objectIn: any) => {
               />
             </i>
           </div>
-          
+
           <div className="singup--web2pw relative">
             <input
               type={passwordVisible ? "text" : "password"}
@@ -431,10 +437,8 @@ export const SignUpWeb2 = (objectIn: any) => {
             <p className="text-rose-600 pb-4 text-sm text-center">{error}</p>
           )}
 
-      <div id="captcha-container" className="px-2 pb-2" >
-        
-        </div>
-        
+          <div id="captcha-container" className="px-2 pb-2"></div>
+
           <div className="signup--cta">
             <button
               type="submit"
