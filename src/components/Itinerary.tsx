@@ -68,7 +68,7 @@ export const Itinerary = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setOutput(err.response?.data?.errors[0]);
       } else {
-        setOutput("Unknown error occured.");
+        setOutput("Unknown error occured. Please try again.");
       }
       setSubmitEnabled(true);
       setLoading(false);

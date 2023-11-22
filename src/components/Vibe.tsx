@@ -88,7 +88,7 @@ export const Vibe = (objectIn: any) => {
       if (err.response?.data?.errors) {
         //setOutput(err.response?.data?.errors[0]);
       } else {
-        //setOutput("Unknown error occured.");
+        //setOutput("Unknown error occured. Please try again.");
       }
       setLoading(false);
       setSubmitEnabled(true);

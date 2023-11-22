@@ -128,7 +128,7 @@ export const SignUpWeb2Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -166,7 +166,7 @@ export const SignUpWeb2Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -199,7 +199,7 @@ export const SignUpWeb2Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
@@ -231,7 +231,7 @@ export const SignUpWeb2Boomerang = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Unknown error occured.");
+        setError("Unknown error occured. Please try again.");
       }
       setSignUpEnabled(true);
     }
