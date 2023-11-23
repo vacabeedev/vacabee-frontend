@@ -26,6 +26,10 @@ export default function Membership(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
+  const discountCodeIn =
+    params && params.searchParams && params.searchParams.discountCode
+      ? params.searchParams.discountCode
+      : "";
 
   const [currentUser, setCurrentUser] = useState<string | null>();
 
@@ -114,14 +118,37 @@ export default function Membership(params: any) {
         router.push("/home");
       }
 
-      const tierPrices = await getTierPrices("MEMBERSHIP");
+      if(discountCodeIn && discountCodeIn != ""){
+        setDiscountCode(discountCodeIn);
+        setError("");
+        try {
+          const response123 = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+            {
+              discountCode:discountCodeIn,
+              productCategory: PRODUCT_CATEGORY,
+            },
+            getAxiosConfig(15000)
+          );
 
-      if (!(tierPrices && tierPrices.length <= 3)) {
-        return;
+          const { description } = response123.data;
+
+          await applyDiscountCode(discountCodeIn);
+          setStatus(`${description}`);
+        } catch {
+          setError("The code is not active.");
+          setStatus("");
+        }
+      }else{
+        const tierPrices = await getTierPrices("MEMBERSHIP");
+  
+        if (!(tierPrices && tierPrices.length <= 3)) {
+          return;
+        }
+        setTier1price(tierPrices[0]);
+        setTier2price(tierPrices[1]);
+        setTier3price(tierPrices[2]);
       }
-      setTier1price(tierPrices[0]);
-      setTier2price(tierPrices[1]);
-      setTier3price(tierPrices[2]);
 
       // try {
       //   if (referralId) {
