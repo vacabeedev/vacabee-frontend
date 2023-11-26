@@ -58,7 +58,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
     setFullname(event.target.value);
   };
 
-  const { getSignature, loading } = useSignMessage();
+  const { getSignatureTimeoutable, loading } = useSignMessage();
 
   const router = useRouter();
 
@@ -102,7 +102,7 @@ export const SignUpWeb3Boomerang = (objectIn: any) => {
 
       setSignUpEnabled(false);
 
-      const signature = await getSignature(email);
+      const signature = await getSignatureTimeoutable(email);
       const requestBody = {
         email: email,
         address: account,

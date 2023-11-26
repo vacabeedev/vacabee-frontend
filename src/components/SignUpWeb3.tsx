@@ -74,7 +74,7 @@ export const SignUpWeb3 = (objectIn: any) => {
     setFullname(event.target.value);
   };
 
-  const { getSignature, loading } = useSignMessage();
+  const { getSignatureTimeoutable, loading } = useSignMessage();
 
   const router = useRouter();
 
@@ -98,7 +98,7 @@ export const SignUpWeb3 = (objectIn: any) => {
   const turnstileIdWrapper: TurnstileIdWrapper = {
     turnstileId: "",
   };
-
+  
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
@@ -113,15 +113,26 @@ export const SignUpWeb3 = (objectIn: any) => {
     }
 
     setError("");
+
+    if (!email || !fullname || !account) {
+      setSignUpEnabled(true);
+      return;
+    }
+
+    let signature = null;
+    setSignUpEnabled(false);
     try {
-      if (!email || !fullname || !account) {
-        setSignUpEnabled(true);
-        return;
+      signature = await getSignatureTimeoutable(email);
+    } catch (err: any) {
+      if (err.response?.data?.errors) {
+        setError(err.response?.data?.errors[0]);
+      } else {
+        setError("Error getting signature. Please, open your wallet application and confirm. Click the button to try again.");
       }
-
-      setSignUpEnabled(false);
-
-      const signature = await getSignature(email);
+      setSignUpEnabled(true);
+      return;
+    }
+    try {
       const requestBody = {
         email: email,
         address: account,

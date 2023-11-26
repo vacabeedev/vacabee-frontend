@@ -344,7 +344,7 @@ export default function Home() {
     null
   );
 
-  const pointsToUsdFactor = 0.0115875;
+  const pointsToUsdFactor = 0.01125;
 
   const [points, setPoints] = useState(0);
   const [dollars, setDollars] = useState(0);
@@ -453,15 +453,13 @@ export default function Home() {
               </Link>
             </div>
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
-              {isWeb3 ? (
-                <a
-                  onClick={showShowModalRewardPoints}
-                  style={{ cursor: "pointer" }}
-                  className="hover:text-amber-300   text-white"
-                >
-                  Buy reward points
-                </a>
-              ) : null}
+              <a
+                onClick={showShowModalRewardPoints}
+                style={{ cursor: "pointer" }}
+                className="hover:text-amber-300   text-white"
+              >
+                Buy reward points
+              </a>
               <Link href="/upgrade-tier">
                 <p className="home--upgradeBtn text-white   hover:text-amber-300">
                   Upgrade tier
