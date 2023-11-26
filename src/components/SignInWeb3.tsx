@@ -31,7 +31,7 @@ import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 let isWalletDataLoaded = false;
 
 export const SignInWeb3 = () => {
-  const { getSignature, loading } = useSignMessage();
+  const { getSignatureTimeoutable, loading } = useSignMessage();
 
   const [loginEnabled, setLoginEnabled] = useState(true);
 
@@ -73,15 +73,8 @@ export const SignInWeb3 = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/nonce/${account}`
       );
 
-      let signature;
-
-      const sendSignatureRequestAgain = async () => {
-        signature = await getSignature(`Nonce: ${responseNonce.data.nonce}`);
-      };
-
-      //let signatureTimeout = setTimeout(sendSignatureRequestAgain, 10000);
-
-      signature = await getSignature(`Nonce: ${responseNonce.data.nonce}`);
+      const signature = await getSignatureTimeoutable(`Nonce: ${responseNonce.data.nonce}`);
+      console.log(signature);
 
       //clearTimeout(signatureTimeout);
 

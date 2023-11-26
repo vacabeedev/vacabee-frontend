@@ -33,7 +33,23 @@ const useSignMessage = () => {
     }
   };
 
-  return { getSignature, loading };
+  async function getSignatureTimeoutable(dataToSign: string): Promise<string> {
+    return new Promise<string>((resolve, reject) => {
+      const operation = async () => {
+          const signature = await getSignature(dataToSign); // potential memory leak
+          resolve(signature as string);
+      };
+  
+      const timeoutId = setTimeout(() => {
+        reject(new Error('Timeout: Operation took too long'));
+      }, 15000); // 15 seconds
+  
+      operation();
+      clearTimeout(timeoutId);
+    });
+  }
+
+  return { getSignature, getSignatureTimeoutable, loading };
 };
 
 export default useSignMessage;
