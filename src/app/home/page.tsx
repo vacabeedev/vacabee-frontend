@@ -487,7 +487,7 @@ export default function Home() {
             </div>
             <div className="home--actionsMobile mt-2 flex flex-col gap-x-6  justify-center items-center content-center">
               <div className="flex flex-row gap-x-3">
-                {isWeb3 ? (
+                {(isWeb3 || true) ? (
                   <a
                     onClick={showShowModalRewardPoints}
                     style={{ cursor: "pointer" }}

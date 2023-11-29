@@ -41,7 +41,9 @@ const useSignMessage = () => {
       };
   
       const timeoutId = setTimeout(() => {
-        reject(new Error('Timeout: Operation took too long'));
+        try{
+          reject(new Error('Timeout: Operation took too long'));
+        }catch{}
       }, 15000); // 15 seconds
   
       operation();
