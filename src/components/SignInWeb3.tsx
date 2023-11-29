@@ -108,7 +108,7 @@ export const SignInWeb3 = () => {
           setEmailResend(true);
         }
       } else {
-        setError("Unknown error occured. Please try again.");
+        setError(err);
       }
       //disconnect();
       setLoginEnabled(true);
