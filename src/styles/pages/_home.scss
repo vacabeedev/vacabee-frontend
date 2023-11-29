@@ -18,6 +18,9 @@
   text-align: center;
   min-height: 80vh;
 }
+&--hamburger{
+  display: none;
+}
 &--rewardsModal{
   width: 550px;
   
@@ -164,12 +167,17 @@ min-width: 400px;
 @media only screen and (min-width: 150px) and (max-width: 900px) {
 .home{
     &--header{
-      flex-direction: column;
+      flex-direction: row;
       flex-wrap: wrap;
-      justify-content:center;
+      justify-content:space-between;
       align-items: center;
       text-align: center;
-      padding-top: 10px;
+      padding: 10px 15px 0px 15px;
+      
+      
+    }
+    &--hamburger{
+      display: block;
     }
     &--logo{
       padding-top: 20px;
@@ -203,7 +211,36 @@ min-width: 400px;
       font-size: 14px;
     }
  
+    &--btnHamburger {
+      position: fixed;
+      z-index: 100;
+      top: 2rem;
+      right: 1rem;
+      padding: 4px;
+      cursor: pointer;
+    }
+    &--menu{
+      position: fixed;
+      transform: translateY(-100%);
+      transition: transform 0.4s;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 99;
+      background: #181818f5;
+      color: white;
+      list-style: none;
+      padding-top: 2rem;
 
+   
+    }
+    &--showMenu{
+      transform: translateY(0);
+    }
+
+
+   
  
 }
 
@@ -241,6 +278,15 @@ min-width: 400px;
         width: 250px;
       }
     }
+    &--actions{
+      display: none;
+    }
+  
+   
+
+
+
+
   }
   .extract{
     width: 90%;
