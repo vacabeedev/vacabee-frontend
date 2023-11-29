@@ -106,10 +106,10 @@ export const CheckoutWeb2 = ({objectIn,
     layout: "tabs",
   };
 
-  async function applyDiscountCode(discountCode: string) {
+  async function applyDiscountCode(discountCode: string, currency: string) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
-      { discountCode },
+      { discountCode, currency },
       getAxiosConfig(15000)
     );
 
@@ -125,9 +125,9 @@ export const CheckoutWeb2 = ({objectIn,
       let tierPrices: Array<number> | null = null;
       if (discountCode) {
         console.log(discountCode, "ytes");
-        tierPrices = await applyDiscountCode(discountCode);
+        tierPrices = await applyDiscountCode(discountCode, "USD");
       } else {
-        tierPrices = await getTierPrices(paymentType);
+        tierPrices = await getTierPrices(paymentType, "USD");
       }
 
       if (!(tierPrices && tierPrices.length <= 3)) {

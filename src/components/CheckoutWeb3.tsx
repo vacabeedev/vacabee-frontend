@@ -114,11 +114,12 @@ export const CheckoutWeb3 = (objectIn: any) => {
     } catch {}
   };
 
-  async function applyDiscountCode(discountCode: string) {
+  async function applyDiscountCode(discountCode: string, currency: string) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
       {
-        discountCode
+        discountCode,
+        currency
       },
       getAxiosConfig(15000)
     );
@@ -135,7 +136,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   };
   const showShowModalCoinbase = async () => {
     try{
-      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode);
+      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode, "ETH");
       setCoinbaseChargeId(chargeCode);
       setShowCoinbaseButton(true);
       setShowModalCoinbase(true);
@@ -173,9 +174,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
       let tierPrices: Array<number> | null = null;
       if (discountCode) {
         console.log(discountCode, "ytes");
-        tierPrices = await applyDiscountCode(discountCode);
+        tierPrices = await applyDiscountCode(discountCode, "ETH");
       } else {
-        tierPrices = await getTierPrices(type);
+        tierPrices = await getTierPrices(type, "ETH");
       }
 
       if (!(tierPrices && tierPrices.length <= 3)) {
@@ -251,9 +252,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier1price}</> : <>Loading...</>}
+                    {tiersLoaded ? <>{tier1price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 7$ processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -287,9 +288,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier2price}</> : <>Loading...</>}
+                    {tiersLoaded ? <>{tier2price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 7$ processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -323,9 +324,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
+                    {tiersLoaded ? <>{tier3price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 7$ processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">

@@ -145,12 +145,12 @@ export const getTokenEmailOnBackend = async (): Promise<string | null> => {
   }
 };
 
-export const getTierPrices = async (paymentType: string) => {
+export const getTierPrices = async (paymentType: string, currency: string) => {
 
   if (paymentType === "UPGRADE_TIER") {
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices/${currency}`,
         getAxiosConfig(15000)
       );
   
@@ -164,7 +164,7 @@ export const getTierPrices = async (paymentType: string) => {
 
   try {
     const response = await axios.get(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers`,
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getPricesByTiers/${currency}`,
       {
         timeout: 13000,
       }
