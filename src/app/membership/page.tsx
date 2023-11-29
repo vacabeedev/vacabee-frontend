@@ -213,7 +213,7 @@ export default function Membership(params: any) {
             experience!
           </h4>
         </div>
-        <div className="membership--title text-center pb-2 ">
+        {/* <div className="membership--title text-center pb-2 ">
           <h4>
             <span className=" font-bold">Offer 1 - </span> Enter
             <span className="text-amber-400 font-bold">
@@ -221,7 +221,7 @@ export default function Membership(params: any) {
             </span>
             promo code for discounted prices
           </h4>
-        </div>
+        </div> */}
         <div className="membership--form py-2  ">
           <form>
             <div className="membership--discountBox flex justify-center content-center items-center">
@@ -263,7 +263,7 @@ export default function Membership(params: any) {
             )}
           </form>
         </div>
-        <div className="membership--title text-center  pb-2">
+        {/* <div className="membership--title text-center  pb-2">
           <p>OR</p>
           <h4>
             {" "}
@@ -272,7 +272,7 @@ export default function Membership(params: any) {
             <span className="text-amber-400 font-bold">3-4 day trip </span>{" "}
             included:
           </h4>
-        </div>
+        </div> */}
         <div className="membership--cards    flex flex-wrap pb-5 gap-x-5  content-center    justify-center ">
           <div className="membership--box1">
             <h2 className="membership--cardTitle1 text-center ">Standard</h2>

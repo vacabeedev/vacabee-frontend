@@ -809,7 +809,7 @@ export default function Home() {
                       >
                         {points}{" "}
                         {points == 1 ? "Reward Point" : "Reward Points"} (${" "}
-                        {dollars.toFixed(5)})
+                        {Number(dollars).toFixed(2)}
                       </div>
 
                       <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2">
