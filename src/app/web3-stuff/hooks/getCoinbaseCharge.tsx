@@ -4,12 +4,12 @@ import { getAxiosConfig } from "@/util/auth";
 import axios from "axios";
 
 export const getCoinbaseChargeCode = async (
-  amount: number, currency: string
+  usdAmount: number, currency: string
 ): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-coinbase-charge`,
     {
-      amount, currency
+      usdAmount, currency
     },
     getAxiosConfig(15000)
   );
