@@ -293,7 +293,7 @@ export default function Membership(params: any) {
                 {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
-                    <h1>{tier1price} ETH</h1>
+                    <h1>{Number(tier1price).toFixed(3)} ETH</h1>
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 0.0035 ETH processing fee</p>
@@ -541,7 +541,7 @@ export default function Membership(params: any) {
                 {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
-                    <h1>{tier2price} ETH</h1>
+                    <h1>{Number(tier2price).toFixed(3)} ETH</h1>
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 0.0035 ETH processing fee</p>
@@ -870,7 +870,7 @@ export default function Membership(params: any) {
                 <p>Pre-launch Price:</p>
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
-                    <h1>${tier3price}</h1>
+                    <h1>{Number(tier3price).toFixed(3)} ETH</h1>
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 7$ processing fee</p>
