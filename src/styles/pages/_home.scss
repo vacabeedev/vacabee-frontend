@@ -217,6 +217,18 @@ min-width: 400px;
     &--header{
       margin: 0;
     }
+    &--rewardsModal{
+      width: 100% !important;
+      margin: 5px;
+    }
+    &--rewardsContent{
+      min-width: 300px;
+      }
+      &--rewardsPrice{
+     
+        font-size: 12px;
+      
+      }
     &--actions{
       font-size: 14px;
       
@@ -243,6 +255,7 @@ min-width: 400px;
   .btnDigiMem{
     font-size: 14px;
   }
+ 
 }
 
 

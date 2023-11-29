@@ -453,6 +453,11 @@ export default function Home() {
               </Link>
             </div>
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
+              <Link href="/upgrade-tier">
+                <p className="home--upgradeBtn text-white   hover:text-amber-300">
+                  Upgrade tier
+                </p>
+              </Link>
               <a
                 onClick={showShowModalRewardPoints}
                 style={{ cursor: "pointer" }}
@@ -460,11 +465,6 @@ export default function Home() {
               >
                 Buy reward points
               </a>
-              <Link href="/upgrade-tier">
-                <p className="home--upgradeBtn text-white   hover:text-amber-300">
-                  Upgrade tier
-                </p>
-              </Link>
 
               {!walletAttached && isUserWhitelisted ? (
                 <a
@@ -487,7 +487,7 @@ export default function Home() {
             </div>
             <div className="home--actionsMobile mt-2 flex flex-col gap-x-6  justify-center items-center content-center">
               <div className="flex flex-row gap-x-3">
-                {(isWeb3 || true) ? (
+                {isWeb3 || true ? (
                   <a
                     onClick={showShowModalRewardPoints}
                     style={{ cursor: "pointer" }}
@@ -506,6 +506,8 @@ export default function Home() {
                     Get Digital Membership
                   </a>
                 ) : null}
+              </div>
+              <div className="flex pt-2 gap-x-6">
                 {!isWeb3 ? (
                   <Link href="/settings-page">
                     <p className="text-white  hover:text-amber-300">Settings</p>
@@ -515,6 +517,7 @@ export default function Home() {
                   <p className="text-white   hover:text-amber-300">Logout</p>
                 </a>
               </div>
+
               <div className="flex pt-2">
                 <Link href="/upgrade-tier">
                   <p className="home--upgradeBtn text-white   hover:text-amber-300">
@@ -751,7 +754,7 @@ export default function Home() {
       {showModalRewardPoints ? (
         <>
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
+            <div className="home--rewardsModal relative  my-6 mx-auto">
               {/*content*/}
               <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none mx-auto">
                 {/*header*/}
@@ -814,7 +817,7 @@ export default function Home() {
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
-                        ) : isMobile ? (
+                        ) : isMobile && false ? (
                           <div className="text-center px-2 font-bold">
                             This feature is currently only available on desktop.
                             <br />
