@@ -45,7 +45,6 @@ const useSignMessage = () => {
       }, 15000); // 15 seconds
   
       operation();
-      clearTimeout(timeoutId);
     });
   }
 
