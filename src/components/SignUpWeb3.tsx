@@ -127,7 +127,12 @@ export const SignUpWeb3 = (objectIn: any) => {
       if (err.response?.data?.errors) {
         setError(err.response?.data?.errors[0]);
       } else {
-        setError("Error getting signature. Please, open your wallet application and confirm. Click the button to try again.");
+        if(err.message){
+          setError(err.message);
+        }else{
+          setError("Unknown error occured. Please try again.");
+        }
+        //setError("Error getting signature. Please, open your wallet application and confirm. Click the button to try again.");
       }
       setSignUpEnabled(true);
       return;
