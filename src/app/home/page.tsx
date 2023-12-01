@@ -479,8 +479,8 @@ export default function Home() {
                 <li className="py-2 font-bold ">
                   <a>
                     <Link href="/upgrade-tier">
-                      <p className=" text-white   hover:text-amber-300">
-                        Upgrade tier
+                      <p className="home--upBtn text-white   hover:text-amber-300">
+                        Upgrade Membership
                       </p>
                     </Link>
                   </a>
@@ -543,7 +543,7 @@ export default function Home() {
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
               <Link href="/upgrade-tier">
                 <p className="home--upgradeBtn text-white   hover:text-amber-300">
-                  Upgrade tier
+                  Upgrade Membership
                 </p>
               </Link>
               <a
