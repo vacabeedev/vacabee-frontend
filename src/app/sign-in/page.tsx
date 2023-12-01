@@ -30,7 +30,11 @@ export default function SignIn() {
       if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push("/membership");
+        if(validateTokenData?.isWeb3){
+          router.push("/membership-crypto");
+        }else{
+          router.push("/membership");
+        }
       } else {
         setValidated(true);
       }

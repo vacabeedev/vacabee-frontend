@@ -91,7 +91,11 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push("/membership");
+        if(validateTokenData.isWeb3){
+          router.push("/membership-crypto");
+        }else{
+          router.push("/membership");
+        }
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
@@ -227,7 +231,11 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push("/membership");
+        if(validateTokenData.isWeb3){
+          router.push("/membership-crypto");
+        }else{
+          router.push("/membership");
+        }
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
@@ -376,7 +384,7 @@ export default function Home() {
   };
 
   const handleCheckout = async (event: any) => {
-    const chargeCode = await getCoinbaseChargeCode(dollars);
+    const chargeCode = await getCoinbaseChargeCode(dollars, "USD");
     setCoinbaseChargeId(chargeCode);
     setShowCoinbaseButton(true);
   };

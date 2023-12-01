@@ -54,7 +54,7 @@ export default function Membership(params: any) {
     setShowClearCode(false);
     setStatus("");
     setDiscountCode("");
-    const tierPrices = await getTierPrices("MEMBERSHIP");
+    const tierPrices = await getTierPrices("MEMBERSHIP", "USD");
 
     if (!(tierPrices && tierPrices.length <= 3)) {
       return;
@@ -67,10 +67,10 @@ export default function Membership(params: any) {
 
   const PRODUCT_CATEGORY = "Vacabee Membership";
 
-  async function applyDiscountCode(discountCode: string) {
+  async function applyDiscountCode(discountCode: string, currency: string) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
-      { discountCode },
+      { discountCode, currency },
       getAxiosConfig(15000)
     );
 
@@ -92,13 +92,14 @@ export default function Membership(params: any) {
         {
           discountCode,
           productCategory: PRODUCT_CATEGORY,
+          currency: "USD"
         },
         getAxiosConfig(15000)
       );
 
       const { description } = response.data;
 
-      await applyDiscountCode(discountCode);
+      await applyDiscountCode(discountCode, "USD");
       setStatus(`${description}`);
     } catch {
       setError("The code is not active.");
@@ -127,20 +128,21 @@ export default function Membership(params: any) {
             {
               discountCode:discountCodeIn,
               productCategory: PRODUCT_CATEGORY,
+              currency: "USD"
             },
             getAxiosConfig(15000)
           );
 
           const { description } = response123.data;
 
-          await applyDiscountCode(discountCodeIn);
+          await applyDiscountCode(discountCodeIn, "USD");
           setStatus(`${description}`);
         } catch {
           setError("The code is not active.");
           setStatus("");
         }
       }else{
-        const tierPrices = await getTierPrices("MEMBERSHIP");
+        const tierPrices = await getTierPrices("MEMBERSHIP", "USD");
   
         if (!(tierPrices && tierPrices.length <= 3)) {
           return;
@@ -228,7 +230,7 @@ export default function Membership(params: any) {
               <div className="membership--formName  gap-2 my-2 px-2">
                 <input
                   type="text"
-                  placeholder="Discount Code"
+                  placeholder="Promo Code"
                   onChange={handleDiscountCodeChange}
                   value={discountCode}
                   required
@@ -288,7 +290,7 @@ export default function Membership(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                {status ? <p>Black Friday price:</p> : <p>Regular price:</p>}
+                {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier1price}</h1>
@@ -481,6 +483,7 @@ export default function Membership(params: any) {
                           ? "/checkout-crypto?tier=" +
                             0 +
                             `&type=MEMBERSHIP` +
+                            `&currency=USD` +
                             (discountCode === ""
                               ? ""
                               : `&discountCode=${discountCode}`) +
@@ -488,6 +491,7 @@ export default function Membership(params: any) {
                           : "/checkout-fiat?tier=" +
                             0 +
                             `&type=MEMBERSHIP` +
+                            `&currency=USD` +
                             (discountCode === ""
                               ? ""
                               : `&discountCode=${discountCode}`) +
@@ -503,6 +507,7 @@ export default function Membership(params: any) {
                       href={
                         "/sign-up?tier=" +
                         0 +
+                        `&currency=USD` +
                         (discountCode === ""
                           ? ""
                           : `&discountCode=${discountCode}`) +
@@ -533,7 +538,7 @@ export default function Membership(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                {status ? <p>Black Friday price:</p> : <p>Regular price:</p>}
+                {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>${tier2price}</h1>
@@ -802,6 +807,7 @@ export default function Membership(params: any) {
                           ? "/checkout-crypto?tier=" +
                             1 +
                             `&type=MEMBERSHIP` +
+                            `&currency=USD` +
                             (discountCode === ""
                               ? ""
                               : `&discountCode=${discountCode}`) +
@@ -809,6 +815,7 @@ export default function Membership(params: any) {
                           : "/checkout-fiat?tier=" +
                             1 +
                             `&type=MEMBERSHIP` +
+                            `&currency=USD` +
                             (discountCode === ""
                               ? ""
                               : `&discountCode=${discountCode}`) +
@@ -824,6 +831,7 @@ export default function Membership(params: any) {
                       href={
                         "/sign-up?tier=" +
                         1 +
+                        `&currency=USD` +
                         (discountCode === ""
                           ? ""
                           : `&discountCode=${discountCode}`) +

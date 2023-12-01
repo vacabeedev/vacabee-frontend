@@ -55,7 +55,11 @@ export default function MrBee(params: any) {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push("/membership");
+        if(validateTokenData.isWeb3){
+          router.push("/membership-crypto");
+        }else{
+          router.push("/membership");
+        }
       } else {
         if (!option) {
           router.push("/mrbee-home");

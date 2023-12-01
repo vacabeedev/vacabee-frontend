@@ -4,12 +4,12 @@ import { getAxiosConfig } from "@/util/auth";
 import axios from "axios";
 
 export const getCoinbaseChargeCode = async (
-  usdAmount: number
+  usdAmount: number, currency: string
 ): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-coinbase-charge`,
     {
-      usdAmount,
+      usdAmount, currency
     },
     getAxiosConfig(15000)
   );
@@ -17,12 +17,12 @@ export const getCoinbaseChargeCode = async (
 };
 
 export const getCoinbaseChargeCodeCourse = async (
-  courseId: string
+  courseId: string, currency: string
 ): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-course-crypto-purchase`,
     {
-      courseId,
+      courseId, currency
     },
     getAxiosConfig(15000)
   );
@@ -30,14 +30,15 @@ export const getCoinbaseChargeCodeCourse = async (
 };
 
 export const getCoinbaseChargeCodeMembership = async (
-  tier: number, type: string, discountCode?: string
+  tier: number, type: string, discountCode?: string, currency?: string
 ): Promise<string> => {
   const response = await axios.post(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-membership-coinbase-purchase`,
     {
       tier,
       type,
-      discountCode
+      discountCode,
+      currency
     },
     getAxiosConfig(15000)
   );
