@@ -149,14 +149,14 @@ export default function Newsletter() {
               />
               {error && (
                 <>
-                  <p className="text-rose-600 pt-2 text-sm text-center">
+                  <p className="text-rose-600 py-2 text-sm text-center">
                     {error}
                   </p>
                 </>
               )}
               {status && (
                 <>
-                  <p className="pt-2 text-sm text-center" style={{color:'#fed817'}}>
+                  <p className="py-2 text-sm text-center" style={{color:'#fed817'}}>
                     {status}
                   </p>
                 </>
