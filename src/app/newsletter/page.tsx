@@ -163,7 +163,7 @@ export default function Newsletter() {
               )}
               <button
                 type="submit"
-                disabled={sendEnabled}
+                disabled={!sendEnabled}
                 onClick={sendFunction}
                 className="btn mx-auto flex justify-center "
               >
