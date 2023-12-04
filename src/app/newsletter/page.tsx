@@ -75,7 +75,7 @@ export default function Newsletter() {
       );
 
       if (response.status == 200) {
-        setStatus("Thank you for subscribing to Vacabee newsletter 🎉")
+        setStatus("Your registration is submited. 🎉")
       } else {
         setError("An error occured. Please try again.");
         setSendEnabled(true);
