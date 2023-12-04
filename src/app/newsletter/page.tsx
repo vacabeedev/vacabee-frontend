@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 export default function Newsletter() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
   const [email, setEmail] = useState("");
   const [fullname, setFullName] = useState("");
   const [reffered, setReffered] = useState("");
@@ -23,6 +24,14 @@ export default function Newsletter() {
 
   const handleChangeEmail = (event: any) => {
     setEmail(event.target.value);
+  };
+  
+  const handleChangeFullname = (event: any) => {
+    setFullName(event.target.value);
+  };
+  
+  const handleChangeReferral= (event: any) => {
+    setReffered(event.target.value);
   };
 
   function isValidEmail(event: any) {
@@ -43,7 +52,8 @@ export default function Newsletter() {
     setError("");
 
     try {
-      if (!email) {
+      if (!email || !fullname || !phoneNumber) {
+        setError("Fill all fields and try again.");
         setSendEnabled(true);
         return;
       }
@@ -57,7 +67,7 @@ export default function Newsletter() {
       };
 
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/login-web2`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/newsletter-subscribe`,
         requestBody,
         {
           timeout: 15000,
@@ -65,9 +75,9 @@ export default function Newsletter() {
       );
 
       if (response.status == 200) {
-        router.push("/membership");
+        setStatus("Thank you for subscribing to Vacabee newsletter 🎉")
       } else {
-        setError("An error occured. Please check credentials and try again.");
+        setError("An error occured. Please try again.");
         setSendEnabled(true);
       }
     } catch (err: any) {
@@ -105,6 +115,7 @@ export default function Newsletter() {
                 type="text"
                 id="fullname"
                 name="fullname"
+                onChange={handleChangeFullname}
                 required
                 placeholder="Enter full name"
                 className="newsletter--fullname p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2"
@@ -132,7 +143,7 @@ export default function Newsletter() {
                 type="text"
                 id="reffered"
                 name="reffered"
-                required
+                onChange={handleChangeReferral}
                 placeholder="Referred by"
                 className="newsletter--reffered p-2 text-center border   rounded-3xl w-full placeholder-gray-500 mb-6"
               />
@@ -140,6 +151,13 @@ export default function Newsletter() {
                 <>
                   <p className="text-rose-600 pt-2 text-sm text-center">
                     {error}
+                  </p>
+                </>
+              )}
+              {status && (
+                <>
+                  <p className="pt-2 text-sm text-center" style={{color:'#fed817'}}>
+                    {status}
                   </p>
                 </>
               )}
