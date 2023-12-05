@@ -27,6 +27,8 @@ import { Loading } from "./Loading";
 import { priceGhlOpportunity } from "@/util/ghl";
 import Link from "next/link";
 
+import { isMobile } from "react-device-detect";
+
 let priceCalculated = false;
 
 export const CheckoutWeb3 = (objectIn: any) => {
@@ -157,6 +159,11 @@ export const CheckoutWeb3 = (objectIn: any) => {
         setError("Unknown error occured.");
       }
     }
+  };
+  const checkStatus = () => {
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${tier}`
+    );
   };
 
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
@@ -424,15 +431,26 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
                 <div className="home--rewardsCoin w-80 p-4">
                   <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
-                    <CoinbaseCommerceButton
-                      chargeId={coinbaseChargeId}
-                      onChargeSuccess={coinbaseChargeSuccess}
-                      onChargeFailure={coinbaseChargeFailed}
-                      onPaymentDetected={coinbaseChargePayment}
-                      className="btn font-bold mx-4 h-full text-center"
-                    >
-                      Proceed to Crypto payment
-                    </CoinbaseCommerceButton>
+                    {isMobile ? (
+                      <a
+                        href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
+                        target="_blank"
+                        onClick={checkStatus}
+                        className="btn font-bold mx-4 h-full text-center"
+                      >
+                        Proceed to Crypto payment
+                      </a>
+                    ) : (
+                      <CoinbaseCommerceButton
+                        chargeId={coinbaseChargeId}
+                        onChargeSuccess={coinbaseChargeSuccess}
+                        onChargeFailure={coinbaseChargeFailed}
+                        onPaymentDetected={coinbaseChargePayment}
+                        className="btn font-bold mx-4 h-full text-center"
+                      >
+                        Proceed to Crypto payment
+                      </CoinbaseCommerceButton>
+                    )}
                   </div>
                 </div>
 
