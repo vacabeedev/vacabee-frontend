@@ -15,7 +15,11 @@ import useSignMessage from "../app/web3-stuff/hooks/web3react/signMessageWeb3Rea
 import useMint from "../app/web3-stuff/hooks/web3react/useMintWeb3React";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import {
+  getAxiosConfig,
+  getTierPrices,
+  getTokenLocalStorage,
+} from "@/util/auth";
 import { useWeb3React } from "@web3-react/core";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
@@ -40,7 +44,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const [tier1price, setTier1price] = useState("670");
   const [tier2price, setTier2price] = useState("990");
   const [tier3price, setTier3price] = useState("1990");
-  
+
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
   const { getSignature, loading } = useSignMessage();
@@ -119,7 +123,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
       {
         discountCode,
-        currency
+        currency,
       },
       getAxiosConfig(15000)
     );
@@ -135,8 +139,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
     setShowCoinbaseButton(false);
   };
   const showShowModalCoinbase = async () => {
-    try{
-      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode, "ETH");
+    try {
+      // const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode, "ETH");
+      const chargeCode = await getCoinbaseChargeCodeMembership(
+        tier,
+        type,
+        discountCode,
+        "USD"
+      );
       setCoinbaseChargeId(chargeCode);
       setShowCoinbaseButton(true);
       setShowModalCoinbase(true);
@@ -183,25 +193,28 @@ export const CheckoutWeb3 = (objectIn: any) => {
         return;
       }
 
-      let formattedPrices = tierPrices.map(price => {
-        return price ? price.toLocaleString('en-US', {
-          minimumFractionDigits: 3,
-          maximumFractionDigits: 3
-        }) : price;
+      let formattedPrices = tierPrices.map((price) => {
+        return price
+          ? price.toLocaleString("en-US", {
+              minimumFractionDigits: 3,
+              maximumFractionDigits: 3,
+            })
+          : price;
       });
-      
 
       setTier1price(formattedPrices[0] as string);
       setTier2price(formattedPrices[1] as string);
       setTier3price(formattedPrices[2] as string);
-      
+
       setTiersLoaded(true);
-      
-      try{
+
+      try {
         // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
-        await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
-      }catch{}
-      
+        await priceGhlOpportunity(
+          tierPrices[tier == "0" ? 0 : tier == "1" ? 1 : 2]
+        );
+      } catch {}
+
       // try {
       //   if (referralId) {
       //     const requestBody = {
@@ -268,7 +281,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
+                {error && (
+                  <div className="pt-2 text-center text-rose-600">{error}</div>
+                )}
               </>
             ) : null}
 
@@ -304,7 +319,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
+                {error && (
+                  <div className="pt-2 text-center text-rose-600">{error}</div>
+                )}
               </>
             ) : null}
 
@@ -340,7 +357,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
+                {error && (
+                  <div className="pt-2 text-center text-rose-600">{error}</div>
+                )}
               </>
             ) : null}
           </div>
