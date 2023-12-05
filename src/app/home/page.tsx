@@ -91,9 +91,9 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        if(validateTokenData.isWeb3){
+        if (validateTokenData.isWeb3) {
           router.push("/membership-crypto");
-        }else{
+        } else {
           router.push("/membership");
         }
       } else {
@@ -231,9 +231,9 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        if(validateTokenData.isWeb3){
+        if (validateTokenData.isWeb3) {
           router.push("/membership-crypto");
-        }else{
+        } else {
           router.push("/membership");
         }
       } else {
@@ -872,12 +872,15 @@ export default function Home() {
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
-                        ) : isMobile && false ? (
-                          <div className="text-center px-2 font-bold">
-                            This feature is currently only available on desktop.
-                            <br />
-                            Mobile version coming soon.
-                          </div>
+                        ) : isMobile ? (
+                          <a
+                            href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
+                            target="_blank"
+                            onClick={coinbaseChargePayment}
+                            className="btn font-bold mx-4 h-full text-center"
+                          >
+                            Proceed to Crypto payment
+                          </a>
                         ) : (
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}
