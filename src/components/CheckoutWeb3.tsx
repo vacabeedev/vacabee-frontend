@@ -15,13 +15,19 @@ import useSignMessage from "../app/web3-stuff/hooks/web3react/signMessageWeb3Rea
 import useMint from "../app/web3-stuff/hooks/web3react/useMintWeb3React";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import {
+  getAxiosConfig,
+  getTierPrices,
+  getTokenLocalStorage,
+} from "@/util/auth";
 import { useWeb3React } from "@web3-react/core";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { Loading } from "./Loading";
 import { priceGhlOpportunity } from "@/util/ghl";
 import Link from "next/link";
+
+import { isMobile } from "react-device-detect";
 
 let priceCalculated = false;
 
@@ -40,7 +46,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
   const [tier1price, setTier1price] = useState("670");
   const [tier2price, setTier2price] = useState("990");
   const [tier3price, setTier3price] = useState("1990");
-  
+
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
   const { getSignature, loading } = useSignMessage();
@@ -114,11 +120,12 @@ export const CheckoutWeb3 = (objectIn: any) => {
     } catch {}
   };
 
-  async function applyDiscountCode(discountCode: string) {
+  async function applyDiscountCode(discountCode: string, currency: string) {
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-discounted-membership-prices`,
       {
-        discountCode
+        discountCode,
+        currency,
       },
       getAxiosConfig(15000)
     );
@@ -134,8 +141,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
     setShowCoinbaseButton(false);
   };
   const showShowModalCoinbase = async () => {
-    try{
-      const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode);
+    try {
+      // const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode, "ETH");
+      const chargeCode = await getCoinbaseChargeCodeMembership(
+        tier,
+        type,
+        discountCode,
+        "USD"
+      );
       setCoinbaseChargeId(chargeCode);
       setShowCoinbaseButton(true);
       setShowModalCoinbase(true);
@@ -146,6 +159,11 @@ export const CheckoutWeb3 = (objectIn: any) => {
         setError("Unknown error occured.");
       }
     }
+  };
+  const checkStatus = () => {
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${tier}`
+    );
   };
 
   const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
@@ -173,34 +191,37 @@ export const CheckoutWeb3 = (objectIn: any) => {
       let tierPrices: Array<number> | null = null;
       if (discountCode) {
         console.log(discountCode, "ytes");
-        tierPrices = await applyDiscountCode(discountCode);
+        tierPrices = await applyDiscountCode(discountCode, "ETH");
       } else {
-        tierPrices = await getTierPrices(type);
+        tierPrices = await getTierPrices(type, "ETH");
       }
 
       if (!(tierPrices && tierPrices.length <= 3)) {
         return;
       }
 
-      let formattedPrices = tierPrices.map(price => {
-        return price ? price.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        }) : price;
+      let formattedPrices = tierPrices.map((price) => {
+        return price
+          ? price.toLocaleString("en-US", {
+              minimumFractionDigits: 3,
+              maximumFractionDigits: 3,
+            })
+          : price;
       });
-      
 
       setTier1price(formattedPrices[0] as string);
       setTier2price(formattedPrices[1] as string);
       setTier3price(formattedPrices[2] as string);
-      
+
       setTiersLoaded(true);
-      
-      try{
+
+      try {
         // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
-        await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
-      }catch{}
-      
+        await priceGhlOpportunity(
+          tierPrices[tier == "0" ? 0 : tier == "1" ? 1 : 2]
+        );
+      } catch {}
+
       // try {
       //   if (referralId) {
       //     const requestBody = {
@@ -251,9 +272,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier1price}</> : <>Loading...</>}
+                    {tiersLoaded ? <>{tier1price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 7$ processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -267,7 +288,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
+                {error && (
+                  <div className="pt-2 text-center text-rose-600">{error}</div>
+                )}
               </>
             ) : null}
 
@@ -287,9 +310,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier2price}</> : <>Loading...</>}
+                    {tiersLoaded ? <>{tier2price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 7$ processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -303,7 +326,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
+                {error && (
+                  <div className="pt-2 text-center text-rose-600">{error}</div>
+                )}
               </>
             ) : null}
 
@@ -323,9 +348,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
                   <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
+                    {tiersLoaded ? <>{tier3price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 7$ processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -339,7 +364,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                     or Pay using Fiat
                   </Link>
                 </div>
-                {error && <div className="pt-2 text-center text-rose-600">{error}</div>}
+                {error && (
+                  <div className="pt-2 text-center text-rose-600">{error}</div>
+                )}
               </>
             ) : null}
           </div>
@@ -404,15 +431,26 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
                 <div className="home--rewardsCoin w-80 p-4">
                   <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
-                    <CoinbaseCommerceButton
-                      chargeId={coinbaseChargeId}
-                      onChargeSuccess={coinbaseChargeSuccess}
-                      onChargeFailure={coinbaseChargeFailed}
-                      onPaymentDetected={coinbaseChargePayment}
-                      className="btn font-bold mx-4 h-full text-center"
-                    >
-                      Proceed to Crypto payment
-                    </CoinbaseCommerceButton>
+                    {isMobile ? (
+                      <a
+                        href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
+                        target="_blank"
+                        onClick={checkStatus}
+                        className="btn font-bold mx-4 h-full text-center"
+                      >
+                        Proceed to Crypto payment
+                      </a>
+                    ) : (
+                      <CoinbaseCommerceButton
+                        chargeId={coinbaseChargeId}
+                        onChargeSuccess={coinbaseChargeSuccess}
+                        onChargeFailure={coinbaseChargeFailed}
+                        onPaymentDetected={coinbaseChargePayment}
+                        className="btn font-bold mx-4 h-full text-center"
+                      >
+                        Proceed to Crypto payment
+                      </CoinbaseCommerceButton>
+                    )}
                   </div>
                 </div>
 

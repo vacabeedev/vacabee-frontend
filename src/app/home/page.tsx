@@ -6,6 +6,8 @@ import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import travelImg from "../../public/images/travel.png";
 import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
+import hamburgerMenu from "../../public/images/hamburger-menu.png";
+import closeIcon from "../../public/images/close-icon.png";
 
 import Link from "next/link";
 
@@ -49,6 +51,7 @@ export default function Home() {
   const showShowModalRewardPoints = () => {
     setCoinbaseStatus("");
     setShowModalRewardPoints(true);
+    setIsOpen(false);
   };
 
   const [showModalExtractNft, setShowModalExtractNft] = useState(false);
@@ -57,6 +60,7 @@ export default function Home() {
   };
   const showShowModalExtractNft = () => {
     setShowModalExtractNft(true);
+    setIsOpen(false);
   };
   const walletChosenExtractNft = () => {};
 
@@ -73,13 +77,25 @@ export default function Home() {
 
   const [isUserWhitelisted, setIsUserWhitelisted] = useState(false);
 
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleClick = () => {
+    setIsOpen(!isOpen);
+    setShowModalRewardPoints(false);
+    setShowModalExtractNft(false);
+  };
+
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push("/membership");
+        if (validateTokenData.isWeb3) {
+          router.push("/membership-crypto");
+        } else {
+          router.push("/membership");
+        }
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
@@ -215,7 +231,11 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push("/membership");
+        if (validateTokenData.isWeb3) {
+          router.push("/membership-crypto");
+        } else {
+          router.push("/membership");
+        }
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
@@ -364,7 +384,7 @@ export default function Home() {
   };
 
   const handleCheckout = async (event: any) => {
-    const chargeCode = await getCoinbaseChargeCode(dollars);
+    const chargeCode = await getCoinbaseChargeCode(dollars, "USD");
     setCoinbaseChargeId(chargeCode);
     setShowCoinbaseButton(true);
   };
@@ -452,10 +472,86 @@ export default function Home() {
                 />
               </Link>
             </div>
+            <div className="home--hamburger">
+              <ul className={`home--menu ${isOpen ? "home--showMenu" : ""} `}>
+                <li className="mx-auto py-6">
+                  <Image
+                    className="mx-auto"
+                    src={vacabeeLogo}
+                    width={130}
+                    height={90}
+                    alt="Logo Vacabee"
+                  />
+                </li>
+                <hr className="h-px w-48 mx-auto my-4 bg-gray-200 border-0 dark:bg-gray-700" />
+                <li className="py-2 font-bold ">
+                  <a>
+                    <Link href="/upgrade-tier">
+                      <p className="home--upBtn text-white   hover:text-amber-300">
+                        Upgrade Membership
+                      </p>
+                    </Link>
+                  </a>
+                </li>
+                <li className="py-2 font-bold">
+                  <a
+                    onClick={showShowModalRewardPoints}
+                    style={{ cursor: "pointer" }}
+                    className="hover:text-amber-300   text-white"
+                  >
+                    Buy reward points
+                  </a>
+                </li>
+                <li className="py-2 font-bold">
+                  {!walletAttached && isUserWhitelisted ? (
+                    <a
+                      onClick={showShowModalExtractNft}
+                      style={{ cursor: "pointer" }}
+                      className="hover:text-amber-300   text-white"
+                    >
+                      Get Digital Membership
+                    </a>
+                  ) : null}
+                </li>
+                <li className="py-2 font-bold">
+                  {!isWeb3 ? (
+                    <Link href="/settings-page">
+                      <p className="text-white  hover:text-amber-300">
+                        Settings
+                      </p>
+                    </Link>
+                  ) : null}
+                </li>
+                <li className="py-2 font-bold">
+                  <a onClick={logoutFunction} style={{ cursor: "pointer" }}>
+                    <p className="text-white   hover:text-amber-300">Logout</p>
+                  </a>
+                </li>
+              </ul>
+              <a onClick={handleClick} className="home--btnHamburger">
+                {!isOpen ? (
+                  <Image
+                    className="home--menuIcon"
+                    src={hamburgerMenu}
+                    width={30}
+                    height={30}
+                    alt="Logo Vacabee"
+                  />
+                ) : (
+                  <Image
+                    className="home--closeIcon"
+                    src={closeIcon}
+                    width={30}
+                    height={30}
+                    alt="Logo Vacabee"
+                  />
+                )}
+              </a>
+            </div>
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
               <Link href="/upgrade-tier">
                 <p className="home--upgradeBtn text-white   hover:text-amber-300">
-                  Upgrade tier
+                  Upgrade Membership
                 </p>
               </Link>
               <a
@@ -484,47 +580,6 @@ export default function Home() {
               <a onClick={logoutFunction} style={{ cursor: "pointer" }}>
                 <p className="text-white   hover:text-amber-300">Logout</p>
               </a>
-            </div>
-            <div className="home--actionsMobile mt-2 flex flex-col gap-x-6  justify-center items-center content-center">
-              <div className="flex flex-row gap-x-3">
-                {isWeb3 || true ? (
-                  <a
-                    onClick={showShowModalRewardPoints}
-                    style={{ cursor: "pointer" }}
-                    className="hover:text-amber-300   text-white"
-                  >
-                    Buy reward points
-                  </a>
-                ) : null}
-
-                {!walletAttached && isUserWhitelisted ? (
-                  <a
-                    onClick={showShowModalExtractNft}
-                    style={{ cursor: "pointer" }}
-                    className="hover:text-amber-300   text-white"
-                  >
-                    Get Digital Membership
-                  </a>
-                ) : null}
-              </div>
-              <div className="flex pt-2 gap-x-6">
-                {!isWeb3 ? (
-                  <Link href="/settings-page">
-                    <p className="text-white  hover:text-amber-300">Settings</p>
-                  </Link>
-                ) : null}
-                <a onClick={logoutFunction} style={{ cursor: "pointer" }}>
-                  <p className="text-white   hover:text-amber-300">Logout</p>
-                </a>
-              </div>
-
-              <div className="flex pt-2">
-                <Link href="/upgrade-tier">
-                  <p className="home--upgradeBtn text-white   hover:text-amber-300">
-                    Upgrade tier
-                  </p>
-                </Link>
-              </div>
             </div>
           </div>
           <div className="home--cardBox p-10 w-full flex justify-stretch  gap-x-6 ">
@@ -817,12 +872,15 @@ export default function Home() {
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
-                        ) : isMobile && false ? (
-                          <div className="text-center px-2 font-bold">
-                            This feature is currently only available on desktop.
-                            <br />
-                            Mobile version coming soon.
-                          </div>
+                        ) : isMobile ? (
+                          <a
+                            href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
+                            target="_blank"
+                            onClick={coinbaseChargePayment}
+                            className="btn font-bold mx-4 h-full text-center"
+                          >
+                            Proceed to Crypto payment
+                          </a>
                         ) : (
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}

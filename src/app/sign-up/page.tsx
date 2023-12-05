@@ -53,6 +53,11 @@ export default function SignUp(params: any) {
     params && params.searchParams && params.searchParams.discountCode
       ? params.searchParams.discountCode
       : "";
+      
+  const currency =
+    params && params.searchParams && params.searchParams.currency
+      ? params.searchParams.currency
+      : "USD";
 
   const obj1 = {
     tier: tier,
@@ -63,6 +68,7 @@ export default function SignUp(params: any) {
     utm4,
     utm5,
     discountCode,
+    currency
   };
 
   const [activeTab, setActiveTab] = useState("web2");
@@ -78,6 +84,10 @@ export default function SignUp(params: any) {
   ];
 
   useEffect(() => {
+    if(currency == "ETH"){
+      setActiveTab("web3");
+    }
+
     const tapfiliateClickTemp = async () => {
       try {
         //console.log(tapfiliateId);
