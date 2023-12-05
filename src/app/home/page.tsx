@@ -414,8 +414,46 @@ export default function Home() {
   let coinbasePolling = 30;
 
   const coinbaseChargePayment = (messageData: any) => {
-    coinbasePolling = 20;
+    coinbasePolling = 60;
     console.log("Coinbase payment " + messageData);
+
+    const makeCoinbasePaymentStatusFetch = async () => {
+      let allok = false;
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseChargeId}`,
+          getAxiosConfig(15000)
+        );
+
+        switch (response.data.status) {
+          case "completed":
+            allok = true;
+            setCoinbaseStatus("Congrats! Let's find a trip now!");
+            break;
+          default:
+            coinbasePolling = coinbasePolling - 1;
+            if (coinbasePolling === 0) {
+              allok = true;
+              setCoinbaseStatus("An error occured. Please try again!");
+            }
+            break;
+        }
+      } catch {}
+
+      if (!allok) {
+        setTimeout(makeCoinbasePaymentStatusFetch, 3000);
+      }
+    };
+
+    setTimeout(makeCoinbasePaymentStatusFetch, 100);
+  };
+  
+  const coinbaseChargePaymentMobile = () => {
+    coinbasePolling = 60;
+
+    setCoinbaseStatus("");
+    setShowModalRewardPoints(false);
+    setShowCoinbaseButton(false);
 
     const makeCoinbasePaymentStatusFetch = async () => {
       let allok = false;
@@ -876,7 +914,7 @@ export default function Home() {
                           <a
                             href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                             target="_blank"
-                            onClick={coinbaseChargePayment}
+                            onClick={coinbaseChargePaymentMobile}
                             className="btn font-bold mx-4 h-full text-center"
                           >
                             Proceed to Crypto payment
