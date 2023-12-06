@@ -203,8 +203,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
       let formattedPrices = tierPrices.map((price) => {
         return price
           ? price.toLocaleString("en-US", {
-              minimumFractionDigits: 3,
-              maximumFractionDigits: 3,
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
             })
           : price;
       });
