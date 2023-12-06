@@ -11,9 +11,17 @@
     &--title{
         color: #fff;
         font-size: 22px;
-        
+        margin-top: 30px;
     }
- 
+    &--promoList{
+    
+        li{
+            color: fff !important;
+            font-size: 14px;
+            line-height: 1.1em;
+        }
+
+}
     &--headerBtn{
         margin-top: 5px;
         .btn{
@@ -238,6 +246,7 @@
             }
         }
     }
+  
 }
 @media only screen and (max-width: 900px) {
    .membership{

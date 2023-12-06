@@ -92,7 +92,7 @@ export default function Membership(params: any) {
         {
           discountCode,
           productCategory: PRODUCT_CATEGORY,
-          currency: "ETH"
+          currency: "ETH",
         },
         getAxiosConfig(15000)
       );
@@ -119,16 +119,16 @@ export default function Membership(params: any) {
         router.push("/home");
       }
 
-      if(discountCodeIn && discountCodeIn != ""){
+      if (discountCodeIn && discountCodeIn != "") {
         setDiscountCode(discountCodeIn);
         setError("");
         try {
           const response123 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
             {
-              discountCode:discountCodeIn,
+              discountCode: discountCodeIn,
               productCategory: PRODUCT_CATEGORY,
-              currency: "ETH"
+              currency: "ETH",
             },
             getAxiosConfig(15000)
           );
@@ -141,9 +141,9 @@ export default function Membership(params: any) {
           setError("The code is not active.");
           setStatus("");
         }
-      }else{
+      } else {
         const tierPrices = await getTierPrices("MEMBERSHIP", "ETH");
-  
+
         if (!(tierPrices && tierPrices.length <= 3)) {
           return;
         }
@@ -209,12 +209,20 @@ export default function Membership(params: any) {
             )}
           </div>
         </div>
-        <div className="membership--title text-center pt-5 pb-5 ">
+        <div className="membership--title text-center pt-6  ">
           <h4>
-            Choose the best option for you from our offer and start a new
-            experience!
+            Enter your promotional code to unlock an exclusive Pre-Mint Art
+            Basel special offer:
           </h4>
         </div>
+        <div className="membership--promoDiv flex justify-center">
+          <ul className="membership--promoList list-disc">
+            <li className="text-white">Promo price</li>
+            <li className="text-white">Free vacation: 2 nights/3 days</li>
+            <li className="text-white">Bee3summit Event Access</li>
+          </ul>
+        </div>
+
         {/* <div className="membership--title text-center pb-2 ">
           <h4>
             <span className=" font-bold">Offer 1 - </span> Enter
@@ -224,7 +232,7 @@ export default function Membership(params: any) {
             promo code for discounted prices
           </h4>
         </div> */}
-        <div className="membership--form py-2  ">
+        <div className="membership--form py-4  ">
           <form>
             <div className="membership--discountBox flex justify-center content-center items-center">
               <div className="membership--formName  gap-2 my-2 px-2">
@@ -290,7 +298,11 @@ export default function Membership(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
+                {status && false ? (
+                  <p>Black Friday price:</p>
+                ) : (
+                  <p>Pre-mint price:</p>
+                )}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>{Number(tier1price).toFixed(3)} ETH</h1>
@@ -538,7 +550,11 @@ export default function Membership(params: any) {
                 </a>
               </div>
               <div className="membership--cardPrice text-center ">
-                {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
+                {status && false ? (
+                  <p>Black Friday price:</p>
+                ) : (
+                  <p>Pre-mint price:</p>
+                )}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
                   <div>
                     <h1>{Number(tier2price).toFixed(3)} ETH</h1>
