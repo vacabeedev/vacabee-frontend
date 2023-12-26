@@ -133,6 +133,7 @@ export const CheckoutWeb2 = ({objectIn,
   async function clearDiscountCode(event: any) {
     event.preventDefault();
     setShowClearCode(false);
+    setTiersLoaded(false);
     setStatus("");
     setErrorDc("");
     setDiscountCode("");
@@ -146,6 +147,7 @@ export const CheckoutWeb2 = ({objectIn,
     setTier1price(tierPrices[0]);
     setTier2price(tierPrices[1]);
     setTier3price(tierPrices[2]);
+    setTiersLoaded(true);
   }
 
   const PRODUCT_CATEGORY = "Vacabee Membership";

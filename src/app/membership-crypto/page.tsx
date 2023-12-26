@@ -54,7 +54,8 @@ export default function Membership(params: any) {
     setShowClearCode(false);
     setStatus("");
     setDiscountCode("");
-    const tierPrices = await getTierPrices("MEMBERSHIP", "ETH");
+    // const tierPrices = await getTierPrices("MEMBERSHIP", "ETH");
+    const tierPrices = await getTierPrices("MEMBERSHIP", "USD");
 
     if (!(tierPrices && tierPrices.length <= 3)) {
       return;
@@ -92,14 +93,16 @@ export default function Membership(params: any) {
         {
           discountCode,
           productCategory: PRODUCT_CATEGORY,
-          currency: "ETH",
+          // currency: "ETH",
+          currency: "USD",
         },
         getAxiosConfig(15000)
       );
 
       const { description } = response.data;
 
-      await applyDiscountCode(discountCode, "ETH");
+      // await applyDiscountCode(discountCode, "ETH");
+      await applyDiscountCode(discountCode, "USD");
       setStatus(`${description}`);
     } catch {
       setError("The code is not active.");
@@ -128,21 +131,24 @@ export default function Membership(params: any) {
             {
               discountCode: discountCodeIn,
               productCategory: PRODUCT_CATEGORY,
-              currency: "ETH",
+              // currency: "ETH",
+              currency: "USD",
             },
             getAxiosConfig(15000)
           );
 
           const { description } = response123.data;
 
-          await applyDiscountCode(discountCodeIn, "ETH");
+          // await applyDiscountCode(discountCodeIn, "ETH");
+          await applyDiscountCode(discountCodeIn, "USD");
           setStatus(`${description}`);
         } catch {
           setError("The code is not active.");
           setStatus("");
         }
       } else {
-        const tierPrices = await getTierPrices("MEMBERSHIP", "ETH");
+        // const tierPrices = await getTierPrices("MEMBERSHIP", "ETH");
+        const tierPrices = await getTierPrices("MEMBERSHIP", "USD");
 
         if (!(tierPrices && tierPrices.length <= 3)) {
           return;
@@ -305,11 +311,18 @@ export default function Membership(params: any) {
                   <p>Pre-mint price:</p>
                 )}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
-                  <div>
+                  {/* <div>
                     <h1>{Number(tier1price).toFixed(2)} ETH</h1>
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 0.0035 ETH processing fee</p>
+                    <p>+ 7% taxes</p>
+                  </div> */}
+                  <div>
+                    <h1>{Number(tier1price).toFixed(2)} USDT</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                    <p>+ 7 USDT processing fee</p>
                     <p>+ 7% taxes</p>
                   </div>
                 </div>
@@ -557,11 +570,18 @@ export default function Membership(params: any) {
                   <p>Pre-mint price:</p>
                 )}
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
-                  <div>
+                  {/* <div>
                     <h1>{Number(tier2price).toFixed(2)} ETH</h1>
                   </div>
                   <div className="membership--priceTax">
                     <p>+ 0.0035 ETH processing fee</p>
+                    <p>+ 7% taxes</p>
+                  </div> */}                  
+                  <div>
+                    <h1>{Number(tier2price).toFixed(2)} USDT</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                    <p>+ 7 USDT processing fee</p>
                     <p>+ 7% taxes</p>
                   </div>
                 </div>
@@ -886,11 +906,19 @@ export default function Membership(params: any) {
               <div className="membership--cardPrice text-center ">
                 <p>Pre-launch Price:</p>
                 <div className="membership--priceMore flex justify-center align-middle content-center items-center">
-                  <div>
+                  {/* <div>
                     <h1>{Number(tier3price).toFixed(2)} ETH</h1>
                   </div>
                   <div className="membership--priceTax">
-                    <p>+ 7$ processing fee</p>
+                    <p>+ 0.0035 ETH processing fee</p>
+                    <p>+ 7% taxes</p>
+                  </div> */}
+                  
+                  <div>
+                    <h1>{Number(tier3price).toFixed(2)} USDT</h1>
+                  </div>
+                  <div className="membership--priceTax">
+                    <p>+ 7 USDT processing fee</p>
                     <p>+ 7% taxes</p>
                   </div>
                 </div>

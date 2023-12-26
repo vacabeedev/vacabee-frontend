@@ -200,10 +200,12 @@ export const CheckoutWeb3 = (objectIn: any) => {
   async function clearDiscountCode(event: any) {
     event.preventDefault();
     setShowClearCode(false);
+    setTiersLoaded(false);
     setStatus("");
     setErrorDc("");
     setDiscountCode("");
-    const tierPrices = await getTierPrices(type, "ETH");
+    // const tierPrices = await getTierPrices(type, "ETH");
+    const tierPrices = await getTierPrices(type, "USD");
 
     if (!(tierPrices && tierPrices.length <= 3)) {
       return;
@@ -212,6 +214,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
     setTier1price(tierPrices[0]);
     setTier2price(tierPrices[1]);
     setTier3price(tierPrices[2]);
+    setTiersLoaded(true);
   }
 
   const PRODUCT_CATEGORY = "Vacabee Membership";
@@ -228,7 +231,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
         {
           discountCode,
           productCategory: PRODUCT_CATEGORY,
-          currency: "ETH",
+          // currency: "ETH",
+          currency: "USD",
         },
         getAxiosConfig(15000)
       );
@@ -236,7 +240,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
       const { description } = response.data;
 
       let tierPrices: Array<number> | null = null;
-      tierPrices = await applyDiscountCode(discountCode, "ETH");
+      // tierPrices = await applyDiscountCode(discountCode, "ETH");
+      tierPrices = await applyDiscountCode(discountCode, "USD");
       
       if (!(tierPrices && tierPrices.length <= 3)) {
         return;
@@ -283,14 +288,16 @@ export const CheckoutWeb3 = (objectIn: any) => {
             {
               discountCode:discountCodeIn,
               productCategory: PRODUCT_CATEGORY,
-              currency: "ETH",
+              // currency: "ETH",
+              currency: "USD",
             },
             getAxiosConfig(15000)
           );
 
           const { description } = response.data;
 
-          tierPrices = await applyDiscountCode(discountCodeIn, "ETH");
+          // tierPrices = await applyDiscountCode(discountCodeIn, "ETH");
+          tierPrices = await applyDiscountCode(discountCodeIn, "USD");
           
           if (!(tierPrices && tierPrices.length <= 3)) {
             return;
@@ -318,9 +325,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
           setErrorDc("The code is not active.");
           setStatus("");
         }
-        tierPrices = await applyDiscountCode(discountCodeIn, "ETH");
       } else {
-        tierPrices = await getTierPrices(type, "ETH");
+        // tierPrices = await getTierPrices(type, "ETH");
+        tierPrices = await getTierPrices(type, "USD");
       }
 
       if (!(tierPrices && tierPrices.length <= 3)) {
@@ -426,10 +433,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 />
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
-                  <h1 className="font-bold border mt-2 p-2">
+                  {/* <h1 className="font-bold border mt-2 p-2">
                     {tiersLoaded ? <>{tier1price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 0.0035 ETH processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p> */}
+                  <h1 className="font-bold border mt-2 p-2">
+                    {tiersLoaded ? <>{tier1price} USDT</> : <>Loading...</>}
+                  </h1>
+                  <p>+ 7 USDT processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -464,10 +475,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 />
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
-                  <h1 className="font-bold border mt-2 p-2">
+                  {/* <h1 className="font-bold border mt-2 p-2">
                     {tiersLoaded ? <>{tier2price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 0.0035 ETH processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p> */}
+                  <h1 className="font-bold border mt-2 p-2">
+                    {tiersLoaded ? <>{tier2price} USDT</> : <>Loading...</>}
+                  </h1>
+                  <p>+ 7 USDT processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
@@ -502,10 +517,14 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 />
                 <div className="checkout--priceBox">
                   <h2>You are about to pay.</h2>
-                  <h1 className="font-bold border mt-2 p-2">
+                  {/* <h1 className="font-bold border mt-2 p-2">
                     {tiersLoaded ? <>{tier3price} ETH</> : <>Loading...</>}
                   </h1>
-                  <p>+ 0.0035 ETH processing fee</p>
+                  <p>+ 0.0035 ETH processing fee</p> */}                  
+                  <h1 className="font-bold border mt-2 p-2">
+                    {tiersLoaded ? <>{tier3price} USDT</> : <>Loading...</>}
+                  </h1>
+                  <p>+ 7 USDT processing fee</p>
                   <p>+ 7% taxes</p>
                 </div>
                 <div className="checkout--btnCoinbase">
