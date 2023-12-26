@@ -29,17 +29,19 @@ import { priceGhlOpportunity } from "@/util/ghl";
 
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
-  setInfoStripeModalError}
+  setInfoStripeModalError,
+  changeStripeClientSecret}
   : {
     objectIn: any;
     showInfoStripeModal:(e: any) => void;
     setInfoStripeModalError:(e: any) => void;
+    changeStripeClientSecret:(e: any) => void;
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
   const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
-  const discountCode = objectIn.obj1.discountCode;
+  const discountCodeIn = objectIn.obj1.discountCode;
   console.log(objectIn);
 
   const stripe = useStripe();
@@ -118,14 +120,140 @@ export const CheckoutWeb2 = ({objectIn,
     return prices;
   }
 
+  const [showDiscountCode, setShowDiscountCode] = useState(false);
+  const [discountCode, setDiscountCode] = useState("");
+  const [status, setStatus] = useState("");
+  const [errorDc, setErrorDc] = useState("");
+  const [showClearCode, setShowClearCode] = useState(false);
+
+  function handleDiscountCodeChange(event: any) {
+    setDiscountCode(event.target.value);
+  }
+
+  async function clearDiscountCode(event: any) {
+    event.preventDefault();
+    setShowClearCode(false);
+    setStatus("");
+    setErrorDc("");
+    setDiscountCode("");
+    changeStripeClientSecret("");
+    const tierPrices = await getTierPrices(paymentType, "USD");
+
+    if (!(tierPrices && tierPrices.length <= 3)) {
+      return;
+    }
+
+    setTier1price(tierPrices[0]);
+    setTier2price(tierPrices[1]);
+    setTier3price(tierPrices[2]);
+  }
+
+  const PRODUCT_CATEGORY = "Vacabee Membership";
+
+  async function checkDiscountCode(e: any) {
+    e.preventDefault();
+    setErrorDc("");
+
+    try {
+      setTiersLoaded(false);
+
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+        {
+          discountCode,
+          productCategory: PRODUCT_CATEGORY,
+          currency: "USD",
+        },
+        getAxiosConfig(15000)
+      );
+
+      const { description } = response.data;
+
+      let tierPrices: Array<number> | null = null;
+      tierPrices = await applyDiscountCode(discountCode, "USD");
+      
+      if (!(tierPrices && tierPrices.length <= 3)) {
+        return;
+      }
+
+      let formattedPrices = tierPrices.map((price) => {
+        return price
+          ? price.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })
+          : price;
+      });
+
+      setTier1price(formattedPrices[0] as string);
+      setTier2price(formattedPrices[1] as string);
+      setTier3price(formattedPrices[2] as string);
+
+      setTiersLoaded(true);
+
+      setStatus(`${description}`);
+      changeStripeClientSecret(discountCode);
+      setShowClearCode(true);
+    } catch {
+      setErrorDc("The code is not active.");
+      setStatus("");
+    }
+    setTiersLoaded(true);
+  }
+
   useEffect(() => {
     const getTierPricesTemp = async () => {
-      console.log("CALLED GET TIER PRICES");
-      console.log("DISCOUNT", discountCode);
+      if(paymentType == 'MEMBERSHIP'){
+        setShowDiscountCode(true);
+      }
+
       let tierPrices: Array<number> | null = null;
-      if (discountCode) {
-        console.log(discountCode, "ytes");
-        tierPrices = await applyDiscountCode(discountCode, "USD");
+      if (discountCodeIn && paymentType == 'MEMBERSHIP') {        
+        try {
+          setErrorDc("");
+          setTiersLoaded(false);
+
+          const response = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+            {
+              discountCode:discountCodeIn,
+              productCategory: PRODUCT_CATEGORY,
+              currency: "USD",
+            },
+            getAxiosConfig(15000)
+          );
+
+          const { description } = response.data;
+
+          tierPrices = await applyDiscountCode(discountCodeIn, "USD");
+          
+          if (!(tierPrices && tierPrices.length <= 3)) {
+            return;
+          }
+
+          let formattedPrices = tierPrices.map((price) => {
+            return price
+              ? price.toLocaleString("en-US", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })
+              : price;
+          });
+
+          setTier1price(formattedPrices[0] as string);
+          setTier2price(formattedPrices[1] as string);
+          setTier3price(formattedPrices[2] as string);
+
+          setTiersLoaded(true);
+
+          setDiscountCode(discountCodeIn);
+          setStatus(`${description}`);
+          setShowClearCode(true);
+        } catch {
+          setErrorDc("The code is not active.");
+          setStatus("");
+        }
+        tierPrices = await applyDiscountCode(discountCodeIn, "USD");
       } else {
         tierPrices = await getTierPrices(paymentType, "USD");
       }
@@ -134,14 +262,14 @@ export const CheckoutWeb2 = ({objectIn,
         return;
       }
 
-      let formattedPrices = tierPrices.map(price => {
-        return price ? price.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        }) : price;
+      let formattedPrices = tierPrices.map((price) => {
+        return price
+          ? price.toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })
+          : price;
       });
-
-      console.log(formattedPrices);
 
       setTier1price(formattedPrices[0] as string);
       setTier2price(formattedPrices[1] as string);
@@ -149,25 +277,12 @@ export const CheckoutWeb2 = ({objectIn,
 
       setTiersLoaded(true);
 
-      try{
-        await priceGhlOpportunity(tierPrices[tier == '0' ? 0 : (tier == '1' ? 1 : 2)]);
-      }catch{}
-      
-      // try {
-      //   if (referralId) {
-      //     const requestBody = {
-      //       referral: referralId,
-      //     };
-      //     const response = await axios.put(
-      //       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/add-referral`,
-      //       requestBody,
-      //       {
-      //         timeout: 5000,
-      //         headers: { "x-access-token": getToken() },
-      //       }
-      //     );
-      //   }
-      // } catch {}
+      try {
+        // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
+        await priceGhlOpportunity(
+          tierPrices[tier == "0" ? 0 : tier == "1" ? 1 : 2]
+        );
+      } catch {}
     };
     getTierPricesTemp();
   }, []);
@@ -180,6 +295,51 @@ export const CheckoutWeb2 = ({objectIn,
       <h1 className="checkout--title text-2xl font-bold mb-4">
         Fiat Payment Options
       </h1>
+      {showDiscountCode &&
+        <div className="py-2">
+          <form>
+            <div className="checkout--discountBox flex justify-center content-center items-center">
+              <div className="checkout--formName  gap-2 my-2 px-2">
+                <input
+                  type="text"
+                  placeholder="Promo Code"
+                  onChange={handleDiscountCodeChange}
+                  value={discountCode}
+                  disabled={showClearCode}
+                  required
+                />
+              </div>
+              <div className="checkout--formBtn  justify-center">
+                {!showClearCode ? (
+                  <button type="submit" onClick={checkDiscountCode}>
+                    Activate
+                  </button>
+                ) : (
+                  <button type="submit" onClick={clearDiscountCode}>
+                    Clear Promo Code
+                  </button>
+                )}
+              </div>
+            </div>
+            {errorDc && (
+              <div className="checkout--formTerms">
+                <p className="text-red-600 pb-2 text-m  text-center">{errorDc}</p>
+              </div>
+            )}
+            {status && (
+              <div className="checkout--formTerms">
+                <p
+                  className="pb-2 text-m  text-center"
+                  style={{ color: "#ffb800" }}
+                >
+                  {status}
+                </p>
+              </div>
+            )}
+          </form>
+        </div>
+      }
+
       {tier == "0" ? (
         <div className="checkout--headStandard justify-around p-5  mx-12 flex  align-middle items-center  ">
           <div className="checkout--price  text-center">

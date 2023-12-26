@@ -241,6 +241,7 @@ export default function Membership(params: any) {
                   placeholder="Promo Code"
                   onChange={handleDiscountCodeChange}
                   value={discountCode}
+                  disabled={showClearCode}
                   required
                 />
               </div>

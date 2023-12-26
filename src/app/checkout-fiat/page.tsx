@@ -77,27 +77,77 @@ export default function CheckoutFiat(params: any) {
       }
       setValidated(true);
     };
+
     validateTokenTemp();
 
+    const PRODUCT_CATEGORY = "Vacabee Membership";
+
     axios.post(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-      { tier, type: paymentType, discountCode },
-      getAxiosConfig(17000)
-    ).then(async (res1) => {
-          if(res1.status == 200){
-            return res1.data;
-          } else {
-            throw new Error(res1.data.errors[0]);
-          }
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+      {
+        discountCode,
+        productCategory: PRODUCT_CATEGORY,
+        currency: "USD",
+      },
+      getAxiosConfig(15000)
+    ).then(()=>{
+      axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+        { tier, type: paymentType, discountCode },
+        getAxiosConfig(17000)
+      ).then(async (res1) => {
+            if(res1.status == 200){
+              return res1.data;
+            } else {
+              throw new Error(res1.data.errors[0]);
+            }
+          })
+        .then((data1) => {
+          setClientSecret(data1.clientSecret);
         })
-      .then((data1) => {
-        setClientSecret(data1.clientSecret);
-      })
-      .catch(error => {
-        setInfoModalError(error.message);
-        setShowInfoModal(true);
-        //return Promise.reject();
-      });
+        .catch(error => {
+          axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+            { tier, type: paymentType },
+            getAxiosConfig(17000)
+          ).then(async (res1) => {
+                if(res1.status == 200){
+                  return res1.data;
+                } else {
+                  throw new Error(res1.data.errors[0]);
+                }
+              })
+            .then((data1) => {
+              setClientSecret(data1.clientSecret);
+            })
+            .catch(error => {
+              setInfoModalError(error.message);
+              setShowInfoModal(true);
+              //return Promise.reject();
+            });
+        });
+    }).catch(()=>{
+      axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+        { tier, type: paymentType },
+        getAxiosConfig(17000)
+      ).then(async (res1) => {
+            if(res1.status == 200){
+              return res1.data;
+            } else {
+              throw new Error(res1.data.errors[0]);
+            }
+          })
+        .then((data1) => {
+          setClientSecret(data1.clientSecret);
+        })
+        .catch(error => {
+          setInfoModalError(error.message);
+          setShowInfoModal(true);
+          //return Promise.reject();
+        });
+    })
+    
 
   }, [tier, router]);
 
@@ -119,6 +169,76 @@ export default function CheckoutFiat(params: any) {
 
   const setShowInfoModalStripe = (e:any) => {
     setShowInfoModal(true);
+  }
+  
+  const changeStripeClientSecret = (newDiscount:string) => {
+    const PRODUCT_CATEGORY = "Vacabee Membership";
+
+    axios.post(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+      {
+        discountCode:newDiscount,
+        productCategory: PRODUCT_CATEGORY,
+        currency: "USD",
+      },
+      getAxiosConfig(15000)
+    ).then(()=>{
+      axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+        { tier, type: paymentType, discountCode:newDiscount },
+        getAxiosConfig(17000)
+      ).then(async (res1) => {
+            if(res1.status == 200){
+              return res1.data;
+            } else {
+              throw new Error(res1.data.errors[0]);
+            }
+          })
+        .then((data1) => {
+          setClientSecret(data1.clientSecret);
+        })
+        .catch(error => {
+          axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+            { tier, type: paymentType },
+            getAxiosConfig(17000)
+          ).then(async (res1) => {
+                if(res1.status == 200){
+                  return res1.data;
+                } else {
+                  throw new Error(res1.data.errors[0]);
+                }
+              })
+            .then((data1) => {
+              setClientSecret(data1.clientSecret);
+            })
+            .catch(error => {
+              setInfoModalError(error.message);
+              setShowInfoModal(true);
+              //return Promise.reject();
+            });
+        });
+    }).catch(()=>{
+      axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+        { tier, type: paymentType },
+        getAxiosConfig(17000)
+      ).then(async (res1) => {
+            if(res1.status == 200){
+              return res1.data;
+            } else {
+              throw new Error(res1.data.errors[0]);
+            }
+          })
+        .then((data1) => {
+          setClientSecret(data1.clientSecret);
+        })
+        .catch(error => {
+          setInfoModalError(error.message);
+          setShowInfoModal(true);
+          //return Promise.reject();
+        });      
+    })    
   }
 
   if (!validated || !clientSecret) {
@@ -193,7 +313,8 @@ export default function CheckoutFiat(params: any) {
               <CheckoutWeb2 
                 objectIn={{...{ obj1 }}} 
                 showInfoStripeModal={setShowInfoModalStripe} 
-                setInfoStripeModalError={setInfoModalError} />
+                setInfoStripeModalError={setInfoModalError} 
+                changeStripeClientSecret={changeStripeClientSecret}/>
             </Elements>
             {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
           </div>
