@@ -68,6 +68,22 @@
         flex-direction: column;
     }  
 
+    &--formName{
+        width:30%;
+        input{
+            border: 1px solid #FFB800 !important;
+            border-radius: 6px;
+        }
+        input[type=text] {
+            font-size: 14px;
+            font-weight: bold;
+            width: 100%;
+            padding: 5px 10px;
+            background-color: #ececec;
+            color: #000;
+          }
+    }
+
     &--form{
         width: 100% !important;
         input{
@@ -138,7 +154,15 @@
            margin-left: 1.2rem;
            margin-right: 1.2rem;
         }
-        &--buttons{
-        }
+       
+        
+            &--discountBox{
+                flex-direction: column;
+               
+            }
+            &--formName{
+                width: 90%;
+            }
+        
     }   
 }
