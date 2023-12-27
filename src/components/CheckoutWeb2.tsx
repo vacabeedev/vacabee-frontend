@@ -301,7 +301,7 @@ export const CheckoutWeb2 = ({objectIn,
         <div className="py-2">
           <form>
             <div className="checkout--discountBox flex justify-center content-center items-center">
-              <div className="checkout--formName  gap-2 my-2 px-2">
+              <div className="checkout--formName flex  gap-2 my-2 px-2">
                 <input
                   type="text"
                   placeholder="Promo Code"
