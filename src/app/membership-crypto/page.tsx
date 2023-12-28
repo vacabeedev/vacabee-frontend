@@ -191,7 +191,7 @@ export default function Membership(params: any) {
   }
 
   return (
-    <div className="container w-full  mx-auto   bg-cover bg-center">
+    <div className="container w-full  mx-auto  flex justify-between flex-col   bg-cover bg-center">
       <div className="membership  ">
         <div className="flex pt-6 px-8  justify-between membership--header ">
           <div className="membership--headerLogo">
@@ -217,17 +217,11 @@ export default function Membership(params: any) {
         </div>
         <div className="membership--title text-center pt-6  ">
           <h4>
-            Enter your promotional code to unlock an exclusive Pre-Mint Art
-            Basel special offer:
+          Choose the best option for you from our offer and start a new
+            experience!
           </h4>
         </div>
-        <div className="membership--promoDiv flex justify-center">
-          <ul className="membership--promoList list-disc">
-            <li className="text-white">Promo price</li>
-            <li className="text-white">Free vacation: 2 nights/3 days</li>
-            <li className="text-white">Bee3summit Event Access</li>
-          </ul>
-        </div>
+      
 
         {/* <div className="membership--title text-center pb-2 ">
           <h4>
@@ -238,48 +232,7 @@ export default function Membership(params: any) {
             promo code for discounted prices
           </h4>
         </div> */}
-        <div className="membership--form py-4  ">
-          <form>
-            <div className="membership--discountBox flex justify-center content-center items-center">
-              <div className="membership--formName  gap-2 my-2 px-2">
-                <input
-                  type="text"
-                  placeholder="Promo Code"
-                  onChange={handleDiscountCodeChange}
-                  value={discountCode}
-                  disabled={showClearCode}
-                  required
-                />
-              </div>
-              <div className="membership--formBtn  justify-center">
-                {!showClearCode ? (
-                  <button type="submit" onClick={checkDiscountCode}>
-                    Activate
-                  </button>
-                ) : (
-                  <button type="submit" onClick={clearDiscountCode}>
-                    Clear Promo Code
-                  </button>
-                )}
-              </div>
-            </div>
-            {error && (
-              <div className="membership--formTerms">
-                <p className="text-red-600 pb-2 text-m  text-center">{error}</p>
-              </div>
-            )}
-            {status && (
-              <div className="membership--formTerms">
-                <p
-                  className="pb-2 text-m  text-center"
-                  style={{ color: "#ffb800" }}
-                >
-                  {status}
-                </p>
-              </div>
-            )}
-          </form>
-        </div>
+        
         {/* <div className="membership--title text-center  pb-2">
           <p>OR</p>
           <h4>
@@ -310,7 +263,7 @@ export default function Membership(params: any) {
                 ) : (
                   <p>Pre-mint price:</p>
                 )}
-                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                <div className="membership--priceMore flex-col flex justify-center align-middle content-center items-center">
                   {/* <div>
                     <h1>{Number(tier1price).toFixed(2)} ETH</h1>
                   </div>
@@ -318,9 +271,10 @@ export default function Membership(params: any) {
                     <p>+ 0.0035 ETH processing fee</p>
                     <p>+ 7% taxes</p>
                   </div> */}
-                  <div>
+                  <div className="membership--mainPrice">
                     <h1>{Number(tier1price).toFixed(2)} USDT</h1>
                   </div>
+                  <hr />
                   <div className="membership--priceTax">
                     <p>+ 7 USDT processing fee</p>
                     <p>+ 7% taxes</p>
@@ -569,7 +523,7 @@ export default function Membership(params: any) {
                 ) : (
                   <p>Pre-mint price:</p>
                 )}
-                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                <div className="membership--priceMore flex flex-col justify-center align-middle content-center items-center">
                   {/* <div>
                     <h1>{Number(tier2price).toFixed(2)} ETH</h1>
                   </div>
@@ -577,9 +531,10 @@ export default function Membership(params: any) {
                     <p>+ 0.0035 ETH processing fee</p>
                     <p>+ 7% taxes</p>
                   </div> */}                  
-                  <div>
+                  <div className="membership--mainPrice">
                     <h1>{Number(tier2price).toFixed(2)} USDT</h1>
                   </div>
+                  <hr />
                   <div className="membership--priceTax">
                     <p>+ 7 USDT processing fee</p>
                     <p>+ 7% taxes</p>
@@ -905,7 +860,7 @@ export default function Membership(params: any) {
               </div>
               <div className="membership--cardPrice text-center ">
                 <p>Pre-launch Price:</p>
-                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
+                <div className="membership--priceMore flex-col flex justify-center align-middle content-center items-center">
                   {/* <div>
                     <h1>{Number(tier3price).toFixed(2)} ETH</h1>
                   </div>
@@ -914,9 +869,10 @@ export default function Membership(params: any) {
                     <p>+ 7% taxes</p>
                   </div> */}
                   
-                  <div>
+                  <div className="membership--mainPrice">
                     <h1>{Number(tier3price).toFixed(2)} USDT</h1>
                   </div>
+                  <hr />
                   <div className="membership--priceTax">
                     <p>+ 7 USDT processing fee</p>
                     <p>+ 7% taxes</p>

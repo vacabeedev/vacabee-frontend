@@ -29,69 +29,28 @@
         }
     }
 
-    &--form{
-        width: 100% !important;
-        input{
-            border: 1px solid #FFB800 !important;
-            border-radius: 6px;
+    &--priceMore{
+        hr{
+            margin: 4px 0px;
+            width: 70%;
+            border: 0.5px solid;
+            border-color: #3434345a;
         }
-        input[type=text] {
-            font-size: 14px;
-            width: 100%;
-            padding: 5px 10px;
-            background-color: #9c9c9c72;
-            color: #fff;
-          }
-          
-        }
-   
-    &--formBtn{
-        button{
-            padding: 5px 30px;
-            font-size: 14px;
-            font-weight: 800;
-            background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
-            border-radius: 10px;
-            color: black;
-            margin: auto;
-            white-space: nowrap; 
-        }
-        button:hover{
-            background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
-        }
-        button:disabled, button[disabled]{
-            background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
-            color: #fff;
-        }
+        margin-bottom: 20px;
     }
-    &--formTerms{
-        h4{
-            text-align: center;
-            color: #fff;
-            span{
-                color: #FFB800;
-                
-            }
-            span:hover{
-                text-decoration: underline;
-            }
-        }
-    }
-    &--formName{
-        width: 400px;
-    }
-    &--cardPrice{
-        margin-top: 20px;
-        p{
-            font-size: 18px;
-        }
+    &--mainPrice{
         h1{
-        font-size: 36px;
-        font-weight: 500;
-    } 
-   }
+            font-size: 26px;
+        }
+    }
+    &--cards{
+        margin-top: 4vw;
+    }
    &--topMemberTitle{
     margin-top: 20%;
+   }
+   &--cardPrice{
+    padding-top: 20px;
    }
    &--priceTax{
     p{
@@ -118,6 +77,8 @@
       
        
     }
+
+   
     //standard
 
     &--cardTitle1{
@@ -256,6 +217,7 @@
     &--cardPrice{
         font-size: 30px;
         font-weight: 700;
+        
     }
     &--standard{
         margin-bottom: 10px !important;
