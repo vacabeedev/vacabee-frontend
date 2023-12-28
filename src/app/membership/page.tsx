@@ -185,7 +185,7 @@ export default function Membership(params: any) {
   }
 
   return (
-    <div className="container w-full  mx-auto   bg-cover bg-center">
+    <div className="container w-full  mx-auto  flex justify-between flex-col   bg-cover bg-center">
       <div className="membership  ">
         <div className="flex pt-6 px-8  justify-between membership--header ">
           <div className="membership--headerLogo">
@@ -215,57 +215,7 @@ export default function Membership(params: any) {
             experience!
           </h4>
         </div>
-        {/* <div className="membership--title text-center pb-2 ">
-          <h4>
-            <span className=" font-bold">Offer 1 - </span> Enter
-            <span className="text-amber-400 font-bold">
-              &quot;BLACKFRIDAY&quot;{" "}
-            </span>
-            promo code for discounted prices
-          </h4>
-        </div> */}
-        <div className="membership--form py-2  ">
-          <form>
-            <div className="membership--discountBox flex justify-center content-center items-center">
-              <div className="membership--formName  gap-2 my-2 px-2">
-                <input
-                  type="text"
-                  placeholder="Promo Code"
-                  onChange={handleDiscountCodeChange}
-                  value={discountCode}
-                  disabled={showClearCode}
-                  required
-                />
-              </div>
-              <div className="membership--formBtn  justify-center">
-                {!showClearCode ? (
-                  <button type="submit" onClick={checkDiscountCode}>
-                    Activate
-                  </button>
-                ) : (
-                  <button type="submit" onClick={clearDiscountCode}>
-                    Clear Promo Code
-                  </button>
-                )}
-              </div>
-            </div>
-            {error && (
-              <div className="membership--formTerms">
-                <p className="text-red-600 pb-2 text-m  text-center">{error}</p>
-              </div>
-            )}
-            {status && (
-              <div className="membership--formTerms">
-                <p
-                  className="pb-2 text-m  text-center"
-                  style={{ color: "#ffb800" }}
-                >
-                  {status}
-                </p>
-              </div>
-            )}
-          </form>
-        </div>
+      
         {/* <div className="membership--title text-center  pb-2">
           <p>OR</p>
           <h4>
@@ -292,12 +242,13 @@ export default function Membership(params: any) {
               </div>
               <div className="membership--cardPrice text-center ">
                 {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
-                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
-                  <div>
-                    <h1>${tier1price}</h1>
+                <div className="membership--priceMore flex flex-col justify-center align-middle content-center items-center">
+                  <div className="membership--mainPrice">
+                    <h1>{tier1price} USD(T)</h1>
                   </div>
+                  <hr />
                   <div className="membership--priceTax">
-                    <p>+ 7$ processing fee</p>
+                    <p>+ 7 USD(T) processing fee</p>
                     <p>+ 7% taxes</p>
                   </div>
                 </div>
@@ -540,12 +491,13 @@ export default function Membership(params: any) {
               </div>
               <div className="membership--cardPrice text-center ">
                 {status && false ? <p>Black Friday price:</p> : <p>Regular price:</p>}
-                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
-                  <div>
-                    <h1>${tier2price}</h1>
+                <div className="membership--priceMore flex justify-center flex-col align-middle content-center items-center">
+                  <div className="membership--mainPrice">
+                    <h1>{tier2price} USD(T)</h1>
                   </div>
+                  <hr />
                   <div className="membership--priceTax">
-                    <p>+ 7$ processing fee</p>
+                    <p>+ 7 USD(T) processing fee</p>
                     <p>+ 7% taxes</p>
                   </div>
                 </div>
@@ -869,12 +821,13 @@ export default function Membership(params: any) {
               </div>
               <div className="membership--cardPrice text-center ">
                 <p>Pre-launch Price:</p>
-                <div className="membership--priceMore flex justify-center align-middle content-center items-center">
-                  <div>
-                    <h1>${tier3price}</h1>
+                <div className="membership--priceMore flex flex-col justify-center align-middle content-center items-center">
+                  <div className="membership--mainPrice">
+                    <h1>{tier3price} USD(T)</h1>
                   </div>
+                  <hr />
                   <div className="membership--priceTax">
-                    <p>+ 7$ processing fee</p>
+                    <p>+ 7 USD(T) processing fee</p>
                     <p>+ 7% taxes</p>
                   </div>
                 </div>
@@ -1246,7 +1199,7 @@ export default function Membership(params: any) {
           </div>
         </div>
       </div>
-      <div className="signup--support flex justify-center">
+      <div className="membership--support flex justify-center">
         <a
           href="mailto:support@vacabee.com"
           className="text-gray-300 text-center text-xs  mb-2 pt-1 pb-2 hover:underline"
