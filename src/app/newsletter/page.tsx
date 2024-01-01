@@ -52,7 +52,7 @@ export default function Newsletter() {
     setError("");
 
     try {
-      if (!email || !fullname || !phoneNumber) {
+      if (!email || !fullname) {
         setError("Fill all fields and try again.");
         setSendEnabled(true);
         return;
