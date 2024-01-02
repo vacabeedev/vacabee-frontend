@@ -109,7 +109,7 @@ export default function Newsletter() {
           Welcome to <strong>Super Sweet Giveaway</strong> with
           </h2>
           <h4  className="newsletter--subtitle">Crypto Megan x Vacabee</h4>
-          <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024   We will announce the winner on January 12</p>
+          <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024 | We will announce the winner on January 12</p>
           <p className="newsletter--textI">Simply fill out the form below to secure your spot in the competition. Once you're in, you're one step closer to the thrilling possibility of being our next lucky winner.</p>
           <div className="newsletter--form flex justify-center items-center ">
             <form>
@@ -165,8 +165,10 @@ export default function Newsletter() {
                   </p>
                 </>
               )}
-              {/* <input type="checkbox" /> */}
-
+              <div className="flex items-start">
+              <input type="checkbox" id="checkbox" className="newsletter--check  bg-transparent  mt-1"/>
+              <label className="newsletter--checkLabel pl-2"> High-five for responsibility! <br />  By checking the 'I agree to Terms and Conditions' box, you're not just hitting 'OK,' you're embarking on a journey of trust and understanding. Here's to a harmonious agreement!</label>
+              </div>
               <button
                 type="submit"
                 disabled={!sendEnabled}
