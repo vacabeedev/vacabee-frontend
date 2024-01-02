@@ -110,7 +110,7 @@ export default function Newsletter() {
           </h2>
           <h4  className="newsletter--subtitle">Crypto Megan x Vacabee</h4>
           <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024 | We will announce the winner on January 12</p>
-          <p className="newsletter--textI">Simply fill out the form below to secure your spot in the competition. Once you're in, you're one step closer to the thrilling possibility of being our next lucky winner.</p>
+          <p className="newsletter--textI">Simply fill out the form below to secure your spot in the competition. Once you`re in, you`re one step closer to the thrilling possibility of being our next lucky winner.</p>
           <div className="newsletter--form flex justify-center items-center ">
             <form>
               <input
@@ -150,7 +150,7 @@ export default function Newsletter() {
                 placeholder="Reffered by (optional)"
                 className="newsletter--reffered p-2  w-full"
               />
-              <p className="newsletter--downForm">Before you dive into the world of possibilities, make sure you're connected with us on social media. Follow Megan on Instagram, Twitter & YouTube; and Vacabee on Instagram, Twitter & TikTok</p>
+              <p className="newsletter--downForm">Before you dive into the world of possibilities, make sure you`re connected with us on social media. Follow Megan on Instagram, Twitter & YouTube; and Vacabee on Instagram, Twitter & TikTok</p>
               {error && (
                 <>
                   <p className="text-rose-600 py-2 text-sm text-center">
@@ -167,7 +167,7 @@ export default function Newsletter() {
               )}
               <div className="flex items-start">
               <input type="checkbox" id="checkbox" className="newsletter--check  bg-transparent  mt-1"/>
-              <label className="newsletter--checkLabel pl-2"> High-five for responsibility! <br />  By checking the 'I agree to Terms and Conditions' box, you're not just hitting 'OK,' you're embarking on a journey of trust and understanding. Here's to a harmonious agreement!</label>
+              <label className="newsletter--checkLabel pl-2"> High-five for responsibility! <br />  By checking the `I agree to Terms and Conditions` box, you`re not just hitting `OK,` you`re embarking on a journey of trust and understanding. Here`s to a harmonious agreement!</label>
               </div>
               <button
                 type="submit"
@@ -175,7 +175,7 @@ export default function Newsletter() {
                 onClick={sendFunction}
                 className="newsletter--dugme mx-auto flex justify-center "
               >
-                Let's get this party started!
+                Let`s get this party started!
               </button>
             </form>
           </div>
