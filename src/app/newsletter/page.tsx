@@ -109,7 +109,7 @@ export default function Newsletter() {
           Welcome to <strong>Super Sweet Giveaway</strong> with
           </h2>
           <h4  className="newsletter--subtitle">Crypto Megan x Vacabee</h4>
-          <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024  &nbsp;&nbsp;  We will announce the winner on January 12</p>
+          <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024   We will announce the winner on January 12</p>
           <p className="newsletter--textI">Simply fill out the form below to secure your spot in the competition. Once you're in, you're one step closer to the thrilling possibility of being our next lucky winner.</p>
           <div className="newsletter--form flex justify-center items-center ">
             <form>
