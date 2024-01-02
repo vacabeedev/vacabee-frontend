@@ -100,16 +100,18 @@ export default function Newsletter() {
             <Image
               className="py-6"
               src={vacabeeLogo}
-              width={180}
-              height={90}
+              width={196}
+              height={54}
               alt="Logo Vacabee"
             />
           </Link>
           <h2 className="newsletter--title">
-            Register now for a golden opportunity to win a complimentary ticket
-            to the Bee3Summit in Cancun!
+          Welcome to <strong>Super Sweet Giveaway</strong> with
           </h2>
-          <div className="newsletter--form flex justify-center items-center pt-8">
+          <h4  className="newsletter--subtitle">Crypto Megan x Vacabee</h4>
+          <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024  &nbsp;&nbsp;  We will announce the winner on January 12</p>
+          <p className="newsletter--textI">Simply fill out the form below to secure your spot in the competition. Once you're in, you're one step closer to the thrilling possibility of being our next lucky winner.</p>
+          <div className="newsletter--form flex justify-center items-center ">
             <form>
               <input
                 type="text"
@@ -117,8 +119,8 @@ export default function Newsletter() {
                 name="fullname"
                 onChange={handleChangeFullname}
                 required
-                placeholder="Enter full name"
-                className="newsletter--fullname p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2"
+                placeholder="Your First & Last Name"
+                className="newsletter--fullname p-2 w-full "
               />
               <input
                 type="email"
@@ -126,27 +128,29 @@ export default function Newsletter() {
                 name="email"
                 onChange={handleChangeEmail}
                 required
-                placeholder="Enter email"
-                className="newsletter--email p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2"
+                placeholder="Your Email"
+                className="newsletter--email p-2   w-full "
               />
               <PhoneInput
-                className="newsletter--phone p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2"
+                className="newsletter--phone p-2   w-full2"
                 international
-                defaultCountry="US"
-                placeholder="Phone Number"
+               
+                placeholder="Your phone number (optional)"
                 value={phoneNumber}
                 onChange={(ev) => {
                   setPhoneNumber(ev?.toString() ? ev?.toString() : "");
                 }}
               />
+              
               <input
                 type="text"
                 id="reffered"
                 name="reffered"
                 onChange={handleChangeReferral}
-                placeholder="Referred by"
-                className="newsletter--reffered p-2 text-center border   rounded-3xl w-full placeholder-gray-500 mb-6"
+                placeholder="Reffered by (optional)"
+                className="newsletter--reffered p-2  w-full"
               />
+              <p className="newsletter--downForm">Before you dive into the world of possibilities, make sure you're connected with us on social media. Follow Megan on Instagram, Twitter & YouTube; and Vacabee on Instagram, Twitter & TikTok</p>
               {error && (
                 <>
                   <p className="text-rose-600 py-2 text-sm text-center">
@@ -161,13 +165,15 @@ export default function Newsletter() {
                   </p>
                 </>
               )}
+              {/* <input type="checkbox" /> */}
+
               <button
                 type="submit"
                 disabled={!sendEnabled}
                 onClick={sendFunction}
-                className="btn mx-auto flex justify-center "
+                className="newsletter--dugme mx-auto flex justify-center "
               >
-                Register now
+                Let's get this party started!
               </button>
             </form>
           </div>
