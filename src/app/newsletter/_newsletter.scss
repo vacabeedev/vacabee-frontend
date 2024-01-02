@@ -98,7 +98,8 @@
     }
 
     &--dugme:disabled{
-        color:#494848;
+        color:#353434;
+        background-color: #8d8d8d;
     }
    
     &--checkLabel{
@@ -160,11 +161,14 @@ input[type="checkbox"] {
     &--title{
         font-size: 28px;
     }
-    &---form{
-        width: 90%;
+    &--form{
+        input{
+            font-size: 12px;
+        }
+
     }
     &--fullname{
-   
+    
         margin: 16px 0px;
         
     }

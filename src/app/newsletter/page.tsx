@@ -101,7 +101,7 @@ export default function Newsletter() {
     <div className="container w-full   h-full  mx-auto flex bg-cover  ">
       <div className="newsletter flex  items-center justify-center content-center  w-full">
         <div className="newsletter-content ">
-          <Link href={"/"}>
+          <a href={"https://join.vacabee.com"}>
             <Image
               className="py-6"
               src={vacabeeLogo}
@@ -109,9 +109,9 @@ export default function Newsletter() {
               height={54}
               alt="Logo Vacabee"
             />
-          </Link>
+          </a>
           <h2 className="newsletter--title">
-          Welcome to <strong>Super Sweet Giveaway</strong> with
+          Welcome to <strong>Super Sweet Giveaway</strong> 
           </h2>
           {/* <h4  className="newsletter--subtitle">Crypto Megan x Vacabee</h4> */}
           <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024 | We will announce the winner on January 12</p>
@@ -137,7 +137,7 @@ export default function Newsletter() {
                 className="newsletter--email p-2   w-full "
               />
               <PhoneInput
-                className="newsletter--phone p-2   w-full2"
+                className="newsletter--phone p-2   w-full"
                 international
                
                 placeholder="Your phone number (optional)"
@@ -155,7 +155,7 @@ export default function Newsletter() {
                 placeholder="Reffered by (optional)"
                 className="newsletter--reffered p-2  w-full"
               />
-              <p className="newsletter--downForm">Before you dive into the world of possibilities, make sure you`re connected with us on social media. Follow Megan on Instagram, Twitter & YouTube; and Vacabee on Instagram, Twitter & TikTok</p>
+              <p className="newsletter--downForm">Before you dive into the world of possibilities, make sure you`re connected with us on social media. Follow Vacabee on Instagram, X, TikTok & YouTube.</p>
               {error && (
                 <>
                   <p className="text-rose-600 py-2 text-sm text-center">
