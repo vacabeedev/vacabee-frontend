@@ -44,7 +44,7 @@ const useSignMessage = () => {
         try{
           reject(new Error('Operation took too long. Please try again.'));
         }catch{}
-      }, 15000); // 15 seconds
+      }, 30000); // 30 seconds
   
       operation();
     });
