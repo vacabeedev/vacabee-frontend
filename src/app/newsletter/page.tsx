@@ -19,7 +19,7 @@ export default function Newsletter() {
   const [reffered, setReffered] = useState("");
 
   const [sendEnabled, setSendEnabled] = useState(true);
-  const [isChecked, setIsChecked] = useState(false);
+  // const [isChecked, setIsChecked] = useState(false);
 
   const router = useRouter();
 
@@ -35,9 +35,9 @@ export default function Newsletter() {
     setReffered(event.target.value);
   };
 
-  const toggleIsChecked = (event: any) => {
-    setIsChecked(!isChecked);
-  };
+  // const toggleIsChecked = (event: any) => {
+  //   setIsChecked(!isChecked);
+  // };
 
   function isValidEmail(event: any) {
     let em =
@@ -168,13 +168,13 @@ export default function Newsletter() {
                   </p>
                 </>
               )}
-              <div className="flex items-start pt-2">
-              <input type="checkbox" id="checkbox" className="newsletter--check  bg-transparent  mt-1" onClick={toggleIsChecked}/>
+              {/* <div className="flex items-start pt-2">
+              <input type="checkbox" id="checkbox" className="newsletter--check  bg-transparent  mt-1" />
               <label className="newsletter--checkLabel pl-2"> High-five for responsibility! <br />  By checking the `I agree to Terms and Conditions` box, you`re not just hitting `OK,` you`re embarking on a journey of trust and understanding. Here`s to a harmonious agreement!</label>
-              </div>
+              </div> */}
               <button
                 type="submit"
-                disabled={!(sendEnabled && isChecked)}
+                disabled={!(sendEnabled)}
                 onClick={sendFunction}
                 className="newsletter--dugme mx-auto flex justify-center "
               >
