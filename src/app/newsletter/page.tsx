@@ -111,11 +111,10 @@ export default function Newsletter() {
             />
           </a>
           <h2 className="newsletter--title">
-          Welcome to <strong>Super Sweet Giveaway</strong> 
+          Welcome to <strong>Vacabee`s Hive!</strong> 
           </h2>
           {/* <h4  className="newsletter--subtitle">Crypto Megan x Vacabee</h4> */}
-          <p className="newsletter--textH">Starts January 3 | Ends January 11, 2024 | We will announce the winner on January 12</p>
-          <p className="newsletter--textI">Simply fill out the form below to secure your spot in the competition. Once you`re in, you`re one step closer to the thrilling possibility of being our next lucky winner.</p>
+          <p className="newsletter--textH">Ready to turn your inbox into the ultimate playground of excitement? Simply fill out the form below, and you`ll be among the first to receive updates about our latest news and promotions..</p>
           <div className="newsletter--form flex justify-center items-center ">
             <form>
               <input
@@ -155,7 +154,6 @@ export default function Newsletter() {
                 placeholder="Reffered by (optional)"
                 className="newsletter--reffered p-2  w-full"
               />
-              <p className="newsletter--downForm">Before you dive into the world of possibilities, make sure you`re connected with us on social media. Follow Vacabee on Instagram, X, TikTok & YouTube.</p>
               {error && (
                 <>
                   <p className="text-rose-600 py-2 text-sm text-center">
@@ -170,7 +168,7 @@ export default function Newsletter() {
                   </p>
                 </>
               )}
-              <div className="flex items-start">
+              <div className="flex items-start pt-2">
               <input type="checkbox" id="checkbox" className="newsletter--check  bg-transparent  mt-1" onClick={toggleIsChecked}/>
               <label className="newsletter--checkLabel pl-2"> High-five for responsibility! <br />  By checking the `I agree to Terms and Conditions` box, you`re not just hitting `OK,` you`re embarking on a journey of trust and understanding. Here`s to a harmonious agreement!</label>
               </div>
