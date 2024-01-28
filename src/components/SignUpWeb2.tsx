@@ -5,7 +5,6 @@ import { useState } from "react";
 import Link from "next/link";
 
 import "../styles/pages/_sign-up.scss";
-import "../styles/_button.scss";
 
 import Image from "next/image";
 import eyeIcon from "../public/icons/password_eye.svg";
@@ -310,9 +309,20 @@ export const SignUpWeb2 = (objectIn: any) => {
             autoComplete="text"
             disabled={verificationVisible}
             required
-            placeholder="Full Name"
-            className="signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+            placeholder="First name"
+            className="signup--inputName  p-2  w-full placeholder-gray-500"
           />
+          {/* <input 
+            type="text"
+            id="last-name"
+            name="lastname"
+            onChange={handleChangeFullname}
+            autoComplete="text"
+            disabled={verificationVisible}
+            required
+            placeholder="Last name"
+            className="signup--inputName  p-2  w-full placeholder-gray-500"
+          /> */}
           <input
             type="email"
             id="email-address"
@@ -322,9 +332,9 @@ export const SignUpWeb2 = (objectIn: any) => {
             disabled={verificationVisible}
             required
             placeholder="Your email"
-            className="signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-3"
+            className="signup--inputEmail  p-2  w-full placeholder-gray-500"
           />
-          <div className="singup--web2pw relative">
+          <div className="signup--web2pw relative">
             <input
               type={passwordVisible ? "text" : "password"}
               id="password"
@@ -334,7 +344,7 @@ export const SignUpWeb2 = (objectIn: any) => {
               disabled={verificationVisible}
               required
               placeholder="Password"
-              className="signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+              className="signup--inputPassword p-2  w-full placeholder-gray-500  "
             />
 
             <i
@@ -365,8 +375,8 @@ export const SignUpWeb2 = (objectIn: any) => {
               onChange={handleChangePasswordVerification}
               disabled={verificationVisible}
               required
-              placeholder="Confirm Password"
-              className="signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+              placeholder="Confirm Your Password"
+              className="signup--inputPassword p-2 w-full placeholder-gray-500"
             />
 
             <i
@@ -397,10 +407,14 @@ export const SignUpWeb2 = (objectIn: any) => {
               onChange={handleChangeVerification}
               required
               placeholder="Email Verification Code"
-              className="signin--inputPassword p-2 text-center border mb-4 rounded-full w-full placeholder-gray-500"
+              className="signup--inputPassword p-2  w-full placeholder-gray-500"
             />
           ) : (
-            <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+            <>
+            <div className="signup--createText">
+              <p>Create a password adventure! Your secret code must be a mighty 8 characters long. Avoid recycling old passwords or choosing weak, easy-to-crack codes. Let's keep your account superhero strong!</p>
+            </div>
+            <div className="signup--checkBox flex ">
               <input
                 type="checkbox"
                 defaultChecked={isChecked}
@@ -409,7 +423,9 @@ export const SignUpWeb2 = (objectIn: any) => {
                 name="privacy-check"
                 className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
               />
-              <label htmlFor="privacy-check" className="font-light text-xs  ">
+             <label className="signup--checkLabel pl-2"> High-five for responsibility! <br />  By checking the `I agree to Terms and Conditions` box, you`re not just hitting `OK,` you`re embarking on a journey of trust and understanding. Here`s to a harmonious agreement!</label>
+
+              {/* <label htmlFor="privacy-check" className="font-light text-xs  ">
                 I accept{" "}
                 <Link
                   href="/terms-and-conditions"
@@ -417,12 +433,13 @@ export const SignUpWeb2 = (objectIn: any) => {
                 >
                   Terms & Conditions
                 </Link>
-              </label>
+              </label> */}
             </div>
+            </>
           )}
 
           {verificationVisible && verificationResendVisible ? (
-            <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+            <div className="text-center  text-white italic text-sm mt-3 mb-2">
               <a
                 className="text-link"
                 onClick={resendVerificationFunction}
@@ -439,17 +456,17 @@ export const SignUpWeb2 = (objectIn: any) => {
 
           <div id="captcha-container" className="px-2 pb-2"></div>
 
-          <div className="signup--cta">
+          <div className="signup--cta flex justify-center">
             <button
               type="submit"
               onClick={
                 verificationVisible ? verifyEmailFunction : verifyCaptchaToken
                 //verificationVisible ? verifyEmailFunction : signUpFunction
               }
-              className="btn "
+              className="signup--btn "
               disabled={!(signUpEnabled && isChecked)}
             >
-              Create Account
+              Create My Account
             </button>
           </div>
         </form>

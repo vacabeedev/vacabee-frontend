@@ -4,8 +4,7 @@ import Image from "next/image";
 import tierStandard from "../public/images/vacabee-nft-standard.png";
 import tierPremium from "../public/images/vacabee-nft-premium.png";
 import tierFirst from "../public/images/vacabee-nft-first.png";
-import "../styles/components/_checkout-web3.scss";
-import "../styles/_button.scss";
+import "../styles/pages/_checkout.scss";
 
 import { useEffect, useMemo, useState } from "react";
 import { Button, Text } from "@chakra-ui/react";
@@ -369,9 +368,73 @@ export const CheckoutWeb3 = (objectIn: any) => {
   return (
     <>
       <div className="checkout ">
-        <h1 className="checkout--title text-2xl font-bold mb-4">
-          Crypto Payments Options
-        </h1>
+      <div className="checkout--titles ">
+        <div className="checkout--title">
+          <h1>
+            Crypto Payment Options
+          </h1>
+        </div>
+      </div>
+      <div className="checkout--tiersBox">
+        
+        <div className={tier==0 ? "checkout--tier0 checkout--tierActive" : "checkout--tier0"}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+            <button className="checkout--tier0btn">Standard Boarding Pass</button>
+            <div className="checkout--tierImg">
+            <Image
+              className="mx-auto "
+              src={tierStandard}
+              width={123}
+              height={68}
+              alt="Standard Membership Vacabee"
+            />
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+            <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier1price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        <div className={tier==1 ? "checkout--tier1 checkout--tierActive" : "checkout--tier1"}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+          <button className="checkout--tier1btn">Premium Boarding Pass</button>
+            <div className="checkout--tierImg">
+            <Image
+              className="mx-auto "
+              src={tierPremium}
+              width={123}
+              height={68}
+              alt="Premium Membership Vacabee"
+            />
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+          <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier2price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        <div className={tier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+          <button className="checkout--tier2btn">Vacabee Trial</button>
+          <div className="checkout--tierBadge">
+
+            <h3 className="checkout--badge">NEW</h3>
+          </div>
+            <div className="checkout--tierImg">
+            
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+          <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>199 USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        
+      </div>
+
         {showDiscountCode &&
           <div className="py-2">
             <form>
@@ -416,40 +479,17 @@ export const CheckoutWeb3 = (objectIn: any) => {
             </form>
           </div>
         }
-        <div className="checkout--heading  p-5  flex justify-around  align-middle items-center rounded- xl mx-12    ">
+        <div className="checkout--paymentBox   items-center content-center   ">
           <div className="checkout--tier  ">
             {tier == 0 ? (
               <>
-                <h2 className="font-bold">Standard Boarding Pass</h2>
-
-                <Image
-                  className={
-                    mintLoading ? "mx-auto    animate-pulse" : "mx-auto   "
-                  }
-                  src={tierStandard}
-                  width={300}
-                  height={250}
-                  alt="Logo Vacabee"
-                />
-                <div className="checkout--priceBox">
-                  <h2>You are about to pay.</h2>
-                  {/* <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>{tier1price} ETH</> : <>Loading...</>}
-                  </h1>
-                  <p>+ 0.0035 ETH processing fee</p> */}
-                  <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>{tier1price} USDT</> : <>Loading...</>}
-                  </h1>
-                  <p>+ 7 USDT processing fee</p>
-                  <p>+ 7% taxes</p>
-                </div>
                 <div className="checkout--btnCoinbase">
                   <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
-                <div className="pt-2">
+                <div className=" flex justify-center">
                   <Link
                     href={`/checkout-fiat?tier=${tier}&type=${type}&discountCode=${discountCode}`}
-                    className="underline text-center hover:text-amber-400"
+                    className="checkout--payFiat text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
                   </Link>
@@ -462,36 +502,13 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
             {tier == 1 ? (
               <>
-                <h2 className="font-bold">Premium Boarding Pass</h2>
-
-                <Image
-                  className={
-                    mintLoading ? "mx-auto    animate-pulse" : "mx-auto  "
-                  }
-                  src={tierPremium}
-                  width={300}
-                  height={250}
-                  alt="Logo Vacabee"
-                />
-                <div className="checkout--priceBox">
-                  <h2>You are about to pay.</h2>
-                  {/* <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>{tier2price} ETH</> : <>Loading...</>}
-                  </h1>
-                  <p>+ 0.0035 ETH processing fee</p> */}
-                  <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>{tier2price} USDT</> : <>Loading...</>}
-                  </h1>
-                  <p>+ 7 USDT processing fee</p>
-                  <p>+ 7% taxes</p>
-                </div>
                 <div className="checkout--btnCoinbase">
                   <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
-                <div className="pt-2">
+                <div className="flex justify-center">
                   <Link
                     href={`/checkout-fiat?tier=${tier}&type=${type}`}
-                    className="underline text-center hover:text-amber-400"
+                    className="checkout--payFiat underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
                   </Link>
@@ -504,36 +521,13 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
             {tier == 2 ? (
               <>
-                <h2 className="font-bold">First Boarding Pass</h2>
-
-                <Image
-                  className={
-                    mintLoading ? "mx-auto   animate-pulse" : "mx-auto   "
-                  }
-                  src={tierFirst}
-                  width={300}
-                  height={250}
-                  alt="Logo Vacabee"
-                />
-                <div className="checkout--priceBox">
-                  <h2>You are about to pay.</h2>
-                  {/* <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>{tier3price} ETH</> : <>Loading...</>}
-                  </h1>
-                  <p>+ 0.0035 ETH processing fee</p> */}                  
-                  <h1 className="font-bold border mt-2 p-2">
-                    {tiersLoaded ? <>{tier3price} USDT</> : <>Loading...</>}
-                  </h1>
-                  <p>+ 7 USDT processing fee</p>
-                  <p>+ 7% taxes</p>
-                </div>
                 <div className="checkout--btnCoinbase">
                   <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
-                <div className="pt-2">
+                <div className=" flex justify-center w-full">
                   <Link
                     href={`/checkout-fiat?tier=${tier}&type=${type}`}
-                    className="underline text-center hover:text-amber-400"
+                    className="checkout--payFiat "
                   >
                     or Pay using Fiat
                   </Link>
@@ -544,73 +538,24 @@ export const CheckoutWeb3 = (objectIn: any) => {
               </>
             ) : null}
           </div>
-          {/* <div className="checkout--price  text-center">
-            <h2 className="">You are about to pay.</h2>
-
-            {correctNetwork ? (
-              <>
-                <h1 className="font-bold border my-2 p-2  rounded-xl drop-shadow-xl bg-white text-xl">
-                  {valueWithCurrency}
-                </h1>
-                <div className="checkout--buttons flex justify-center">
-                  <button
-                    onClick={daiClick}
-                    className="checkout--btn3 font-bold m-2 drop-shadow-xl border "
-                  >
-                    DAI
-                  </button>
-                  <button
-                    onClick={usdtClick}
-                    className="checkout--btn3 font-bold m-2 drop-shadow-xl border"
-                  >
-                    USDT
-                  </button>
-                </div>
-              </>
-            ) : null}
-
-            <div className="checkout--mintdiv flex justify-center">
-              {correctNetwork ? (
-                <Button
-                  onClick={handleMint}
-                  isLoading={loading || mintLoading}
-                  className="btn drop-shadow-xl border w-full"
-                >
-                  Mint NFT
-                </Button>
-              ) : (
-                <Text color="red.400">Please switch to correct network</Text>
-              )}
-
-              <a
-                onClick={showShowModalCoinbase}
-                style={{ cursor: "pointer" }}
-                className="hover:underline  pt-4 text-black"
-              >
-                or Pay using Crypto
-              </a>
-            </div>
-
-            {error ? <Text color="red.400">{error}</Text> : null}
-          </div> */}
+         
         </div>
       </div>
       {showModalCoinbase ? (
         <>
-          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="home--rewardsModal relative  my-6 mx-auto max-w-3xl">
+          <div className="modalWeb3">
+            <div className="modalWeb3--content">
               {/*content*/}
-              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="modalWeb3--header border-0 rounded-3xl items-center relative flex flex-col w-full outline-none focus:outline-none">
                 {/*header*/}
-
-                <div className="home--rewardsCoin w-80 p-4">
+                <div className="flex w-auto">
                   <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
                     {isMobile ? (
                       <a
                         href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                         target="_blank"
                         onClick={checkStatus}
-                        className="btn font-bold mx-4 h-full text-center"
+                        className="checkout--btnProceed  "
                       >
                         Proceed to Crypto payment
                       </a>
@@ -620,7 +565,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                         onChargeSuccess={coinbaseChargeSuccess}
                         onChargeFailure={coinbaseChargeFailed}
                         onPaymentDetected={coinbaseChargePayment}
-                        className="btn font-bold mx-4 h-full text-center"
+                        className="checkout--btnProceed "
                       >
                         Proceed to Crypto payment
                       </CoinbaseCommerceButton>
@@ -628,9 +573,9 @@ export const CheckoutWeb3 = (objectIn: any) => {
                   </div>
                 </div>
 
-                <div className="flex  w-2/3 mx-auto justify-center items-center px-6 pb-4 pt-1 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex items-center  mx-auto justify-cente">
                   <button
-                    className="btn2 background-transparent font-bold  px-6 py-4 text-sm outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className="modalWeb3--closeBtn"
                     onClick={hideModalCoinbase}
                   >
                     Close

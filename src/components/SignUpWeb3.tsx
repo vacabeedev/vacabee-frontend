@@ -334,7 +334,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   if (isActive) {
     return (
-      <div className="signup--web3 w-1/2 mx-auto">
+      <div className="signup--web3  mx-auto">
         <form>
           <input
             type="text"
@@ -349,7 +349,7 @@ export const SignUpWeb3 = (objectIn: any) => {
             autoComplete="text"
             required
             placeholder="Network"
-            className="signin--inputNetwork p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3"
+            className="signup--inputNetwork  p-2  w-full placeholder-gray-500"
           />
           <input
             type="text"
@@ -360,7 +360,7 @@ export const SignUpWeb3 = (objectIn: any) => {
             autoComplete="text"
             required
             placeholder="Address"
-            className="signin--inputAddress p-2 text-center border bg-gray-300 rounded-full w-full placeholder-gray-700 mb-3"
+            className="signup--inputAddress  p-2  w-full placeholder-gray-500"
           />
           <input
             type="text"
@@ -370,8 +370,19 @@ export const SignUpWeb3 = (objectIn: any) => {
             onChange={handleChangeFullname}
             autoComplete="text"
             required
-            placeholder="Full Name"
-            className="signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+            placeholder="First name"
+            className="signup--inputName  p-2  w-full placeholder-gray-500"
+          />
+           <input
+            type="text"
+            id="last-name"
+            disabled={verificationVisible}
+            name="lastname"
+            onChange={handleChangeFullname}
+            autoComplete="text"
+            required
+            placeholder="Last name"
+            className="signup--LastName  p-2  w-full placeholder-gray-500"
           />
           <input
             type="email"
@@ -382,7 +393,7 @@ export const SignUpWeb3 = (objectIn: any) => {
             autoComplete="email"
             required
             placeholder="Your email"
-            className="signin--inputEmail p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+            className="signup--inputEmail  p-2  w-full placeholder-gray-500"
           />
 
           {verificationVisible ? (
@@ -393,12 +404,12 @@ export const SignUpWeb3 = (objectIn: any) => {
               onChange={handleChangeVerification}
               required
               placeholder="Email Verification Code"
-              className="signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+              className="signup--inputName  p-2  w-full placeholder-gray-500"
             />
           ) : (
             <>
               {isActive ? (
-                <div className="text-center  text-gray-800 italic text-sm mt-1/2 mb-3">
+                <div className="text-center  text-white italic text-sm mt-1/2 mb-3">
                   <a
                     className="text-link"
                     onClick={disconnectWalletLocal}
@@ -408,7 +419,10 @@ export const SignUpWeb3 = (objectIn: any) => {
                   </a>
                 </div>
               ) : null}
-              <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+              <div className="signup--createText">
+                <p>Create a password adventure! Your secret code must be a mighty 8 characters long. Avoid recycling old passwords or choosing weak, easy-to-crack codes. Let's keep your account superhero strong!</p>
+              </div>
+              <div className="signup--checkBox flex">
                 <input
                   type="checkbox"
                   defaultChecked={isChecked}
@@ -417,7 +431,10 @@ export const SignUpWeb3 = (objectIn: any) => {
                   name="privacy-check"
                   className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
                 />
-                <label htmlFor="privacy-check" className="font-light text-xs  ">
+
+                <label className="signup--checkLabel pl-2"> High-five for responsibility! <br />  By checking the `I agree to Terms and Conditions` box, you`re not just hitting `OK,` you`re embarking on a journey of trust and understanding. Here`s to a harmonious agreement!</label>
+                
+                {/* <label htmlFor="privacy-check" className="font-light text-xs  ">
                   I accept{" "}
                   <Link
                     href="/terms-and-conditions"
@@ -425,7 +442,7 @@ export const SignUpWeb3 = (objectIn: any) => {
                   >
                     Terms & Conditions
                   </Link>
-                </label>
+                </label> */}
               </div>
             </>
           )}
@@ -445,7 +462,7 @@ export const SignUpWeb3 = (objectIn: any) => {
           )}
 
           {correctNetwork ? (
-            <div className="signup--cta">
+            <div className="signup--cta flex justify-center  mx-auto">
               <div id="captcha-container" className="px-2 pb-2"></div>
 
               {(account?.length || 0) > 0 ? (
@@ -457,7 +474,7 @@ export const SignUpWeb3 = (objectIn: any) => {
                       : verifyCaptchaToken
                     //verificationVisible ? verifyEmailFunction : signUpFunction
                   }
-                  className="btn "
+                  className="signup--btn "
                   disabled={!(signUpEnabled && isChecked)}
                 >
                   Create Account
@@ -476,21 +493,21 @@ export const SignUpWeb3 = (objectIn: any) => {
 
   return (
     <>
-      <div className="signup--web3  mx-auto">
+      <div className="signup--web3 flex flex-col justify-center mx-auto">
         <button
           onClick={showShowModalWallets}
-          className="btn2  border-2 mb-6 mt-2 border-amber-600 inline-flex text-center gap-2 justify-center"
+          className="signup--connectBtn  inline-flex text-center mx-auto gap-2 justify-center"
         >
-          Connect Wallet
           <Image src={digiWallet} width={25} height={25} alt="connect wallet" />
+          Connect Wallet 
         </button>
         {errorWallet && (
           <p className="text-rose-600 pb-4 text-sm text-center">
             {errorWallet}
           </p>
         )}
-        <div className="signup--cta mt-4">
-          <button disabled className="btn ">
+        <div className="signup--cta w-full flex justify-center  mx-auto">
+          <button disabled className="signup--btn  ">
             {" "}
             Create Account
           </button>
@@ -498,27 +515,27 @@ export const SignUpWeb3 = (objectIn: any) => {
       </div>
       {showModalWallets ? (
         <>
-          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+          <div className="modalWeb3">
+            <div className="modalWeb3--content">
               {/*content*/}
-              <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="modalWeb3--header border-0 rounded-3xl items-center relative flex flex-col w-full outline-none focus:outline-none">
                 {/*header*/}
-                <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                  <h3 className="text-xl text-center font-semibold">
+                <div className="flex w-auto">
+                  <h3 className="modalWeb3--title  pb-2">
                     Please choose desired Wallet
                   </h3>
                 </div>
                 {/*body*/}
-                <div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
+                <div className="flex items-center w-auto">
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
                     closeModal={hideModalWallets}
                   />
                 </div>
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex items-center  mx-auto justify-center">
                   <button
-                    className="btn2 background-transparent font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    className="modalWeb3--closeBtn "
                     onClick={hideModalWallets}
                   >
                     Close

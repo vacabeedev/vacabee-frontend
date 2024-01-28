@@ -106,6 +106,7 @@ export const CheckoutWeb2 = ({objectIn,
 
   const paymentElementOptions = {
     layout: "tabs",
+    
   };
 
   async function applyDiscountCode(discountCode: string, currency: string) {
@@ -294,17 +295,81 @@ export const CheckoutWeb2 = ({objectIn,
   return (
     <>
     <div className="checkout ">
-      <h1 className="checkout--title text-2xl font-bold mb-4">
-        Fiat Payment Options
-      </h1>
+      <div className="checkout--titles ">
+        <div className="checkout--title">
+          <h1>
+            Fiat Payment Options
+          </h1>
+        </div>
+      </div>
+
+      <div className="checkout--tiersBox">
+        
+        <div className={tier==0 ? "checkout--tier0 checkout--tierActive" : "checkout--tier0"}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+            <button className="checkout--tier0btn">Standard Boarding Pass</button>
+            <div className="checkout--tierImg">
+            <Image
+              className="mx-auto "
+              src={tierStandard}
+              width={123}
+              height={68}
+              alt="Standard Membership Vacabee"
+            />
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+            <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier1price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        <div className={tier==1 ? "checkout--tier1 checkout--tierActive" : "checkout--tier1"}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+          <button className="checkout--tier1btn">Premium Boarding Pass</button>
+            <div className="checkout--tierImg">
+            <Image
+              className="mx-auto "
+              src={tierPremium}
+              width={123}
+              height={68}
+              alt="Premium Membership Vacabee"
+            />
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+          <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier2price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        <div className={tier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+          <button className="checkout--tier2btn">Vacabee Trial</button>
+          <div className="checkout--tierBadge">
+
+            <h3 className="checkout--badge">NEW</h3>
+          </div>
+            <div className="checkout--tierImg">
+            
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+          <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>199 USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        
+      </div>
       {showDiscountCode &&
-        <div className="py-2">
+        <div className="py-1">
           <form>
             <div className="checkout--discountBox flex justify-center content-center items-center">
-              <div className="checkout--formName flex  gap-2 my-2 px-2">
+              <div className="checkout--formName flex  gap-1 ">
                 <input
                   type="text"
-                  placeholder="Promo Code"
+                  placeholder="Enter promo code"
                   onChange={handleDiscountCodeChange}
                   value={discountCode}
                   disabled={showClearCode}
@@ -314,7 +379,7 @@ export const CheckoutWeb2 = ({objectIn,
               <div className="checkout--formBtn  justify-center">
                 {!showClearCode ? (
                   <button type="submit" onClick={checkDiscountCode}>
-                    Activate
+                    Apply
                   </button>
                 ) : (
                   <button type="submit" onClick={clearDiscountCode}>
@@ -342,85 +407,8 @@ export const CheckoutWeb2 = ({objectIn,
         </div>
       }
 
-      {tier == "0" ? (
-        <div className="checkout--headStandard justify-around p-5  mx-12 flex  align-middle items-center  ">
-          <div className="checkout--price  text-center">
-            <h2 className="font-bold">Standard Boarding Pass</h2>
-            <h2 className="">You are about to pay.</h2>
-            <div className="checkout--priceBox">
-              <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier1price}</>  : <>Loading...</>}
-              </h1>
-              <p>+ 7$ processing fee</p>
-              <p>+ 7% taxes</p>
-            </div>
-          </div>
-
-          <div className="checkout--tier ">
-            <Image
-              className="mx-auto "
-              src={tierStandard}
-              width={300}
-              height={250}
-              alt="Standard Membership Vacabee"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      {tier == 1 ? (
-        <div className="checkout--headPremium justify-around p-5   mx-12 flex  align-middle items-center  ">
-          <div className="checkout--price  text-center">
-            <h2 className="font-bold">Premium Boarding Pass</h2>
-            <h2 className="">You are about to pay.</h2>
-            <div className="checkout--priceBox">
-              <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier2price}</>  : <>Loading...</>}
-              </h1>
-              <p>+ 7$ processing fee</p>
-              <p>+ 7% taxes</p>
-            </div>
-          </div>
-
-          <div className="checkout--tier ">
-            <Image
-              className="mx-auto  "
-              src={tierPremium}
-              width={300}
-              height={250}
-              alt="Premium Membership Vacabee"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      {tier == 2 ? (
-        <div className="checkout--headFirst justify-around p-5   mx-12 flex  align-middle items-center  ">
-          <div className="checkout--price  text-center">
-            <h2 className="font-bold">First Boarding Pass</h2>
-            <h2 className="">You are about to pay.</h2>
-            <div className="checkout--priceBox">
-              <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
-              </h1>
-              <p>+ 7$ processing fee</p>
-              <p>+ 7% taxes</p>
-            </div>
-          </div>
-
-          <div className="checkout--tier ">
-            <Image
-              className="mx-auto "
-              src={tierFirst}
-              width={300}
-              height={250}
-              alt="First Membership Vacabee"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      <div className="checkout--paymentBox mx-12 mt-6 items-center content-center ">
+     
+      <div className="checkout--paymentBox   items-center content-center ">
         <PayPalScriptProvider options={initialPayPalOptions}>
           <PayPalButtons
             style={{
@@ -428,6 +416,7 @@ export const CheckoutWeb2 = ({objectIn,
               layout: "horizontal", //default value. Can be changed to horizontal
               color: "white",
               tagline: false,
+              disableMaxWidth: true
             }}
             createOrder={async () => {
               try {
@@ -496,7 +485,7 @@ export const CheckoutWeb2 = ({objectIn,
           <button
             disabled={isLoading || !stripe || !elements}
             id="submit"
-            className="btn mt-4"
+            className="checkout--btnPay mx-auto"
           >
             <span id="button-text">
               {isLoading ? "Processing..." : "Pay now"}

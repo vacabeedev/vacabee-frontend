@@ -1,5 +1,6 @@
 "use client";
-import "../../styles/pages/_sign-up.scss";
+// import "../../styles/pages/_sign-up.scss";
+import "../../styles/pages/_checkout.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
@@ -30,7 +31,7 @@ export default function CheckoutFiat(params: any) {
       ? params.searchParams.tier
       : 0;
       
-  if (tier > 1) {
+  if (tier > 1 && tier!=3) {
     tier = 1;
   }
 
@@ -251,20 +252,17 @@ export default function CheckoutFiat(params: any) {
   return (
     <>
       <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
-        <div className="signup w-full  pt-8 justify-center items-center text-center ">
-          <div className="signup--logo pb-6  ">
+        <div className="checkout w-full   ">
+          <div className="checkout--header flex justify-left items-center content-center  ">
             <Image
-              className="mx-auto"
               src={vacabeeLogo}
               width={200}
               height={70}
               alt="Logo Vacabee"
             />
           </div>
-          <div className="signup--title">
-            <h1 className="text-white font-bold">Get Started</h1>
-          </div>
-          <nav
+         
+          {/* <nav
             className="flex items-center flex-col justify-center"
             aria-label="Progress"
           >
@@ -304,8 +302,8 @@ export default function CheckoutFiat(params: any) {
                 </li>
               ))}
             </ol>
-          </nav>
-          <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
+          </nav> */}
+          <div className="checkout--content  mx-auto content-center  justify-center items-center ">
             <Elements
               options={options as StripeElementsOptions}
               stripe={stripePromise}

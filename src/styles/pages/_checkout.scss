@@ -1,0 +1,612 @@
+.container {
+    background-image: url(../../public/images/vacabee-checkout-bckg.webp);
+    background-repeat: no-repeat;
+    max-width: 100%;
+    background-size: cover;
+    background-position: center center;
+    max-height: 100%;
+    overflow: hidden;
+}
+
+.checkout {
+    &--content {
+        margin: 80px auto;
+        // backdrop-filter: blur(16.5px);
+        -webkit-backdrop-filter: blur(11.5px);
+        background: rgba(11, 11, 11, 0.7);
+        padding: 60px 40px;
+        border-radius: 15px;
+        // box-shadow: 16px 4px 27px 0px rgba(0,0,0,0.28);
+        width: 60%;
+        box-shadow: 1px 1px 10px 1px rgba(255, 255, 255, 0.1);
+    }
+    &--header {
+        background-color: #000;
+        min-height: 78px;
+        padding: 0px 40px;
+    }
+    &--title {
+        font-size: 1.5rem;
+        color: #fff;
+        text-align: center;
+    }
+
+    //tiers boxs
+    //TIER 0
+    &--tier0 {
+        opacity: 0.5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-content: center;
+        flex-wrap: wrap;
+        margin: 40px auto;
+        min-height: 118px;
+        padding: 10px 20px;
+        background-color: rgba(11, 11, 11, 0.7);
+        border-radius: 10px;
+        border: 1px solid transparent;
+    }
+    &--tier0:hover {
+        opacity: 1;
+        border: 1px solid #ffb800;
+    }
+
+    &--tierActive{
+        opacity: 1 !important;
+        border: 1px solid #ffb800 !important;
+    }
+    &--tier0btn {
+        color: #fff;
+        font-size: 16px;
+        background-color: #a7a7a7;
+        padding: 0.5rem 2.4rem;
+        border-radius: 10px;
+        margin-right: 40px;
+        min-width: 250px;
+    }
+
+    //TIER 1
+
+    &--tier1 {
+        opacity: 0.5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-content: center;
+        flex-wrap: wrap;
+        margin: 40px auto;
+        min-height: 118px;
+        padding: 10px 20px;
+        background-color: rgba(11, 11, 11, 0.7);
+        border-radius: 10px;
+        border: 1px solid transparent;
+    }
+    &--tier1:hover {
+        opacity: 1;
+        border: 1px solid #ffb800;
+    }
+
+    &--tier1btn {
+        color: #000;
+        font-size: 16px;
+        background-color: #f8c018;
+        padding: 0.5rem 2.4rem;
+        border-radius: 10px;
+        min-width: 250px;
+        margin-right: 40px;
+    }
+
+    //TIER 2
+    &--tier2 {
+        opacity: 0.5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        align-content: center;
+        flex-wrap: wrap;
+        margin: 40px auto;
+        min-height: 118px;
+        padding: 10px 20px;
+        background-color: rgba(11, 11, 11, 0.7);
+        border-radius: 10px;
+        border: 1px solid transparent;
+    }
+    &--tier2:hover {
+        opacity: 1;
+        border: 1px solid #ffb800;
+    }
+  
+
+    &--tier2btn {
+        color: #fff;
+        font-size: 16px;
+        background-color: #b95299;
+        padding: 0.5rem 2.4rem;
+        border-radius: 10px;
+        margin-right: 40px;
+        min-width: 250px;
+    }
+    &--tierBadge {
+        position: relative;
+        display: inline-block;
+    }
+    &--badge {
+        position: absolute;
+        font-size: 12px;
+        padding: 10px 5px;
+        border-radius: 9999px;
+        color: #000;
+        bottom: 5px;
+        right: 40px;
+        background-color: #ffb800;
+    }
+    &--tierPrice {
+        text-align: center;
+        color: #fff;
+        h4 {
+            font-size: 1rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+        }
+        p {
+            font-size: 12px;
+            font-weight: 100;
+            font-family: "SuisseWorks-BookItalic", sans-serif;
+        }
+    }
+    &--discountBox {
+        border: 1px solid #b5b5b5;
+        border-radius: 10px;
+    }
+    &--formName {
+        width: 80%;
+        padding: 10px 20px;
+        input[type="text"] {
+            font-size: 14px;
+            font-weight: normal;
+            width: 100%;
+            padding: 5px 10px;
+            background-color: transparent;
+            color: #fff;
+        }
+    }
+    &--formBtn {
+        width: 20%;
+        button{
+            background-color: #000;
+            color: #fff;
+            width: 90%;
+            white-space: nowrap; 
+            padding: 5px 20px;
+            border-radius: 10px;
+        }
+        button:hover{
+            background-color: #fff;
+            color: #000;
+        }
+        button:disabled, button[disabled]{
+            background-color: #343434;
+            color: #a7a7a7;
+        }
+    }
+    &--paymentBox{
+        margin: 40px auto;
+    }
+    #payment-form{
+        width: 100%;
+    }
+    &--btnPay{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50%;
+        padding: 0.5rem 2rem;
+        border-radius: 10px;
+        color: #000;
+        background-color: #FFB800;
+        margin: 40px auto ;
+        font-weight: 500;
+        
+    }
+    &--btnPay:hover:enabled{
+        color: #fff;
+        background-color: #000;
+    }
+    &--btnPay:disabled, button[disabled]{
+        opacity: 0.7;
+        
+    }
+    &--btnCoinbase{
+ 
+        a{
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50%;
+        padding: 0.5rem 2rem;
+        border-radius: 10px;
+        color: #000;
+        background-color: #FFB800;
+        margin: 40px auto ;
+        font-weight: 500;
+    }
+    }
+    &--btnCoinbase{
+        a:hover:enabled{
+        color: #fff;
+        background-color: #000;
+    }
+    }
+    &--btnCoinbase:disabled, button[disabled]{
+        opacity: 0.7;
+    }
+    &--payFiat{
+        background-color: #000;
+        color: #fff;
+        width: 50%;
+        text-align: center;
+        margin: 0 auto;
+        white-space: nowrap; 
+        padding: 0.5rem 2rem;
+        border-radius: 10px;
+    }
+    &--payFiat:hover{
+        background-color: #fff;
+        color: #000;
+    }
+    &--btnProceed{
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 0.5rem 2rem;
+        border-radius: 10px;
+        color: #000;
+        background-color: #FFB800;
+        margin: 20px auto ;
+        font-weight: 500;
+    }
+    &--btnProceed:hover{
+        color: #fff;
+        background-color: #000;
+    }
+    &--btnProceed:disabled, button[disabled]{
+        opacity: 0.7;
+    }
+
+}
+
+.modalWeb3 {
+    border-radius: 15px;
+    backdrop-filter: blur(2px);
+    background-color: transparent;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: fixed;
+    inset: 0px;
+    &--content {
+      background: rgba(33, 33, 33, 0.72);
+      border-radius: 15px;
+      padding: 60px 40px;
+    }
+    &--title {
+      font-size: 24px;
+      color: #fff;
+      text-align: center;
+    }
+    &--closeBtn {
+      font-weight: bold;
+      color: #fff;
+      padding-top: 20px;
+      font-size: 21px;
+    }
+    &--closeBtn:hover {
+      color: #f3a719;
+    }
+  
+    &--opacity {
+      border-radius: 15px;
+      opacity: 0.55;
+      position: fixed;
+      inset: 0px;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.82);
+    }
+  }
+
+.paypal-button-container{
+    max-width: 2000px !important;
+}
+@media only screen and (min-width: 1200px) and (max-width: 1450px) {
+    .checkout {
+        &--content {
+            width: 60%;
+        }
+    }
+}
+@media only screen and (min-width: 830px) and (max-width: 1200px) {
+    .checkout {
+        &--content {
+            width: 80%;
+            margin-top: 60px;
+            padding: 40px 30px;
+        }
+        &--title {
+            font-size: 1.3rem;
+        }
+        &--tier0btn {
+            font-size: 14px;
+            padding: 0.5rem 2rem;
+        }
+        &--tier1btn {
+            font-size: 14px;
+            padding: 0.5rem 2rem;
+        }
+        &--tier2btn {
+            font-size: 14px;
+            padding: 0.5rem 2rem;
+        }
+        &--tierImg {
+            img {
+                width: 100px;
+            }
+        }
+        &--tierPrice {
+            h4 {
+                font-size: 0.8rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            p {
+                font-size: 12px;
+            }
+        }
+    }
+}
+@media only screen and (min-width: 500px) and (max-width: 830px) {
+    .checkout {
+        &--content {
+            width: 80%;
+            padding: 40px 30px;
+            margin-top: 40px;
+        }
+        &--header {
+            justify-content: center;
+            min-height: 68px;
+            img {
+                width: 150px;
+            }
+        }
+        &--title {
+            font-size: 1.2rem;
+        }
+        &--tier0 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: rgba(11, 11, 11, 0.7);
+            border-radius: 10px;
+        }
+        &--tier1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: rgba(11, 11, 11, 0.7);
+            border-radius: 10px;
+        }
+        &--tier2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: rgba(11, 11, 11, 0.7);
+            border-radius: 10px;
+        }
+        &--tier0btn {
+            font-size: 14px;
+            padding: 0.2rem 1.6rem;
+            margin: 5px auto;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+        &--tier1btn {
+            font-size: 14px;
+            padding: 0.2rem 1.6rem;
+            margin: 5px auto;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+        &--tier2btn {
+            font-size: 14px;
+            padding: 0.2rem 1.6rem;
+            margin: 5px auto;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+        &--tierName {
+            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        &--tierImg {
+            img {
+                width: 100px;
+            }
+        }
+        &--tierPrice {
+            h4 {
+                font-size: 0.6rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            p {
+                font-size: 10px;
+            }
+        }
+
+        &--badge {
+            font-size: 10px;
+            padding: 8px 4px;
+            bottom: 18px;
+            right: 75px;
+        }
+        &--formName{
+            width: 70%;
+        }
+        &--formBtn{
+            width: 30%;
+        }
+    }
+}
+@media only screen and (min-width: 150px) and (max-width: 500px) {
+    .checkout {
+        &--content {
+            width: 95%;
+            padding: 30px 20px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        &--header {
+            justify-content: center;
+            min-height: 58px;
+            img {
+                width: 150px;
+            }
+        }
+        &--title {
+            font-size: 1rem;
+        }
+        &--tier0 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            padding: 10px 20px;
+        }
+        &--tier1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            padding: 10px 20px;
+        }
+        &--tier2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-content: center;
+            flex-wrap: wrap;
+            margin: 20px auto;
+            padding: 10px 20px;
+            min-height: 170px;
+        }
+        &--tier0btn {
+            font-size: 12px;
+            padding: 0.2rem 1.4rem;
+            margin: 5px auto;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+        &--tier1btn {
+            font-size: 12px;
+            padding: 0.2rem 1.4rem;
+            margin: 5px auto;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+        &--tier2btn {
+            font-size: 12px;
+            padding: 0.2rem 1.4rem;
+            margin: 5px auto;
+            border-radius: 5px;
+            min-width: 180px;
+        }
+        &--tierImg {
+            img {
+                width: 80px;
+            }
+        }
+        &--tierName {
+            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        &--tierImg {
+            img {
+                width: 100px;
+            }
+        }
+        &--tierPrice {
+            h4 {
+                font-size: 0.6rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            p {
+                font-size: 10px;
+            }
+        }
+
+        &--badge {
+            font-size: 10px;
+            padding: 8px 4px;
+            bottom: 10px;
+            right: -100px;
+        }
+        &--discountBox{
+            flex-direction: column;
+        }
+        &--formName{
+            width: 100%;
+            margin: 0 auto;
+            input[type="text"] {
+                text-align: center;
+                font-size: 14px;
+            }
+        }
+        &--formBtn{
+            width: 60%;
+           button{
+            font-size: 14px;
+            margin-bottom: 5px;
+           }
+           
+        }
+        &--btnCoinbase{
+ 
+            a{
+                width: 80%;
+                margin: 20px auto;
+            }
+        }
+        &--payFiat{
+            width: 80%;
+        }
+    }
+}
