@@ -96,7 +96,7 @@ export const SignInWeb3 = () => {
         if (response.data.hasNft) {
           router.push("/home");
         } else {
-          router.push("/membership-crypto");
+          router.push(`/checkout?isCrypto=true&type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
         }
       }
       //   setLoginEnabled(true);

@@ -324,11 +324,11 @@ export default function UpgradeTier(params: any) {
                   <Link
                     href={
                       isWeb3
-                        ? "/checkout-crypto?tier=" +
+                        ? "/checkout?isCrypto=true&tier=" +
                           0 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
-                        : "/checkout-fiat?tier=" +
+                        : "/checkout?tier=" +
                           0 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
@@ -626,7 +626,7 @@ export default function UpgradeTier(params: any) {
                           1 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
-                        : "/checkout-fiat?tier=" +
+                        : "/checkout?tier=" +
                           1 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)

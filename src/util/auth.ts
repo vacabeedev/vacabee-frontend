@@ -172,7 +172,7 @@ export const getTierPrices = async (paymentType: string, currency: string) => {
     );
 
     if (response.status == 200) {
-      return [response.data.tier1, response.data.tier2, response.data.tier3];
+      return [response.data.tier1, response.data.tier2, response.data.tier3, response.data.tier4];
     }
   } catch (error: any) {
     console.log(error);

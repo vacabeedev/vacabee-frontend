@@ -69,10 +69,10 @@ export default function CheckoutFiatLoading(params: any) {
           } catch {}
 
           allok = true;
-          if (lastTier > -1 && lastTier < 3) {
-            router.push(`/checkout-fiat?tier=${lastTier}`);
+          if (lastTier > -1 && lastTier <= 3) {
+            router.push(`/checkout?tier=${lastTier}`);
           } else {
-            router.push(`/membership`);
+            router.push(`/checkout?tier=0`);
           }
         }
       }

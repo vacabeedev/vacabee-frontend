@@ -56,6 +56,11 @@
         opacity: 1 !important;
         border: 1px solid #ffb800 !important;
     }
+    
+    &--paymentInactive{
+        opacity: 0.5 !important;
+    }
+
     &--tier0btn {
         color: #fff;
         font-size: 16px;

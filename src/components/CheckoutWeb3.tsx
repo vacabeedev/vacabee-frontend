@@ -488,7 +488,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className=" flex justify-center">
                   <Link
-                    href={`/checkout-fiat?tier=${tier}&type=${type}&discountCode=${discountCode}`}
+                    href={`/checkout?tier=${tier}&type=${type}&discountCode=${discountCode}`}
                     className="checkout--payFiat text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
@@ -507,7 +507,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className="flex justify-center">
                   <Link
-                    href={`/checkout-fiat?tier=${tier}&type=${type}`}
+                    href={`/checkout?tier=${tier}&type=${type}`}
                     className="checkout--payFiat underline text-center hover:text-amber-400"
                   >
                     or Pay using Fiat
@@ -526,7 +526,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 </div>
                 <div className=" flex justify-center w-full">
                   <Link
-                    href={`/checkout-fiat?tier=${tier}&type=${type}`}
+                    href={`/checkout?tier=${tier}&type=${type}`}
                     className="checkout--payFiat "
                   >
                     or Pay using Fiat

@@ -227,12 +227,10 @@ export const SignUpWeb2 = (objectIn: any) => {
 
       if (tier >= 0) {
         router.push(
-          `/checkout-fiat?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
+          `/checkout?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
         );
       } else {
-        router.push(
-          `/membership?${referralId}&discountCode=${discountCode}&${ghlOportunityId}`
-        );
+        router.push(`/checkout?${referralId}&discountCode=${discountCode}&type=MEMBERSHIP&tier=0`);
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {

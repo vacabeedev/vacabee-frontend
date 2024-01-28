@@ -46,16 +46,22 @@ export default function CheckoutFiat(params: any) {
     : "";
 
   const paymentType =
-  params && params.searchParams && params.searchParams.type
+    params && params.searchParams && params.searchParams.type
     ? params.searchParams.type
     : "";
-  console.log("payment type " + paymentType)
+      
+  const isCrypto =
+    params && params.searchParams && params.searchParams.isCrypto
+    ? params.searchParams.isCrypto
+    : "";
+
+  // console.log("payment type " + paymentType)
       
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode, isCrypto };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -63,7 +69,7 @@ export default function CheckoutFiat(params: any) {
       if (!validateTokenData) {
         throw new Error("Invalid token data");
       }
-      console.log(validateTokenData)
+      //console.log(validateTokenData)
       if (shouldUserPay(validateTokenData)) {
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
@@ -172,7 +178,7 @@ export default function CheckoutFiat(params: any) {
     setShowInfoModal(true);
   }
   
-  const changeStripeClientSecret = (newDiscount:string) => {
+  const changeStripeClientSecret = (newDiscount:string, newTier:number = tier) => {
     const PRODUCT_CATEGORY = "Vacabee Membership";
 
     axios.post(
@@ -186,7 +192,7 @@ export default function CheckoutFiat(params: any) {
     ).then(()=>{
       axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier, type: paymentType, discountCode:newDiscount },
+        { tier:newTier, type: paymentType, discountCode:newDiscount },
         getAxiosConfig(17000)
       ).then(async (res1) => {
             if(res1.status == 200){
@@ -201,7 +207,7 @@ export default function CheckoutFiat(params: any) {
         .catch(error => {
           axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-            { tier, type: paymentType },
+            { tier:newTier, type: paymentType },
             getAxiosConfig(17000)
           ).then(async (res1) => {
                 if(res1.status == 200){
@@ -222,7 +228,7 @@ export default function CheckoutFiat(params: any) {
     }).catch(()=>{
       axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier, type: paymentType },
+        { tier:newTier, type: paymentType },
         getAxiosConfig(17000)
       ).then(async (res1) => {
             if(res1.status == 200){

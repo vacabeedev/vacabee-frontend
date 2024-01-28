@@ -93,7 +93,7 @@ export const SignInWeb2 = () => {
         if (response.data.hasNft || response.data.isBoomerang) {
           router.push("/home");
         } else {
-          router.push("/membership");
+          router.push(`/checkout?type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
         }
       } else {
         setError("An error occured. Please check credentials and try again.");

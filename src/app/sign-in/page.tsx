@@ -31,9 +31,7 @@ export default function SignIn() {
         router.push("/home");
       } else if (shouldUserPay(validateTokenData)) {
         if(validateTokenData?.isWeb3){
-          router.push("/membership-crypto");
-        }else{
-          router.push("/membership");
+          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true' : ""}&type=MEMBERSHIP&tier=0`);
         }
       } else {
         setValidated(true);

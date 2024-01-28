@@ -241,12 +241,10 @@ export const SignUpWeb3 = (objectIn: any) => {
 
       if (tier >= 0) {
         router.push(
-          `/checkout-crypto?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
+          `/checkout?isCrypto=true&tier=${tier}&discountCode=${discountCode}&isCrypto=true&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
         );
       } else {
-        router.push(
-          `/membership?${referralId}&discountCode=${discountCode}&${ghlOportunityId}`
-        );
+        router.push(`/checkout?isCrypto=true&${referralId}&discountCode=${discountCode}&type=MEMBERSHIP&tier=0`);
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {
