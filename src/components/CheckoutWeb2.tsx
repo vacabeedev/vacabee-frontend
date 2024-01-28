@@ -31,6 +31,8 @@ import { priceGhlOpportunity } from "@/util/ghl";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 
+let newTierLet = -1;
+
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
   setInfoStripeModalError,
@@ -48,6 +50,10 @@ export const CheckoutWeb2 = ({objectIn,
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
   // console.log(objectIn);
+
+  if(newTierLet < 0){
+    newTierLet = tier;
+  }
 
   const stripe = useStripe();
   const elements = useElements();
@@ -92,7 +98,7 @@ export const CheckoutWeb2 = ({objectIn,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${newTier}&type=${paymentType}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${newTierLet}&type=${paymentType}` || "",
       },
     });
 
@@ -147,7 +153,7 @@ export const CheckoutWeb2 = ({objectIn,
     setStatus("");
     setErrorDc("");
     setDiscountCode("");
-    changeStripeClientSecret("",event.update ? event.newTier : newTier);
+    changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
     const tierPrices = await getTierPrices(paymentType, "USD");
 
     if (!(tierPrices && tierPrices.length <= 4)) {
@@ -206,7 +212,7 @@ export const CheckoutWeb2 = ({objectIn,
       setTiersLoaded(true);
 
       setStatus(`${description}`);
-      changeStripeClientSecret(discountCode, e.update ? e.newTier : newTier);
+      changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
       setShowClearCode(true);
     } catch {
       setErrorDc("The code is not active.");
@@ -296,7 +302,7 @@ export const CheckoutWeb2 = ({objectIn,
       try {
         // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
         await priceGhlOpportunity(
-          tierPrices[newTier == "0" ? 0 : newTier == "1" ? 1 : newTier == "3" ? 3 : 2]
+          tierPrices[newTierLet]
         );
       } catch {}
     };
@@ -313,7 +319,7 @@ export const CheckoutWeb2 = ({objectIn,
     try {
       // const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode, "ETH");
       const chargeCode = await getCoinbaseChargeCodeMembership(
-        newTier,
+        newTierLet,
         paymentType,
         discountCode,
         "USD"
@@ -333,7 +339,7 @@ export const CheckoutWeb2 = ({objectIn,
   };
   const checkStatus = () => {
     router.push(
-      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTier}`
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTierLet}`
     );
   };
 
@@ -344,7 +350,7 @@ export const CheckoutWeb2 = ({objectIn,
   const coinbaseChargeSuccess = (messageData: any) => {
     console.log("Coinbase success " + messageData);
     router.push(
-      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTier}`
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTierLet}`
     );
   };
   const coinbaseChargeFailed = (messageData: any) => {
@@ -356,7 +362,7 @@ export const CheckoutWeb2 = ({objectIn,
   const coinbaseChargePayment = (messageData: any) => {
     console.log("Coinbase payment " + messageData);
     router.push(
-      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTier}`
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTierLet}`
     );
   };
 
@@ -394,9 +400,11 @@ export const CheckoutWeb2 = ({objectIn,
           onClick={()=>{
             if(showClearCode){
               setNewTier(0);
+              newTierLet = 0;
               checkDiscountCode({newTier:0,update:true});
             }else{
               setNewTier(0);
+              newTierLet = 0;
               clearDiscountCode({newTier:0,update:true});
             }
           }}>
@@ -422,9 +430,11 @@ export const CheckoutWeb2 = ({objectIn,
           onClick={()=>{
             if(showClearCode){
               setNewTier(1);
+              newTierLet = 1;
               checkDiscountCode({newTier:1,update:true});
             }else{
               setNewTier(1);
+              newTierLet = 1;
               clearDiscountCode({newTier:1,update:true});
             }
           }}>
@@ -450,9 +460,11 @@ export const CheckoutWeb2 = ({objectIn,
           onClick={()=>{
             if(showClearCode){
               setNewTier(3);
+              newTierLet = 3;
               checkDiscountCode({newTier:3,update:true});
             }else{
               setNewTier(3);
+              newTierLet = 3;
               clearDiscountCode({newTier:3,update:true});
             }
           }}>
@@ -534,7 +546,7 @@ export const CheckoutWeb2 = ({objectIn,
               try {
                 const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  { tier:newTier, type: paymentType, discountCode },
+                  { tier:newTierLet, type: paymentType, discountCode },
                   getAxiosConfig(17000)
                 );
 
@@ -556,7 +568,7 @@ export const CheckoutWeb2 = ({objectIn,
             onApprove={async (data, actions) => {
               try {
                 router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${newTier}&type=${paymentType}`
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${newTierLet}&type=${paymentType}`
                 );
               } catch (error) {
                 console.error(error);
