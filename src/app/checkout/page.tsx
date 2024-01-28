@@ -1,5 +1,6 @@
 "use client";
-import "../../styles/pages/_sign-up.scss";
+// import "../../styles/pages/_sign-up.scss";
+import "../../styles/pages/_checkout.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
@@ -30,7 +31,7 @@ export default function CheckoutFiat(params: any) {
       ? params.searchParams.tier
       : 0;
       
-  if (tier > 1) {
+  if (tier > 1 && tier!=3) {
     tier = 1;
   }
 
@@ -45,16 +46,22 @@ export default function CheckoutFiat(params: any) {
     : "";
 
   const paymentType =
-  params && params.searchParams && params.searchParams.type
+    params && params.searchParams && params.searchParams.type
     ? params.searchParams.type
     : "";
-  console.log("payment type " + paymentType)
+      
+  const isCrypto =
+    params && params.searchParams && params.searchParams.isCrypto
+    ? params.searchParams.isCrypto
+    : "";
+
+  // console.log("payment type " + paymentType)
       
   const oppGhl =
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode, isCrypto };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -62,7 +69,7 @@ export default function CheckoutFiat(params: any) {
       if (!validateTokenData) {
         throw new Error("Invalid token data");
       }
-      console.log(validateTokenData)
+      //console.log(validateTokenData)
       if (shouldUserPay(validateTokenData)) {
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
@@ -171,7 +178,7 @@ export default function CheckoutFiat(params: any) {
     setShowInfoModal(true);
   }
   
-  const changeStripeClientSecret = (newDiscount:string) => {
+  const changeStripeClientSecret = (newDiscount:string, newTier:number = tier) => {
     const PRODUCT_CATEGORY = "Vacabee Membership";
 
     axios.post(
@@ -185,7 +192,7 @@ export default function CheckoutFiat(params: any) {
     ).then(()=>{
       axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier, type: paymentType, discountCode:newDiscount },
+        { tier:newTier, type: paymentType, discountCode:newDiscount },
         getAxiosConfig(17000)
       ).then(async (res1) => {
             if(res1.status == 200){
@@ -200,7 +207,7 @@ export default function CheckoutFiat(params: any) {
         .catch(error => {
           axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-            { tier, type: paymentType },
+            { tier:newTier, type: paymentType },
             getAxiosConfig(17000)
           ).then(async (res1) => {
                 if(res1.status == 200){
@@ -221,7 +228,7 @@ export default function CheckoutFiat(params: any) {
     }).catch(()=>{
       axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier, type: paymentType },
+        { tier:newTier, type: paymentType },
         getAxiosConfig(17000)
       ).then(async (res1) => {
             if(res1.status == 200){
@@ -251,20 +258,17 @@ export default function CheckoutFiat(params: any) {
   return (
     <>
       <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
-        <div className="signup w-full  pt-8 justify-center items-center text-center ">
-          <div className="signup--logo pb-6  ">
+        <div className="checkout w-full   ">
+          <div className="checkout--header flex justify-left items-center content-center  ">
             <Image
-              className="mx-auto"
               src={vacabeeLogo}
               width={200}
               height={70}
               alt="Logo Vacabee"
             />
           </div>
-          <div className="signup--title">
-            <h1 className="text-white font-bold">Get Started</h1>
-          </div>
-          <nav
+         
+          {/* <nav
             className="flex items-center flex-col justify-center"
             aria-label="Progress"
           >
@@ -304,8 +308,8 @@ export default function CheckoutFiat(params: any) {
                 </li>
               ))}
             </ol>
-          </nav>
-          <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
+          </nav> */}
+          <div className="checkout--content  mx-auto content-center  justify-center items-center ">
             <Elements
               options={options as StripeElementsOptions}
               stripe={stripePromise}

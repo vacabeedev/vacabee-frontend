@@ -92,9 +92,7 @@ export default function Home() {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
         if (validateTokenData.isWeb3) {
-          router.push("/membership-crypto");
-        } else {
-          router.push("/membership");
+          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true' : ""}&type=MEMBERSHIP&tier=0`);
         }
       } else {
         setIsWeb3(validateTokenData.isWeb3);
@@ -232,9 +230,7 @@ export default function Home() {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
         if (validateTokenData.isWeb3) {
-          router.push("/membership-crypto");
-        } else {
-          router.push("/membership");
+          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true' : ""}&type=MEMBERSHIP&tier=0`);
         }
       } else {
         setIsWeb3(validateTokenData.isWeb3);

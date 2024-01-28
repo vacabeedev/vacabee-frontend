@@ -16,7 +16,7 @@ import { getTokenEmailOnBackend } from "@/util/auth";
 
 import digiWallet from "../public/icons/digital-wallet.svg";
 
-import "../styles/pages/_sign-up.scss";
+import "../styles/pages/_sign-in.scss";
 import "../styles/_button.scss";
 import Image from "next/image";
 //import useSignMessage from '@/app/web3-stuff/hooks/signMessage';
@@ -96,7 +96,7 @@ export const SignInWeb3 = () => {
         if (response.data.hasNft) {
           router.push("/home");
         } else {
-          router.push("/membership-crypto");
+          router.push(`/checkout?isCrypto=true&type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
         }
       }
       //   setLoginEnabled(true);
@@ -181,11 +181,9 @@ export const SignInWeb3 = () => {
         id="test"
         onClick={!isActive ? connectNewWalletLocal : loginFunctionWeb3}
         disabled={!loginEnabled}
-        className="btn2 inline-flex text-center gap-2 justify-center"
+        className="signin--connectBtn inline-flex text-center gap-2 justify-center"
       >
-        {!isActive ? <>Connect wallet</> : <>Log in using wallet</>}
-
-        {!loginEnabled ? (
+         {!loginEnabled ? (
           <>
             <svg
               aria-hidden="true"
@@ -207,6 +205,9 @@ export const SignInWeb3 = () => {
         ) : (
           <Image src={digiWallet} width={25} height={25} alt="backtolanding" />
         )}
+        {!isActive ? <>Connect wallet</> : <>Log in using wallet</>}
+
+       
       </button>
       
       {error && (<>
@@ -235,27 +236,27 @@ export const SignInWeb3 = () => {
 
       {showModalWallets ? (
         <>
-          <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="relative w-auto my-6 mx-auto max-w-3xl">
+          <div className="modalWeb3 ">
+            <div className="modalWeb3--content ">
               {/*content*/}
-              <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="modalWeb3--header border-0 rounded-3xl items-center  relative flex flex-col w-full outline-none focus:outline-none">
                 {/*header*/}
-                <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                  <h3 className="text-xl text-center font-semibold">
-                    Please choose desired Wallet
+                <div className="flex w-auto ">
+                  <h3 className="modalWeb3--title pb-2">
+                    Choose Your Desired Wallet
                   </h3>
                 </div>
                 {/*body*/}
-                <div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
+                <div className="flex items-center w-auto ">
                   <WalletChoice
                     connectionType={connectionType}
                     setConnectionType={setConnectionType}
                     closeModal={hideModalWallets}
                   />
                 </div>
-                <div className="flex items-center w-2/3 mx-auto justify-center items-center p-6 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex items-center  mx-auto justify-center ">
                   <button
-                    className="btn2 background-transparent font-bold py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    className="modalWeb3--closeBtn "
                     onClick={hideModalWallets}
                   >
                     Close
@@ -264,7 +265,7 @@ export const SignInWeb3 = () => {
               </div>
             </div>
           </div>
-          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+          <div className="modalWeb3--opacity "></div>
         </>
       ) : null}
     </>

@@ -127,36 +127,40 @@ export default function SignUp(params: any) {
     <div
       className={
         activeTab === "web2"
-          ? "container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed"
-          : "container web3bckg w-full  mx-auto flex bg-cover bg-center bg-fixed"
+          ? "container web2bckg "
+          : "container web3bckg "
       }
     >
-      <div className="signup w-full  pt-8 justify-center items-center text-center ">
-        <div className="signup--logo pb-6  ">
-          <Image
-            className="mx-auto"
-            src={vacabeeLogo}
-            width={200}
-            height={70}
-            alt="Logo Vacabee"
-          />
-        </div>
+      <div className="signup w-full ">
+          <div className="signup--header flex items-center content-center justify-left ">
+            <a
+              href="https://www.vacabee.com"
+            >
+              <Image
+                src={vacabeeLogo}
+                width={200}
+                height={70}
+                alt="Logo Vacabee"
+              />
+              </a>
+          </div>
         <div className="signup--title">
-          <h1 className="text-white font-bold p-2">Get Started</h1>
+          <h1>Get Started</h1>
         </div>
+        <div className="signup--steps">
         <nav
           className="flex items-center flex-col justify-center"
           aria-label="Progress"
         >
-          <p className="text-sm font-bold text-white">
+          <p className="signup--stepsTitle">
             Step {steps.findIndex((step) => step.status === "current") + 1} of{" "}
-            {steps.length} - Sign Up
+            {steps.length} | Sign Up
           </p>
-          <ol role="list" className="mt-2 flex items-center space-x-5">
+          <ol role="list" className="signup--stepsList space-x-3">
             {steps.map((step) => (
               <li key={step.name}>
                 {step.status === "complete" ? (
-                  <p className="block h-2.5 w-2.5 rounded-full bg-yellow-600">
+                  <p className="signup--stepPoint">
                     <span className="sr-only">{step.name}</span>
                   </p>
                 ) : step.status === "current" ? (
@@ -168,16 +172,16 @@ export default function SignUp(params: any) {
                       className="absolute flex h-5 w-5 p-px"
                       aria-hidden="true"
                     >
-                      <span className="h-full w-full rounded-full bg-white" />
+                      <span className="signup--stepDot h-full w-full rounded-full" />
                     </span>
                     <span
-                      className="relative block h-2.5 w-2.5 rounded-full bg-yellow-600"
+                      className="signup--stepPoint"
                       aria-hidden="true"
                     />
                     <span className="sr-only">{step.name}</span>
                   </p>
                 ) : (
-                  <p className="block h-2.5 w-2.5 rounded-full bg-gray-100 ">
+                  <p className="signup--stepPoint ">
                     <span className="sr-only">{step.name}</span>
                   </p>
                 )}
@@ -185,16 +189,18 @@ export default function SignUp(params: any) {
             ))}
           </ol>
         </nav>
-        <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl ">
-          <h2 className="font-bold m-3">Create your account now</h2>
+        </div>
+        
+        <div className="signup--content  mx-auto content-center  justify-center items-center ">
+          <h2 className="signup--contentTitle">Create your account</h2>
 
-          <div className="signup--tabs mx-auto flex flex-row bg-white w-1/2 rounded-full mb-5">
+          <div className="signup--tabs mx-auto flex flex-row   mb-5">
             <button
               onClick={handleWeb2}
               className={
                 activeTab == "web2"
-                  ? "bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"
-                  : " p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"
+                  ? "signup--activeTab1  basis-1/2"
+                  : "signup--passiveTab1  basis-1/2 "
               }
             >
               Web2
@@ -203,8 +209,8 @@ export default function SignUp(params: any) {
               onClick={handleWeb3}
               className={
                 activeTab == "web3"
-                  ? "bg-white p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"
-                  : " p-2 basis-1/2 hover:bg-white  m-1 rounded-full font-bold"
+                  ? "signup--activeTab2  basis-1/2"
+                  : "signup--passiveTab2  basis-1/2"
               }
             >
               Web3
@@ -225,21 +231,22 @@ export default function SignUp(params: any) {
             // </Web3ContextProviderNsfw>
           }
 
-          <div className="text-center  text-gray-900 text-sm pt-5 pb-5">
-            Have an account?
+          <div className="signup--alreadyAcc text-center">
+           <p>Already have an account?</p> 
             <Link
               href="/sign-in"
               passHref={true}
               className="font-bold text-base "
               legacyBehavior
             >
-              <a className="ml-1 font-bold text-base hover:underline"> Login</a>
+              <a> Log In</a>
             </Link>
+            <hr />
           </div>
           <div className="signup--support flex justify-center">
             <a
               href="mailto:support@vacabee.com"
-              className="text-gray-900 text-center text-xs  mb-2 pt-1 pb-2 border-t-2 border-zinc-600 hover:underline"
+              className=" hover:underline"
             >
               support@vacabee.com
             </a>

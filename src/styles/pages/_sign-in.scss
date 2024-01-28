@@ -1,7 +1,10 @@
 
 .container1{
-    background-image: url(../../public/images/signin-bckg.png);
+    background: url(../../public/images/singup-background.webp) rgba(0, 0, 0, 0.447);
+    background-color: #00000062;
     background-repeat: no-repeat; 
+    background-blend-mode: multiply;
+    background-size: cover;
     max-width: 100%;
     max-height: 100%;
     min-height: 100vh;
@@ -21,126 +24,374 @@
 }
 
 .signin{
-  min-height: 100vh;
-  max-width: 100%;
-  max-height: 100%;
-  padding-bottom: 100px;
-    &--form{
-        background: rgba(251, 251, 251, 0.80)
+  // min-height: 100vh;
+  // max-width: 100%;
+  // max-height: 100%;
+ 
+  
+  &--header{
+    background-color: #000;
+    min-height: 78px;
+    padding: 0px 40px;
+  }
+  &--title{
+    h1{
+      font-size: 92px;
+      font-weight: bold;
+      color: #fff;
+      text-align: left;
     }
-    &--content{
-        height: 90%;   
-        margin-left: 80px;
-        margin-right: 80px;
+    h2{
+      font-size: 72px;
+      font-weight: bold;
+      color: #fff;
+      line-height: 72px;
+      text-align: left;
     }
-    &--withoutAcc{
-      a{
-        font-weight: bold;
-      }
+    p{
+      margin-top: 60px;
+      font-size: 24px;
+      color: #fff;
+      text-align: left;
     }
+  }
 
-}
+  &--form{
+    backdrop-filter: blur(16.5px);
+    -webkit-backdrop-filter:blur(16.5px);
+    background: rgba(33, 33, 33, 0.6);
+    padding: 60px 40px;
+    border-radius: 15px;
+    box-shadow: 16px 4px 27px 0px rgba(0,0,0,0.28);
+    input{
+      border-radius: 10px;
+      text-align: left;
+    }
+  }
+  
+  &--content{
+    // padding: 20vh 10vw;
+    padding: 10vh 120px 4vh 120px;
+  }
+  &--withoutAcc{
+    margin-top: 40px;
+    p{
+      font-style: italic;
+      font-weight: 300;
+      color: #fff;
+      padding: 0px;
+      font-size: 14px;
+    }
+    a{
+      padding-top: 10px;
+      font-weight: bold;
+      color: #fff;
+      font-size: 14px;
+      // border-bottom: 1px solid rgba(200, 200, 200, 0.88);
+    }
+    hr{
+      width: 40%;
+      border-color: rgba(200, 200, 200, 0.88);
+      margin: 0 auto;
+    }
+  }
+  &--support{
+    a{
+      padding-top: 10px;
+      
+      color: #fff;
+      font-style: italic;
+      font-size: 14px;
 
+    }
+  }
+  &--formTitle{
+    color: #fff;
+    text-align: center;
+    font-size: 24px;
+  }
+  &--inputEmail{
+      background: url(../../public/icons/mail.png) no-repeat scroll 10px 10px;
+      padding-left:40px;
+      margin: 20px 0px;
+      border-radius: 10px;
+      background-color: #fff;
+  }
+  &--inputPassword{
+    background: url(../../public/icons/lock.png) no-repeat scroll 10px 10px;
+    padding-left:40px;
+    border-radius: 10px;
+    background-color: #fff;
+  }
+  &--forgotPass{
+    font-size: 14px;
+    margin-top: 15px;  
+    color: #fff;
+    font-style: italic;
+  }
 
-.btn {
+  &--otherTitle{
+    color: #fff;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 26px;
+    font-size: 24px;
+  }
+  &--btn {
     padding: 10px 40px;
     margin-top: 10px !important;
     font-size: 16px;
     font-weight: 800;
     background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
-    border-radius: 40px;
+    border-radius: 10px;
     color: black;
     margin: auto;
     width: 100%;
     white-space: nowrap;
   }
-  .btn:hover{
+  &--btn:hover{
     background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
-  @media only screen and (min-width: 150px) and (max-width: 1200px) {
-    .btn {
-      padding: 15px 55px;
-    }
-  }
-  .btn2 {
-    padding: 10px 40px;
-    margin-top: 10px !important;
+  &--connectBtn{
+    padding: 10px 10px;
+    background-color: #1E1E1E;
+    color: #fff;
     font-size: 16px;
-    font-weight: 600;
-    background-color: #fff;
-    border-radius: 40px;
-    color: black;
-    margin: auto;
     width: 100%;
-    white-space: nowrap;
+    border-radius: 10px;
+    box-shadow: 01px 1px 10px 1px rgba(255,255,255, 0.05);
+    path{
+      fill: #fff !important; 
+    }
+  &:hover{
+    background-color: #f3a719;
   }
-  .btn2:hover{
-    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
-  @media only screen and (min-width: 900px) and (max-width: 2200px) {
+
+}
+// START MODAL WEB 3
+
+.modalWeb3{
+  border-radius: 15px;
+  backdrop-filter: blur(2px);
+  background-color: transparent;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: fixed;
+  inset: 0px;
+  &--content{
+    background: rgba(33, 33, 33, 0.72);
+    border-radius: 15px;
+    padding: 60px 40px; 
+  }
+  &--title{
+    font-size: 24px;
+    color: #fff;
+    text-align: center;
+  }
+  &--closeBtn{
+    font-weight: bold;
+    color: #fff;
+    padding-top: 20px;
+    font-size: 21px;
+  }
+  &--closeBtn:hover{
+    color: #f3a719;
+  }
+
+  &--opacity{
+    border-radius: 15px;
+    opacity: 0.55;
+    position: fixed;
+    inset: 0px;
+    z-index: 40;
+    background: rgba(0 , 0, 0, 0.82);
+  }
+}
+
+
+
+// END MODAL WEB 3
+// ------------- RESPONSIVE -------------
+
+ 
+
+  //width
+
+
+
+  @media only screen and (min-width: 1200px) and (max-width: 1450px) {
   .signin{
-      &--title{
-      width: 50%;
-        padding-left: 5px;
-        padding-right: 5px;
-
+    &--content{
+      padding: 10vh 80px 4vh 80px;
+    }
+    &--title{
+      
+      h1{
+        font-size: 72px;
       }
-  }  
-
-            
-
-  }
-  @media only screen and (min-width: 150px) and (max-width: 650px) {
-    .signinn--back{
-     padding-top: 5px;
-     padding-right: 0px;
-     font-size: 14px;
-    }
-   
-    .signin{
-       &--title{
-      padding-right: 20px;
-      padding-left: 20px;
-    }
-     &--content{
-        margin-top: -20px;
-        flex-basis: 95%;
+      h2{
+        font-size: 64px;
+        line-height: 64px;
+      }
+      p{
+        margin-top: 40px;
+        font-size: 22px;
+      }
     }
     &--form{
-      width: 100%;
-      flex-basis: 95% !important;
-      padding: 25px;
-  
-   }
+      padding: 40px 30px;
+    }
+  }  
+}
+@media only screen and (min-width: 650px) and (max-width: 1200px) and (max-height: 950px) {
+  .signin{
+    &--content{
+      padding: 10vh 80px 4vh 80px !important;
     }
   }
-  @media only screen and (max-width: 900px) {
+}
+  @media only screen and (min-width: 900px) and (max-width: 1200px) {
     .signin{
-      &--logo{
-      img{
-        width: 150px;
+     
+      &--content{
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+      &--title{
+        width: 50%;
+        h1{
+          font-size: 66px;
+        }
+        h2{
+          font-size: 46px;
+          line-height:  46px;
+        }
+        p{
+          margin-top: 35px;
+          font-size: 20px;
+        }
+      }
+      &--form{
+        width: 50%;
+        margin: 0px 20px;
+        padding: 40px 40px;
+      }
+      &--formTitle{
+        font-size: 20px;
+      }
+      &--otherTitle{
+        margin-top: 40px;
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+      &--withoutAcc{
+        margin-top: 20px;
       }
     }
-     &--content{
+  }
+
+  @media only screen and (min-width: 500px) and (max-width: 900px) {
+    .signin{
+      &--header{
+        justify-content: center;
+        min-height: 65px;
+      }
+      &--content{
+        padding: 4vh 40px;
+        justify-content: center;
         flex-wrap: wrap;
-        align-content:center;
-        margin-left: 5px;
-        margin-right: 5px;
-        
-     }
-     &--title{
-        text-align: center;
-        padding-bottom: 30px;
-        padding-left: 5px;
-        padding-right: 5px;
+      }
+      
+      &--title{
+        padding-bottom: 20px;
         h1{
-            font-size: 30px !important;
+          font-size: 58px;
+          text-align: center;
         }
-     }
-     &--form{
-        width: 100%;
-        flex-basis: 80%;
-        padding: 25px;
-     }
+        h2{
+          font-size: 40px;
+          line-height: 40px;
+          text-align: center;
+        }
+        p{
+          margin-top: 20px;
+          font-size: 20px;
+          text-align: center;
+        }
+      }
+      &--form{
+        padding: 25px 30px;
+      }
+      
     }
-   }
+  }
+            
+  @media only screen and (min-width:150px) and (max-width: 500px) {
+    .signin{
+      &--header{
+        justify-content: center;
+        min-height: 55px;
+        img{
+          
+          width: 150px;
+        }
+      }
+      &--content{
+        padding: 4vh 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      
+      &--title{
+        padding-bottom: 20px;
+        h1{
+          font-size: 34px;
+          text-align: center;
+        }
+        h2{
+          font-size: 26px;
+          line-height: 26px;
+          text-align: center;
+        }
+        p{
+          margin-top: 18px;
+          font-size: 18px;
+          text-align: center;
+        }
+      }
+      &--form{
+        padding: 20px 15px;
+      }
+      &--formTitle{
+        font-size: 18px;
+      }
+      &--otherTitle{
+        margin-top: 30px;
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+      &--withoutAcc{
+        margin-top: 15px;
+      }
+    }
+    .modalWeb3{
+      &--content{
+        padding: 40px 30px;
+      }
+      &--title{
+        font-size: 18px; 
+      }
+      &--closeBtn{
+        font-size: 18px;
+      }
+    }
+
+  }
+            
+
+  

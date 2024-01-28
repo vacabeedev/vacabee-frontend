@@ -31,9 +31,7 @@ export default function SignIn() {
         router.push("/home");
       } else if (shouldUserPay(validateTokenData)) {
         if(validateTokenData?.isWeb3){
-          router.push("/membership-crypto");
-        }else{
-          router.push("/membership");
+          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true' : ""}&type=MEMBERSHIP&tier=0`);
         }
       } else {
         setValidated(true);
@@ -104,54 +102,45 @@ export default function SignIn() {
         async
         defer
       ></script>
-      <div className="container1 w-full h-full mx-auto flex bg-cover bg-center  ">
-        <div className="signin w-full   pt-2 justify-center items-center  ">
-          <div className="signin--header flex items-center justify-between p-8 ">
-            <div className="signin--logo">
+      <div className="container1 w-full h-full mx-auto flex  ">
+        <div className="signin w-full  justify-center items-center  ">
+          <div className="signin--header flex items-center content-center justify-left ">
+            <a
+              href="https://www.vacabee.com"
+            >
               <Image
                 src={vacabeeLogo}
                 width={200}
                 height={70}
                 alt="Logo Vacabee"
               />
-            </div>
-            <a
-              className="signinn--back hover:text-amber-300 pr-6  pt-1 text-white"
-              href="https://www.vacabee.com"
-            >
-              <Image
-                src={landingIcon}
-                width={40}
-                height={40}
-                alt="Logo Vacabee"
-              />
-            </a>
+              </a>
           </div>
-          <div className="signin--content flex  justify-center  items-center ">
+          <div className="signin--content flex justify-between  items-center content-center">
             <div className="signin--title">
-              <h1 className="text-white text-center  font-bold text-6xl sm:text-6xl">
-                Welcome to the{" "}
-                <span className="text-amber-400 font-bold ">Vacabee</span>{" "}
-                community!
+              <h1 >
+               Hey there!
               </h1>
+              <h2>Welcome to <br/> Vacabee Family!</h2>
+              <p>Your Key to Next-Level Exploration!</p>
             </div>
-            <div className="signin--form bg-white p-12  rounded-3xl text-left ">
+            <div className="signin--form b text-left ">
               {!forgotPassword ? (
                 <>
                   <SignInWeb2 />
-                  <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+                  <div className="signin--forgotPass">
                     <a
                       className="  hover:underline"
                       onClick={handleForgotPassword}
                       style={{ cursor: "pointer" }}
                     >
-                      Forgot password?
+                      I forgot my password?
                     </a>
                   </div>
                 </>
               ) : (
                 <>
-                  <h2>Enter your email</h2>
+                  <h2 className="signin--formTitle">Enter your email</h2>
                   <form>
                     <input
                       type="email"
@@ -161,7 +150,7 @@ export default function SignIn() {
                       autoComplete="email"
                       required
                       placeholder="Your email"
-                      className="signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2"
+                      className="signin--inputEmail  p-2 text-center w-full placeholder-gray-500 "
                     />
                     {error && (
                       <p className="text-rose-600 pt-2 text-sm text-center">
@@ -172,12 +161,12 @@ export default function SignIn() {
                       type="submit"
                       disabled={!loginEnabled}
                       onClick={resetPasswordFunction}
-                      className="btn"
+                      className="signin--btn"
                     >
                       Reset Password
                     </button>
                   </form>
-                  <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+                  <div className="text-center text-white italic text-sm mt-3 mb-5 hover:underline">
                     <a
                       onClick={handleForgotPasswordOff}
                       style={{ cursor: "pointer" }}
@@ -187,7 +176,7 @@ export default function SignIn() {
                   </div>
                 </>
               )}
-              <h2>Other login options</h2>
+              <h2 className="signin--otherTitle">Other Log In Options</h2>
 
               {/* <Web3ContextProvider>
 								<SignInWeb3 />
@@ -197,24 +186,25 @@ export default function SignIn() {
               <SignInWeb3 />
               {/* </Web3ContextProviderNsfw> */}
 
-              <div className="signin--withoutAcc text-center  text-gray-800 text-sm mt-5">
-                Don`t have an account? <br />
+              <div className="signin--withoutAcc text-center">
+                <p>Don`t have an account? </p>
                 <Link
                   href="/sign-up"
                   passHref={true}
-                  className="font-bold text-base "
+                  className="font-bold"
                   legacyBehavior
                 >
-                  <a className=" font-bold text-base hover:underline">
+                  <a className=" font-bold hover:underline">
                     {" "}
                     Sign up{" "}
                   </a>
                 </Link>
+                <hr/>
               </div>
               <div className="signin--support flex justify-center">
                 <a
                   href="mailto:support@vacabee.com"
-                  className="text-gray-900 text-center mt-2 pt-2 border-t-2 border-zinc-600 hover:underline"
+                  className=" hover:underline"
                 >
                   support@vacabee.com
                 </a>

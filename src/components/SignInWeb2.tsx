@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import React from "react";
 import "../styles/pages/_sign-in.scss";
-import "../styles/_button.scss";
 
 import Image from "next/image";
 import eyeIcon from "../public/icons/password_eye.svg";
@@ -94,7 +93,7 @@ export const SignInWeb2 = () => {
         if (response.data.hasNft || response.data.isBoomerang) {
           router.push("/home");
         } else {
-          router.push("/membership");
+          router.push(`/checkout?type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
         }
       } else {
         setError("An error occured. Please check credentials and try again.");
@@ -154,7 +153,7 @@ export const SignInWeb2 = () => {
 
   return (
     <>
-      <h2 className="pb-2">Login with email</h2>
+      <h2 className="signin--formTitle">Log In With Email</h2>
 
       <form>
         <input
@@ -165,7 +164,7 @@ export const SignInWeb2 = () => {
           autoComplete="email"
           required
           placeholder="Your email"
-          className="signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-2"
+          className="signin--inputEmail p-2 text-center w-full placeholder-gray-500 "
         />
         <input
           type={passwordVisible ? "text" : "password"}
@@ -175,7 +174,7 @@ export const SignInWeb2 = () => {
           autoComplete="password"
           required
           placeholder="Password"
-          className="signin--inputPassword p-2 text-center border  rounded-3xl w-full placeholder-gray-500"
+          className="signin--inputPassword p-2 text-center w-full placeholder-gray-500"
         />
 
         <i
@@ -210,9 +209,9 @@ export const SignInWeb2 = () => {
           disabled={!loginEnabled}
           //onClick={loginFunction}
           onClick={verifyCaptchaToken}
-          className="btn "
+          className="signin--btn "
         >
-          Login
+          Log in
         </button>
 
       </form>

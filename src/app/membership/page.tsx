@@ -432,7 +432,7 @@ export default function Membership(params: any) {
                     <Link
                       href={
                         isWeb3
-                          ? "/checkout-crypto?tier=" +
+                          ? "/checkout?isCrypto=true&tier=" +
                             0 +
                             `&type=MEMBERSHIP` +
                             `&currency=USD` +
@@ -440,7 +440,7 @@ export default function Membership(params: any) {
                               ? ""
                               : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
-                          : "/checkout-fiat?tier=" +
+                          : "/checkout?tier=" +
                             0 +
                             `&type=MEMBERSHIP` +
                             `&currency=USD` +
@@ -765,7 +765,7 @@ export default function Membership(params: any) {
                               ? ""
                               : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
-                          : "/checkout-fiat?tier=" +
+                          : "/checkout?tier=" +
                             1 +
                             `&type=MEMBERSHIP` +
                             `&currency=USD` +

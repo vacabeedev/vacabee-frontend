@@ -17,6 +17,8 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 import axios from "axios";
 import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
+import { isMobile } from "react-device-detect";
+
 import {
   PayPalScriptProvider,
   PayPalButtons,
@@ -26,6 +28,8 @@ import {
 } from "@paypal/react-paypal-js";
 import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
+import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
+import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
@@ -35,14 +39,15 @@ export const CheckoutWeb2 = ({objectIn,
     objectIn: any;
     showInfoStripeModal:(e: any) => void;
     setInfoStripeModalError:(e: any) => void;
-    changeStripeClientSecret:(e: any) => void;
+    changeStripeClientSecret:(e: any, c: any) => void;
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
   const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
-  console.log(objectIn);
+  const isCrypto = objectIn.obj1.isCrypto;
+  // console.log(objectIn);
 
   const stripe = useStripe();
   const elements = useElements();
@@ -55,6 +60,7 @@ export const CheckoutWeb2 = ({objectIn,
   const [tier1price, setTier1price] = useState("670");
   const [tier2price, setTier2price] = useState("990");
   const [tier3price, setTier3price] = useState("1990");
+  const [tier4price, setTier4price] = useState("199");
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
   let paypalIntentId = "";
@@ -86,7 +92,7 @@ export const CheckoutWeb2 = ({objectIn,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${tier}&type=${paymentType}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${newTier}&type=${paymentType}` || "",
       },
     });
 
@@ -106,6 +112,7 @@ export const CheckoutWeb2 = ({objectIn,
 
   const paymentElementOptions = {
     layout: "tabs",
+    
   };
 
   async function applyDiscountCode(discountCode: string, currency: string) {
@@ -125,35 +132,39 @@ export const CheckoutWeb2 = ({objectIn,
   const [status, setStatus] = useState("");
   const [errorDc, setErrorDc] = useState("");
   const [showClearCode, setShowClearCode] = useState(false);
+  const [newTier, setNewTier] = useState(tier);
+  
+  const [selectedCryptoPayment, setSelectedCryptoPayment] = useState(isCrypto ? true : false);
 
   function handleDiscountCodeChange(event: any) {
     setDiscountCode(event.target.value);
   }
 
   async function clearDiscountCode(event: any) {
-    event.preventDefault();
+    if(!event?.update){event.preventDefault()};
     setShowClearCode(false);
     setTiersLoaded(false);
     setStatus("");
     setErrorDc("");
     setDiscountCode("");
-    changeStripeClientSecret("");
+    changeStripeClientSecret("",event.update ? event.newTier : newTier);
     const tierPrices = await getTierPrices(paymentType, "USD");
 
-    if (!(tierPrices && tierPrices.length <= 3)) {
+    if (!(tierPrices && tierPrices.length <= 4)) {
       return;
     }
 
     setTier1price(tierPrices[0]);
     setTier2price(tierPrices[1]);
     setTier3price(tierPrices[2]);
+    setTier4price(tierPrices[3]);
     setTiersLoaded(true);
   }
 
   const PRODUCT_CATEGORY = "Vacabee Membership";
 
   async function checkDiscountCode(e: any) {
-    e.preventDefault();
+    if(!e?.update){e.preventDefault()};
     setErrorDc("");
 
     try {
@@ -174,7 +185,7 @@ export const CheckoutWeb2 = ({objectIn,
       let tierPrices: Array<number> | null = null;
       tierPrices = await applyDiscountCode(discountCode, "USD");
       
-      if (!(tierPrices && tierPrices.length <= 3)) {
+      if (!(tierPrices && tierPrices.length <= 4)) {
         return;
       }
 
@@ -190,11 +201,12 @@ export const CheckoutWeb2 = ({objectIn,
       setTier1price(formattedPrices[0] as string);
       setTier2price(formattedPrices[1] as string);
       setTier3price(formattedPrices[2] as string);
+      setTier4price(formattedPrices[3] as string);
 
       setTiersLoaded(true);
 
       setStatus(`${description}`);
-      changeStripeClientSecret(discountCode);
+      changeStripeClientSecret(discountCode, e.update ? e.newTier : newTier);
       setShowClearCode(true);
     } catch {
       setErrorDc("The code is not active.");
@@ -229,7 +241,7 @@ export const CheckoutWeb2 = ({objectIn,
 
           tierPrices = await applyDiscountCode(discountCodeIn, "USD");
           
-          if (!(tierPrices && tierPrices.length <= 3)) {
+          if (!(tierPrices && tierPrices.length <= 4)) {
             return;
           }
 
@@ -245,6 +257,7 @@ export const CheckoutWeb2 = ({objectIn,
           setTier1price(formattedPrices[0] as string);
           setTier2price(formattedPrices[1] as string);
           setTier3price(formattedPrices[2] as string);
+          setTier4price(formattedPrices[3] as string);
 
           setTiersLoaded(true);
 
@@ -260,7 +273,7 @@ export const CheckoutWeb2 = ({objectIn,
         tierPrices = await getTierPrices(paymentType, "USD");
       }
 
-      if (!(tierPrices && tierPrices.length <= 3)) {
+      if (!(tierPrices && tierPrices.length <= 4)) {
         return;
       }
 
@@ -276,35 +289,199 @@ export const CheckoutWeb2 = ({objectIn,
       setTier1price(formattedPrices[0] as string);
       setTier2price(formattedPrices[1] as string);
       setTier3price(formattedPrices[2] as string);
+      setTier4price(formattedPrices[3] as string);
 
       setTiersLoaded(true);
 
       try {
         // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
         await priceGhlOpportunity(
-          tierPrices[tier == "0" ? 0 : tier == "1" ? 1 : 2]
+          tierPrices[newTier == "0" ? 0 : newTier == "1" ? 1 : newTier == "3" ? 3 : 2]
         );
       } catch {}
     };
     getTierPricesTemp();
   }, []);
 
-  const style = { layout: "text" };
+  
+  const [showModalCoinbase, setShowModalCoinbase] = useState(false);
+  const hideModalCoinbase = () => {
+    setShowModalCoinbase(false);
+    setShowCoinbaseButton(false);
+  };
+  const showShowModalCoinbase = async () => {
+    try {
+      // const chargeCode = await getCoinbaseChargeCodeMembership(tier, type, discountCode, "ETH");
+      const chargeCode = await getCoinbaseChargeCodeMembership(
+        newTier,
+        paymentType,
+        discountCode,
+        "USD"
+      );
+      setCoinbaseChargeId(chargeCode);
+      setShowCoinbaseButton(true);
+      setShowModalCoinbase(true);
+    } catch (err: any) {
+      if (err.response?.data?.errors) {          
+        setInfoStripeModalError(err.response?.data?.errors[0]);
+        showInfoStripeModal(true);
+      } else {
+        setInfoStripeModalError("Unknown error occured.");
+        showInfoStripeModal(true);
+      }
+    }
+  };
+  const checkStatus = () => {
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTier}`
+    );
+  };
+
+  const [showCoinbaseButton, setShowCoinbaseButton] = useState(false);
+  const [coinbaseChargeId, setCoinbaseChargeId] = useState("");
+  const [loadingCoinbase, setLoadingCoinbase] = useState(false);
+
+  const coinbaseChargeSuccess = (messageData: any) => {
+    console.log("Coinbase success " + messageData);
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTier}`
+    );
+  };
+  const coinbaseChargeFailed = (messageData: any) => {
+    console.log("Coinbase failed " + messageData);       
+    setInfoStripeModalError(messageData);
+    showInfoStripeModal(true);
+    setLoadingCoinbase(false);
+  };
+  const coinbaseChargePayment = (messageData: any) => {
+    console.log("Coinbase payment " + messageData);
+    router.push(
+      `/checkout-coinbase-loading?coinbaseIntentId=${coinbaseChargeId}&tier=${newTier}`
+    );
+  };
+
 
   return (
     <>
     <div className="checkout ">
-      <h1 className="checkout--title text-2xl font-bold mb-4">
-        Fiat Payment Options
-      </h1>
+      <div className="checkout--titles ">
+        <div className="checkout--title"  style={{ display: 'flex' }}>
+          <button className={selectedCryptoPayment ? "checkout--paymentInactive" : ""} style={isCrypto ? { width: '50%' } : { width: '100%' }}
+            onClick={()=>{
+              setSelectedCryptoPayment(false);
+            }}>
+            <h1>
+              Fiat Payment Options
+            </h1>
+          </button>
+          {
+            isCrypto &&
+            <button className={selectedCryptoPayment ? "" : "checkout--paymentInactive"} style={{ width: '50%' }} disabled={isCrypto ? false : true}
+              onClick={()=>{
+                setSelectedCryptoPayment(true);
+              }}>
+              <h1>
+              Crypto Payment Options
+              </h1>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div className="checkout--tiersBox">
+        
+        <div className={newTier==0 ? "checkout--tier0 checkout--tierActive" : "checkout--tier0"}
+          onClick={()=>{
+            if(showClearCode){
+              setNewTier(0);
+              checkDiscountCode({newTier:0,update:true});
+            }else{
+              setNewTier(0);
+              clearDiscountCode({newTier:0,update:true});
+            }
+          }}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+            <button className="checkout--tier0btn">Standard Boarding Pass</button>
+            <div className="checkout--tierImg">
+            <Image
+              className="mx-auto "
+              src={tierStandard}
+              width={123}
+              height={68}
+              alt="Standard Membership Vacabee"
+            />
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+            <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier1price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        <div className={newTier==1 ? "checkout--tier1 checkout--tierActive" : "checkout--tier1"}
+          onClick={()=>{
+            if(showClearCode){
+              setNewTier(1);
+              checkDiscountCode({newTier:1,update:true});
+            }else{
+              setNewTier(1);
+              clearDiscountCode({newTier:1,update:true});
+            }
+          }}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+          <button className="checkout--tier1btn">Premium Boarding Pass</button>
+            <div className="checkout--tierImg">
+            <Image
+              className="mx-auto "
+              src={tierPremium}
+              width={123}
+              height={68}
+              alt="Premium Membership Vacabee"
+            />
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+          <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier2price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        <div className={newTier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"}
+          onClick={()=>{
+            if(showClearCode){
+              setNewTier(3);
+              checkDiscountCode({newTier:3,update:true});
+            }else{
+              setNewTier(3);
+              clearDiscountCode({newTier:3,update:true});
+            }
+          }}>
+          <div className="checkout--tierName flex items-center justify-start content-center">
+          <button className="checkout--tier2btn">Vacabee Trial</button>
+          <div className="checkout--tierBadge">
+
+            <h3 className="checkout--badge">NEW</h3>
+          </div>
+            <div className="checkout--tierImg">
+            
+            </div>
+          </div>
+          <div className="checkout--tierPrice">
+          <h4>You are about to pay</h4>
+            <h2> {tiersLoaded ? <>{tier4price} USD(T)</>  : <>Loading...</>}</h2>
+            <p>+ 7$ processing fee | + 7% taxes</p>
+          </div>
+        </div>
+        
+      </div>
       {showDiscountCode &&
-        <div className="py-2">
+        <div className="py-1">
           <form>
             <div className="checkout--discountBox flex justify-center content-center items-center">
-              <div className="checkout--formName flex  gap-2 my-2 px-2">
+              <div className="checkout--formName flex  gap-1 ">
                 <input
                   type="text"
-                  placeholder="Promo Code"
+                  placeholder="Enter promo code"
                   onChange={handleDiscountCodeChange}
                   value={discountCode}
                   disabled={showClearCode}
@@ -314,11 +491,11 @@ export const CheckoutWeb2 = ({objectIn,
               <div className="checkout--formBtn  justify-center">
                 {!showClearCode ? (
                   <button type="submit" onClick={checkDiscountCode}>
-                    Activate
+                    Apply
                   </button>
                 ) : (
                   <button type="submit" onClick={clearDiscountCode}>
-                    Clear Promo Code
+                    Clear
                   </button>
                 )}
               </div>
@@ -342,85 +519,8 @@ export const CheckoutWeb2 = ({objectIn,
         </div>
       }
 
-      {tier == "0" ? (
-        <div className="checkout--headStandard justify-around p-5  mx-12 flex  align-middle items-center  ">
-          <div className="checkout--price  text-center">
-            <h2 className="font-bold">Standard Boarding Pass</h2>
-            <h2 className="">You are about to pay.</h2>
-            <div className="checkout--priceBox">
-              <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier1price}</>  : <>Loading...</>}
-              </h1>
-              <p>+ 7$ processing fee</p>
-              <p>+ 7% taxes</p>
-            </div>
-          </div>
-
-          <div className="checkout--tier ">
-            <Image
-              className="mx-auto "
-              src={tierStandard}
-              width={300}
-              height={250}
-              alt="Standard Membership Vacabee"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      {tier == 1 ? (
-        <div className="checkout--headPremium justify-around p-5   mx-12 flex  align-middle items-center  ">
-          <div className="checkout--price  text-center">
-            <h2 className="font-bold">Premium Boarding Pass</h2>
-            <h2 className="">You are about to pay.</h2>
-            <div className="checkout--priceBox">
-              <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier2price}</>  : <>Loading...</>}
-              </h1>
-              <p>+ 7$ processing fee</p>
-              <p>+ 7% taxes</p>
-            </div>
-          </div>
-
-          <div className="checkout--tier ">
-            <Image
-              className="mx-auto  "
-              src={tierPremium}
-              width={300}
-              height={250}
-              alt="Premium Membership Vacabee"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      {tier == 2 ? (
-        <div className="checkout--headFirst justify-around p-5   mx-12 flex  align-middle items-center  ">
-          <div className="checkout--price  text-center">
-            <h2 className="font-bold">First Boarding Pass</h2>
-            <h2 className="">You are about to pay.</h2>
-            <div className="checkout--priceBox">
-              <h1 className="font-bold border mt-2 p-2 rounded-xl drop-shadow-xl bg-white text-xl">
-                {tiersLoaded ? <>${tier3price}</> : <>Loading...</>}
-              </h1>
-              <p>+ 7$ processing fee</p>
-              <p>+ 7% taxes</p>
-            </div>
-          </div>
-
-          <div className="checkout--tier ">
-            <Image
-              className="mx-auto "
-              src={tierFirst}
-              width={300}
-              height={250}
-              alt="First Membership Vacabee"
-            />
-          </div>
-        </div>
-      ) : null}
-
-      <div className="checkout--paymentBox mx-12 mt-6 items-center content-center ">
+      {!selectedCryptoPayment ?
+      <div className="checkout--paymentBox   items-center content-center ">
         <PayPalScriptProvider options={initialPayPalOptions}>
           <PayPalButtons
             style={{
@@ -428,12 +528,13 @@ export const CheckoutWeb2 = ({objectIn,
               layout: "horizontal", //default value. Can be changed to horizontal
               color: "white",
               tagline: false,
+              disableMaxWidth: true
             }}
             createOrder={async () => {
               try {
                 const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  { tier, type: paymentType, discountCode },
+                  { tier:newTier, type: paymentType, discountCode },
                   getAxiosConfig(17000)
                 );
 
@@ -455,7 +556,7 @@ export const CheckoutWeb2 = ({objectIn,
             onApprove={async (data, actions) => {
               try {
                 router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${tier}&type=${paymentType}`
+                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${newTier}&type=${paymentType}`
                 );
               } catch (error) {
                 console.error(error);
@@ -496,7 +597,7 @@ export const CheckoutWeb2 = ({objectIn,
           <button
             disabled={isLoading || !stripe || !elements}
             id="submit"
-            className="btn mt-4"
+            className="checkout--btnPay mx-auto"
           >
             <span id="button-text">
               {isLoading ? "Processing..." : "Pay now"}
@@ -506,7 +607,62 @@ export const CheckoutWeb2 = ({objectIn,
           {message && <div id="payment-message" className="text-rose-600 text-sm text-center">{message}</div>}
         </form>
       </div>
+      :
+      <div className="checkout--paymentBox   items-center content-center   ">
+          <div className="checkout--tier  ">
+              <div className="checkout--btnCoinbase">
+                {loadingCoinbase ? "Loading" : <a onClick={showShowModalCoinbase}>Pay using Crypto</a>}
+              </div>
+          </div>
+      </div>
+      }
     </div>
+    {showModalCoinbase ? (
+        <>
+          <div className="modalWeb3">
+            <div className="modalWeb3--content">
+              {/*content*/}
+              <div className="modalWeb3--header border-0 rounded-3xl items-center relative flex flex-col w-full outline-none focus:outline-none">
+                {/*header*/}
+                <div className="flex w-auto">
+                  <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
+                    {isMobile ? (
+                      <a
+                        href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
+                        target="_blank"
+                        onClick={checkStatus}
+                        className="checkout--btnProceed  "
+                      >
+                        Proceed to Crypto payment
+                      </a>
+                    ) : (
+                      <CoinbaseCommerceButton
+                        chargeId={coinbaseChargeId}
+                        onChargeSuccess={coinbaseChargeSuccess}
+                        onChargeFailure={coinbaseChargeFailed}
+                        onPaymentDetected={coinbaseChargePayment}
+                        className="checkout--btnProceed "
+                      >
+                        Proceed to Crypto payment
+                      </CoinbaseCommerceButton>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-center  mx-auto justify-cente">
+                  <button
+                    className="modalWeb3--closeBtn"
+                    onClick={hideModalCoinbase}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
     </>
   );
 };
