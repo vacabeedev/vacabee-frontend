@@ -418,7 +418,7 @@ export const SignUpWeb3 = (objectIn: any) => {
                 </div>
               ) : null}
               <div className="signup--createText">
-                <p>Create a password adventure! Your secret code must be a mighty 8 characters long. Avoid recycling old passwords or choosing weak, easy-to-crack codes. Let's keep your account superhero strong!</p>
+                <p>Create a password adventure! Your secret code must be a mighty 8 characters long. Avoid recycling old passwords or choosing weak, easy-to-crack codes. Let&apos;s keep your account superhero strong!</p>
               </div>
               <div className="signup--checkBox flex">
                 <input
