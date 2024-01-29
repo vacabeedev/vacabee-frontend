@@ -91,9 +91,7 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        if (validateTokenData.isWeb3) {
-          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
-        }
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);

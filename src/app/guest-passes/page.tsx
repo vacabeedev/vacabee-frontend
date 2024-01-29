@@ -33,9 +33,7 @@ export default function GuestPasses() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        if(validateTokenData.isWeb3){
-          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
-        }
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
       } else {
         setValidated(true);
         setUserEmail(validateTokenData.email);
