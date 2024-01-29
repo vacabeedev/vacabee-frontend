@@ -160,8 +160,10 @@ export default function CheckoutFiat(params: any) {
 
   const appearance = {
     theme: "stripe",
-    variables: {
-      colorTextSecondary: '#fff'
+    rules: {
+      '.Label': {
+        color: '#FFF'
+      },
     }
   };
 
