@@ -118,8 +118,7 @@ export const CheckoutWeb2 = ({objectIn,
   };
 
   const paymentElementOptions = {
-    layout: "tabs",
-    
+    layout: "tabs"
   };
 
   async function applyDiscountCode(discountCode: string, currency: string) {

@@ -160,12 +160,16 @@ export default function CheckoutFiat(params: any) {
 
   const appearance = {
     theme: "stripe",
+    variables: {
+      colorTextSecondary: '#fff'
+    }
   };
 
   const options = {
     clientSecret,
     appearance,
   };
+  
   const steps = [
     { name: "Sign up", href: "#", status: "complete" },
     { name: "Checkout", href: "#", status: "current" },
