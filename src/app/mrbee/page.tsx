@@ -56,7 +56,7 @@ export default function MrBee(params: any) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
         if(validateTokenData.isWeb3){
-          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true' : ""}&type=MEMBERSHIP&tier=0`);
+          router.push(`/checkout?${validateTokenData.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
         }
       } else {
         if (!option) {

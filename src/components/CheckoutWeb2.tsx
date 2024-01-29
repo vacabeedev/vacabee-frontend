@@ -32,6 +32,7 @@ import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinb
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 
 let newTierLet = -1;
+let discountCodeLet = "";
 
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
@@ -153,6 +154,7 @@ export const CheckoutWeb2 = ({objectIn,
     setStatus("");
     setErrorDc("");
     setDiscountCode("");
+    discountCodeLet = "";
     changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
     const tierPrices = await getTierPrices(paymentType, "USD");
 
@@ -212,6 +214,7 @@ export const CheckoutWeb2 = ({objectIn,
       setTiersLoaded(true);
 
       setStatus(`${description}`);
+      discountCodeLet = discountCode;
       changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
       setShowClearCode(true);
     } catch {
@@ -268,6 +271,7 @@ export const CheckoutWeb2 = ({objectIn,
           setTiersLoaded(true);
 
           setDiscountCode(discountCodeIn);
+          discountCodeLet = discountCodeIn;
           setStatus(`${description}`);
           setShowClearCode(true);
         } catch {
@@ -546,7 +550,7 @@ export const CheckoutWeb2 = ({objectIn,
               try {
                 const response = await axios.post(
                   `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  { tier:newTierLet, type: paymentType, discountCode },
+                  { tier:newTierLet, type: paymentType, discountCode:discountCodeLet },
                   getAxiosConfig(17000)
                 );
 
