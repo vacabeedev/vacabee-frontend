@@ -8,12 +8,10 @@ import "../styles/_button.scss";
 
 import React, { useEffect, useState } from "react";
 import {
-  PaymentElement,
-  useStripe,
-  useElements,
+  Elements,
 } from "@stripe/react-stripe-js";
 
-import { StripePaymentElementOptions } from "@stripe/stripe-js";
+import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
 import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
@@ -30,19 +28,22 @@ import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
+import { CheckoutWeb2Stripe } from "./CheckoutWeb2Stripe";
 
 let newTierLet = -1;
 let discountCodeLet = "";
 
+const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
+const stripePromise = loadStripe(stripeKey);
+
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
-  setInfoStripeModalError,
-  changeStripeClientSecret}
+  setInfoStripeModalError
+}
   : {
     objectIn: any;
     showInfoStripeModal:(e: any) => void;
     setInfoStripeModalError:(e: any) => void;
-    changeStripeClientSecret:(e: any, c: any) => void;
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
@@ -50,25 +51,24 @@ export const CheckoutWeb2 = ({objectIn,
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
-  // console.log(objectIn);
 
   if(newTierLet < 0){
     newTierLet = tier;
   }
 
-  const stripe = useStripe();
-  const elements = useElements();
-
   const router = useRouter();
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [rerender, setRerender] = useState(false);
 
   const [tier1price, setTier1price] = useState("670");
   const [tier2price, setTier2price] = useState("990");
   const [tier3price, setTier3price] = useState("1990");
   const [tier4price, setTier4price] = useState("199");
   const [tiersLoaded, setTiersLoaded] = useState(false);
+
+  useEffect(()=>{},[rerender]);
 
   let paypalIntentId = "";
 
@@ -83,42 +83,6 @@ export const CheckoutWeb2 = ({objectIn,
       FUNDING.CREDIT,
     ],
     components: ["messages", "buttons"],
-  };
-
-  const handleSubmit = async (e: any) => {
-    e.preventDefault();
-
-    if (!stripe || !elements) {
-      return;
-    }
-
-    setIsLoading(true);
-
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
-        return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${newTierLet}&type=${paymentType}` || "",
-      },
-    });
-
-    if (error.type === "card_error" || error.type === "validation_error") {
-      setMessage(error.message || "");
-    } else {
-      setMessage("An unexpected error occurred.");
-    }
-
-    if(error){
-      setInfoStripeModalError(error.message);
-      showInfoStripeModal(true);
-    }
-
-    setIsLoading(false);
-  };
-
-  const paymentElementOptions = {
-    layout: "tabs"
   };
 
   async function applyDiscountCode(discountCode: string, currency: string) {
@@ -154,7 +118,9 @@ export const CheckoutWeb2 = ({objectIn,
     setErrorDc("");
     setDiscountCode("");
     discountCodeLet = "";
-    changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
+    await changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
+    setRerender(!rerender);
+
     const tierPrices = await getTierPrices(paymentType, "USD");
 
     if (!(tierPrices && tierPrices.length <= 4)) {
@@ -173,7 +139,6 @@ export const CheckoutWeb2 = ({objectIn,
   async function checkDiscountCode(e: any) {
     if(!e?.update){e.preventDefault()};
     setErrorDc("");
-
     try {
       setTiersLoaded(false);
 
@@ -214,7 +179,10 @@ export const CheckoutWeb2 = ({objectIn,
 
       setStatus(`${description}`);
       discountCodeLet = discountCode;
-      changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
+
+      await changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
+      setRerender(!rerender);
+
       setShowClearCode(true);
     } catch {
       setErrorDc("The code is not active.");
@@ -310,8 +278,98 @@ export const CheckoutWeb2 = ({objectIn,
       } catch {}
     };
     getTierPricesTemp();
+
+
+    const getClientSecretTemp = async () => {
+      const PRODUCT_CATEGORY = "Vacabee Membership";
+      try{
+        await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+          {
+            discountCode,
+            productCategory: PRODUCT_CATEGORY,
+            currency: "USD",
+          },
+          getAxiosConfig(15000)
+        );
+        
+        const res1 = await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+          { tier, type: paymentType, discountCode },
+          getAxiosConfig(17000)
+        );
+        setOptions({clientSecret:res1.data.clientSecret,appearance});
+      }catch{
+
+        try{
+          const res1 = await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+            { tier, type: paymentType},
+            getAxiosConfig(17000)
+          );
+          setOptions({clientSecret:res1.data.clientSecret,appearance});
+        }catch(error:any){
+          setInfoStripeModalError(error.message);
+          showInfoStripeModal(true);
+        }
+      }
+    }
+    getClientSecretTemp();
+
   }, []);
 
+  const changeStripeClientSecret = async (newDiscount:string, newTier:number = tier) => {
+    const PRODUCT_CATEGORY = "Vacabee Membership";
+    
+    setOptions({clientSecret:"",appearance});
+    try{
+      await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
+        {
+          discountCode: newDiscount,
+          productCategory: PRODUCT_CATEGORY,
+          currency: "USD",
+        },
+        getAxiosConfig(15000)
+      );
+      
+      const res1 = await axios.post(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+        { tier: newTier, type: paymentType, discountCode: newDiscount },
+        getAxiosConfig(17000)
+      );
+      setOptions({clientSecret:res1.data.clientSecret,appearance});
+    }catch{
+      try{
+        const res1 = await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
+          { tier: newTier, type: paymentType},
+          getAxiosConfig(17000)
+        );
+        setOptions({clientSecret:res1.data.clientSecret,appearance});
+      }catch(error:any){
+        setInfoStripeModalError(error.message);
+        showInfoStripeModal(true);
+      }
+    }
+  }
+  
+  const appearance = {
+    theme: "stripe",
+    rules: {
+      '.Label': {
+        color: '#C8C8C8',
+      },
+      '.Checkbox': {
+        color: '#C8C8C8',
+      },
+    }
+  };
+
+  const [options, setOptions] = useState({
+    clientSecret:"",
+    appearance,
+  });
   
   const [showModalCoinbase, setShowModalCoinbase] = useState(false);
   const hideModalCoinbase = () => {
@@ -369,7 +427,6 @@ export const CheckoutWeb2 = ({objectIn,
     );
   };
 
-
   return (
     <>
     <div className="checkout ">
@@ -403,10 +460,12 @@ export const CheckoutWeb2 = ({objectIn,
           onClick={()=>{
             if(showClearCode){
               setNewTier(0);
+              objectIn.obj1.tier = 0;
               newTierLet = 0;
               checkDiscountCode({newTier:0,update:true});
             }else{
               setNewTier(0);
+              objectIn.obj1.tier = 0;
               newTierLet = 0;
               clearDiscountCode({newTier:0,update:true});
             }
@@ -434,10 +493,12 @@ export const CheckoutWeb2 = ({objectIn,
             if(showClearCode){
               setNewTier(1);
               newTierLet = 1;
+              objectIn.obj1.tier = 1;
               checkDiscountCode({newTier:1,update:true});
             }else{
               setNewTier(1);
               newTierLet = 1;
+              objectIn.obj1.tier = 1;
               clearDiscountCode({newTier:1,update:true});
             }
           }}>
@@ -464,10 +525,12 @@ export const CheckoutWeb2 = ({objectIn,
             if(showClearCode){
               setNewTier(3);
               newTierLet = 3;
+              objectIn.obj1.tier = 3;
               checkDiscountCode({newTier:3,update:true});
             }else{
               setNewTier(3);
               newTierLet = 3;
+              objectIn.obj1.tier = 3;
               clearDiscountCode({newTier:3,update:true});
             }
           }}>
@@ -503,7 +566,7 @@ export const CheckoutWeb2 = ({objectIn,
                   required
                 />
               </div>
-              <div className="checkout--formBtn  justify-center">
+              <div className="checkout--formBtn flex justify-center">
                 {!showClearCode ? (
                   <button type="submit" onClick={checkDiscountCode}>
                     Apply
@@ -536,94 +599,88 @@ export const CheckoutWeb2 = ({objectIn,
 
       {!selectedCryptoPayment ?
       <div className="checkout--paymentBox   items-center content-center ">
-        <PayPalScriptProvider options={initialPayPalOptions}>
-          <PayPalButtons
-            style={{
-              shape: "rect",
-              layout: "horizontal", //default value. Can be changed to horizontal
-              color: "white",
-              tagline: false,
-              disableMaxWidth: true
-            }}
-            createOrder={async () => {
-              try {
-                const response = await axios.post(
-                  `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
-                  { tier:newTierLet, type: paymentType, discountCode:discountCodeLet },
-                  getAxiosConfig(17000)
-                );
+        
+        {
+          (options.clientSecret && tiersLoaded) ?     
+          <>  
+            <PayPalScriptProvider options={initialPayPalOptions}>
+              <PayPalButtons
+                style={{
+                  shape: "rect",
+                  layout: "horizontal", //default value. Can be changed to horizontal
+                  color: "white",
+                  tagline: false,
+                  disableMaxWidth: true
+                }}
+                createOrder={async () => {
+                  try {
+                    const response = await axios.post(
+                      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
+                      { tier:newTierLet, type: paymentType, discountCode:discountCodeLet },
+                      getAxiosConfig(17000)
+                    );
 
-                const orderData = await response.data;
+                    const orderData = await response.data;
 
-                if (orderData.id) {
-                  paypalIntentId = orderData.id;
-                  return orderData.id;
-                }
-              } catch (error) {
-                setMessage(
-                  `${error}`
-                );
-                //console.log(error);
-                setInfoStripeModalError('An error occured while processing PayPal intent.');
-                showInfoStripeModal(true);
-              }
-            }}
-            onApprove={async (data, actions) => {
-              try {
-                router.push(
-                  `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${newTierLet}&type=${paymentType}`
-                );
-              } catch (error) {
-                console.error(error);
-                setMessage(
-                  `${error}`
-                );
-                console.log(error);
-                setInfoStripeModalError('An error occured while processing PayPal intent.');
-                showInfoStripeModal(true);
-              }
-            }}
-            onError={async (error) => {
-              console.log(error);
-              if(!`${error}`.includes("popup")){
-                setMessage(
-                  `${error}`
-                );
-                setInfoStripeModalError('An error occured while processing PayPal intent.');
-                showInfoStripeModal(true);
+                    if (orderData.id) {
+                      paypalIntentId = orderData.id;
+                      return orderData.id;
+                    }
+                  } catch (error) {
+                    setMessage(
+                      `${error}`
+                    );
+                    //console.log(error);
+                    setInfoStripeModalError('An error occured while processing PayPal intent.');
+                    showInfoStripeModal(true);
+                  }
+                }}
+                onApprove={async (data, actions) => {
+                  try {
+                    router.push(
+                      `/checkout-fiat-loading?paypalIntent=${paypalIntentId}&tier=${newTierLet}&type=${paymentType}`
+                    );
+                  } catch (error) {
+                    console.error(error);
+                    setMessage(
+                      `${error}`
+                    );
+                    console.log(error);
+                    setInfoStripeModalError('An error occured while processing PayPal intent.');
+                    showInfoStripeModal(true);
+                  }
+                }}
+                onError={async (error) => {
+                  console.log(error);
+                  if(!`${error}`.includes("popup")){
+                    setMessage(
+                      `${error}`
+                    );
+                    setInfoStripeModalError('An error occured while processing PayPal intent.');
+                    showInfoStripeModal(true);
 
-              }
-            }}
-          />
-          <PayPalMessages
-            style={{ layout: "text" }}
-            forceReRender={[{ layout: "text" }]}
-          />
-        </PayPalScriptProvider>
-
-        <form id="payment-form" onSubmit={handleSubmit}>
-          {/* <LinkAuthenticationElement
-            id="link-authentication-element"
-          /> */}
-          <PaymentElement
-            id="payment-element"
-            options={paymentElementOptions as StripePaymentElementOptions}
-          />
-          <button
-            disabled={isLoading || !stripe || !elements}
-            id="submit"
-            className="checkout--btnPay mx-auto"
-          >
-            <span id="button-text">
-              {isLoading ? "Processing..." : "Pay now"}
-            </span>
-          </button>
-          {/* Show any error or success messages */}
-          {message && <div id="payment-message" className="text-rose-600 text-sm text-center">{message}</div>}
-        </form>
+                  }
+                }}
+              />
+              <PayPalMessages
+                style={{ layout: "text" }}
+                forceReRender={[{ layout: "text" }]}
+              />
+            </PayPalScriptProvider>    
+            <Elements
+            options={options as StripeElementsOptions}
+            stripe={stripePromise}>
+              <CheckoutWeb2Stripe
+                  objectIn={objectIn} 
+                  showInfoStripeModal={showInfoStripeModal} 
+                  setInfoStripeModalError={setInfoStripeModalError} />
+            </Elements>
+          </>
+          : <div className="flex text-2xl items-center justify-center text-white">Loading...</div>
+        }
       </div>
       :
-      <div className="checkout--paymentBox   items-center content-center   ">
+      <div className="checkout--paymentBox items-center content-center">
           <div className="checkout--tier  ">
               <div className="checkout--btnCoinbase">
                 {loadingCoinbase ? "Loading" : <a onClick={showShowModalCoinbase}>Pay using Crypto</a>}

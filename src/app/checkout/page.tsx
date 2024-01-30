@@ -16,14 +16,10 @@ import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
 import axios from "axios";
 
-const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
-const stripePromise = loadStripe(stripeKey);
-
 let emailTmp = "";
 
 export default function CheckoutFiat(params: any) {
   const router = useRouter();
-  const [clientSecret, setClientSecret] = useState("");
   const [validated, setValidated] = useState(false);
 
   let tier =
@@ -86,91 +82,8 @@ export default function CheckoutFiat(params: any) {
     };
 
     validateTokenTemp();
-
-    const PRODUCT_CATEGORY = "Vacabee Membership";
-
-    axios.post(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
-      {
-        discountCode,
-        productCategory: PRODUCT_CATEGORY,
-        currency: "USD",
-      },
-      getAxiosConfig(15000)
-    ).then(()=>{
-      axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier, type: paymentType, discountCode },
-        getAxiosConfig(17000)
-      ).then(async (res1) => {
-            if(res1.status == 200){
-              return res1.data;
-            } else {
-              throw new Error(res1.data.errors[0]);
-            }
-          })
-        .then((data1) => {
-          setClientSecret(data1.clientSecret);
-        })
-        .catch(error => {
-          axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-            { tier, type: paymentType },
-            getAxiosConfig(17000)
-          ).then(async (res1) => {
-                if(res1.status == 200){
-                  return res1.data;
-                } else {
-                  throw new Error(res1.data.errors[0]);
-                }
-              })
-            .then((data1) => {
-              setClientSecret(data1.clientSecret);
-            })
-            .catch(error => {
-              setInfoModalError(error.message);
-              setShowInfoModal(true);
-              //return Promise.reject();
-            });
-        });
-    }).catch(()=>{
-      axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier, type: paymentType },
-        getAxiosConfig(17000)
-      ).then(async (res1) => {
-            if(res1.status == 200){
-              return res1.data;
-            } else {
-              throw new Error(res1.data.errors[0]);
-            }
-          })
-        .then((data1) => {
-          setClientSecret(data1.clientSecret);
-        })
-        .catch(error => {
-          setInfoModalError(error.message);
-          setShowInfoModal(true);
-          //return Promise.reject();
-        });
-    })
     
-
   }, [tier, router]);
-
-  const appearance = {
-    theme: "stripe",
-    rules: {
-      '.Label': {
-        color: '#FFF'
-      },
-    }
-  };
-
-  const options = {
-    clientSecret,
-    appearance,
-  };
   
   const steps = [
     { name: "Sign up", href: "#", status: "complete" },
@@ -184,77 +97,8 @@ export default function CheckoutFiat(params: any) {
     setShowInfoModal(true);
   }
   
-  const changeStripeClientSecret = (newDiscount:string, newTier:number = tier) => {
-    const PRODUCT_CATEGORY = "Vacabee Membership";
 
-    axios.post(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
-      {
-        discountCode:newDiscount,
-        productCategory: PRODUCT_CATEGORY,
-        currency: "USD",
-      },
-      getAxiosConfig(15000)
-    ).then(()=>{
-      axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier:newTier, type: paymentType, discountCode:newDiscount },
-        getAxiosConfig(17000)
-      ).then(async (res1) => {
-            if(res1.status == 200){
-              return res1.data;
-            } else {
-              throw new Error(res1.data.errors[0]);
-            }
-          })
-        .then((data1) => {
-          setClientSecret(data1.clientSecret);
-        })
-        .catch(error => {
-          axios.post(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-            { tier:newTier, type: paymentType },
-            getAxiosConfig(17000)
-          ).then(async (res1) => {
-                if(res1.status == 200){
-                  return res1.data;
-                } else {
-                  throw new Error(res1.data.errors[0]);
-                }
-              })
-            .then((data1) => {
-              setClientSecret(data1.clientSecret);
-            })
-            .catch(error => {
-              setInfoModalError(error.message);
-              setShowInfoModal(true);
-              //return Promise.reject();
-            });
-        });
-    }).catch(()=>{
-      axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier:newTier, type: paymentType },
-        getAxiosConfig(17000)
-      ).then(async (res1) => {
-            if(res1.status == 200){
-              return res1.data;
-            } else {
-              throw new Error(res1.data.errors[0]);
-            }
-          })
-        .then((data1) => {
-          setClientSecret(data1.clientSecret);
-        })
-        .catch(error => {
-          setInfoModalError(error.message);
-          setShowInfoModal(true);
-          //return Promise.reject();
-        });      
-    })    
-  }
-
-  if (!validated || !clientSecret) {
+  if (!validated) {
     return <>
       <Loading />
       {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
@@ -316,17 +160,13 @@ export default function CheckoutFiat(params: any) {
             </ol>
           </nav> */}
           <div className="checkout--content  mx-auto content-center  justify-center items-center ">
-            <Elements
-              options={options as StripeElementsOptions}
-              stripe={stripePromise}
-            >
+          
               <CheckoutWeb2 
                 objectIn={{...{ obj1 }}} 
                 showInfoStripeModal={setShowInfoModalStripe} 
-                setInfoStripeModalError={setInfoModalError} 
-                changeStripeClientSecret={changeStripeClientSecret}/>
-            </Elements>
-            {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
+                setInfoStripeModalError={setInfoModalError}/>
+              {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
+            
           </div>
         </div>
       </div>
