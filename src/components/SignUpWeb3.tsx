@@ -73,6 +73,10 @@ export const SignUpWeb3 = (objectIn: any) => {
   const handleChangeFullname = (event: any) => {
     setFullname(event.target.value);
   };
+  const [lastname, setLastname] = useState("");
+  const handleChangeLastname = (event: any) => {
+    setLastname(event.target.value);
+  };
 
   const { getSignatureTimeoutable, loading } = useSignMessage();
 
@@ -102,7 +106,12 @@ export const SignUpWeb3 = (objectIn: any) => {
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
-      setError("Full name is required");
+      setError("First name is required");
+      setSignUpEnabled(true);
+      return;
+    }
+    if (lastname === "") {
+      setError("Last name is required");
       setSignUpEnabled(true);
       return;
     }
@@ -114,7 +123,7 @@ export const SignUpWeb3 = (objectIn: any) => {
 
     setError("");
 
-    if (!email || !fullname || !account) {
+    if (!email || !fullname || !account || !lastname) {
       setSignUpEnabled(true);
       return;
     }
@@ -142,7 +151,8 @@ export const SignUpWeb3 = (objectIn: any) => {
         email: email,
         address: account,
         signature: signature,
-        fullname: fullname,
+        firstname: fullname,
+        lastname: lastname,
         referral: referralIdIn,
         tapf_click_id: getTapfClickId(),
       };
@@ -376,11 +386,11 @@ export const SignUpWeb3 = (objectIn: any) => {
             id="last-name"
             disabled={verificationVisible}
             name="lastname"
-            onChange={handleChangeFullname}
+            onChange={handleChangeLastname}
             autoComplete="text"
             required
             placeholder="Last name"
-            className="signup--LastName  p-2  w-full placeholder-gray-500"
+            className="signup--inputName  p-2  w-full placeholder-gray-500"
           />
           <input
             type="email"
@@ -417,10 +427,8 @@ export const SignUpWeb3 = (objectIn: any) => {
                   </a>
                 </div>
               ) : null}
-              <div className="signup--createText">
-                <p>Create a password adventure! Your secret code must be a mighty 8 characters long. Avoid recycling old passwords or choosing weak, easy-to-crack codes. Let&apos;s keep your account superhero strong!</p>
-              </div>
-              <div className="signup--checkBox flex">
+           
+              <div className="signup--checkBoxW3 flex">
                 <input
                   type="checkbox"
                   defaultChecked={isChecked}

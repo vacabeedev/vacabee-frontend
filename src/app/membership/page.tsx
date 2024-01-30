@@ -144,7 +144,7 @@ export default function Membership(params: any) {
       }else{
         const tierPrices = await getTierPrices("MEMBERSHIP", "USD");
   
-        if (!(tierPrices && tierPrices.length <= 3)) {
+        if (!(tierPrices && tierPrices.length <= 4)) {
           return;
         }
         setTier1price(tierPrices[0]);

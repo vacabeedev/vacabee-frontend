@@ -11,9 +11,10 @@ import {
   PaymentElement,
   useStripe,
   useElements,
+  Elements,
 } from "@stripe/react-stripe-js";
 
-import { StripePaymentElementOptions } from "@stripe/stripe-js";
+import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
 import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
@@ -34,15 +35,19 @@ import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 let newTierLet = -1;
 let discountCodeLet = "";
 
+const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
+const stripePromise = loadStripe(stripeKey);
+
 export const CheckoutWeb2 = ({objectIn, 
   showInfoStripeModal,
   setInfoStripeModalError,
-  changeStripeClientSecret}
+  changeStripeClientSecret
+}
   : {
     objectIn: any;
     showInfoStripeModal:(e: any) => void;
     setInfoStripeModalError:(e: any) => void;
-    changeStripeClientSecret:(e: any, c: any) => void;
+    changeStripeClientSecret: (e:any,c:any) => Promise<string>;
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
@@ -50,6 +55,9 @@ export const CheckoutWeb2 = ({objectIn,
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
+
+  const [paymentSecret, setPaymentSecret] = useState(objectIn.obj1.paymentSecret);
+
   // console.log(objectIn);
 
   if(newTierLet < 0){
@@ -63,12 +71,15 @@ export const CheckoutWeb2 = ({objectIn,
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [rerender, setRerender] = useState(false);
 
   const [tier1price, setTier1price] = useState("670");
   const [tier2price, setTier2price] = useState("990");
   const [tier3price, setTier3price] = useState("1990");
   const [tier4price, setTier4price] = useState("199");
   const [tiersLoaded, setTiersLoaded] = useState(false);
+
+  useEffect(()=>{},[rerender]);
 
   let paypalIntentId = "";
 
@@ -154,7 +165,13 @@ export const CheckoutWeb2 = ({objectIn,
     setErrorDc("");
     setDiscountCode("");
     discountCodeLet = "";
-    changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
+    const newSecret = await changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
+    setOptions({
+      clientSecret:newSecret,
+      appearance,
+    });
+    setRerender(!rerender);
+
     const tierPrices = await getTierPrices(paymentType, "USD");
 
     if (!(tierPrices && tierPrices.length <= 4)) {
@@ -214,7 +231,15 @@ export const CheckoutWeb2 = ({objectIn,
 
       setStatus(`${description}`);
       discountCodeLet = discountCode;
-      changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
+
+      const newSecret = await changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
+      setOptions({
+        clientSecret:newSecret,
+        appearance,
+      });
+            
+      setRerender(!rerender);
+
       setShowClearCode(true);
     } catch {
       setErrorDc("The code is not active.");
@@ -369,6 +394,24 @@ export const CheckoutWeb2 = ({objectIn,
     );
   };
 
+  const appearance = {
+    theme: "stripe",
+    rules: {
+      '.Label': {
+        color: '#C8C8C8',
+      },
+      '.Checkbox': {
+        color: '#C8C8C8',
+      },
+    }
+  };
+
+
+  const [options, setOptions] = useState({
+    clientSecret:paymentSecret,
+    appearance,
+  });
+
 
   return (
     <>
@@ -503,7 +546,7 @@ export const CheckoutWeb2 = ({objectIn,
                   required
                 />
               </div>
-              <div className="checkout--formBtn  justify-center">
+              <div className="checkout--formBtn flex justify-center">
                 {!showClearCode ? (
                   <button type="submit" onClick={checkDiscountCode}>
                     Apply
@@ -601,26 +644,31 @@ export const CheckoutWeb2 = ({objectIn,
           />
         </PayPalScriptProvider>
 
-        <form id="payment-form" onSubmit={handleSubmit}>
-          {/* <LinkAuthenticationElement
-            id="link-authentication-element"
-          /> */}
-          <PaymentElement
-            id="payment-element"
-            options={paymentElementOptions as StripePaymentElementOptions}
-          />
-          <button
-            disabled={isLoading || !stripe || !elements}
-            id="submit"
-            className="checkout--btnPay mx-auto"
-          >
-            <span id="button-text">
-              {isLoading ? "Processing..." : "Pay now"}
-            </span>
-          </button>
-          {/* Show any error or success messages */}
-          {message && <div id="payment-message" className="text-rose-600 text-sm text-center">{message}</div>}
-        </form>
+        <Elements
+              options={options as StripeElementsOptions}
+              stripe={stripePromise}
+            >
+            <form id="payment-form" onSubmit={handleSubmit}>
+              {/* <LinkAuthenticationElement
+                id="link-authentication-element"
+              /> */}
+              <PaymentElement
+                id="payment-element"
+                options={paymentElementOptions as StripePaymentElementOptions}
+              />
+              <button
+                disabled={isLoading || !stripe || !elements}
+                id="submit"
+                className="checkout--btnPay mx-auto"
+              >
+                <span id="button-text">
+                  {isLoading ? "Processing..." : "Pay now"}
+                </span>
+              </button>
+              {/* Show any error or success messages */}
+              {message && <div id="payment-message" className="text-rose-600 text-sm text-center">{message}</div>}
+            </form>
+        </Elements>
       </div>
       :
       <div className="checkout--paymentBox   items-center content-center   ">

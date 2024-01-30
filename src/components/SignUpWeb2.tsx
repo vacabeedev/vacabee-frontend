@@ -58,6 +58,10 @@ export const SignUpWeb2 = (objectIn: any) => {
   const handleChangeFullname = (event: any) => {
     setFullname(event.target.value);
   };
+  const [lastname, setLastname] = useState("");
+  const handleChangeLastname = (event: any) => {
+    setLastname(event.target.value);
+  };
 
   const [password, setPassword] = useState("");
   const handleChangePassword = (event: any) => {
@@ -101,7 +105,12 @@ export const SignUpWeb2 = (objectIn: any) => {
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
-      setError("Full name is required");
+      setError("First name is required");
+      setSignUpEnabled(true);
+      return;
+    }
+    if (lastname === "") {
+      setError("Last name is required");
       setSignUpEnabled(true);
       return;
     }
@@ -121,7 +130,7 @@ export const SignUpWeb2 = (objectIn: any) => {
     setError("");
 
     try {
-      if (!email || !fullname || !password) {
+      if (!email || !fullname || !password || !lastname) {
         setSignUpEnabled(true);
         return;
       }
@@ -129,7 +138,9 @@ export const SignUpWeb2 = (objectIn: any) => {
       setSignUpEnabled(false);
       const requestBody = {
         email: email,
-        fullname: fullname,
+        // fullname: fullname,
+        firstname: fullname,
+        lastname: lastname,
         password: password,
         referral: referralIdIn,
         tapf_click_id: getTapfClickId(),
@@ -310,17 +321,17 @@ export const SignUpWeb2 = (objectIn: any) => {
             placeholder="First name"
             className="signup--inputName  p-2  w-full placeholder-gray-500"
           />
-          {/* <input 
+          <input 
             type="text"
             id="last-name"
             name="lastname"
-            onChange={handleChangeFullname}
+            onChange={handleChangeLastname}
             autoComplete="text"
             disabled={verificationVisible}
             required
             placeholder="Last name"
             className="signup--inputName  p-2  w-full placeholder-gray-500"
-          /> */}
+          />
           <input
             type="email"
             id="email-address"
