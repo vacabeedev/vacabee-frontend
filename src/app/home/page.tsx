@@ -406,7 +406,7 @@ export default function Home() {
   let coinbasePolling = 30;
 
   const coinbaseChargePayment = (messageData: any) => {
-    coinbasePolling = 60;
+    coinbasePolling = 200;
     console.log("Coinbase payment " + messageData);
 
     const makeCoinbasePaymentStatusFetch = async () => {
