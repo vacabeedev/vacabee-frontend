@@ -16,6 +16,7 @@ export default function Newsletter() {
   const [status, setStatus] = useState("");
   const [email, setEmail] = useState("");
   const [fullname, setFullName] = useState("");
+  const [lastname, setLastName] = useState("");
   const [reffered, setReffered] = useState("");
 
   const [sendEnabled, setSendEnabled] = useState(true);
@@ -29,6 +30,9 @@ export default function Newsletter() {
   
   const handleChangeFullname = (event: any) => {
     setFullName(event.target.value);
+  };
+  const handleChangeLastname = (event: any) => {
+    setLastName(event.target.value);
   };
   
   const handleChangeReferral= (event: any) => {
@@ -57,7 +61,7 @@ export default function Newsletter() {
     setError("");
 
     try {
-      if (!email || !fullname) {
+      if (!email || !fullname || !lastname) {
         setError("Fill all fields and try again.");
         setSendEnabled(true);
         return;
@@ -65,7 +69,8 @@ export default function Newsletter() {
       setSendEnabled(false);
 
       const requestBody = {
-        fullname: fullname,
+        firstname: fullname,
+        lastname: lastname,
         email: email,
         phoneNumber: phoneNumber,
         reffered: reffered,
@@ -123,7 +128,16 @@ export default function Newsletter() {
                 name="fullname"
                 onChange={handleChangeFullname}
                 required
-                placeholder="Your First & Last Name"
+                placeholder="Your First Name"
+                className="newsletter--fullname p-2 w-full "
+              />
+              <input
+                type="text"
+                id="fullname1"
+                name="fullname"
+                onChange={handleChangeLastname}
+                required
+                placeholder="Your Last Name"
                 className="newsletter--fullname p-2 w-full "
               />
               <input
