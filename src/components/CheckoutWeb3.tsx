@@ -483,8 +483,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
           <div className="checkout--tier  ">
             {tier == 0 ? (
               <>
-                <div className="checkout--btnCoinbase">
-                  <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
+                <div >
+                  <a className="checkout--btnCoinbase" onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
                 <div className=" flex justify-center">
                   <Link
@@ -502,8 +502,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
             {tier == 1 ? (
               <>
-                <div className="checkout--btnCoinbase">
-                  <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
+                <div >
+                  <a className="checkout--btnCoinbase" onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
                 <div className="flex justify-center">
                   <Link
@@ -521,8 +521,8 @@ export const CheckoutWeb3 = (objectIn: any) => {
 
             {tier == 2 ? (
               <>
-                <div className="checkout--btnCoinbase">
-                  <a onClick={showShowModalCoinbase}>Pay using Crypto</a>
+                <div >
+                  <a className="checkout--btnCoinbase" onClick={showShowModalCoinbase}>Pay using Crypto</a>
                 </div>
                 <div className=" flex justify-center w-full">
                   <Link

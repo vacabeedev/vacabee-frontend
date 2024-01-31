@@ -327,16 +327,33 @@
 .text-link:hover {
   text-decoration: underline;
 }
+@media only screen and (min-width: 1450px) and (max-width: 1920px) {
+  .signup {
+    &--title {
+      font-size: 50px;
+      line-height: 50px;
+      margin-top: 3.2rem;
+    }
+    &--content {
+      width: 60vw;
+      margin-top: 3rem;
+    }
+    &--tabs {
+      width: 50%;
+    }
+  }
+}
 
 @media only screen and (min-width: 1200px) and (max-width: 1450px) {
   .signup {
     &--title {
       font-size: 46px;
       line-height: 46px;
-      margin-top: 4.2rem;
+      margin-top: 3rem;
     }
     &--content {
       width: 60vw;
+      margin-top: 30px;
     }
     &--tabs {
       width: 50%;

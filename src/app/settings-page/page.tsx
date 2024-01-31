@@ -1,6 +1,5 @@
 "use client";
 import "../../styles/pages/_settings-page.scss";
-import "../../styles/_button.scss";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import signBack from "../../public/images/sign-in-back.png";
 import Link from "next/link";
@@ -82,8 +81,8 @@ export default function SettingsPage() {
   return (
     <div className="container w-full   h-full  mx-auto flex bg-cover  ">
       <div className="settings   w-full">
-        <div className="settings--header pt-5 mx-12 flex justify-between">
-          <div className="home--logo pt-5">
+        <div className="settings--header   flex items-center content-center justify-between">
+          <div className="settings--logo ">
             <Link href={"/"} legacyBehavior passHref={true}>
               <a>
                 <Image
@@ -95,15 +94,15 @@ export default function SettingsPage() {
               </a>
             </Link>
           </div>
-          <div className="settings--actions flex gap-x-4 pt-3">
+          <div className="settings--actions flex justify-center content-center items-center ">
             <Link href="/home">
-              <p className="text-white pt-2 pl-4 hover:text-amber-300">Back</p>
+              <p className=" ">Back</p>
             </Link>
           </div>
         </div>
         <div className="settings--content flex justify-center  items-center text-center ">
-          <div className="settings--form bg-white/20 p-20  mx-2 rounded-3xl ">
-            <h2 className="text-white text-2xl pb-4">Change Password</h2>
+          <div className="settings--form ">
+            <h2 className="settings--title">Change Password</h2>
             <input
               type="password"
               id="password"
@@ -112,7 +111,7 @@ export default function SettingsPage() {
               onChange={handleChangePassword}
               required
               placeholder="Old Password"
-              className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
+              className="settings--inputPassword p-2 text-center w-full placeholder-gray-500"
             />
             <div className="w-full relative">
               <input
@@ -123,7 +122,7 @@ export default function SettingsPage() {
                 onChange={handleChangePassword1}
                 required
                 placeholder="New Password"
-                className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
+                className="settings--inputPassword  p-2 text-center w-full placeholder-gray-500"
               />
 
               <i
@@ -148,7 +147,7 @@ export default function SettingsPage() {
               onChange={handleChangePassword2}
               required
               placeholder="Confirm New Password"
-              className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
+              className="settings--inputPassword  p-2 text-center w-full placeholder-gray-500"
             />
             <div className="error-info pb-4 w-2/3 text-center justify-center mx-auto">
               {" "}
@@ -161,7 +160,7 @@ export default function SettingsPage() {
             <button
               disabled={!saveEnabled}
               onClick={resetPasswordFunction}
-              className="btn mx-auto  "
+              className="settings--saveBtn mx-auto  "
             >
               Save changes
             </button>

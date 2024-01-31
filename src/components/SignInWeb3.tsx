@@ -213,14 +213,14 @@ export const SignInWeb3 = () => {
       {error && (<>
           <p className="text-rose-600 pt-2 text-sm text-center">{error}</p>
           {emailResend && (
-            <p className="pt-1 text-sm text-center hover:cursor-pointer hover:underline" 
+            <p className="pt-1 text-sm text-white text-center hover:cursor-pointer hover:underline" 
             onClick={captchaResendEmail}>Resend email?</p>
           )}
           </>
         )}
       
       {isActive ? (
-        <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+        <div className="text-center  text-white italic text-sm mt-3 mb-5  hover:underline">
           <a
             onClick={loginEnabled ? connectNewWalletLocal : undefined}
             style={{ cursor: "pointer" }}

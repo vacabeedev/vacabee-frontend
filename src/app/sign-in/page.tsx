@@ -100,9 +100,8 @@ export default function SignIn() {
         async
         defer
       ></script>
-      <div className="container1 w-full h-full mx-auto flex  ">
-        <div className="signin w-full  justify-center items-center  ">
-          <div className="signin--header flex items-center content-center justify-left ">
+      <div className="container1 w-full h-full mx-auto flex flex-col  ">
+      <div className="signin--header flex items-center content-center justify-left ">
             <a
               href="https://www.vacabee.com"
             >
@@ -114,7 +113,9 @@ export default function SignIn() {
               />
               </a>
           </div>
-          <div className="signin--content flex justify-between  items-center content-center">
+        <div className="signin w-full flex content-center  justify-beetween items-center  ">
+         
+          <div className="signin--content w-full flex justify-between  items-center content-center">
             <div className="signin--title">
               <h1 >
                Hey there!

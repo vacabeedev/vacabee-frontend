@@ -187,7 +187,7 @@ export default function Membership(params: any) {
   return (
     <div className="container w-full  mx-auto  flex justify-between flex-col   bg-cover bg-center">
       <div className="membership  ">
-        <div className="flex pt-6 px-8  justify-between membership--header ">
+        <div className="membership--header flex  px-8  justify-between items-center content-center ">
           <div className="membership--headerLogo">
             <Image
               src={vacabeeLogo}
@@ -196,14 +196,14 @@ export default function Membership(params: any) {
               alt="Logo Vacabee"
             />
           </div>
-          <div className="membership--headerBtn ">
+          <div >
             {currentUser ? null : (
-              <Link href="/sign-in" className="btn">
+              <Link className="membership--headerBtn" href="/sign-in">
                 Login
               </Link>
             )}
             {!currentUser ? null : (
-              <button onClick={logoutFunction} className="btn">
+              <button onClick={logoutFunction} className="membership--headerBtn" >
                 Logout
               </button>
             )}
