@@ -88,7 +88,7 @@ export default function UpgradeTier(params: any) {
   return (
     <div className="container w-full  mx-auto   bg-cover bg-center">
       <div className="membership  ">
-        <div className="flex pt-6 px-8  justify-between membership--header ">
+        <div className="membership--header flex  px-8  justify-between items-center content-center ">
           <div className="membership--headerLogo">
             <Link href={"/"}>
               <Image
@@ -99,8 +99,8 @@ export default function UpgradeTier(params: any) {
               />
             </Link>
           </div>
-          <div className="membership--headerBtn ">
-            <a href={"/home"} className="text-white hover:underline ">
+          <div >
+            <a href={"/home"} className="membership--headerBtn">
               Back
             </a>
           </div>

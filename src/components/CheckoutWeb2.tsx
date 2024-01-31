@@ -580,14 +580,14 @@ export const CheckoutWeb2 = ({objectIn,
             </div>
             {errorDc && (
               <div className="checkout--formTerms">
-                <p className="text-red-600 pb-2 text-m  text-center">{errorDc}</p>
+                <p className="text-red-600 text-m pt-2 text-center">{errorDc}</p>
               </div>
             )}
             {status && (
               <div className="checkout--formTerms">
                 <p
-                  className="pb-2 text-m  text-center"
-                  style={{ color: "#ffb800" }}
+                  className=" text-m pt-2  text-center"
+                  style={{ color: "#10a839" }}
                 >
                   {status}
                 </p>
@@ -610,7 +610,9 @@ export const CheckoutWeb2 = ({objectIn,
                   layout: "horizontal", //default value. Can be changed to horizontal
                   color: "white",
                   tagline: false,
-                  disableMaxWidth: true
+                  disableMaxWidth: true,
+                  
+                  
                 }}
                 createOrder={async () => {
                   try {
@@ -663,9 +665,14 @@ export const CheckoutWeb2 = ({objectIn,
                 }}
               />
               <PayPalMessages
-                style={{ layout: "text" }}
+                style={{ layout: "text", text:{
+                  color: "white",
+                  align:"center"
+                } }}
                 forceReRender={[{ layout: "text" }]}
+                className="p-2"
               />
+             
             </PayPalScriptProvider>    
             <Elements
             options={options as StripeElementsOptions}
