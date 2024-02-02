@@ -144,7 +144,7 @@ export default function Membership(params: any) {
       }else{
         const tierPrices = await getTierPrices("MEMBERSHIP", "USD");
   
-        if (!(tierPrices && tierPrices.length <= 3)) {
+        if (!(tierPrices && tierPrices.length <= 4)) {
           return;
         }
         setTier1price(tierPrices[0]);
@@ -187,7 +187,7 @@ export default function Membership(params: any) {
   return (
     <div className="container w-full  mx-auto  flex justify-between flex-col   bg-cover bg-center">
       <div className="membership  ">
-        <div className="flex pt-6 px-8  justify-between membership--header ">
+        <div className="membership--header flex  px-8  justify-between items-center content-center ">
           <div className="membership--headerLogo">
             <Image
               src={vacabeeLogo}
@@ -196,14 +196,14 @@ export default function Membership(params: any) {
               alt="Logo Vacabee"
             />
           </div>
-          <div className="membership--headerBtn ">
+          <div >
             {currentUser ? null : (
-              <Link href="/sign-in" className="btn">
+              <Link className="membership--headerBtn" href="/sign-in">
                 Login
               </Link>
             )}
             {!currentUser ? null : (
-              <button onClick={logoutFunction} className="btn">
+              <button onClick={logoutFunction} className="membership--headerBtn" >
                 Logout
               </button>
             )}
@@ -432,7 +432,7 @@ export default function Membership(params: any) {
                     <Link
                       href={
                         isWeb3
-                          ? "/checkout-crypto?tier=" +
+                          ? "/checkout?isCrypto=true&tier=" +
                             0 +
                             `&type=MEMBERSHIP` +
                             `&currency=USD` +
@@ -440,7 +440,7 @@ export default function Membership(params: any) {
                               ? ""
                               : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
-                          : "/checkout-fiat?tier=" +
+                          : "/checkout?tier=" +
                             0 +
                             `&type=MEMBERSHIP` +
                             `&currency=USD` +
@@ -765,7 +765,7 @@ export default function Membership(params: any) {
                               ? ""
                               : `&discountCode=${discountCode}`) +
                             (referralId === "" ? "" : `&ref=${referralId}`)
-                          : "/checkout-fiat?tier=" +
+                          : "/checkout?tier=" +
                             1 +
                             `&type=MEMBERSHIP` +
                             `&currency=USD` +

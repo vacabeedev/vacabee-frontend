@@ -1,6 +1,5 @@
 "use client";
-import "../../styles/pages/_sign-up.scss";
-import "../../styles/_button.scss";
+import "../../styles/pages/_checkout.scss";
 import Image from "next/image";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import { useEffect, useState } from "react";
@@ -80,21 +79,18 @@ export default function CheckoutCrypto(params: any) {
   }
 
   return (
-    <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
-      <div className="signup w-full  pt-8 justify-center items-center text-center ">
-        <div className="signup--logo pb-6  ">
-          <Image
-            className="mx-auto"
-            src={vacabeeLogo}
-            width={200}
-            height={70}
-            alt="Logo Vacabee"
-          />
-        </div>
-        <div className="signup--title">
-          <h1 className="text-white font-bold ">Get Started</h1>
-        </div>
-        <nav
+    <>
+     <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
+        <div className="checkout w-full   ">
+          <div className="checkout--header flex justify-left items-center content-center  ">
+            <Image
+              src={vacabeeLogo}
+              width={200}
+              height={70}
+              alt="Logo Vacabee"
+            />
+          </div>
+        {/* <nav
           className="flex items-center flex-col justify-center"
           aria-label="Progress"
         >
@@ -134,13 +130,14 @@ export default function CheckoutCrypto(params: any) {
               </li>
             ))}
           </ol>
-        </nav>
-        <div className="signup--content w-1/2  mx-auto content-center  justify-center pt-5 items-center rounded-3xl pb-10">
+        </nav> */}
+        <div className="checkout--content  mx-auto content-center  justify-center items-center">
           <Web3ContextProvider>
             <CheckoutWeb3 {...{ obj1 }} />
           </Web3ContextProvider>
         </div>
       </div>
     </div>
+    </>
   );
 }

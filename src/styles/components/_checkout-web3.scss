@@ -1,168 +1,168 @@
-.checkout{
+// .checkout{
 
-    &--title{
-        color:#181818;
-    }
-    &--heading{
-        background-color: #ececec;
-        border: 1px solid #343434;
-        border-radius: 10px;
-        box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
-    }
-    &--heading:hover{
-        border-color:#eab308 ;
-        transition: .3s, border-color .3s .3s;
-        background-color: #e4e4e4;
-    }
+//     &--title{
+//         color:#181818;
+//     }
+//     &--heading{
+//         background-color: #ececec;
+//         border: 1px solid #343434;
+//         border-radius: 10px;
+//         box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+//     }
+//     &--heading:hover{
+//         border-color:#eab308 ;
+//         transition: .3s, border-color .3s .3s;
+//         background-color: #e4e4e4;
+//     }
 
-    &--priceBox{
-        margin: 15px 0px;
-        h1{
-            background-color: #fff;
-            border: 1px solid #ececec;
-            border-radius: 15px;
-            font-size: 22px;
-            --tw-drop-shadow: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
-            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
-        }
+//     &--priceBox{
+//         margin: 15px 0px;
+//         h1{
+//             background-color: #fff;
+//             border: 1px solid #ececec;
+//             border-radius: 15px;
+//             font-size: 22px;
+//             --tw-drop-shadow: drop-shadow(0 20px 13px rgb(0 0 0 / 0.03)) drop-shadow(0 8px 5px rgb(0 0 0 / 0.08));
+//             filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+//         }
        
-        p{
-            font-size: 10px;
-            text-align: center;
-        }
-    }
-    &--btnCoinbase{
-        a{
-            margin-top: 5px;
-            padding: 6px 16px;
-            cursor: pointer;
-            border-radius: 12px;
-            border: 1px solid #181818;
-            background: linear-gradient(to right, #eab308, rgb(255, 230, 0));
-            min-width : 100px ;
-        }
-        a:hover{
-            border: 1px solid #fff;
-        }
-    }
-    &--btn3{
-        padding: 8px;
-        border-radius: 12px;
-        border-color: #181818;
-        background: linear-gradient(to right, rgba(255, 255, 255, 0.778), rgb(255, 230, 0));
-        min-width : 100px ;
-    }
-    &--btn3:hover{
-        background: linear-gradient(to left,rgba(255, 255, 255, 0.778), rgb(255, 230, 0));
-    }
-    &--btn3:active{
+//         p{
+//             font-size: 10px;
+//             text-align: center;
+//         }
+//     }
+//     &--btnCoinbase{
+//         a{
+//             margin-top: 5px;
+//             padding: 6px 16px;
+//             cursor: pointer;
+//             border-radius: 12px;
+//             border: 1px solid #181818;
+//             background: linear-gradient(to right, #eab308, rgb(255, 230, 0));
+//             min-width : 100px ;
+//         }
+//         a:hover{
+//             border: 1px solid #fff;
+//         }
+//     }
+//     &--btn3{
+//         padding: 8px;
+//         border-radius: 12px;
+//         border-color: #181818;
+//         background: linear-gradient(to right, rgba(255, 255, 255, 0.778), rgb(255, 230, 0));
+//         min-width : 100px ;
+//     }
+//     &--btn3:hover{
+//         background: linear-gradient(to left,rgba(255, 255, 255, 0.778), rgb(255, 230, 0));
+//     }
+//     &--btn3:active{
         
-        background: linear-gradient(to left,rgba(255, 255, 255, 0.778), rgb(213, 213, 207));
-    }
-    .btn{
-        border-radius: 12px;
-        border-color: #181818;
-    }
-    &--mintdiv{
-        flex-wrap: wrap;
-        flex-direction: column;
-    }  
+//         background: linear-gradient(to left,rgba(255, 255, 255, 0.778), rgb(213, 213, 207));
+//     }
+//     .btn{
+//         border-radius: 12px;
+//         border-color: #181818;
+//     }
+//     &--mintdiv{
+//         flex-wrap: wrap;
+//         flex-direction: column;
+//     }  
 
-    &--formName{
-        width:30%;
-        input{
-            border: 1px solid #FFB800 !important;
-            border-radius: 6px;
-        }
-        input[type=text] {
-            font-size: 14px;
-            font-weight: bold;
-            width: 100%;
-            padding: 5px 10px;
-            background-color: #ececec;
-            color: #000;
-          }
-    }
+//     &--formName{
+//         width:30%;
+//         input{
+//             border: 1px solid #FFB800 !important;
+//             border-radius: 6px;
+//         }
+//         input[type=text] {
+//             font-size: 14px;
+//             font-weight: bold;
+//             width: 100%;
+//             padding: 5px 10px;
+//             background-color: #ececec;
+//             color: #000;
+//           }
+//     }
 
-    &--form{
-        width: 100% !important;
-        input{
-            border: 1px solid #FFB800 !important;
-            border-radius: 6px;
-        }
-        input[type=text] {
-            font-size: 14px;
-            width: 100%;
-            padding: 5px 10px;
-            background-color: #9c9c9c72;
-            color: #fff;
-          }
+//     &--form{
+//         width: 100% !important;
+//         input{
+//             border: 1px solid #FFB800 !important;
+//             border-radius: 6px;
+//         }
+//         input[type=text] {
+//             font-size: 14px;
+//             width: 100%;
+//             padding: 5px 10px;
+//             background-color: #9c9c9c72;
+//             color: #fff;
+//           }
           
-        }
+//         }
    
-    &--formBtn{
-        button{
-            padding: 5px 30px;
-            font-size: 14px;
-            font-weight: 800;
-            background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
-            border-radius: 10px;
-            color: black;
-            margin: auto;
-            white-space: nowrap; 
-        }
-        button:hover{
-            background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
-        }
-        button:disabled, button[disabled]{
-            background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
-            color: #fff;
-        }
-    }
-    &--formTerms{
-        h4{
-            text-align: center;
-            color: #fff;
-            span{
-                color: #FFB800;
+//     &--formBtn{
+//         button{
+//             padding: 5px 30px;
+//             font-size: 14px;
+//             font-weight: 800;
+//             background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+//             border-radius: 10px;
+//             color: black;
+//             margin: auto;
+//             white-space: nowrap; 
+//         }
+//         button:hover{
+//             background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+//         }
+//         button:disabled, button[disabled]{
+//             background: linear-gradient(90deg, #f2d335 0%, #f9c96f 100%);
+//             color: #fff;
+//         }
+//     }
+//     &--formTerms{
+//         h4{
+//             text-align: center;
+//             color: #fff;
+//             span{
+//                 color: #FFB800;
                 
-            }
-            span:hover{
-                text-decoration: underline;
-            }
-        }
-    }
-}
+//             }
+//             span:hover{
+//                 text-decoration: underline;
+//             }
+//         }
+//     }
+// }
 
-.coinbaseWrapper{
-    iframe{
-      padding-top: 10px;
-      min-height: 50vh;
-      border-radius: 10px;
-    }
-  }
+// .coinbaseWrapper{
+//     iframe{
+//       padding-top: 10px;
+//       min-height: 50vh;
+//       border-radius: 10px;
+//     }
+//   }
 
-@media only screen and (min-width: 150px) and (max-width: 890px) {
-    .checkout{
-        &--title{
-            font-size: 1.2rem;
-        }
-        &--heading{
-           img{
-            width: 80%;
-           }
-           margin-left: 1.2rem;
-           margin-right: 1.2rem;
-        }
+// @media only screen and (min-width: 150px) and (max-width: 890px) {
+//     .checkout{
+//         &--title{
+//             font-size: 1.2rem;
+//         }
+//         &--heading{
+//            img{
+//             width: 80%;
+//            }
+//            margin-left: 1.2rem;
+//            margin-right: 1.2rem;
+//         }
        
         
-            &--discountBox{
-                flex-direction: column;
+//             &--discountBox{
+//                 flex-direction: column;
                
-            }
-            &--formName{
-                width: 90%;
-            }
+//             }
+//             &--formName{
+//                 width: 90%;
+//             }
         
-    }   
-}
+//     }   
+// }

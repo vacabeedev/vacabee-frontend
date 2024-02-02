@@ -6,6 +6,7 @@ import {
 } from "../connections";
 import { METAMASK_URL } from "../constants";
 import { Option } from "./Option";
+import "../../../../styles/_button3.scss";
 
 type ConnectOptionsParams = {
   activeConnectionType: ConnectionType | null;
@@ -43,7 +44,7 @@ export const ConnectionOptions = ({
       />
     ) : (
       <a target="_blank" href={METAMASK_URL}>
-        <button className="btn background-white font-bold w-full  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1">
+        <button className="btn3">
           Install Metamask
         </button>
       </a>

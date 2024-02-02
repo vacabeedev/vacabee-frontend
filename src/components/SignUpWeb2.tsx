@@ -5,7 +5,6 @@ import { useState } from "react";
 import Link from "next/link";
 
 import "../styles/pages/_sign-up.scss";
-import "../styles/_button.scss";
 
 import Image from "next/image";
 import eyeIcon from "../public/icons/password_eye.svg";
@@ -59,6 +58,10 @@ export const SignUpWeb2 = (objectIn: any) => {
   const handleChangeFullname = (event: any) => {
     setFullname(event.target.value);
   };
+  const [lastname, setLastname] = useState("");
+  const handleChangeLastname = (event: any) => {
+    setLastname(event.target.value);
+  };
 
   const [password, setPassword] = useState("");
   const handleChangePassword = (event: any) => {
@@ -102,7 +105,12 @@ export const SignUpWeb2 = (objectIn: any) => {
   const signUpFunction = async (e: any) => {
     e.preventDefault();
     if (fullname === "") {
-      setError("Full name is required");
+      setError("First name is required");
+      setSignUpEnabled(true);
+      return;
+    }
+    if (lastname === "") {
+      setError("Last name is required");
       setSignUpEnabled(true);
       return;
     }
@@ -122,7 +130,7 @@ export const SignUpWeb2 = (objectIn: any) => {
     setError("");
 
     try {
-      if (!email || !fullname || !password) {
+      if (!email || !fullname || !password || !lastname) {
         setSignUpEnabled(true);
         return;
       }
@@ -130,7 +138,9 @@ export const SignUpWeb2 = (objectIn: any) => {
       setSignUpEnabled(false);
       const requestBody = {
         email: email,
-        fullname: fullname,
+        // fullname: fullname,
+        firstname: fullname,
+        lastname: lastname,
         password: password,
         referral: referralIdIn,
         tapf_click_id: getTapfClickId(),
@@ -228,12 +238,10 @@ export const SignUpWeb2 = (objectIn: any) => {
 
       if (tier >= 0) {
         router.push(
-          `/checkout-fiat?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
+          `/checkout?tier=${tier}&discountCode=${discountCode}&type=MEMBERSHIP&${referralId}&${ghlOportunityId}`
         );
       } else {
-        router.push(
-          `/membership?${referralId}&discountCode=${discountCode}&${ghlOportunityId}`
-        );
+        router.push(`/checkout?${referralId}&discountCode=${discountCode}&type=MEMBERSHIP&tier=0`);
       }
     } catch (err: any) {
       if (err.response?.data?.errors) {
@@ -310,8 +318,19 @@ export const SignUpWeb2 = (objectIn: any) => {
             autoComplete="text"
             disabled={verificationVisible}
             required
-            placeholder="Full Name"
-            className="signin--inputFullname p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+            placeholder="First name"
+            className="signup--inputName  p-2  w-full placeholder-gray-500"
+          />
+          <input 
+            type="text"
+            id="last-name"
+            name="lastname"
+            onChange={handleChangeLastname}
+            autoComplete="text"
+            disabled={verificationVisible}
+            required
+            placeholder="Last name"
+            className="signup--inputName  p-2  w-full placeholder-gray-500"
           />
           <input
             type="email"
@@ -322,9 +341,9 @@ export const SignUpWeb2 = (objectIn: any) => {
             disabled={verificationVisible}
             required
             placeholder="Your email"
-            className="signin--inputEmail p-2 text-center border  rounded-3xl w-full placeholder-gray-500 mb-3"
+            className="signup--inputEmail  p-2  w-full placeholder-gray-500"
           />
-          <div className="singup--web2pw relative">
+          <div className="signup--web2pw relative">
             <input
               type={passwordVisible ? "text" : "password"}
               id="password"
@@ -334,7 +353,7 @@ export const SignUpWeb2 = (objectIn: any) => {
               disabled={verificationVisible}
               required
               placeholder="Password"
-              className="signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+              className="signup--inputPassword p-2  w-full placeholder-gray-500  "
             />
 
             <i
@@ -365,8 +384,8 @@ export const SignUpWeb2 = (objectIn: any) => {
               onChange={handleChangePasswordVerification}
               disabled={verificationVisible}
               required
-              placeholder="Confirm Password"
-              className="signin--inputPassword p-2 text-center border  rounded-full w-full placeholder-gray-500 mb-3"
+              placeholder="Confirm Your Password"
+              className="signup--inputPassword p-2 w-full placeholder-gray-500"
             />
 
             <i
@@ -397,10 +416,14 @@ export const SignUpWeb2 = (objectIn: any) => {
               onChange={handleChangeVerification}
               required
               placeholder="Email Verification Code"
-              className="signin--inputPassword p-2 text-center border mb-4 rounded-full w-full placeholder-gray-500"
+              className="signup--inputPassword p-2  w-full placeholder-gray-500"
             />
           ) : (
-            <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
+            <>
+            <div className="signup--createText">
+              <p>Create a password adventure! Your secret code must be a mighty 8 characters long. Avoid recycling old passwords or choosing weak, easy-to-crack codes. Let&apos;s keep your account superhero strong!</p>
+            </div>
+            <div className="signup--checkBox flex ">
               <input
                 type="checkbox"
                 defaultChecked={isChecked}
@@ -409,7 +432,9 @@ export const SignUpWeb2 = (objectIn: any) => {
                 name="privacy-check"
                 className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
               />
-              <label htmlFor="privacy-check" className="font-light text-xs  ">
+             <label className="signup--checkLabel pl-2"> High-five for responsibility! <br />  By checking the &apos;I agree to Terms and Conditions&apos; box, you&apos;re not just hitting &apos;OK&apos;, you&apos;re embarking on a journey of trust and understanding. Here&apos;s to a harmonious agreement!</label>
+
+              {/* <label htmlFor="privacy-check" className="font-light text-xs  ">
                 I accept{" "}
                 <Link
                   href="/terms-and-conditions"
@@ -417,12 +442,13 @@ export const SignUpWeb2 = (objectIn: any) => {
                 >
                   Terms & Conditions
                 </Link>
-              </label>
+              </label> */}
             </div>
+            </>
           )}
 
           {verificationVisible && verificationResendVisible ? (
-            <div className="text-center  text-gray-800 italic text-sm mt-3 mb-5">
+            <div className="text-center  text-white italic text-sm mt-3 mb-2">
               <a
                 className="text-link"
                 onClick={resendVerificationFunction}
@@ -439,17 +465,17 @@ export const SignUpWeb2 = (objectIn: any) => {
 
           <div id="captcha-container" className="px-2 pb-2"></div>
 
-          <div className="signup--cta">
+          <div className="signup--cta flex justify-center">
             <button
               type="submit"
               onClick={
                 verificationVisible ? verifyEmailFunction : verifyCaptchaToken
                 //verificationVisible ? verifyEmailFunction : signUpFunction
               }
-              className="btn "
+              className="signup--btn "
               disabled={!(signUpEnabled && isChecked)}
             >
-              Create Account
+              Create My Account
             </button>
           </div>
         </form>

@@ -7,24 +7,125 @@
 }
 
 .home {
-  background: linear-gradient(0deg, rgba(2, 2, 2, 0.629), rgba(2, 2, 2, 0.88) 70.71%);
+  background: linear-gradient(0deg, rgba(2, 2, 2, 0.429), rgba(2, 2, 2, 0.88) 60.71%);
   min-height: 100vh;
   background-position: center center;
   padding-bottom: 50px;
+  backdrop-filter: blur(2.5px);
+&--header{
+  background-color: #000;
+  min-height: 74px;
+  padding: 0px 40px;
+}  
 &--cardBox{
   margin-top: 40px;
   justify-content: center;
   align-items: center;
   text-align: center;
   min-height: 80vh;
+  padding: 40px;
 }
 &--hamburger{
   display: none;
 }
 &--rewardsModal{
   width: 550px;
+  border-radius: 10px;
+  background-color: transparent;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: fixed;
+  inset: 0px;
+}
+&--modalContent{
+  background: rgba(33, 33, 33, 0.72);
+  border-radius: 15px;
+  padding: 60px 40px; 
+}
+&--title{
+  font-size: 24px;
+  color: #fff;
+  text-align: center;
+}
+&--closeBtn{
+  font-weight: bold;
+  color: #fff;
+  padding-top: 20px;
+  font-size: 21px;
+}
+&--closeBtn:hover{
+  color: #f3a719;
+}
+&--extractModal{
+  width: 550px;
+  border-radius: 10px;
+ 
+  background-color: transparent;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: fixed;
+  inset: 0px;
+}
+&--extractText{
+  color: #fff;
+  font-weight: 500;
+  font-size: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid gray;
+}
+&--extractContent{
+  background: rgba(33, 33, 33, 0.72);
+  border-radius: 15px;
+  padding: 60px 40px; 
+}
+&--checkBox {
+  padding: 20px 0px;
+  
+    accent-color: #f4ab18;
+    margin-top: 2px;
   
 }
+
+&--opacity{
+  border-radius: 15px;
+  opacity: 0.55;
+  position: fixed;
+  inset: 0px;
+  z-index: 40;
+  background: rgba(0 , 0, 0, 1);
+}
+&--btnProceed{
+ 
+  padding: 0.5rem 2rem;
+  border-radius: 10px;
+  color: #000;
+  background-color: #FFB800;
+  margin: 20px auto ;
+  font-weight: 500;
+}
+&--btnProceed:hover{
+  color: #fff;
+  background-color: #000;
+}
+&--btnProceed:disabled, button[disabled]{
+  opacity: 0.7;
+}
+
+&--rewardsCoin{
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  font-size: 30px;
+  width: 100%;
+ }
 &--actionsMobile{
   display: none;
 }
@@ -38,24 +139,77 @@ background-color: #f1f1f1;
 min-width: 400px;
 }
 &--rewardsPrice{
-  border: 1px solid black;
-  border-radius: 10px;
-  border-color: #4f4f4f;
-  background-color: #f1f1f1;
-  font-size: 14px;
-  text-transform: uppercase;
+  color: #fff;
+  font-weight: 500;
+  font-size: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid gray;
 
 }
 &--rewardsText{
   text-decoration: underline;
   font-style: italic;
   font-weight: 500;
+  color: #fff;
 }
-
+&--card{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  padding: 20px auto;
+  border: 1px solid #8e8e8e69;
+  background-color: rgba(0, 0, 0, 0.683);
+  border-radius: 10px;
+  box-shadow: 1px 1px 10px 1px rgba(166, 166, 166, 0.1);
+}
+&--card:hover{
+  box-shadow: 1px 1px 15px 1px rgba(241, 190, 5, 0.2);
+}
  &--cardDesc{
       font-size: 14px;
       padding: 5px 15px;
+      font-style: italic;
+      color: #c3c3c3;
     }
+  &--cartImg{
+    margin: 40px auto 40px auto;
+    img{
+      border-radius: 10px;
+      opacity: 0.8;
+    }
+  }  
+
+  &--cartItem{
+    border-radius: 10px;
+    max-width: 24rem;
+    min-width: 21rem;
+    
+  }    
+  &--cartTitle{
+    font-size: 1.5rem;
+    line-height: 2rem;
+    color: #fff;
+    font-weight: 500;
+    padding: 10px auto;
+
+  }
+  &--extractBtn{
+    padding: 10px 40px;
+    margin-top: 10px !important;
+    font-size: 16px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
+    border-radius: 10px;
+    color: black;
+    margin: auto;
+    width: 100%;
+    white-space: nowrap;
+  }
+  &--extractBtn:hover{
+    background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+  }
 }
 .coinbaseWrapper{
   iframe{
@@ -79,7 +233,7 @@ min-width: 400px;
   font-size: 16px;
   font-weight: 800;
   background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
-  border-radius: 40px;
+  border-radius: 10px;
   color: black;
   margin: auto;
   white-space: nowrap;
@@ -90,7 +244,7 @@ min-width: 400px;
   font-size: 16px;
   font-weight: 800;
   background: linear-gradient(90deg, #f3a719 0%, #fed817 100%);
-  border-radius: 40px;
+  border-radius: 10px;
   color: black;
   margin: auto;
   white-space: nowrap;
@@ -105,7 +259,10 @@ min-width: 400px;
 }
 
 .btnDigiMem:disabled{
-  background: linear-gradient(90deg, #000 0%, #999 100%);
+  background: #999;
+}
+.btnDigiMem:hover:disabled{
+  background: #999;
 }
 
 
@@ -148,7 +305,7 @@ min-width: 400px;
   font-size: 16px;
   font-weight: 600;
   background-color: #fff;
-  border-radius: 40px;
+  border-radius: 10px;
   color: black;
   margin: auto;
   width: 100%;
@@ -164,7 +321,7 @@ min-width: 400px;
     }
   }
 }
-@media only screen and (min-width: 150px) and (max-width: 900px) {
+@media only screen and (min-width: 150px) and (max-width: 962px) {
 .home{
     &--header{
       flex-direction: row;
@@ -172,16 +329,11 @@ min-width: 400px;
       justify-content:space-between;
       align-items: center;
       text-align: center;
-      padding: 10px 15px 0px 15px;
-      
-      
     }
     &--hamburger{
       display: block;
     }
-    &--logo{
-      padding-top: 20px;
-    }
+   
     &--actionsMobile{
       display: flex;
       padding: 10px 0px 0px 0px;
@@ -192,12 +344,16 @@ min-width: 400px;
     &--actions{
       display: none;
     }
-    &--card{
-      margin-top: 25px;
-    }
+  
+ 
     &--rewardsModal{
-      width: 100%;
-      
+      width: 70%;
+    }
+    &--extractModal{
+      width: 80%;
+    }
+    &--extractContent{
+      padding: 40px 20px ;
     }
    
     &--cardBox{
@@ -212,7 +368,7 @@ min-width: 400px;
     }
  
     &--btnHamburger {
-      position: fixed;
+      position: absolute;
       z-index: 100;
       top: 2rem;
       right: 1rem;
@@ -232,8 +388,6 @@ min-width: 400px;
       color: white;
       list-style: none;
       padding-top: 2rem;
-
-   
     }
     &--showMenu{
       transform: translateY(0);
@@ -245,9 +399,31 @@ min-width: 400px;
       border-radius: 15px;
       margin: auto;
     }
+    &--cartItem{
+      border-radius: 10px;
+    }
+    &--card{
+      margin-top: 15px;
+    }
+    &--cardBox{
+      margin: 0;
+      padding: 40px;
+    }
+    &--extractText{
+      font-size: 24px;
+    }
+    &--rewardsPrice{
+      color: #fff;
+      font-weight: 500;
+      font-size: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid gray;
+    
+    }
+    &--rewardsCoin{
+  font-size: 24px;
+     }
 
-
-   
  
 }
 
@@ -258,24 +434,49 @@ min-width: 400px;
 }
 @media only screen and (min-width: 150px) and (max-width: 500px) {
   .home{
+    
     &--header{
       margin: 0;
+      min-height: 64px;
+      padding: 0px 20px;
+     
+    }
+    &--logo{
+      justify-content: left;
+      img{
+        width: 140px;
+      }
+    }
+    &--cardBox{
+      margin-top: 20px;
+      padding: 0 40px;
+    }
+    &--cartImg{
+      margin: 30px auto;
+    }
+    &--btnHamburger{
+      top: 0.9rem;
     }
     &--rewardsModal{
-      width: 100% !important;
-      margin: 5px;
+      width: 90%;
     }
-    &--rewardsContent{
-      min-width: 300px;
-      }
-      &--rewardsPrice{
-     
-        font-size: 12px;
-      
-      }
+    &--rewardsPrice{
+      font-size: 18px;
+    }
+    &--modalContent {
+      padding: 30px 15px;
+    }
+    &--extractModal{
+      width: 90%;
+    }
+    &--extractText{
+      font-size: 20px;
+    }
+    &--extractBtn{
+      padding: 5px 40px;
+    }
     &--actions{
       font-size: 14px;
-      
     }
     &--cardDesc{
       font-size: 12px;
@@ -288,12 +489,13 @@ min-width: 400px;
     &--actions{
       display: none;
     }
-  
-   
-
-
-
-
+    &--upBtn{
+      border: none;
+      color: #fed817;
+    }
+    &--rewardsCoin{
+      font-size: 22px;
+         }
   }
   .extract{
     width: 90%;
@@ -306,8 +508,10 @@ min-width: 400px;
     font-size: 14px;
   }
   .btnDigiMem{
+    padding: 7px 40px;
     font-size: 14px;
   }
+ 
  
 }
 

@@ -91,11 +91,7 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        if (validateTokenData.isWeb3) {
-          router.push("/membership-crypto");
-        } else {
-          router.push("/membership");
-        }
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
@@ -231,11 +227,7 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        if (validateTokenData.isWeb3) {
-          router.push("/membership-crypto");
-        } else {
-          router.push("/membership");
-        }
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
@@ -414,7 +406,7 @@ export default function Home() {
   let coinbasePolling = 30;
 
   const coinbaseChargePayment = (messageData: any) => {
-    coinbasePolling = 60;
+    coinbasePolling = 200;
     console.log("Coinbase payment " + messageData);
 
     const makeCoinbasePaymentStatusFetch = async () => {
@@ -499,8 +491,8 @@ export default function Home() {
     <>
       <div className="container w-full   h-full  mx-auto flex bg-cover bg-center ">
         <div className="home w-full">
-          <div className="home--header  pt-5 mx-12 flex justify-between">
-            <div className="home--logo pt-5">
+          <div className="home--header item-center content-center  flex justify-between">
+            <div className="home--logo flex justify-center items-center content-center ">
               <Link href={"/"}>
                 <Image
                   src={vacabeeLogo}
@@ -620,21 +612,21 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="home--cardBox p-10 w-full flex justify-stretch  gap-x-6 ">
-            <div className=" home--card mt-4 ">
-              <div className="home--cartItem max-w-sm bg-white/5   hover:bg-black/25 border border-gray-200  rounded-3xl shadow">
-                <div>
+          <div className="home--cardBox gap-x-6 w-full flex justify-stretch ">
+            <div className=" home--card  ">
+              <div className="home--cartItem   shadow">
+                <div className="home--cartImg">
                   <Image
-                    className="rounded-t-lg mx-auto"
+                    className=" mx-auto"
                     src={travelImg}
-                    width={350}
-                    height={350}
+                    width={250}
+                    height={263}
                     alt="Travel Vacabee"
                   />
                 </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
-                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
+                    <h5 className="home--cartTitle">
                       Travel
                     </h5>
                     <p className="home--cardDesc mb-4  text-gray-300">
@@ -658,20 +650,20 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="home--card mt-4">
-              <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <div>
+            <div className="home--card  ">
+              <div className="home--cartItem   shadow">
+                <div className="home--cartImg">
                   <Image
-                    className="rounded-t-lg mx-auto"
+                    className=" mx-auto"
                     src={experienceImg}
-                    width={350}
-                    height={350}
+                    width={250}
+                    height={263}
                     alt="Travel Vacabee"
                   />
                 </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
-                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
+                    <h5 className="home--cartTitle">
                       AI Experience coach
                     </h5>
                     <p className="home--cardDesc mb-4   text-gray-300">
@@ -703,20 +695,20 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="home--card  mt-4">
-              <div className="home--cartItem max-w-sm bg-white/5 hover:bg-black/25 border border-gray-200 rounded-3xl shadow">
-                <div>
+            <div className="home--card ">
+              <div className="home--cartItem   ">
+                <div className="home--cartImg">
                   <Image
-                    className="rounded-t-lg mx-auto"
+                    className=" mx-auto"
                     src={educationImg}
-                    width={350}
-                    height={350}
+                    width={250}
+                    height={263}
                     alt="Travel Vacabee"
                   />
                 </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
-                    <h5 className="mb-2 text-2xl font-bold tracking-tight text-white">
+                    <h5 className="home--cartTitle ">
                       Education
                     </h5>
                     <p className="home--cardDesc mb-4   text-gray-300">
@@ -847,9 +839,9 @@ export default function Home() {
       {showModalRewardPoints ? (
         <>
           <div className="justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="home--rewardsModal relative  my-6 mx-auto">
+            <div className="home--rewardsModal    mx-auto">
               {/*content*/}
-              <div className="home--rewardsContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none mx-auto">
+              <div className="home--modalContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full  outline-none focus:outline-none mx-auto">
                 {/*header*/}
                 {!showCoinbaseButton ? (
                   <div className="w-full h-full bg-cover bg-center">
@@ -885,7 +877,7 @@ export default function Home() {
                       </div>
                       <div className="flex   mx-auto justify-center items-center pb-6 pt-3 px-6 border-solid border-slate-200 rounded-b">
                         <button
-                          className="btnHome font-bold  px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                          className="home--btnProceed font-bold  px-6 py-2 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
                           onClick={handleCheckout}
                         >
                           Proceed to Checkout
@@ -895,10 +887,10 @@ export default function Home() {
                   </div>
                 ) : (
                   <>
-                    <div className="home--rewardsCoin">
+                    <div className="w-full">
                       <div
-                        className="home--rewardsCoin text-center mt-6 mb-2 mx-6 px-3 pb-2 pt-2 font-bold border border-solid border-slate-200 rounded-b"
-                        style={{ borderRadius: "10px", borderColor: "black" }}
+                        className="home--rewardsCoin"
+                        
                       >
                         {points}{" "}
                         {points == 1 ? "Reward Point" : "Reward Points"} (${" "}
@@ -915,7 +907,7 @@ export default function Home() {
                             href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                             target="_blank"
                             onClick={coinbaseChargePaymentMobile}
-                            className="btn font-bold mx-4 h-full text-center"
+                            className="home--btnProceed font-bold mx-4 h-full text-center"
                           >
                             Proceed to Crypto payment
                           </a>
@@ -923,7 +915,7 @@ export default function Home() {
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}
                             onPaymentDetected={coinbaseChargePayment}
-                            className="btnHome font-bold w-full h-full text-center"
+                            className="home--btnProceed font-bold w-full h-full text-center"
                           >
                             Proceed to Payment
                           </CoinbaseCommerceButton>
@@ -935,7 +927,7 @@ export default function Home() {
 
                 <div className="flex  w-2/3 mx-auto justify-center items-center px-6 pb-4 pt-1 border-t border-solid border-slate-200 rounded-b">
                   <button
-                    className="btn2 background-transparent font-bold  px-6 py-4 text-sm outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
+                    className="home--closeBtn background-transparent font-bold  px-6 py-4 text-sm outline-none focus:outline-none mr-1  ease-linear transition-all duration-150"
                     onClick={hideModalRewardPoints}
                   >
                     Close
@@ -944,22 +936,24 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+          <div className="home--opacity fixed inset-0 z-40 bg-black"></div>
         </>
       ) : null}
 
       {showModalExtractNft ? (
         <>
           <div className=" justify-center mx-5 items-center flex overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-            <div className="extract relative w-auto my-6 mx-auto max-w-3xl">
+            <div className="home--extractModal  mx-auto ">
               {/*content*/}
-              <div className="border-0 rounded-3xl items-center shadow-lg relative flex flex-col w-full bg-white outline-none focus:outline-none">
+              <div className="home--extractContent border-0 rounded-xl items-center shadow-lg relative flex flex-col w-full outline-none focus:outline-none">
                 {/*header*/}
-                <div className="flex items-start justify-between p-5 border-b border-solid border-slate-200 rounded-t">
-                  <h3 className="extract-title text-xl text-center font-semibold">
+                <div className="flex items-start justify-between ">
+                  <h3 className="home--extractText text-center ">
                     Please choose desired Wallet
                   </h3>
+                  
                 </div>
+                
                 {/*body*/}
                 <div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
                   <WalletChoice
@@ -969,7 +963,7 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="flex items-center w-2/3 mx-auto justify-center  border-t border-solid border-slate-200 rounded-b">
+                <div className="flex items-center w-2/3 mx-auto justify-center  border-t border-solid border-slate-400 rounded-b">
                   <div className="flex h-6 items-center justify-center gap-x-2 mt-2 mb-2">
                     <input
                       type="checkbox"
@@ -977,16 +971,16 @@ export default function Home() {
                       onClick={handleCheckboxChange}
                       id="privacy-check"
                       name="privacy-check"
-                      className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
+                      className="home--checkBox h-4 w-4 rounded "
                     />
                     <label
                       htmlFor="privacy-check"
-                      className="font-light text-xs  "
+                      className="font-light text-white text-xs  "
                     >
                       I accept{" "}
                       <Link
                         href="/terms-and-conditions"
-                        className="underline font-semibold hover:text-amber-400"
+                        className="underline text-white font-semibold hover:text-amber-400"
                         target="_blank"
                       >
                         Terms & Conditions
@@ -1003,7 +997,7 @@ export default function Home() {
                   </div>
                 )}
 
-                <div className="flex  w-2/3 mx-auto justify-center items-center pt-2 border-t border-solid border-slate-200 rounded-b">
+                <div className="flex  w-2/3 mx-auto justify-center items-center pt-2 ">
                   <button
                     disabled={!(isActive && isChecked && extractEnabled)}
                     className="btnDigiMem font-bold py-5 text-sm outline-none focus:outline-none mb-1 ease-linear transition-all duration-150 w-full justify-center items-center text-center"
@@ -1037,7 +1031,7 @@ export default function Home() {
                     {!extractEnabled ? (
                       <>Coming soon ...</>
                     ) : (
-                      <div className="mx-auto flex w-full justify-center items-center text-center">
+                      <div className="mx-auto flex w-full justify-center items-center text-center ">
                         <svg
                           aria-hidden="true"
                           className="w-5 h-5  text-gray-200 animate-spin fill-gray-900"
@@ -1058,9 +1052,9 @@ export default function Home() {
                     )}
                   </button>
                 </div>
-                <div className="flex items-center w-2/3 mx-auto justify-center  p-1 pb-3 rounded-b">
+                <div className="flex items-center w-2/3 mx-auto justify-center  mt-4">
                   <button
-                    className="btn2 background-transparent font-bold  px-6 py-5 text-sm outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
+                    className="home--closeBtn "
                     onClick={hideModalExtractNft}
                   >
                     Close
@@ -1092,7 +1086,7 @@ export default function Home() {
               </button>
             </div> */}
           </div>
-          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+          <div className="home--opacity "></div>
         </>
       ) : null}
       {showModalPlatformAccess && !showModalPhone && (

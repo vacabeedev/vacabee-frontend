@@ -11,18 +11,64 @@
     min-height: 100vh;
     background-position: center center;
     padding-bottom: 50px;
-    
+    &--header{
+        background-color: #000;
+        min-height: 74px;
+        padding: 0px 40px;
+    }
+    &--actions{
+        color: #000;
+        background-color: #fff;
+        padding: 7px 30px;
+        border-radius: 10px;
+    }
+    &--actions:hover{
+        color: #fff;
+        background-color: #000;
+        box-shadow: 2px 2px 10px 2px rgba(255, 255, 255, 0.5);
+    }
+    &--title{
+        color: #fff;
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+    &--inputPassword{
+        background: url(../../public/icons/lock.png) no-repeat scroll 10px 10px;
+        padding-left:40px;
+        border-radius: 10px;
+        background-color: #fff;
+        margin-bottom: 20px;
+      }
     &--eye{
-        right: 18% !important;
+        right: 15% !important;
     }
     &--content{
         justify-content: center;
         align-items: center;
         text-align: center;
         min-height: 80vh;
-        ;
+    
+    }
+    &--saveBtn{
+        padding: 10px 40px;
+        font-size: 16px;
+        font-weight: 800;
+        background: #ffb800;
+        border-radius: 10px;
+        color: black;
+        margin: auto;
+        width: 50%;
+        white-space: nowrap;
       }
+      &--saveBtn:hover{
+        background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
+      }
+    
     &--form{
+        border-radius: 10px;
+        background: rgba(11, 11, 11, 0.7);
+        padding: 60px 40px;
+        box-shadow: 2px 2px 10px 2px rgba(255, 255, 255, 0.2);
         width: 60%;
         input{
             width: 75%;
@@ -33,6 +79,22 @@
     }  
 }
 
+@media only screen and (min-width: 1450px) {
+    .settings{
+        &--form{
+            width: 40%;
+           
+        }
+    }
+}
+@media only screen and (min-width: 950px) and (max-width: 1450px) {
+    .settings{
+        &--form{
+            width: 60%;
+           
+        }
+    }
+}
 @media only screen and (min-width: 500px) and (max-width: 950px) {
   .settings{
     &--logo{
@@ -55,18 +117,26 @@
 @media only screen and (min-width: 150px) and (max-width: 500px) {
     .settings{
         &--logo{
-            margin: auto;
-            
-        }
+            justify-content: left;
+            img{
+              width: 140px;
+            }
+          }
         &--form{
             width: 90%;
-            padding: 30px 10px;
+            padding: 30px 20px;
+        }
+        &--actions{
+            font-size: 12px;
         }
         input{
             width: 100%;
         }
         button{
             width: 70%;
+        }
+        &--eye{
+            right: 5% !important;
         }
       }
 }

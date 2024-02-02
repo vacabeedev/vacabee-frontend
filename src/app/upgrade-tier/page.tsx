@@ -88,7 +88,7 @@ export default function UpgradeTier(params: any) {
   return (
     <div className="container w-full  mx-auto   bg-cover bg-center">
       <div className="membership  ">
-        <div className="flex pt-6 px-8  justify-between membership--header ">
+        <div className="membership--header flex  px-8  justify-between items-center content-center ">
           <div className="membership--headerLogo">
             <Link href={"/"}>
               <Image
@@ -99,8 +99,8 @@ export default function UpgradeTier(params: any) {
               />
             </Link>
           </div>
-          <div className="membership--headerBtn ">
-            <a href={"/home"} className="text-white hover:underline ">
+          <div >
+            <a href={"/home"} className="membership--headerBtn">
               Back
             </a>
           </div>
@@ -324,11 +324,11 @@ export default function UpgradeTier(params: any) {
                   <Link
                     href={
                       isWeb3
-                        ? "/checkout-crypto?tier=" +
+                        ? "/checkout?isCrypto=true&tier=" +
                           0 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
-                        : "/checkout-fiat?tier=" +
+                        : "/checkout?tier=" +
                           0 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
@@ -626,7 +626,7 @@ export default function UpgradeTier(params: any) {
                           1 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
-                        : "/checkout-fiat?tier=" +
+                        : "/checkout?tier=" +
                           1 +
                           `&type=UPGRADE_TIER` +
                           (referralId === "" ? "" : `&ref=${referralId}`)
