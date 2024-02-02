@@ -160,12 +160,12 @@
     font-size: 16px;
     width: 100%;
     border-radius: 10px;
-    box-shadow: 01px 1px 10px 1px rgba(255,255,255, 0.05);
+    box-shadow: 1px 1px 10px 1px rgba(255,255,255, 0.05);
     path{
       fill: #fff !important; 
     }
   &:hover{
-    background-color: #f3a719;
+    box-shadow: 1px 1px 10px 1px rgba(222, 161, 6, 0.5);
   }
   }
 

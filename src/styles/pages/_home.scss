@@ -118,6 +118,14 @@
 &--btnProceed:disabled, button[disabled]{
   opacity: 0.7;
 }
+
+&--rewardsCoin{
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+  font-size: 30px;
+  width: 100%;
+ }
 &--actionsMobile{
   display: none;
 }
@@ -131,12 +139,11 @@ background-color: #f1f1f1;
 min-width: 400px;
 }
 &--rewardsPrice{
-  border: 1px solid black;
-  border-radius: 10px;
-  border-color: #4f4f4f;
-  background-color: #f1f1f1;
-  font-size: 14px;
-  text-transform: uppercase;
+  color: #fff;
+  font-weight: 500;
+  font-size: 26px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid gray;
 
 }
 &--rewardsText{
@@ -252,10 +259,10 @@ min-width: 400px;
 }
 
 .btnDigiMem:disabled{
-  background: linear-gradient(90deg, #000 0%, #999 100%);
+  background: #999;
 }
 .btnDigiMem:hover:disabled{
-  background: linear-gradient(90deg, #000 0%, #999 100%);
+  background: #999;
 }
 
 
@@ -322,8 +329,6 @@ min-width: 400px;
       justify-content:space-between;
       align-items: center;
       text-align: center;
-      
-      
     }
     &--hamburger{
       display: block;
@@ -407,8 +412,18 @@ min-width: 400px;
     &--extractText{
       font-size: 24px;
     }
+    &--rewardsPrice{
+      color: #fff;
+      font-weight: 500;
+      font-size: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid gray;
+    
+    }
+    &--rewardsCoin{
+  font-size: 24px;
+     }
 
-   
  
 }
 
@@ -446,7 +461,7 @@ min-width: 400px;
       width: 90%;
     }
     &--rewardsPrice{
-      font-size: 12px;
+      font-size: 18px;
     }
     &--modalContent {
       padding: 30px 15px;
@@ -474,6 +489,13 @@ min-width: 400px;
     &--actions{
       display: none;
     }
+    &--upBtn{
+      border: none;
+      color: #fed817;
+    }
+    &--rewardsCoin{
+      font-size: 22px;
+         }
   }
   .extract{
     width: 90%;
@@ -489,6 +511,7 @@ min-width: 400px;
     padding: 7px 40px;
     font-size: 14px;
   }
+ 
  
 }
 

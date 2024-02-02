@@ -887,10 +887,10 @@ export default function Home() {
                   </div>
                 ) : (
                   <>
-                    <div className="home--rewardsCoin">
+                    <div className="w-full">
                       <div
-                        className="home--rewardsCoin text-center mt-6 mb-2 mx-6 px-3 pb-2 pt-2 font-bold border border-solid border-slate-200 rounded-b"
-                        style={{ borderRadius: "10px", borderColor: "black" }}
+                        className="home--rewardsCoin"
+                        
                       >
                         {points}{" "}
                         {points == 1 ? "Reward Point" : "Reward Points"} (${" "}
@@ -907,7 +907,7 @@ export default function Home() {
                             href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                             target="_blank"
                             onClick={coinbaseChargePaymentMobile}
-                            className="btn font-bold mx-4 h-full text-center"
+                            className="home--btnProceed font-bold mx-4 h-full text-center"
                           >
                             Proceed to Crypto payment
                           </a>
@@ -915,7 +915,7 @@ export default function Home() {
                           <CoinbaseCommerceButton
                             chargeId={coinbaseChargeId}
                             onPaymentDetected={coinbaseChargePayment}
-                            className="btnHome font-bold w-full h-full text-center"
+                            className="home--btnProceed font-bold w-full h-full text-center"
                           >
                             Proceed to Payment
                           </CoinbaseCommerceButton>

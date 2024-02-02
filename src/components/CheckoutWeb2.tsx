@@ -245,7 +245,11 @@ export const CheckoutWeb2 = ({objectIn,
           setErrorDc("The code is not active.");
           setStatus("");
         }
-        tierPrices = await applyDiscountCode(discountCodeIn, "USD");
+        try{
+          tierPrices = await applyDiscountCode(discountCodeIn, "USD");
+        }catch{
+          tierPrices = await getTierPrices(paymentType, "USD");
+        }
       } else {
         tierPrices = await getTierPrices(paymentType, "USD");
       }
