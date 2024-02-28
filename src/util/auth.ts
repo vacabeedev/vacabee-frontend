@@ -181,6 +181,26 @@ export const getTierPrices = async (paymentType: string, currency: string) => {
   return null;
 };
 
+export const getSpecialUsePrices = async (currency: string) => {
+
+  try {
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/getSpecialUsePrices/${currency}`,
+      {
+        timeout: 13000,
+      }
+    );
+
+    if (response.status == 200) {
+      return [response.data.tier1, response.data.tier2, response.data.tier3];
+    }
+  } catch (error: any) {
+    console.log(error);
+  }
+
+  return null;
+};
+
 // TODO: Create a type for token
 export type AccessToken = {
   tokenValid: boolean,
