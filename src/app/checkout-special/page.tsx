@@ -100,7 +100,7 @@ export default function CheckoutFiatSpecial(params: any) {
             />
           </div>
          
-          <div className="checkout--content  mx-auto content-center  justify-center items-center ">
+          <div className="checkout--contentSpecial  mx-auto content-center  justify-center items-center ">
           
               <CheckoutWeb2Special 
                 objectIn={{...{ obj1 }}} 

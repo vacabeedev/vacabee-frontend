@@ -146,7 +146,7 @@ export default function SignIn() {
                       id="email-address-password"
                       onChange={handleChangeEmailPassword}
                       name="email-password"
-                      autoComplete="email"
+                      autoComplete="nope"
                       required
                       placeholder="Your email"
                       className="signin--inputEmail  p-2 text-center w-full placeholder-gray-500 "
