@@ -178,15 +178,18 @@ export const CheckoutWeb2Special = ({objectIn,
   }
   
   const postDataBeforePayment = async () => {
-    if(!email){
-      console.log("Email invalid")
-      throw "Email invalid";
+    setErrorDc("")
+    if(!email || !phoneNumber || !firstName || !lastName || !country  || !city || !postalCode){
+      setErrorDc("Please check all fields.")
+      return false;
     }
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-special-use-payment-intent`,
-      { email:email, intentSecret: options.clientSecret},
+      { email:email, intentSecret: options.clientSecret,
+        phoneNumber, firstName, lastName, country, city, postalCode},
       getAxiosConfig(17000)
     );
+    return true;
   }
   
   const appearance = {
@@ -291,6 +294,7 @@ export const CheckoutWeb2Special = ({objectIn,
                 className="checkout--inputSpecial "
                 placeholder="First Name"
                 onChange={handleChangeFirstName}
+                value={firstName}
                 required
               />
                <input
@@ -298,6 +302,7 @@ export const CheckoutWeb2Special = ({objectIn,
                 className="checkout--inputSpecial"
                 placeholder="Last name"
                 onChange={handleChangeLastName}
+                value={lastName}
                 required
               />
             </div>
@@ -315,6 +320,7 @@ export const CheckoutWeb2Special = ({objectIn,
                 className="checkout--inputSpecial"
                 placeholder="Country/Region"
                 onChange={handleChangeCountry}
+                value={country}
                 required
               />
             </div>
@@ -324,6 +330,7 @@ export const CheckoutWeb2Special = ({objectIn,
                 className="checkout--inputSpecial "
                 placeholder="City/Town"
                 onChange={handleChangeCity}
+                value={city}
                 required
               />
                <input
@@ -331,6 +338,7 @@ export const CheckoutWeb2Special = ({objectIn,
                 className="checkout--inputSpecial"
                 placeholder="Postal Code"
                 onChange={handleChangePostalCode}
+                value={postalCode}
                 required
               />
             </div>
@@ -344,11 +352,8 @@ export const CheckoutWeb2Special = ({objectIn,
                         onChange={(ev) => {
                           setPhoneNumber(ev?.toString() ? ev?.toString() : "");
                         }}
+                        value={phoneNumber}
                       />
-            </div>
-           
-            <div className="checkout--formGroup flex  gap-x-2  ">
-              <button className="checkout--btnSpecial">Save</button> 
             </div>
             {errorDc && (
               <div className="checkout--formTerms">

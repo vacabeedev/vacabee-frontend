@@ -21,7 +21,7 @@ export const CheckoutWeb2StripeSpecial = ({objectIn,
     objectIn: any;
     showInfoStripeModal:(e: any) => void;
     setInfoStripeModalError:(e: any) => void;
-    postDataBeforePayment: () => Promise<void>;
+    postDataBeforePayment: () => Promise<boolean>;
   }) => {
 
   const special_use = objectIn.obj1.special_use; //TODO:
@@ -46,7 +46,10 @@ export const CheckoutWeb2StripeSpecial = ({objectIn,
 
     setIsLoading(true);
     try{
-      await postDataBeforePayment();
+      if(!(await postDataBeforePayment())){
+        setIsLoading(false);
+        return;
+      }
       const { error } = await stripe.confirmPayment({
         elements,
         confirmParams: {

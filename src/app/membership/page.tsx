@@ -472,9 +472,9 @@ export default function Membership(params: any) {
                       <a className="btn">Buy Now</a>
                     </Link>
                   )}
-                  <div>
+                  {/* <div>
                     <a href="https://vacabee.spiffy.co/checkout/standard-checkout#pop">Standard</a>
-                    <Script strategy="beforeInteractive">
+                    <Script id="spiffyCheckout" strategy="beforeInteractive">
                       {`
                       "use strict";!function(i,t){var f=t.spiffy=t.spiffy||[];if(!f.init){
                       if(f.invoked)return void(t.console&&console.error&&console.warn("Spiffy Elements included twice."))
@@ -491,7 +491,7 @@ export default function Membership(params: any) {
                       spiffy.load("vacabee");
                       `}
                     </Script>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </div>
