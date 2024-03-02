@@ -182,7 +182,9 @@ export const CheckoutWeb2Special = ({objectIn,
   
   const postDataBeforePayment = async () => {
     setErrorDc("")
-    if(!email || !phoneNumber || !firstName || !lastName || !country  || !city || !postalCode){
+    if(!email || !phoneNumber || !firstName 
+      || !lastName || !country  || !city 
+        || !postalCode || !isChecked){
       setErrorDc("Please check all fields.")
       return false;
     }
