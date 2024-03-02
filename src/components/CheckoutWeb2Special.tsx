@@ -29,6 +29,7 @@ import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinb
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
 import { CheckoutWeb2Stripe } from "./CheckoutWeb2Stripe";
 import { CheckoutWeb2StripeSpecial } from "./CheckoutWeb2StripeSpecial";
+import Link from "next/link";
 
 let newTierLet = -1;
 let discountCodeLet = "";
@@ -83,10 +84,12 @@ export const CheckoutWeb2Special = ({objectIn,
     setPostalCode(event.target.value);
   };
 
+  const [isChecked, setCheckbox] = useState(false);
+
+  const handleCheckboxChange = () => {
+    setCheckbox(!isChecked);
+  };
   const [errorDc, setErrorDc] = useState("");
-
-
-
   const router = useRouter();
 
   const [message, setMessage] = useState("");
@@ -354,6 +357,17 @@ export const CheckoutWeb2Special = ({objectIn,
                         }}
                         value={phoneNumber}
                       />
+            </div>
+            <div className="checkout--checkBox flex ">
+              <input
+                type="checkbox"
+                defaultChecked={isChecked}
+                onClick={handleCheckboxChange}
+                id="privacy-check"
+                name="privacy-check"
+                className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
+              />
+             <label className="checkout--checkLabel pl-2"> High-five for responsibility! <br />  By checking the <Link href={'/terms-and-conditions'}><span>&apos;I agree to Terms and Conditions&apos;</span></Link>  box, you&apos;re not just hitting &apos;OK&apos;, you&apos;re embarking on a journey of trust and understanding. Here&apos;s to a harmonious agreement!</label>
             </div>
             {errorDc && (
               <div className="checkout--formTerms">
