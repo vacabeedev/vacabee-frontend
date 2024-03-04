@@ -432,7 +432,7 @@ export const SignUpWeb2 = (objectIn: any) => {
                 name="privacy-check"
                 className="h-4 w-4 rounded border-gray-300 text-amber-300 focus:ring-amber-400"
               />
-             <label className="signup--checkLabel pl-2"> High-five for responsibility! <br />  By checking the &apos;I agree to Terms and Conditions&apos; box, you&apos;re not just hitting &apos;OK&apos;, you&apos;re embarking on a journey of trust and understanding. Here&apos;s to a harmonious agreement!</label>
+             <label className="signup--checkLabel pl-2"> High-five for responsibility! <br />  By checking the <Link href={'/terms-and-conditions'}><span>&apos;I agree to Terms and Conditions&apos;</span></Link> box, you&apos;re not just hitting &apos;OK&apos;, you&apos;re embarking on a journey of trust and understanding. Here&apos;s to a harmonious agreement!</label>
 
               {/* <label htmlFor="privacy-check" className="font-light text-xs  ">
                 I accept{" "}
