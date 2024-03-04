@@ -34,18 +34,18 @@ function ThankYouSpecial() {
                 <h1 className="text-white font-bold text-4xl ">
                 Your purchase has been<br/> completed successfully!
                 </h1>
-                <h3 className="text-white text-2xl  py-5">
-                We have sent instructions and a link to create<br/> a password for our application to your email address
+                <h3 className="text-white text-2xl font-bold  py-5">
+                Please check your email for further instructions.
                 </h3>
               </div>
           
             </div>
             <div className="verify--cta pt-10 ">
-              <div className="btn">
+              {/* <div className="btn">
                 <Link href="/sign-in" className="btn">
                   Start new experience
                 </Link>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
