@@ -3,6 +3,7 @@
 import "../../styles/pages/_checkout.scss";
 import "../../styles/_button.scss";
 import Image from "next/image";
+import bg from '../../public/images/vacabee-hotel-offer-ny.jpeg';
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import { useEffect, useState } from "react";
 
@@ -100,8 +101,25 @@ export default function CheckoutFiatSpecial(params: any) {
             />
           </div>
          
-          <div className="checkout--contentSpecial  mx-auto content-center  justify-center items-center ">
-          
+          <div className="checkout--contentSpecial  mx-auto content-center   justify-center items-center ">
+              <div>
+                <h2 className="text-center text-white uppercase">Choose Event</h2>
+              </div>
+              <div className="checkout--chooseEvent flex justify-between content-center items-center">
+        
+                <div className="checkout--eventBox" style={{ backgroundImage: `url(${bg.src})`,backgroundRepeat:'no-repeat',backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)'}}>
+                  <h1>NFT NYC</h1>
+                  <p>03-05 OF APRIL, 2024 NEW YORK, USA</p>
+                </div>
+                <div className="checkout--eventBox" style={{ backgroundImage: `url(${bg.src})`,backgroundRepeat:'no-repeat',backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)'}}>
+                  <h1>BITCOIN 2024</h1>
+                  <p>25-27 OF JULY 2024 NASHVILLE, USA</p>
+                </div>
+                <div className="checkout--eventBox" style={{ backgroundImage: `url(${bg.src})`,backgroundRepeat:'no-repeat',backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)'}}>
+                  <h1>TOKEN 2049</h1>
+                  <p>18-19 APRIL 2024 DUBAI, UAE</p>
+                </div>
+              </div>
               <CheckoutWeb2Special 
                 objectIn={{...{ obj1 }}} 
                 showInfoStripeModal={setShowInfoModalStripe} 
