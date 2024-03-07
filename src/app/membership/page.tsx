@@ -20,7 +20,7 @@ import {
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import axios from "axios";
-import Script from "next/script";
+// import Script from "next/script";
 
 export default function Membership(params: any) {
   const referralId =
