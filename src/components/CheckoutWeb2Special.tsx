@@ -38,7 +38,9 @@ let discountCodeLet = "";
 const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
 const stripePromise = loadStripe(stripeKey);
 
-export const CheckoutWeb2Special = ({objectIn, 
+export const CheckoutWeb2Special = (
+{
+  objectIn, 
   showInfoStripeModal,
   setInfoStripeModalError
 }
@@ -50,9 +52,9 @@ export const CheckoutWeb2Special = ({objectIn,
 
   const special_use = objectIn.special_use; //TODO:
   const special_offer = objectIn.special_offer; //TODO:
-  const offerEvent = objectIn.offerEvent; //TODO:
 
   const [objGlobal, setObjGlobal] = useState(objectIn);
+  const [offerEvent, setOfferEvent] = useState(objectIn);
 
   if(newTierLet < 0){
     newTierLet = special_use;
@@ -126,11 +128,14 @@ export const CheckoutWeb2Special = ({objectIn,
   
   useEffect(() => {
     setNewTier(objectIn.special_use);
+    setOfferEvent(objectIn.offerEvent);
+
     const getClientSecretTemp = async () => {
+      setOptions({clientSecret:"",appearance});
       try{        
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use, special_offer },
+          { special_use:newTier, special_offer: objGlobal.special_offer },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -222,7 +227,7 @@ export const CheckoutWeb2Special = ({objectIn,
       <h2 className="text-center text-white py-4">Choose Your Experience:</h2>
       <div className="checkout--tiersBox flex">
        {
-        offerEvent.events?.map((evnt:any) =>{
+        offerEvent.events?.filter((el:any) => {return el.active;}).map((evnt:any) =>{
           return (
         <div key={evnt.idNum} className={newTier==evnt.idNum ? "checkout--package checkout--tierActive" : "checkout--package"}
           onClick={()=>{

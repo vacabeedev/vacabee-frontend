@@ -83,7 +83,7 @@ export default function CheckoutFiatSpecial(params: any) {
       if(special_offer < 0){
         obj1.offerEvent = offTmp[0];
         obj1.special_offer = offTmp[0].idNum;
-        obj1.special_use = offTmp[0].events[0].idNum;
+        obj1.special_use = (offTmp[0].events.filter((el:any) => {return el.active;})[0])?.idNum;
       }
       setObjGlobal(obj1);
       setOffers(offTmp);
@@ -138,7 +138,7 @@ export default function CheckoutFiatSpecial(params: any) {
                         setObjGlobal(null);
                         obj1.special_offer = offer.idNum;
                         obj1.offerEvent = offer;
-                        obj1.special_use = offer.events[0].idNum;
+                        obj1.special_use = (offer.events.filter((el:any) => {return el.active;})[0])?.idNum;
                         setObjGlobal(obj1);
                       }}>
                         <h1>{offer.h1}</h1>
