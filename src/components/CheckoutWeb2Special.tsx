@@ -224,7 +224,7 @@ export const CheckoutWeb2Special = ({objectIn,
        {
         offerEvent.events?.map((evnt:any) =>{
           return (
-        <div className={newTier==evnt.idNum ? "checkout--package checkout--tierActive" : "checkout--package"}
+        <div key={evnt.idNum} className={newTier==evnt.idNum ? "checkout--package checkout--tierActive" : "checkout--package"}
           onClick={()=>{
             setNewTier(evnt.idNum);
             newTierLet = evnt.idNum;
