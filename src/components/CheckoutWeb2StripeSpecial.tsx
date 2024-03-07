@@ -24,8 +24,8 @@ export const CheckoutWeb2StripeSpecial = ({objectIn,
     postDataBeforePayment: () => Promise<boolean>;
   }) => {
 
-  const special_use = objectIn.obj1.special_use; //TODO:
-  const paymentType = objectIn.obj1.type;
+  const special_use = objectIn.special_use; //TODO:
+  const paymentType = objectIn.type;
 
   if(newTierLet < 0){
     newTierLet = special_use;

@@ -11,11 +11,10 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
+import { getAxiosConfig, getSpecialOffers, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
-import axios from "axios";
 import { CheckoutWeb2Special } from "@/components/CheckoutWeb2Special";
 
 let emailTmp = "";
@@ -27,12 +26,12 @@ export default function CheckoutFiatSpecial(params: any) {
   let special_use =
     params && params.searchParams && params.searchParams.special
       ? params.searchParams.special
-      : 1;
+      : -1;
+  let special_offer =
+    params && params.searchParams && params.searchParams.offer
+      ? params.searchParams.offer
+      : -1;
       
-  if (special_use > 3) {
-    special_use = 3;
-  }
-
   const referralId =
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
@@ -59,7 +58,13 @@ export default function CheckoutFiatSpecial(params: any) {
   params && params.searchParams && params.searchParams.oppGhl
     ? params.searchParams.oppGhl
     : "";
-  let obj1 = { special_use: special_use, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode, isCrypto };
+
+  let obj1 = { special_use: special_use, special_offer: special_offer, 
+    referralId: referralId, oppGhl, email:emailTmp, type: paymentType,
+    offerEvent: null, discountCode, isCrypto };
+
+  const [offers, setOffers] = useState<any[]>([]);
+  const [objGlobal, setObjGlobal] = useState<any>();
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -67,12 +72,27 @@ export default function CheckoutFiatSpecial(params: any) {
       if (validateTokenData && shouldUserHaveAccess(validateTokenData)) {   // NOTE: pogledati ovo za upgrade
         router.push("/home");
       }
+
+      const offTmp = await getSpecialOffers();
+
+      if(!offTmp || offTmp.length == 0){
+        setShowInfoModal(true);
+        return;
+      }
+
+      if(special_offer < 0){
+        obj1.offerEvent = offTmp[0];
+        obj1.special_offer = offTmp[0].idNum;
+        obj1.special_use = offTmp[0].events[0].idNum;
+      }
+      setObjGlobal(obj1);
+      setOffers(offTmp);
       setValidated(true);
     };
 
     validateTokenTemp();
     
-  }, [special_use, router]);
+  }, [special_use, special_offer, router]);
   
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [infoModalError, setInfoModalError] = useState("");
@@ -106,24 +126,35 @@ export default function CheckoutFiatSpecial(params: any) {
                 <h2 className="text-center text-white uppercase">Choose Event</h2>
               </div>
               <div className="checkout--chooseEvent flex justify-between content-center items-center">
-        
-                <div className="checkout--eventBox" style={{ backgroundImage: `url(${bg.src})`,backgroundRepeat:'no-repeat',backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)'}}>
-                  <h1>NFT NYC</h1>
-                  <p>03-05 OF APRIL, 2024 NEW YORK, USA</p>
-                </div>
-                <div className="checkout--eventBox" style={{ backgroundImage: `url(${bg.src})`,backgroundRepeat:'no-repeat',backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)'}}>
-                  <h1>BITCOIN 2024</h1>
-                  <p>25-27 OF JULY 2024 NASHVILLE, USA</p>
-                </div>
-                <div className="checkout--eventBox" style={{ backgroundImage: `url(${bg.src})`,backgroundRepeat:'no-repeat',backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)'}}>
-                  <h1>TOKEN 2049</h1>
-                  <p>18-19 APRIL 2024 DUBAI, UAE</p>
-                </div>
+                {
+                  offers?.map((offer:any)=>{
+                    return (
+                      <div
+                      className={objGlobal?.special_offer==offer.idNum ? "checkout--eventBox checkout--eventActive" : "checkout--eventBox"} 
+                      style={{ backgroundImage: `${offer.imgUrl}`,backgroundRepeat:'no-repeat',
+                        backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)',
+                        cursor:'pointer'}}
+                      onClick={()=>{
+                        setObjGlobal(null);
+                        obj1.special_offer = offer.idNum;
+                        obj1.offerEvent = offer;
+                        obj1.special_use = offer.events[0].idNum;
+                        setObjGlobal(obj1);
+                      }}>
+                        <h1>{offer.h1}</h1>
+                        <p>{offer.h2}</p>
+                      </div>
+                    )
+                  })
+                }
               </div>
+              {
+                (objGlobal && objGlobal.offerEvent) &&
               <CheckoutWeb2Special 
-                objectIn={{...{ obj1 }}} 
+                objectIn={objGlobal} 
                 showInfoStripeModal={setShowInfoModalStripe} 
-                setInfoStripeModalError={setInfoModalError}/>
+                setInfoStripeModalError={setInfoModalError}/>              
+              }
               {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
             
           </div>

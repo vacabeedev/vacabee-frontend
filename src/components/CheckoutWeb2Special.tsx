@@ -32,6 +32,7 @@ import { CheckoutWeb2StripeSpecial } from "./CheckoutWeb2StripeSpecial";
 import Link from "next/link";
 
 let newTierLet = -1;
+let newOfferLet = -1;
 let discountCodeLet = "";
 
 const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
@@ -47,15 +48,19 @@ export const CheckoutWeb2Special = ({objectIn,
     setInfoStripeModalError:(e: any) => void;
   }) => {
 
-  const special_use = objectIn.obj1.special_use; //TODO:
-  const referralId = objectIn.obj1.referralId; //TODO:
-  const discountCodeIn = objectIn.obj1.discountCode;
-  const isCrypto = objectIn.obj1.isCrypto;
+  const special_use = objectIn.special_use; //TODO:
+  const special_offer = objectIn.special_offer; //TODO:
+  const offerEvent = objectIn.offerEvent; //TODO:
+
+  const [objGlobal, setObjGlobal] = useState(objectIn);
 
   if(newTierLet < 0){
     newTierLet = special_use;
   }
-
+  
+  if(newOfferLet < 0){
+    newTierLet = special_offer;
+  }
 
   //special 
 
@@ -96,11 +101,7 @@ export const CheckoutWeb2Special = ({objectIn,
   const [isLoading, setIsLoading] = useState(false);
   const [rerender, setRerender] = useState(false);
 
-  const [tier1price, setTier1price] = useState("670");
-  const [tier2price, setTier2price] = useState("990");
-  const [tier3price, setTier3price] = useState("1990");
-  // const [tier4price, setTier4price] = useState("199");
-  const [tiersLoaded, setTiersLoaded] = useState(false);
+  const [tiersLoaded, setTiersLoaded] = useState(true);
 
   useEffect(()=>{},[rerender]);
 
@@ -121,38 +122,15 @@ export const CheckoutWeb2Special = ({objectIn,
 
   const [status, setStatus] = useState("");
   const [newTier, setNewTier] = useState(special_use);
+  const [newOffer, setNewOffer] = useState(special_offer);
   
   useEffect(() => {
-    const getTierPricesTemp = async () => {
-
-      const tierPrices = await getSpecialUsePrices("USD");
-      if (!(tierPrices && tierPrices.length <= 4)) {
-        return;
-      }
-
-      let formattedPrices = tierPrices.map((price) => {
-        return price
-          ? price.toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })
-          : price;
-      });
-
-      setTier1price(formattedPrices[0] as string);
-      setTier2price(formattedPrices[1] as string);
-      setTier3price(formattedPrices[2] as string);
-
-      setTiersLoaded(true);
-    };
-    getTierPricesTemp();
-
-
+    setNewTier(objectIn.special_use);
     const getClientSecretTemp = async () => {
       try{        
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use },
+          { special_use, special_offer },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -163,14 +141,14 @@ export const CheckoutWeb2Special = ({objectIn,
     }
     getClientSecretTemp();
 
-  }, []);
+  }, [objectIn]);
 
-  const changeStripeClientSecret = async (newTier:number = special_use) => {    
+  const changeStripeClientSecret = async (newTier:number = special_use, newOffer: number = special_offer) => {    
     setOptions({clientSecret:"",appearance});
     try{        
       const res1 = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-        { special_use:newTier },
+        { special_use:newTier, special_offer:newOffer },
         getAxiosConfig(17000)
       );
       setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -225,69 +203,51 @@ export const CheckoutWeb2Special = ({objectIn,
       <div className="checkout--titles ">
        
       </div>
-      <div className="checkout--hotelImg flex  justify-center items-center content-center">
+      <div className="checkout--hotelImg flex  justify-center items-center content-center" 
+      style={{ backgroundImage: `${offerEvent.imgUrl}`}}>
         <div className="checkout--title mb-2 flex flex-col "  style={{ display: 'flex' }}>
             <button className={""} style={{ width: '100%' }}>
               <h1>
-              Explore NFTNYC 2024 with Our Exclusive Hotel Package! 
+              {offerEvent.h1_1}
               </h1>
             </button>
-            <p>April 2nd - April 5th (3 nights / 4 days) </p>
-            <p className="italic">Stay at the Luxurious Virgin Hotel in New York</p>
-            
+            <p>
+              {offerEvent.h1_2}
+            </p>
+            <p className="italic">
+              {offerEvent.h1_3}
+            </p>
           </div>
       </div>
       <h2 className="text-center text-white py-4">Choose Your Experience:</h2>
       <div className="checkout--tiersBox flex">
-       
-        <div className={newTier==1 ? "checkout--package checkout--tierActive" : "checkout--package"}
+       {
+        offerEvent.events?.map((evnt:any) =>{
+          return (
+        <div className={newTier==evnt.idNum ? "checkout--package checkout--tierActive" : "checkout--package"}
           onClick={()=>{
-            setNewTier(1);
-            newTierLet = 1;
-            objectIn.obj1.special_use = 1;
+            setNewTier(evnt.idNum);
+            newTierLet = evnt.idNum;
+            let objTmp = objGlobal;
+            objTmp.special_use = evnt.idNum;
+            setObjGlobal(objTmp);
             changeStripeClientSecret(newTierLet);
           }}>
           <div className="checkout--packageItem flex flex-col items-strech justify-center content-center">
-            <h2 className="checkout--packageName">👑 VIP Package</h2>
+            <h2 className="checkout--packageName">{evnt.h1}</h2>
             <div className="checkout--tierPrice">
-            <h2> {tiersLoaded ? <>{tier1price} USD</>  : <>Loading...</>}</h2>
+            <h2> {tiersLoaded ? <>{
+              evnt.price.toLocaleString("en-US", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })
+            } USD</>  : <>Loading...</>}</h2>
             <p>+ 7% taxes</p>
           </div>
           </div>
-        
         </div>
-        <div className={newTier==2 ? "checkout--package checkout--tierActive" : "checkout--package"}
-          onClick={()=>{
-            setNewTier(2);
-            newTierLet = 2;
-            objectIn.obj1.special_use = 2;
-            changeStripeClientSecret(newTierLet);
-          }}>
-          <div className="checkout--packageItem flex flex-col items-center justify-start content-center">
-            <h2 className="checkout--packageName">🕺 Club Package </h2>
-          <div className="checkout--tierPrice">
-            <h2> {tiersLoaded ? <>{tier2price} USD</>  : <>Loading...</>}</h2>
-            <p>+ 7% taxes</p>
-          </div>
-          </div>
-         
-        </div>
-        <div className={newTier==3 ? "checkout--package checkout--tierActive" : "checkout--package"}
-          onClick={()=>{
-            setNewTier(3);
-            newTierLet = 3;
-            objectIn.obj1.special_use = 3;
-            changeStripeClientSecret(newTierLet);
-          }}>
-          <div className="checkout--packageItem flex flex-col items-center justify-start content-center">
-          <h2 className="checkout--packageName">🌟 Celebrity Package</h2>
-          <div className="checkout--tierPrice">
-            <h2> {tiersLoaded ? <>{tier3price} USD</>  : <>Loading...</>}</h2>
-            <p>+ 7% taxes</p>
-          </div>
-          </div>
-          
-        </div>        
+          )})
+       }    
       </div>
      
       <div className="checkout--formSpecial ">
@@ -388,7 +348,7 @@ export const CheckoutWeb2Special = ({objectIn,
             options={options as StripeElementsOptions}
             stripe={stripePromise}>
               <CheckoutWeb2StripeSpecial
-                  objectIn={objectIn} 
+                  objectIn={objGlobal} 
                   showInfoStripeModal={showInfoStripeModal} 
                   setInfoStripeModalError={setInfoStripeModalError} 
                   postDataBeforePayment={postDataBeforePayment}/>
