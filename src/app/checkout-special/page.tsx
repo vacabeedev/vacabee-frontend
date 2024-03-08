@@ -137,7 +137,7 @@ export default function CheckoutFiatSpecial(params: any) {
               <div>
                 <h2 className="text-center text-white uppercase">Choose Event</h2>
               </div>
-              <div className="checkout--chooseEvent flex justify-between content-center items-center">
+              <div className="checkout--chooseEvent flex justify-center gap-x-4 content-center items-center">
                 {
                   offers?.map((offer:any)=>{
                     return (

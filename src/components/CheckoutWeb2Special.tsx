@@ -225,7 +225,7 @@ export const CheckoutWeb2Special = (
           </div>
       </div>
       <h2 className="text-center text-white py-4">Choose Your Experience:</h2>
-      <div className="checkout--tiersBox flex">
+      <div className="checkout--tiersBox flex flex-wrap">
        {
         offerEvent.events?.filter((el:any) => {return el.active;}).map((evnt:any) =>{
           return (
@@ -238,6 +238,7 @@ export const CheckoutWeb2Special = (
             setObjGlobal(objTmp);
             changeStripeClientSecret(newTierLet);
           }}>
+          
           <div className="checkout--packageItem flex flex-col items-strech justify-center content-center">
             <h2 className="checkout--packageName">{evnt.h1}</h2>
             <div className="checkout--tierPrice">
