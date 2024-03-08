@@ -209,7 +209,7 @@ export const CheckoutWeb2Special = (
        
       </div>
       <div className="checkout--hotelImg flex  justify-center items-center content-center" 
-      style={{ backgroundImage: `${offerEvent.imgUrl}`}}>
+      style={{ backgroundImage: `url(${offerEvent.imgUrl})`}}>
         <div className="checkout--title mb-2 flex flex-col "  style={{ display: 'flex' }}>
             <button className={""} style={{ width: '100%' }}>
               <h1>

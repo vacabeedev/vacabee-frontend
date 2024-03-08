@@ -143,7 +143,7 @@ export default function CheckoutFiatSpecial(params: any) {
                     return (
                       <div  key={offer.idNum}
                       className={objGlobal?.special_offer==offer.idNum ? "checkout--eventBox checkout--eventActive" : "checkout--eventBox"} 
-                      style={{ backgroundImage: `${offer.imgUrl}`,backgroundRepeat:'no-repeat',
+                      style={{ backgroundImage: `url(${offer.imgUrl})`,backgroundRepeat:'no-repeat',
                         backgroundSize:'cover', boxShadow:'inset 0 0 0 2000px rgba(23, 23, 23, 0.8)',
                         cursor:'pointer'}}
                       onClick={()=>{
