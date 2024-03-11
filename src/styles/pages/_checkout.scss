@@ -69,6 +69,10 @@
         opacity: 1 !important;
         border: 1px solid #ffb800 !important;
     }
+    &--eventActive{
+        opacity: 1 !important;
+        border: 1px solid #ffb800 !important;
+    }
     
     &--paymentInactive{
         opacity: 0.5 !important;
@@ -297,6 +301,33 @@
         opacity: 0.7;
     }
       //Special 
+
+    &--chooseEvent{
+        margin: 20px 10px;
+    }
+    &--eventBox{
+        min-width: 30%;
+        text-align: center;
+        color: #fff;
+        border: 1px solid gray;
+        border-radius: 10px;
+        padding: 20px 10px;
+        backdrop-filter: blur(2px);
+        h1{
+            font-size: 20px;
+            font-weight: bold;
+        }
+        p{
+            font-size: 14px;
+        }
+    }
+    
+    &--eventBox:hover{
+        cursor: pointer;
+        opacity: 1;
+        border: 1px solid #ffb800;
+    }
+
     &--package {
         opacity: 0.5;
         display: flex;
@@ -314,8 +345,6 @@
         cursor: pointer;
         opacity: 1;
         border: 1px solid #ffb800;
-    }
-    &--packageItem{
     }
     &--packageName{
         color: #fff;
@@ -373,7 +402,7 @@
         width: 50%;
     }
     &--hotelImg{
-        background-image: url(../../public/images/vacabee-hotel-offer-ny.jpeg);
+        //background-image: url(../../public/images/vacabee-hotel-offer-ny.jpeg);
         background-repeat: no-repeat;
         max-width: 100%;
         background-size: cover;
@@ -620,6 +649,23 @@
 
 
         //SPECIAL
+
+        &--chooseEvent{
+            flex-direction: column;
+            
+        }
+        &--eventBox{
+            margin: 5px 0px;
+            min-width: 90%;
+            padding: 5px 10px;
+            h1{
+                font-size: 18px;
+                font-weight: bold;
+            }
+            p{
+                font-size: 14px;
+            }
+        }
         &--tiersBox{
             flex-direction: column;
         }
@@ -787,6 +833,22 @@
         }
 
         //SPECIAL
+
+        &--chooseEvent{
+            flex-direction: column;
+        }
+        &--eventBox{
+            margin: 5px 0px;
+            min-width: 90%;
+            padding: 5px 10px;
+            h1{
+                font-size: 18px;
+                font-weight: bold;
+            }
+            p{
+                font-size: 12px;
+            }
+        }
         &--contentSpecial{
             width: 95%;
             padding: 30px 20px;

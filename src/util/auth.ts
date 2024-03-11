@@ -201,6 +201,26 @@ export const getSpecialUsePrices = async (currency: string) => {
   return null;
 };
 
+export const getSpecialOffers = async () => {
+
+  try {
+    const response = await axios.get(
+      `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-special-events`,
+      {
+        timeout: 13000,
+      }
+    );
+
+    if (response.status == 200) {
+      return response.data.events;
+    }
+  } catch (error: any) {
+    console.log(error);
+  }
+
+  return null;
+};
+
 // TODO: Create a type for token
 export type AccessToken = {
   tokenValid: boolean,
