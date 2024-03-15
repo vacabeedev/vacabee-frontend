@@ -255,7 +255,9 @@ export const CheckoutWeb2Special = (
           )})
        }    
       </div>
-     
+       <div className="checkout--suportInfo flex justify-center items-center mx-auto">
+        <p>For inquiries about special occupancy preferences and extra nights bookings, please reach out to our customer team at <a href="mailto:support@vacabee.com">support@vacabee.com</a> and we'll be happy to assist you. Kindly note that all occupancy requests are subject to availability.</p>
+       </div>
       <div className="checkout--formSpecial ">
         <form>
           <div className="checkout--form flex flex-col justify-center content-center items-center">

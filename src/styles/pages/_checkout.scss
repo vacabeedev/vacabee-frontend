@@ -440,6 +440,20 @@
         color: #f3a719;
        }
       }
+    &--suportInfo{
+        padding: 10px 0px;
+        text-align: center;
+        color: #959595;
+        width: 85%;
+        font-size: 14px;
+        a{
+            font-weight: bold;
+            font-style: italic;
+            &:hover{
+                text-decoration: underline;
+            }
+        }
+    }
 
 }
 
@@ -700,6 +714,7 @@
         }
 
     }
+
 }
 @media only screen and (min-width: 150px) and (max-width: 500px) {
     .checkout {
@@ -893,6 +908,13 @@
         }
         &--checkBox{
             padding: 10px 20px;
+        }
+        &--suportInfo{
+            padding: 10px 0px;
+           
+            width: 100%;
+            font-size: 12px;
+           
         }
 
     }
