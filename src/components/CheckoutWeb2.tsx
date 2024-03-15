@@ -684,7 +684,8 @@ export const CheckoutWeb2 = ({objectIn,
               <CheckoutWeb2Stripe
                   objectIn={objectIn} 
                   showInfoStripeModal={showInfoStripeModal} 
-                  setInfoStripeModalError={setInfoStripeModalError} />
+                  setInfoStripeModalError={setInfoStripeModalError}  
+                  postDataBeforePayment={async()=>{return true;}}/>
             </Elements>
           </>
           : <div className="flex text-2xl items-center justify-center text-white">Loading...</div>

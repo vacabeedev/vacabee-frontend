@@ -27,7 +27,6 @@ import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
-import { CheckoutWeb2Stripe } from "./CheckoutWeb2Stripe";
 import { CheckoutWeb2StripeSpecial } from "./CheckoutWeb2StripeSpecial";
 import Link from "next/link";
 
