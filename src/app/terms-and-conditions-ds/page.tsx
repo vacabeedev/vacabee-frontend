@@ -179,53 +179,26 @@ export default function TermsAndConditionsDS() {
           Membership Enrollment; Fees; Automatic Renewal{" "}
         </h3>
         <p className="py-2">
-          The Program has three (3) Membership tiers which you may join,
-          consisting of: (i) Standard Membership; (ii) Premium Membership; and
-          (iii) First Membership. You may enroll in a Membership by creating an
-          account on Vacabee, submitting a Membership application for the
-          applicable Membership tier, and paying the Membership fee for your
-          Membership tier.
+        The Program has three (3) Membership tiers which you may join, consisting of: (i) Standard Membership; (ii) Premium Membership; and (iii) Trial Premium Membership. You may enroll in a Membership by creating an account on Vacabee, submitting a Membership application for the applicable Membership tier, and paying the Membership fee for your Membership tier.
+
         </p>
         <p className="uppercase pt-2 pb-4">
-          THE TERM OF YOUR MEMBERSHIP BEGINS ON THE DATE YOU ENROLL AND
-          CONTINUES FOR A ONE (1)-YEAR PERIOD. THEREAFTER, THE MEMBERSHIP TERM
-          SHALL <span className="underline">AUTOMATICALLY RENEW</span> FOR
-          ADDITIONAL ONE (1)-YEAR PERIODS UNTIL CANCELLED AS PROVIDED HEREIN.
+          FOR STANDARD AND PREMIUM TIER, THE TERM OF YOUR MEMBERSHIP BEGINS ON THE DATE YOU ENROLL AND CONTINUES FOR A ONE (1)-YEAR PERIOD. THEREAFTER, THE MEMBERSHIP TERM SHALL  <span className="underline">AUTOMATICALLY RENEW </span> FOR ADDITIONAL ONE (1)-YEAR PERIODS UNTIL CANCELLED AS PROVIDED HEREIN. IN CASE OF TRIAL PREMIUM TIER, THE MEMBERSHIP BEGINS ON THE DATE OF YOUR ENROLMENT AND CONTINUES FOR ONE (1) MONTH, AFTER WHICH EXPIRES.
         </p>
         <p className=" pt-2 pb-4">
-          Current enrollment fees for each Membership tier (
-          <b>"Membership Fees"</b>) shall be as set forth in the Membership Fee
-          Statement provided to the Member at the time of enrollment, as the
-          same may be modified or supplemented from time to time: Standard
-          membership: Public Retail Price: $970 $9.95/monthly , Launch Price:
-          $670 $0.00/monthly, Pre-launch (IMO) $470 $0.00/monthly; Premium
-          membership: Public Retail Price: $1,680 $14.95/monthly, Launch Price:
-          $990 $0.00/monthly, Pre-launch (IMO) $790 $0.00/monthly. All
-          Membership Fees are stated and payable in U.S. Dollars. Membership
-          Fees are subject to change in our discretion. We will notify you of
-          any changes to Membership Fees at least 30 days before these changes
-          take effect.
+         
+          Current enrollment fees for each Membership tier (<b>"Membership Fees"</b>) shall be as set forth in the Membership Fee Statement provided to the Member at the time of enrollment, as the same may be modified or supplemented from time to time: Standard membership: Price: $670; Premium membership: $1290; Trial Premium membership: $199. All Membership Fees are stated and payable in U.S. Dollars. Membership Fees are subject to change in our discretion. We will notify you of any changes to Membership Fees at least 30 days before these changes take effect.
+
         </p>
         <p className=" pt-2 pb-4">
-          Membership Fees must be paid in a single annual payment in advance.
-          You will not be eligible to access the Member Benefits unless your
-          Membership Fees are current and paid for the applicable Membership
-          term. In return for receiving the Member Benefits, you promise to pay
-          MSG (in advance) according to the Membership type and associated
-          Membership Fees.
+        Membership Fees must be paid in a single annual payment for standard and premium tier, or monthly for trial premium, in advance. You will not be eligible to access the Member Benefits unless your Membership Fees are current and paid for the applicable Membership term. In return for receiving the Member Benefits, you promise to pay MSG (in advance) according to the Membership type and associated Membership Fees.
         </p>
         <p className=" pt-2 pb-4">
-          MSG accepts payment of Membership Fees via credit or debit card, ACH
-          transfer, PayPal, or cryptocurrency. Please refer to individual
-          Supplier Terms and Conditions for additional payment terms applicable
-          to Member Benefits. To facilitate your Membership, you agree to
-          provide MSG with true and correct payment information and agree that
-          &nbsp;
-          <b>
-            MSG OR ITS THIRD-PARTY PAYMENT PROCESSOR(S) ARE AUTHORIZED TO CHARGE
-            AT ALL TIMES DURING THE TERM THE AUTOMATIC AND RECURRING PAYMENT OF
-            YOUR MEMBERSHIP FEES USING SUCH PAYMENT INFORMATION.
-          </b>
+        
+          MSG accepts payment of Membership Fees via credit or debit card, ACH transfer or PayPal. Please refer to individual Supplier Terms and Conditions for additional payment terms applicable to Member Benefits. To facilitate your Membership, you agree to provide MSG with true and correct payment information and agree that.
+          <br />
+         
+          <b>MSG OR ITS THIRD-PARTY PAYMENT PROCESSOR(S) ARE AUTHORIZED TO CHARGE AT ALL TIMES DURING THE TERM THE AUTOMATIC AND RECURRING PAYMENT OF YOUR MEMBERSHIP FEES USING SUCH PAYMENT INFORMATION.</b>
         </p>
         <p className=" pt-2 pb-4">
           You may change the payment information used for payment of your
@@ -239,21 +212,14 @@ export default function TermsAndConditionsDS() {
         </p>
 
         <p className=" pt-2 pb-4">
-          In the event you allow your Membership to lapse due to non-payment of
-          Membership Fees, a reinstatement fee of $100 will be due to MSG before
-          your Membership is renewed and before you may use any Membership
-          Benefits.{" "}
+       
         </p>
         <h3 className="text-white font-bold py-4 ">
           Membership Cancellation; Refunds
         </h3>
         <p className=" pt-2 pb-4">
-          Except as otherwise provided in these Terms and Conditions, including
-          without limitation the State-Specific Addendums hereto, you may cancel
-          your Membership and receive a full refund on or before midnight on the
-          third (3rd) business day after your enrollment or renewal date by
-          providing written notice of such cancellation via certified mail,
-          return receipt requested to:
+        Except as otherwise provided in these Terms and Conditions, including without limitation the State-Specific Addendums hereto, you may cancel your Membership and receive a full refund on or before midnight on the 30th day after your enrollment or renewal date by providing written notice of such cancellation via certified mail, return receipt requested to:
+
         </p>
         <p className=" pt-2 pb-4">
           Vacabee <br />
@@ -264,12 +230,7 @@ export default function TermsAndConditionsDS() {
           Miami, Florida 33131
         </p>
         <p className=" pt-2 pb-4">
-          or otherwise by submitting a cancellation request through your Member
-          Portal. Cancellation requests postmarked or received after midnight of
-          the third (3rd) business day after the Member's enrollment or renewal
-          date will result in no refund. After expiration of the three (3)
-          business day recission period, enrollment is final and Membership Fees
-          are not refundable
+        or otherwise by submitting a cancellation request through your Member Portal. Cancellation requests postmarked or received after midnight of the 30th day after the Member's enrollment or renewal date will result in no refund. After expiration of the thirty (30) days recission period, enrollment is final and Membership Fees are not refundable.
         </p>
         <h3 className="text-white font-bold py-4 ">Provision of Information</h3>
         <p className=" pt-2 pb-4">
@@ -756,7 +717,7 @@ export default function TermsAndConditionsDS() {
           MEMBERSHIP FEE STATEMENT{" "}
         </h3>
         <h3 className="text-white text-center font-bold  py-4 ">
-          Updated as of October 11, 2023
+          Updated as of March 15, 2024
         </h3>
 
         <div className="relative overflow-x-auto">
@@ -777,26 +738,7 @@ export default function TermsAndConditionsDS() {
               >
                 MEMBERSHIP FEES
               </th>
-              <tr className="row-span-2">
-                <th
-                  scope="col"
-                  className="px-6 text-center py-4  border-slate-500 border"
-                >
-                  Tier 1 - Pre-Launch Phase
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 text-center py-4  border-slate-500 border"
-                >
-                  Tier 2 - Launch Phase
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 text-center py-4  border-slate-500 border"
-                >
-                  Tier 3 - Public Retail Phase
-                </th>
-              </tr>
+              
             </thead>
             <tbody>
               <tr className=" bg-gray-700 ">
@@ -806,18 +748,12 @@ export default function TermsAndConditionsDS() {
                 >
                   Standard Membership
                 </th>
-                <td className="px-6 py-4 border-gray-600 border">
-                  - $470 due at initial enrollment <br /> - Renews annually at
-                  $99 per year after initial enrollment date
-                </td>
+                
                 <td className="px-6 py-4 border-gray-600 border">
                   - $670 due at initial enrollment <br /> - Renews annually at
                   $99 per year after initial enrollment date
                 </td>
-                <td className="px-6 py-4 border-gray-600 border">
-                  - $970 due at initial enrollment <br /> - Renews monthly at
-                  $9.95 per month after initial enrollment date
-                </td>
+                
               </tr>
               <tr className=" border-gray-600 border bg-gray-800 ">
                 <th
@@ -826,21 +762,27 @@ export default function TermsAndConditionsDS() {
                 >
                   Premium Membership
                 </th>
+             
                 <td className="px-6 py-4 border-gray-600 border">
-                  - $790 due at initial enrollment
+                  - $1290 due at initial enrollment
                   <br />- Renews annually at $99 per year after initial
                   enrollment date
                 </td>
+                
+              </tr>
+              <tr className=" bg-gray-700 ">
+                <th
+                  scope="row"
+                  className="px-6 py-4 font-bold text-white whitespace-wrap "
+                >
+                  Trial Premium Membership
+
+                </th>
+               
                 <td className="px-6 py-4 border-gray-600 border">
-                  - $990 due at initial enrollment
-                  <br />- Renews annually at $99 per year after initial
-                  enrollment date
+                  - $199 due at the initial enrollment <br /> - No renewal fee
                 </td>
-                <td className="px-6 py-4 border-gray-600 border">
-                  - 1,680 due at initial enrollment
-                  <br />- Renews monthly at $14.95 per month after initial
-                  enrollment date
-                </td>
+                
               </tr>
             </tbody>
           </table>
