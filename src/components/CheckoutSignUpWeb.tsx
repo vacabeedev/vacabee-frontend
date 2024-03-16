@@ -716,11 +716,16 @@ export const CheckoutSignUpWeb = ({objectIn,
                 }}
                 createOrder={async () => {
                   try {
+
                     setErrorDc("");
                     if(!email || !firstName 
                       || !lastName || !isChecked){
+                        console.log(email);
+                        console.log(firstName);
+                        console.log(lastName);
+                        console.log(isChecked);
                       setErrorDc("Please check all fields.")
-                      return false;
+                      return;
                     }
                     const response = await axios.post(
                       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent-sign-up`,
