@@ -83,7 +83,7 @@ export const CheckoutSignUpWeb = ({objectIn,
       FUNDING.PAYLATER,
       FUNDING.CREDIT,
     ],
-    components: ["messages", "buttons"],
+    components: ["messages", "buttons"]
   };
 
   async function applyDiscountCode(discountCode: string, currency: string) {
@@ -714,16 +714,13 @@ export const CheckoutSignUpWeb = ({objectIn,
                   tagline: false,
                   disableMaxWidth: true,
                 }}
+                forceReRender={[email, firstName, lastName, isChecked]}
                 createOrder={async () => {
                   try {
 
                     setErrorDc("");
                     if(!email || !firstName 
                       || !lastName || !isChecked){
-                        console.log(email);
-                        console.log(firstName);
-                        console.log(lastName);
-                        console.log(isChecked);
                       setErrorDc("Please check all fields.")
                       return;
                     }
