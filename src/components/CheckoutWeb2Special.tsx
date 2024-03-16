@@ -127,13 +127,14 @@ export const CheckoutWeb2Special = (
   useEffect(() => {
     setNewTier(objectIn.special_use);
     setOfferEvent(objectIn.offerEvent);
+    setObjGlobal(objectIn);
 
     const getClientSecretTemp = async () => {
       setOptions({clientSecret:"",appearance});
       try{        
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use:newTier, special_offer: objGlobal.special_offer },
+          { special_use:objectIn.special_use, special_offer: objectIn.special_offer },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -149,13 +150,14 @@ export const CheckoutWeb2Special = (
   useEffect(() => {
     setNewTier(objectIn.special_use);
     setOfferEvent(objectIn.offerEvent);
+    setObjGlobal(objectIn);
 
     const getClientSecretTemp = async () => {
       setOptions({clientSecret:"",appearance});
       try{        
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use:newTier, special_offer: objGlobal.special_offer },
+          { special_use:objectIn.special_use, special_offer: objectIn.special_offer },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -193,6 +195,12 @@ export const CheckoutWeb2Special = (
       setErrorDc("Please check all fields.")
       return false;
     }
+    
+    if(!isValidEmail(email)){
+      setErrorDc("Email is invalid.")
+      return false;
+    }
+
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-special-use-payment-intent`,
       { email:email, intentSecret: options.clientSecret,
@@ -222,6 +230,12 @@ export const CheckoutWeb2Special = (
   const [email, setEmail] = useState("");
   function handleEmailChange(event: any) {
     setEmail(event.target.value);
+  }
+  
+  function isValidEmail(event: any) {
+    let em =
+      /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return em.test(event);
   }
 
   return (

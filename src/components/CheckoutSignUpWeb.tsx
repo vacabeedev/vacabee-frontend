@@ -69,9 +69,13 @@ export const CheckoutSignUpWeb = ({objectIn,
   const [tier4price, setTier4price] = useState("199");
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
-  useEffect(()=>{},[rerender]);
-
   let paypalIntentId = "";
+  
+  function isValidEmail(event: any) {
+    let em =
+      /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return em.test(event);
+  }
 
   const initialPayPalOptions: ReactPayPalScriptOptions = {
     clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID
@@ -410,6 +414,11 @@ export const CheckoutSignUpWeb = ({objectIn,
         return false;
       }
 
+      if(!isValidEmail(email)){
+        setErrorDc("Email is invalid.")
+        return false;
+      }
+
       const chargeCode = (await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-membership-coinbase-purchase-sign-up`,
         {
@@ -470,6 +479,12 @@ export const CheckoutSignUpWeb = ({objectIn,
       setErrorDc("Please check all fields.")
       return false;
     }
+    
+    if(!isValidEmail(email)){
+      setErrorDc("Email is invalid.")
+      return false;
+    }
+
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-normal-use-payment-intent-stripe`,
       { email:email, intentSecret: options.clientSecret, firstName, lastName},
@@ -477,6 +492,8 @@ export const CheckoutSignUpWeb = ({objectIn,
     );
     return true;
   }
+
+  useEffect(()=>{},[rerender]);
 
   return (
     <>
@@ -724,6 +741,12 @@ export const CheckoutSignUpWeb = ({objectIn,
                       setErrorDc("Please check all fields.")
                       return;
                     }
+                    
+                    if(!isValidEmail(email)){
+                      setErrorDc("Email is invalid.")
+                      return false;
+                    }
+                    
                     const response = await axios.post(
                       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent-sign-up`,
                       { tier:newTierLet, type: paymentType, discountCode:discountCodeLet, email, firstName, lastName },
