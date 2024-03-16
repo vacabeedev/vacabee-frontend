@@ -27,7 +27,6 @@ import { useRouter } from "next/navigation";
 import { priceGhlOpportunity } from "@/util/ghl";
 import { getCoinbaseChargeCodeMembership } from "@/app/web3-stuff/hooks/getCoinbaseCharge";
 import { CoinbaseCommerceButton } from "@iofate/react-coinbase-commerce";
-import { CheckoutWeb2Stripe } from "./CheckoutWeb2Stripe";
 import { CheckoutWeb2StripeSpecial } from "./CheckoutWeb2StripeSpecial";
 import Link from "next/link";
 
@@ -105,7 +104,6 @@ export const CheckoutWeb2Special = (
 
   const [tiersLoaded, setTiersLoaded] = useState(true);
 
-  useEffect(()=>{},[rerender]);
 
   let paypalIntentId = "";
 
@@ -129,13 +127,37 @@ export const CheckoutWeb2Special = (
   useEffect(() => {
     setNewTier(objectIn.special_use);
     setOfferEvent(objectIn.offerEvent);
+    setObjGlobal(objectIn);
 
     const getClientSecretTemp = async () => {
       setOptions({clientSecret:"",appearance});
       try{        
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use:newTier, special_offer: objGlobal.special_offer },
+          { special_use:objectIn.special_use, special_offer: objectIn.special_offer },
+          getAxiosConfig(17000)
+        );
+        setOptions({clientSecret:res1.data.clientSecret,appearance});
+      }catch(error:any){
+        setInfoStripeModalError(error.message);
+        showInfoStripeModal(true);
+      }
+    }
+    getClientSecretTemp();
+
+  }, []);
+  
+  useEffect(() => {
+    setNewTier(objectIn.special_use);
+    setOfferEvent(objectIn.offerEvent);
+    setObjGlobal(objectIn);
+
+    const getClientSecretTemp = async () => {
+      setOptions({clientSecret:"",appearance});
+      try{        
+        const res1 = await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
+          { special_use:objectIn.special_use, special_offer: objectIn.special_offer },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -147,6 +169,8 @@ export const CheckoutWeb2Special = (
     getClientSecretTemp();
 
   }, [objectIn]);
+  
+  useEffect(()=>{},[rerender]);
 
   const changeStripeClientSecret = async (newTier:number = special_use, newOffer: number = special_offer) => {    
     setOptions({clientSecret:"",appearance});
@@ -171,6 +195,12 @@ export const CheckoutWeb2Special = (
       setErrorDc("Please check all fields.")
       return false;
     }
+    
+    if(!isValidEmail(email)){
+      setErrorDc("Email is invalid.")
+      return false;
+    }
+
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-special-use-payment-intent`,
       { email:email, intentSecret: options.clientSecret,
@@ -200,6 +230,12 @@ export const CheckoutWeb2Special = (
   const [email, setEmail] = useState("");
   function handleEmailChange(event: any) {
     setEmail(event.target.value);
+  }
+  
+  function isValidEmail(event: any) {
+    let em =
+      /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    return em.test(event);
   }
 
   return (

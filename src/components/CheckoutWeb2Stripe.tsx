@@ -14,16 +14,19 @@ import { StripePaymentElementOptions } from "@stripe/stripe-js";
 let newTierLet = -1;
 export const CheckoutWeb2Stripe = ({objectIn, 
   showInfoStripeModal,
-  setInfoStripeModalError
+  setInfoStripeModalError,
+  postDataBeforePayment
 }
   : {
     objectIn: any;
     showInfoStripeModal:(e: any) => void;
     setInfoStripeModalError:(e: any) => void;
+    postDataBeforePayment: () => Promise<boolean>;
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
   const paymentType = objectIn.obj1.type;
+  const anon = objectIn.obj1.anonymous ? true : undefined;
 
   if(newTierLet < 0){
     newTierLet = tier;
@@ -44,12 +47,17 @@ export const CheckoutWeb2Stripe = ({objectIn,
 
     setIsLoading(true);
 
+    if(!(await postDataBeforePayment())){
+      setIsLoading(false);
+      return;
+    }
+
     const { error } = await stripe.confirmPayment({
       elements,
       confirmParams: {
         // return_url: `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/redirect-to-home` || "",
         return_url:
-          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${newTierLet}&type=${paymentType}` || "",
+          `${process.env.NEXT_PUBLIC_FRONTEND_URL}/checkout-fiat-loading?tier=${newTierLet}&type=${paymentType}&anonymous=${anon}` || "",
       },
     });
 

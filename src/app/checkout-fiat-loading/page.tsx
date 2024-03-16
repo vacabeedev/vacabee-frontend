@@ -43,36 +43,49 @@ export default function CheckoutFiatLoading(params: any) {
     params && params.searchParams && params.searchParams.type
       ? params.searchParams.type
       : 0;
+      
+  let anonymous =
+    params && params.searchParams && params.searchParams.anonymous
+      ? true
+      : false;
+      
+  const paymentIntent =
+    params && params.searchParams && params.searchParams.payment_intent
+      ? params.searchParams.payment_intent
+      : null;
 
   useEffect(() => {
     let allok = false;
 
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!(validateTokenData && validateTokenData.tokenValid)) {
-        router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
-        router.push("/home");
-      } else {
-        emailTmp = validateTokenData.email;
-        if (redirectStatus && redirectStatus == "failed") {
-          let lastTier = -1;
-          try {
-            const response = await axios.get(
-              `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-user-tier-payment-intent`,
-              getAxiosConfig(15000)
-            );
+      if(!anonymous)
+      {
+        if (!(validateTokenData && validateTokenData.tokenValid)) {
+          router.push("/sign-in");
+        } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
+          router.push("/home");
+        } else {
+          emailTmp = validateTokenData.email;
+          if (redirectStatus && redirectStatus == "failed") {
+            let lastTier = -1;
+            try {
+              const response = await axios.get(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-user-tier-payment-intent`,
+                getAxiosConfig(15000)
+              );
 
-            if (response.status == 200) {
-              lastTier = response.data.tier;
+              if (response.status == 200) {
+                lastTier = response.data.tier;
+              }
+            } catch {}
+
+            allok = true;
+            if (lastTier > -1 && lastTier <= 3) {
+              router.push(`/checkout?tier=${lastTier}`);
+            } else {
+              router.push(`/checkout?tier=0`);
             }
-          } catch {}
-
-          allok = true;
-          if (lastTier > -1 && lastTier <= 3) {
-            router.push(`/checkout?tier=${lastTier}`);
-          } else {
-            router.push(`/checkout?tier=0`);
           }
         }
       }
@@ -82,10 +95,13 @@ export default function CheckoutFiatLoading(params: any) {
     const makePaymentStatusFetch = async () => {
       try {
         if (!paypalIntent) {
-          const response = await axios.get(
+          const response = !anonymous ? await axios.get(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/get-payment-status-web2/${paymentType}`,
             getAxiosConfig(15000)
-          );
+          ) : await axios.get(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-special-payment-status-web2/${paymentIntent}`,
+            getAxiosConfig(15000)
+          );;
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
@@ -97,7 +113,11 @@ export default function CheckoutFiatLoading(params: any) {
                   });
               }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
 
-              router.push("/home");
+              if(!anonymous){
+                router.push("/home");
+              }else{
+                router.push("/thank-you-special");
+              }
               break;
             case "init":
               break;
@@ -107,15 +127,23 @@ export default function CheckoutFiatLoading(params: any) {
               break;
           }
         } else {
-          const response = await axios.post(
+          const response = !anonymous ? await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal/${paymentType}`,
+            { paypalIntent: paypalIntent },
+            getAxiosConfig(15000)
+          ) : await axios.post(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-payment-status-web2-paypal-sign-up`,
             { paypalIntent: paypalIntent },
             getAxiosConfig(15000)
           );
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
-              router.push("/home");
+              if(!anonymous){
+                router.push("/home");
+              }else{
+                router.push("/thank-you-special");
+              }
               break;
             case "init":
               break;

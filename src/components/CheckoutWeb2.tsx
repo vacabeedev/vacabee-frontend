@@ -615,9 +615,8 @@ export const CheckoutWeb2 = ({objectIn,
                   color: "white",
                   tagline: false,
                   disableMaxWidth: true,
-                  
-                  
                 }}
+                forceReRender={[newTier, discountCode]}
                 createOrder={async () => {
                   try {
                     const response = await axios.post(
@@ -684,7 +683,8 @@ export const CheckoutWeb2 = ({objectIn,
               <CheckoutWeb2Stripe
                   objectIn={objectIn} 
                   showInfoStripeModal={showInfoStripeModal} 
-                  setInfoStripeModalError={setInfoStripeModalError} />
+                  setInfoStripeModalError={setInfoStripeModalError}  
+                  postDataBeforePayment={async()=>{return true;}}/>
             </Elements>
           </>
           : <div className="flex text-2xl items-center justify-center text-white">Loading...</div>

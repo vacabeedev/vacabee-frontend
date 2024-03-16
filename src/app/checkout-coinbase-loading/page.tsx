@@ -33,18 +33,25 @@ export default function CheckoutCoinbaseLoading(params: any) {
   params && params.searchParams && params.searchParams.type
     ? params.searchParams.type
     : 0;
+    
+  let anonymous =
+  params && params.searchParams && params.searchParams.anonymous
+    ? true
+    : false;
 
   useEffect(() => {
     let allok = false;
 
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!(validateTokenData && validateTokenData.tokenValid)) {
-        router.push("/sign-in");
-      } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
-        router.push("/home");
-      }else{
-        emailTmp = validateTokenData.email;
+      if(!anonymous){
+        if (!(validateTokenData && validateTokenData.tokenValid)) {
+          router.push("/sign-in");
+        } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
+          router.push("/home");
+        }else{
+          emailTmp = validateTokenData.email;
+        }
       }
     };
     validateTokenTemp();
@@ -72,8 +79,11 @@ export default function CheckoutCoinbaseLoading(params: any) {
         //     break;
         // }
 
-        const response = await axios.get(
+        const response = !anonymous ? await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseIntentId}`,
+          getAxiosConfig(15000)
+        ) :  await axios.get(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge-sign-up/status/${coinbaseIntentId}`,
           getAxiosConfig(15000)
         );
 
@@ -88,7 +98,11 @@ export default function CheckoutCoinbaseLoading(params: any) {
                 });
             }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
 
-            router.push("/home");
+            if(!anonymous){
+              router.push("/home");
+            }else{
+              router.push("/thank-you-special");
+            }
             break;
           case "incomplete":
             break;

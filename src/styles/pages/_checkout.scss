@@ -354,9 +354,30 @@
     &--formSpecial{
         padding: 20px 0px;
     }
+    &--formSpecial1{
+        padding: 0px;
+    }
     &--formGroup {
         width: 90%;
         padding: 10px 20px;
+        input[type="text"] {
+            font-size: 14px;
+            font-weight: normal;
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background-color: transparent;
+            color: #fff;
+        }
+        label{
+            font-size: 18px;
+            color: #cbcbcb;
+        }
+    }
+    
+    &--formGroup1 {
+        width: 100%;
+        padding: 10px 0px;
         input[type="text"] {
             font-size: 14px;
             font-weight: normal;
@@ -696,6 +717,13 @@
                 font-size: 14px;
             }
         }
+        &--formGroup1{
+            flex-direction: column;
+            row-gap: 15px;
+            label{
+                font-size: 14px;
+            }
+        }
         &--phoneNumber{
             width: 95%;
         }
@@ -880,6 +908,17 @@
             width: 100%;
         }
         &--formGroup{
+            width: 100% !important;
+            flex-direction: column;
+            row-gap: 15px;
+            label{
+                font-size: 12px;
+            }
+            input{
+                font-size: 14px;
+            }
+        }
+        &--formGroup1{
             width: 100% !important;
             flex-direction: column;
             row-gap: 15px;

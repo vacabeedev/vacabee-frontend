@@ -2,6 +2,7 @@ import axios from "axios";
 import { getAxiosConfig, getTokenLocalStorage } from "./auth";
 
 export const createGhlContact = async (utm1: string, utm2: string, utm3: string, utm4: string, utm5: string) => {
+  return true;
   try{
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/create-ghl-opportunity`,
@@ -14,6 +15,7 @@ export const createGhlContact = async (utm1: string, utm2: string, utm3: string,
 };
 
 export const priceGhlOpportunity = async (price:number) => {
+  return true;
   try{
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/set-price-ghl-opportunity`,
