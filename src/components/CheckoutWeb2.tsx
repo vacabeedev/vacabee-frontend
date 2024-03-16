@@ -615,9 +615,8 @@ export const CheckoutWeb2 = ({objectIn,
                   color: "white",
                   tagline: false,
                   disableMaxWidth: true,
-                  
-                  
                 }}
+                forceReRender={[newTier, discountCode]}
                 createOrder={async () => {
                   try {
                     const response = await axios.post(

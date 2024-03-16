@@ -714,7 +714,7 @@ export const CheckoutSignUpWeb = ({objectIn,
                   tagline: false,
                   disableMaxWidth: true,
                 }}
-                forceReRender={[email, firstName, lastName, isChecked]}
+                forceReRender={[email, firstName, lastName, isChecked, newTier, discountCode]}
                 createOrder={async () => {
                   try {
 
