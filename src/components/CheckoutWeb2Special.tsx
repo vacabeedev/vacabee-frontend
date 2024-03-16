@@ -104,7 +104,6 @@ export const CheckoutWeb2Special = (
 
   const [tiersLoaded, setTiersLoaded] = useState(true);
 
-  useEffect(()=>{},[rerender]);
 
   let paypalIntentId = "";
 
@@ -145,7 +144,31 @@ export const CheckoutWeb2Special = (
     }
     getClientSecretTemp();
 
+  }, []);
+  
+  useEffect(() => {
+    setNewTier(objectIn.special_use);
+    setOfferEvent(objectIn.offerEvent);
+
+    const getClientSecretTemp = async () => {
+      setOptions({clientSecret:"",appearance});
+      try{        
+        const res1 = await axios.post(
+          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
+          { special_use:newTier, special_offer: objGlobal.special_offer },
+          getAxiosConfig(17000)
+        );
+        setOptions({clientSecret:res1.data.clientSecret,appearance});
+      }catch(error:any){
+        setInfoStripeModalError(error.message);
+        showInfoStripeModal(true);
+      }
+    }
+    getClientSecretTemp();
+
   }, [objectIn]);
+  
+  useEffect(()=>{},[rerender]);
 
   const changeStripeClientSecret = async (newTier:number = special_use, newOffer: number = special_offer) => {    
     setOptions({clientSecret:"",appearance});
