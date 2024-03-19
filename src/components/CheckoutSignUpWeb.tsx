@@ -500,7 +500,7 @@ export const CheckoutSignUpWeb = ({objectIn,
     <div className="checkout ">
       <div className="checkout--titles ">
         <div className="checkout--title"  style={{ display: 'flex' }}>
-          <button className={selectedCryptoPayment ? "checkout--paymentInactive" : ""} style={{ width: '50%' }}
+          <button className={selectedCryptoPayment ? "checkout--paymentInactive" : "checkout--paymentActive"} style={{ width: '50%' }}
             onClick={()=>{
               setSelectedCryptoPayment(false);
             }}>
@@ -508,7 +508,7 @@ export const CheckoutSignUpWeb = ({objectIn,
               Fiat Payment Options
             </h1>
           </button>
-          <button className={selectedCryptoPayment ? "" : "checkout--paymentInactive"} style={{ width: '50%' }}
+          <button className={selectedCryptoPayment ? "checkout--paymentActive" : "checkout--paymentInactive"} style={{ width: '50%' }}
             onClick={()=>{
               setSelectedCryptoPayment(true);
             }}>
@@ -526,6 +526,7 @@ export const CheckoutSignUpWeb = ({objectIn,
               <div className="checkout--formName flex  gap-1 ">
                 <input
                   type="text"
+                  className="checkout--inputCode"
                   placeholder="Enter promo code"
                   onChange={handleDiscountCodeChange}
                   value={discountCode}
@@ -695,7 +696,7 @@ export const CheckoutSignUpWeb = ({objectIn,
                 required
               />
             </div>
-            <div className="checkout--checkBox flex ">
+            <div className="checkout--checkBoxNew flex ">
               <input
                 type="checkbox"
                 defaultChecked={isChecked}
