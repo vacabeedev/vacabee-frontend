@@ -1,5 +1,6 @@
 "use client";
 import "../../styles/pages/_settings-page.scss";
+import "../../styles/pages/_sign-in.scss";
 import "../../styles/_button.scss";
 import vacabeeLogo from "../../public/images/vacabe-logo-white.png";
 import Link from "next/link";
@@ -99,7 +100,7 @@ export default function PasswordReset(params: any) {
         </div>
         <div className="settings--content flex justify-center  items-center text-center ">
           <div className="settings--form bg-white/20 p-20  mx-2 rounded-3xl ">
-            <h2 className="text-white text-2xl pb-4">Reset Password</h2>
+            <h2 className="text-white text-2xl pb-4">Set New Password</h2>
             <div className="w-full relative">
               <input
                 type={passwordVisible ? "text" : "password"}
@@ -144,7 +145,7 @@ export default function PasswordReset(params: any) {
             </div>
 
             <button
-              className="btn mx-auto  "
+              className="signin--btn  mx-auto  "
               onClick={resetPasswordFunction}
               disabled={!resetEnabled}
             >
