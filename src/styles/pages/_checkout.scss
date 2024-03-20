@@ -75,7 +75,22 @@
     }
     
     &--paymentInactive{
-        opacity: 0.5 !important;
+        opacity: 0.4 !important;
+        h1{
+            font-size: 20px;
+        }
+        &:hover{
+            color: #FFB800;
+            opacity: 1 !important;
+        }
+    }
+    &--paymentActive{
+        border-bottom: 1px solid #6d6e78;
+        padding: 5px 0px;
+        
+        h1{
+            font-size: 20px;
+        }
     }
 
     &--tier0btn {
@@ -450,6 +465,15 @@
           // filter: invert(100%) hue-rotate(18deg) brightness(1.7);
         }
     }
+    &--checkBoxNew{
+        padding: 20px 20px;
+        input[type="checkbox"] {
+          accent-color: #f4ab18;
+          transform: scale(1.3);
+          margin-top: 2px;
+          // filter: invert(100%) hue-rotate(18deg) brightness(1.7);
+        }
+    }
     &--checkLabel {
         padding-bottom: 5px;
         font-size: 12px;
@@ -474,6 +498,10 @@
                 text-decoration: underline;
             }
         }
+    }
+    &--inputCode{
+        border: 1px solid #d5d5d521;
+        border-radius: 5px;
     }
 
 }
@@ -873,6 +901,17 @@
         }
         &--payFiat{
             width: 80%;
+        }
+
+        &--paymentActive{
+            h1{
+                font-size: 14px;
+            }
+        }
+        &--paymentInactive{
+            h1{
+                font-size: 14px;
+            }
         }
 
         //SPECIAL
