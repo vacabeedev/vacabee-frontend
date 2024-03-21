@@ -100,7 +100,6 @@ export const CheckoutWeb2Special = (
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [rerender, setRerender] = useState(false);
 
   const [tiersLoaded, setTiersLoaded] = useState(true);
 
@@ -123,30 +122,7 @@ export const CheckoutWeb2Special = (
   const [status, setStatus] = useState("");
   const [newTier, setNewTier] = useState(special_use);
   const [newOffer, setNewOffer] = useState(special_offer);
-  
-  useEffect(() => {
-    setNewTier(objectIn.special_use);
-    setOfferEvent(objectIn.offerEvent);
-    setObjGlobal(objectIn);
-
-    const getClientSecretTemp = async () => {
-      setOptions({clientSecret:"",appearance});
-      try{        
-        const res1 = await axios.post(
-          `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use:objectIn.special_use, special_offer: objectIn.special_offer },
-          getAxiosConfig(17000)
-        );
-        setOptions({clientSecret:res1.data.clientSecret,appearance});
-      }catch(error:any){
-        setInfoStripeModalError(error.message);
-        showInfoStripeModal(true);
-      }
-    }
-    getClientSecretTemp();
-
-  }, []);
-  
+    
   useEffect(() => {
     setNewTier(objectIn.special_use);
     setOfferEvent(objectIn.offerEvent);
@@ -170,8 +146,6 @@ export const CheckoutWeb2Special = (
 
   }, [objectIn]);
   
-  useEffect(()=>{},[rerender]);
-
   const changeStripeClientSecret = async (newTier:number = special_use, newOffer: number = special_offer) => {    
     setOptions({clientSecret:"",appearance});
     try{        
