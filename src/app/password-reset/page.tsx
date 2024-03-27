@@ -40,7 +40,10 @@ export default function PasswordReset(params: any) {
   
   const [resetEnabled, setResetEnabled] = useState(true);
 
-  const resetPasswordFunction = async () => {
+  const resetPasswordFunction = async (event:any) => {
+    
+    event?.preventDefault();
+
     if (!isValidPassword(password2)) {
       setError(
         "Password must contain at least 8 characters, one uppercase and one lowercase letter, at least one number, at least one character."
@@ -101,56 +104,59 @@ export default function PasswordReset(params: any) {
         <div className="settings--content flex justify-center  items-center text-center ">
           <div className="settings--form bg-white/20 p-20  mx-2 rounded-3xl ">
             <h2 className="text-white text-2xl pb-4">Set New Password</h2>
-            <div className="w-full relative">
-              <input
-                type={passwordVisible ? "text" : "password"}
-                id="password1"
-                name="password1"
-                autoComplete="password"
-                onChange={handleChangePassword1}
-                required
-                placeholder="New Password"
-                className="signin--inputPassword p-2 w-full mb-5 text-center border  rounded-3xl  placeholder-gray-500"
-              />
-              <i
-                className="settings--eye absolute p-2"
-                onClick={handleOnClickPassword}
-              >
-                <Image
-                  style={{ display: "inline-block" }}
-                  src={passwordVisible ? eyeIcon : eyeCrossedIcon}
-                  width={23}
-                  height={20}
-                  alt="eye"
+            <form>
+              <div className="w-full relative">
+                <input
+                  type={passwordVisible ? "text" : "password"}
+                  id="password1"
+                  name="password1"
+                  autoComplete="password"
+                  onChange={handleChangePassword1}
+                  required
+                  placeholder="New Password"
+                  className="signin--inputPassword p-2 w-full mb-5 text-center border  rounded-3xl  placeholder-gray-500"
                 />
-              </i>
-            </div>
-            <input
-              type="password"
-              id="password2"
-              name="password2"
-              autoComplete="password"
-              onChange={handleChangePassword2}
-              required
-              placeholder="Confirm New Password"
-              className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
-            />
-            <div className="error-info pb-4 w-2/3 text-center justify-center mx-auto">
-              {" "}
-              {error && (
-                <p className="text-rose-600 pt-2 text-sm text-center">
-                  {error}
-                </p>
-              )}
-            </div>
+                <i
+                  className="settings--eye absolute p-2"
+                  onClick={handleOnClickPassword}
+                >
+                  <Image
+                    style={{ display: "inline-block" }}
+                    src={passwordVisible ? eyeIcon : eyeCrossedIcon}
+                    width={23}
+                    height={20}
+                    alt="eye"
+                  />
+                </i>
+              </div>
+              <input
+                type="password"
+                id="password2"
+                name="password2"
+                autoComplete="password"
+                onChange={handleChangePassword2}
+                required
+                placeholder="Confirm New Password"
+                className="signin--inputPassword p-2 mb-5 text-center border  rounded-3xl  placeholder-gray-500"
+              />
+              <div className="error-info pb-4 w-2/3 text-center justify-center mx-auto">
+                {" "}
+                {error && (
+                  <p className="text-rose-600 pt-2 text-sm text-center">
+                    {error}
+                  </p>
+                )}
+              </div>
 
-            <button
-              className="signin--btn  mx-auto  "
-              onClick={resetPasswordFunction}
-              disabled={!resetEnabled}
-            >
-              Save changes
-            </button>
+              <button
+                type="submit"
+                className="signin--btn  mx-auto  "
+                onClick={resetPasswordFunction}
+                disabled={!resetEnabled}
+              >
+                Save changes
+              </button>
+            </form>
           </div>
         </div>
       </div>
