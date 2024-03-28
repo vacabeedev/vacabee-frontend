@@ -12,7 +12,7 @@ import {
 
 import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import { getAxiosConfig, getSpecialUsePrices, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import { getAxiosConfig, getPaymentUuid, getPaymentUuidSpecial, getSpecialUsePrices, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import { isMobile } from "react-device-detect";
 
@@ -133,7 +133,7 @@ export const CheckoutWeb2Special = (
       try{        
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-          { special_use:objectIn.special_use, special_offer: objectIn.special_offer },
+          { special_use:objectIn.special_use, special_offer: objectIn.special_offer, uuid: await getPaymentUuidSpecial() },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -151,7 +151,7 @@ export const CheckoutWeb2Special = (
     try{        
       const res1 = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-special-use-payment-intent`,
-        { special_use:newTier, special_offer:newOffer },
+        { special_use:newTier, special_offer:newOffer, uuid: await getPaymentUuidSpecial() },
         getAxiosConfig(17000)
       );
       setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -177,7 +177,8 @@ export const CheckoutWeb2Special = (
 
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-special-use-payment-intent`,
-      { email:email, intentSecret: options.clientSecret,
+      { email:email, //intentSecret: options.clientSecret,
+        uuid: await getPaymentUuidSpecial(),
         phoneNumber, firstName, lastName, country, city, postalCode},
       getAxiosConfig(17000)
     );

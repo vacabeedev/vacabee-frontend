@@ -13,7 +13,7 @@ import {
 
 import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import { getAxiosConfig, getPaymentUuid, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import { isMobile } from "react-device-detect";
 
@@ -323,7 +323,8 @@ export const CheckoutSignUpWeb = ({objectIn,
         
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier, type: paymentType, discountCode },
+          { tier, type: paymentType, discountCode,
+            uuid: await getPaymentUuid() },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -332,7 +333,8 @@ export const CheckoutSignUpWeb = ({objectIn,
         try{
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-            { tier, type: paymentType},
+            { tier, type: paymentType,
+              uuid: await getPaymentUuid()},
             getAxiosConfig(17000)
           );
           setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -363,7 +365,8 @@ export const CheckoutSignUpWeb = ({objectIn,
       
       const res1 = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-        { tier: newTier, type: paymentType, discountCode: newDiscount },
+        { tier: newTier, type: paymentType, discountCode: newDiscount,
+          uuid: await getPaymentUuid() },
         getAxiosConfig(17000)
       );
       setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -371,7 +374,8 @@ export const CheckoutSignUpWeb = ({objectIn,
       try{
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier: newTier, type: paymentType},
+          { tier: newTier, type: paymentType,
+            uuid: await getPaymentUuid()},
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -487,7 +491,9 @@ export const CheckoutSignUpWeb = ({objectIn,
 
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-normal-use-payment-intent-stripe`,
-      { email:email, intentSecret: options.clientSecret, firstName, lastName},
+      { email:email, //intentSecret: options.clientSecret, 
+        uuid: await getPaymentUuid(),
+        firstName, lastName},
       getAxiosConfig(17000)
     );
     return true;
