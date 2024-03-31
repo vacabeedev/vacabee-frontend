@@ -52,9 +52,10 @@ export const CheckoutWeb2 = ({ objectIn,
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
 
-  if (newTierLet < 0) {
+  // todo
+  /*if (newTierLet < 0) {
     newTierLet = tier;
-  }
+  }*/
 
   const router = useRouter();
 
@@ -326,11 +327,16 @@ export const CheckoutWeb2 = ({ objectIn,
   }, []);
 
   function getFirstTier(tierPrices: number[]) {
+    if (newTierLet >= 0) {
+      return newTierLet;
+    }
     for (let i = 0; i < tierPrices.length; i++) {
       if (tierPrices[i]) {
+        newTierLet = i;
         return i;
       }
     }
+
     return null; // Return null if no non-empty value is found
   }
 
@@ -631,6 +637,7 @@ export const CheckoutWeb2 = ({ objectIn,
                       forceReRender={[newTier, discountCode]}
                       createOrder={async () => {
                         try {
+
                           const response = await axios.post(
                             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent`,
                             { tier: newTierLet, type: paymentType, discountCode: discountCodeLet },
