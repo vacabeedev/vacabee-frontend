@@ -17,6 +17,52 @@ export const saveWalletConnectionType = (
   }
 };
 
+export const getPaymentUuid = async () => {
+  if (localStorage && localStorage.getItem("paymentUuid")) {
+    return localStorage.getItem("paymentUuid");
+  }
+  
+  const response = await axios.get(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-new-payment-uuid`,
+    getAxiosConfig(15000)
+  );
+
+  localStorage.setItem("paymentUuid", response.data.uuid);
+
+  return response.data.uuid;
+};
+
+export const getPaymentUuidUpgrade = async () => {
+  if (localStorage && localStorage.getItem("paymentUuidUpgrade")) {
+    return localStorage.getItem("paymentUuidUpgrade");
+  }
+  
+  const response = await axios.get(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-new-payment-uuid`,
+    getAxiosConfig(15000)
+  );
+
+  localStorage.setItem("paymentUuidUpgrade", response.data.uuid);
+
+  return response.data.uuid;
+};
+
+export const getPaymentUuidSpecial = async () => {
+  if (localStorage && localStorage.getItem("paymentUuidSpecial")) {
+    return localStorage.getItem("paymentUuidSpecial");
+  }
+  
+  const response = await axios.get(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-new-payment-uuid`,
+    getAxiosConfig(15000)
+  );
+
+  localStorage.setItem("paymentUuidSpecial", response.data.uuid);
+
+  return response.data.uuid;
+};
+
+
 export const getWalletConnectionType = () => {
   if (localStorage && localStorage.getItem("connectionType")) {
     return localStorage.getItem("connectionType") as ConnectionType;
