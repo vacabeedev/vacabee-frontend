@@ -298,23 +298,20 @@ export const CheckoutSignUpWeb = ({objectIn,
 
       setTiersLoaded(true);
 
-      try {
-        // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
-        await priceGhlOpportunity(
-          tierPrices[newTierLet]
-        );
-      } catch {}
-    };
-    getTierPricesTemp();
+      // try {
+      //   // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
+      //   await priceGhlOpportunity(
+      //     tierPrices[newTierLet]
+      //   );
+      // } catch {}
+      
+      // const PRODUCT_CATEGORY = "Vacabee Membership";
 
-
-    const getClientSecretTemp = async () => {
-      const PRODUCT_CATEGORY = "Vacabee Membership";
       try{
         await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
           {
-            discountCode,
+            discountCode:discountCodeIn,
             productCategory: PRODUCT_CATEGORY,
             currency: "USD",
           },
@@ -323,7 +320,7 @@ export const CheckoutSignUpWeb = ({objectIn,
         
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier, type: paymentType, discountCode,
+          { tier, type: paymentType, discountCode:discountCodeIn,
             uuid: await getPaymentUuid() },
           getAxiosConfig(17000)
         );
@@ -342,10 +339,9 @@ export const CheckoutSignUpWeb = ({objectIn,
           setInfoStripeModalError(error.message);
           showInfoStripeModal(true);
         }
-      }
-    }
-    getClientSecretTemp();
-
+      }    
+    };
+    getTierPricesTemp();
   }, []);
 
   const changeStripeClientSecret = async (newDiscount:string, newTier:number = tier) => {
