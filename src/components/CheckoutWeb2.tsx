@@ -13,7 +13,7 @@ import {
 
 import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import { getAxiosConfig, getPaymentUuid, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import { isMobile } from "react-device-detect";
 
@@ -302,7 +302,10 @@ export const CheckoutWeb2 = ({ objectIn,
 
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-          { tier: paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices), type: paymentType, discountCode },
+          {
+            tier: paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices), type: paymentType, discountCode,
+            uuid: await getPaymentUuid()
+          },
           getAxiosConfig(17000)
         );
         setOptions({ clientSecret: res1.data.clientSecret, appearance });
@@ -311,7 +314,10 @@ export const CheckoutWeb2 = ({ objectIn,
         try {
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-            { tier: paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices), type: paymentType },
+            {
+              tier: paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices), type: paymentType,
+              uuid: await getPaymentUuid()
+            },
             getAxiosConfig(17000)
           );
           setOptions({ clientSecret: res1.data.clientSecret, appearance });
@@ -357,7 +363,10 @@ export const CheckoutWeb2 = ({ objectIn,
 
       const res1 = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-        { tier: newTier, type: paymentType, discountCode: newDiscount },
+        {
+          tier: newTier, type: paymentType, discountCode: newDiscount,
+          uuid: await getPaymentUuid()
+        },
         getAxiosConfig(17000)
       );
       setOptions({ clientSecret: res1.data.clientSecret, appearance });
@@ -365,7 +374,7 @@ export const CheckoutWeb2 = ({ objectIn,
       try {
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-          { tier: newTier, type: paymentType },
+          { tier: newTier, type: paymentType, uuid: await getPaymentUuid() },
           getAxiosConfig(17000)
         );
         setOptions({ clientSecret: res1.data.clientSecret, appearance });
