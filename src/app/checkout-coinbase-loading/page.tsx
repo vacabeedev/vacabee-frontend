@@ -28,28 +28,28 @@ export default function CheckoutCoinbaseLoading(params: any) {
     params && params.searchParams && params.searchParams.coinbaseIntentId
       ? params.searchParams.coinbaseIntentId
       : null;
-    
+
   let paymentType =
-  params && params.searchParams && params.searchParams.type
-    ? params.searchParams.type
-    : 0;
-    
+    params && params.searchParams && params.searchParams.type
+      ? params.searchParams.type
+      : 0;
+
   let anonymous =
-  params && params.searchParams && params.searchParams.anonymous
-    ? true
-    : false;
+    params && params.searchParams && params.searchParams.anonymous
+      ? true
+      : false;
 
   useEffect(() => {
     let allok = false;
 
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if(!anonymous){
+      if (!anonymous) {
         if (!(validateTokenData && validateTokenData.tokenValid)) {
           router.push("/sign-in");
         } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
           router.push("/home");
-        }else{
+        } else {
           emailTmp = validateTokenData.email;
         }
       }
@@ -82,7 +82,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
         const response = !anonymous ? await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge/status/${coinbaseIntentId}`,
           getAxiosConfig(15000)
-        ) :  await axios.get(
+        ) : await axios.get(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/coinbase-charge-sign-up/status/${coinbaseIntentId}`,
           getAxiosConfig(15000)
         );
@@ -91,16 +91,16 @@ export default function CheckoutCoinbaseLoading(params: any) {
           case "completed":
             allok = true;
 
-            try{
+            try {
               window.dataLayer.push({
-                'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
+                'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'),
                 'event': 'purchase'
-                });
-            }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
+              });
+            } catch (error1: any) { console.log('GA ERROR:'); console.log(error1); }
 
-            if(!anonymous){
+            if (!anonymous || paymentType == "UPGRADE_TIER") {
               router.push("/home");
-            }else{
+            } else {
               router.push("/thank-you-special");
             }
             break;
@@ -111,7 +111,7 @@ export default function CheckoutCoinbaseLoading(params: any) {
             router.push("/checkout-error");
             break;
         }
-      } catch {}
+      } catch { }
 
       if (!allok) {
         setTimeout(makePaymentStatusFetch, 2000);

@@ -43,12 +43,12 @@ export default function CheckoutFiatLoading(params: any) {
     params && params.searchParams && params.searchParams.type
       ? params.searchParams.type
       : 0;
-      
+
   let anonymous =
     params && params.searchParams && params.searchParams.anonymous
       ? true
       : false;
-      
+
   const paymentIntent =
     params && params.searchParams && params.searchParams.payment_intent
       ? params.searchParams.payment_intent
@@ -59,8 +59,7 @@ export default function CheckoutFiatLoading(params: any) {
 
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if(!anonymous)
-      {
+      if (!anonymous) {
         if (!(validateTokenData && validateTokenData.tokenValid)) {
           router.push("/sign-in");
         } else if (shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {
@@ -78,7 +77,7 @@ export default function CheckoutFiatLoading(params: any) {
               if (response.status == 200) {
                 lastTier = response.data.tier;
               }
-            } catch {}
+            } catch { }
 
             allok = true;
             if (lastTier > -1 && lastTier <= 3) {
@@ -105,17 +104,17 @@ export default function CheckoutFiatLoading(params: any) {
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
-                
-              try{
-                window.dataLayer.push({
-                  'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'), 
-                  'event': 'purchase'
-                  });
-              }catch(error1:any){console.log('GA ERROR:');console.log(error1);}
 
-              if(!anonymous){
+              try {
+                window.dataLayer.push({
+                  'packagename': tier == 0 ? 'standard' : (tier == 1 ? 'premium' : 'first'),
+                  'event': 'purchase'
+                });
+              } catch (error1: any) { console.log('GA ERROR:'); console.log(error1); }
+
+              if (!anonymous || paymentType == "UPGRADE_TIER") {
                 router.push("/home");
-              }else{
+              } else {
                 router.push("/thank-you-special");
               }
               break;
@@ -139,9 +138,9 @@ export default function CheckoutFiatLoading(params: any) {
           switch (response.data.payment_status) {
             case "succeeded":
               allok = true;
-              if(!anonymous){
+              if (!anonymous) {
                 router.push("/home");
-              }else{
+              } else {
                 router.push("/thank-you-special");
               }
               break;
@@ -153,7 +152,7 @@ export default function CheckoutFiatLoading(params: any) {
               break;
           }
         }
-      } catch {}
+      } catch { }
 
       if (!allok) {
         setTimeout(makePaymentStatusFetch, 2000);

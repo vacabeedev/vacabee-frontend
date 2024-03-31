@@ -132,6 +132,8 @@ type UserTokenData = {
   isWhitelisted: boolean,
   isBoomerang: boolean,
   isGuestPass: boolean
+  referralId: number,
+  tier: number
 }
 
 /**
@@ -196,14 +198,13 @@ export const getTierPrices = async (paymentType: string, currency: string) => {
   if (paymentType === "UPGRADE_TIER") {
     try {
       const response = await axios.get(
-        //`${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices/${currency}`,
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
         getAxiosConfig(15000)
       );
-  
+
       if (response.status == 200) {
         return [response.data[0], response.data[1], response.data[2]];
-      } 
+      }
     } catch (error: any) {
       console.log(error);
     }
