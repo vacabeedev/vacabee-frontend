@@ -29,23 +29,23 @@ export default function CheckoutCrypto(params: any) {
     params && params.searchParams && params.searchParams.ref
       ? params.searchParams.ref
       : "";
-      
-  const discountCode = 
+
+  const discountCode =
     params && params.searchParams && params.searchParams.discountCode
-    ? params.searchParams.discountCode
-    : "";
+      ? params.searchParams.discountCode
+      : "";
 
   const oppGhl =
-  params && params.searchParams && params.searchParams.oppGhl
-    ? params.searchParams.oppGhl
-    : "";
+    params && params.searchParams && params.searchParams.oppGhl
+      ? params.searchParams.oppGhl
+      : "";
 
   const paymentType =
     params && params.searchParams && params.searchParams.type
       ? params.searchParams.type
       : "";
-      
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode };
+
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email: emailTmp, type: paymentType, discountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -55,19 +55,21 @@ export default function CheckoutCrypto(params: any) {
       }
       if (validateTokenData && shouldUserPay(validateTokenData)) {
         setValidated(true);
-        emailTmp =  validateTokenData.email;
+        emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
       } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "MEMBERSHIP") {
-        router.push("/home");
+        //router.push("/home");
       } else if (shouldUserHaveAccess(validateTokenData) && paymentType == "UPGRADE_TIER") {
         setValidated(true);
-        emailTmp =  validateTokenData.email;
+        emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
-      } 
-      else {
-        router.push("/sign-in");
       }
+      else {
+        //router.push("/sign-in");
+      }
+      setValidated(true)
     };
+
     validateTokenTemp();
   }, [router]);
   const steps = [
@@ -80,7 +82,7 @@ export default function CheckoutCrypto(params: any) {
 
   return (
     <>
-     <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
+      <div className="container web2bckg h-full  mx-auto flex bg-cover bg-center bg-fixed">
         <div className="checkout w-full   ">
           <div className="checkout--header flex justify-left items-center content-center  ">
             <Image
@@ -90,7 +92,7 @@ export default function CheckoutCrypto(params: any) {
               alt="Logo Vacabee"
             />
           </div>
-        {/* <nav
+          {/* <nav
           className="flex items-center flex-col justify-center"
           aria-label="Progress"
         >
@@ -131,13 +133,13 @@ export default function CheckoutCrypto(params: any) {
             ))}
           </ol>
         </nav> */}
-        <div className="checkout--content  mx-auto content-center  justify-center items-center">
-          <Web3ContextProvider>
-            <CheckoutWeb3 {...{ obj1 }} />
-          </Web3ContextProvider>
+          <div className="checkout--content  mx-auto content-center  justify-center items-center">
+            <Web3ContextProvider>
+              <CheckoutWeb3 {...{ obj1 }} />
+            </Web3ContextProvider>
+          </div>
         </div>
       </div>
-    </div>
     </>
   );
 }

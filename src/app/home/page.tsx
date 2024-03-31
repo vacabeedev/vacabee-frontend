@@ -62,7 +62,7 @@ export default function Home() {
     setShowModalExtractNft(true);
     setIsOpen(false);
   };
-  const walletChosenExtractNft = () => {};
+  const walletChosenExtractNft = () => { };
 
   const [isChecked, setCheckbox] = useState(false);
 
@@ -84,6 +84,9 @@ export default function Home() {
     setShowModalRewardPoints(false);
     setShowModalExtractNft(false);
   };
+
+  const [referralId, setReferralId] = useState(-1);
+  const [currentTier, setCurrentTier] = useState(-1);
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -112,9 +115,10 @@ export default function Home() {
           setVerificationVisible(true);
           setVerificationResendVisible(true);
         }
-        // if(validateTokenData.phoneNumberVerified){
-        //   await loginToAriviaFunction();
-        // }
+
+        setReferralId(validateTokenData.referralId)
+        setCurrentTier(validateTokenData.tier)
+
       }
     };
     validateTokenTemp();
@@ -124,7 +128,7 @@ export default function Home() {
     try {
       removeToken();
       router.push("/sign-in");
-    } catch {}
+    } catch { }
   };
 
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -233,6 +237,7 @@ export default function Home() {
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
+
       }
 
       hideModalExtractNft();
@@ -389,7 +394,6 @@ export default function Home() {
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/eduhive-sso`,
         getAxiosConfig(15000)
       );
-
       window.location.href = response.data.url;
       setEduhiveEnabled(true);
     } catch (e) {
@@ -430,7 +434,7 @@ export default function Home() {
             }
             break;
         }
-      } catch {}
+      } catch { }
 
       if (!allok) {
         setTimeout(makeCoinbasePaymentStatusFetch, 3000);
@@ -439,7 +443,7 @@ export default function Home() {
 
     setTimeout(makeCoinbasePaymentStatusFetch, 100);
   };
-  
+
   const coinbaseChargePaymentMobile = () => {
     coinbasePolling = 60;
 
@@ -468,7 +472,7 @@ export default function Home() {
             }
             break;
         }
-      } catch {}
+      } catch { }
 
       if (!allok) {
         setTimeout(makeCoinbasePaymentStatusFetch, 3000);
@@ -516,7 +520,12 @@ export default function Home() {
                 <hr className="h-px w-48 mx-auto my-4 bg-gray-200 border-0 dark:bg-gray-700" />
                 <li className="py-2 font-bold ">
                   <a>
-                    <Link href="/upgrade-tier">
+                    <Link href={
+                      `/upgrade-tier?tier=${currentTier}` +
+                      `&type=UPGRADE_TIER` +
+                      (!referralId ? "" : `&ref=${referralId}`) +
+                      `&isCrypto=` + isWeb3
+                    }>
                       <p className="home--upBtn text-white   hover:text-amber-300">
                         Upgrade Membership
                       </p>
@@ -579,7 +588,12 @@ export default function Home() {
               </a>
             </div>
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
-              <Link href="/upgrade-tier">
+              <Link href={
+                `/upgrade-tier?tier=${currentTier}` +
+                `&type=UPGRADE_TIER` +
+                (!referralId ? "" : `&ref=${referralId}`) +
+                `&isCrypto=` + isWeb3
+              }>
                 <p className="home--upgradeBtn text-white   hover:text-amber-300">
                   Upgrade Membership
                 </p>
@@ -718,7 +732,7 @@ export default function Home() {
                   </div>
                   <button
                     className="btnHome mt-5 mb-10 w-full "
-                    disabled={!eduhiveEnabled || !isUserWhitelisted}
+                    /*disabled={!eduhiveEnabled || !isUserWhitelisted}*/
                     onClick={eduhiveSignOn}
                   >
                     {/* Open */}
@@ -890,7 +904,7 @@ export default function Home() {
                     <div className="w-full">
                       <div
                         className="home--rewardsCoin"
-                        
+
                       >
                         {points}{" "}
                         {points == 1 ? "Reward Point" : "Reward Points"} (${" "}
@@ -951,9 +965,9 @@ export default function Home() {
                   <h3 className="home--extractText text-center ">
                     Please choose desired Wallet
                   </h3>
-                  
+
                 </div>
-                
+
                 {/*body*/}
                 <div className="flex items-center mx-auto justify-end p-2 border-solid border-slate-200 rounded-b">
                   <WalletChoice
