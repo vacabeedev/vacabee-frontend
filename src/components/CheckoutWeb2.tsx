@@ -469,6 +469,7 @@ export const CheckoutWeb2 = ({ objectIn,
         </div>
     </>)
   }
+
   return (
     <>
       <div className="checkout ">
