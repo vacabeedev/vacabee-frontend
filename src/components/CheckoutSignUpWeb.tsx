@@ -532,40 +532,41 @@ export const CheckoutSignUpWeb = ({objectIn,
           </button>
         </div>
       </div>
-      {!selectedCryptoPayment &&
-      <>
-      <div className="checkout--paymentWay flex justify-center items-center content-center">
-      <label className={oneTime ? "checkout--switchLabel": "checkout--switchLabelActive"}>One time </label>
-      <Switch
-            checked={oneTime}
-            onChange={setOneTime}
-            className={classNames(
-              oneTime ? 'bg-yellow-300' : 'bg-gray-200',
-              'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-1 focus:ring-yellow-200 focus:ring-offset-2'
-            )}
-            >
-            <span className="sr-only">Use setting</span>
-            <span
-              aria-hidden="true"
-              className={classNames(
-                oneTime ? 'translate-x-5' : 'translate-x-0',
-                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'
-              )}
-            />
-      </Switch>
-     <label className={oneTime ? "checkout--switchLabelActive": "checkout--switchLabel"}>Monthly </label>
-      </div>
-     {oneTime && <div className="checkout--monthlyPeriod">
-     <form className="max-w-sm mx-auto">
-      <select id="periods" className="bg-zinc-800 border  border-zinc-500 text-white text-sm  rounded-lg focus:ring-zinc-500 focus:border-zinc-500 block w-full p-2.5 ">
-        <option selected>Choose a period</option>
-        <option value="1">6 months</option>
-        <option value="2">12 months</option>
-      </select>
-    </form>
-      </div>
-      }
-      </>
+      {(false && !selectedCryptoPayment) &&
+        <>
+        <div className="checkout--paymentWay flex justify-center items-center content-center">
+          <label className={oneTime ? "checkout--switchLabel": "checkout--switchLabelActive"}>One time </label>
+          <Switch
+                checked={oneTime}
+                onChange={setOneTime}
+                className={classNames(
+                  oneTime ? 'bg-yellow-300' : 'bg-gray-200',
+                  'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-1 focus:ring-yellow-200 focus:ring-offset-2'
+                )}
+                >
+                <span className="sr-only">Use setting</span>
+                <span
+                  aria-hidden="true"
+                  className={classNames(
+                    oneTime ? 'translate-x-5' : 'translate-x-0',
+                    'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'
+                  )}
+                />
+          </Switch>
+          <label className={oneTime ? "checkout--switchLabelActive": "checkout--switchLabel"}>Monthly</label>
+        </div>
+        {oneTime && 
+          <div className="checkout--monthlyPeriod">
+            <form className="max-w-sm mx-auto">
+              <select id="periods" className="bg-zinc-800 border  border-zinc-500 text-white text-sm  rounded-lg focus:ring-zinc-500 focus:border-zinc-500 block w-full p-2.5 ">
+                <option selected>Choose a period</option>
+                <option value="1">6 months</option>
+                <option value="2">12 months</option>
+              </select>
+            </form>
+          </div>
+          }
+        </>
       }
 
       {showDiscountCode &&
