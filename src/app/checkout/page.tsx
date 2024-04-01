@@ -26,8 +26,8 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
       : 0;
-      
-  if (tier > 1 && tier!=3) {
+
+  if (tier > 1 && tier != 3) {
     tier = 1;
   }
 
@@ -36,28 +36,28 @@ export default function CheckoutFiat(params: any) {
       ? params.searchParams.ref
       : "";
 
-  const discountCode = 
+  const discountCode =
     params && params.searchParams && params.searchParams.discountCode
-    ? params.searchParams.discountCode
-    : "";
+      ? params.searchParams.discountCode
+      : "";
 
   const paymentType =
     params && params.searchParams && params.searchParams.type
-    ? params.searchParams.type
-    : "";
-      
+      ? params.searchParams.type
+      : "";
+
   const isCrypto =
     params && params.searchParams && params.searchParams.isCrypto
-    ? params.searchParams.isCrypto
-    : "";
+      ? params.searchParams.isCrypto
+      : "";
 
   // console.log("payment type " + paymentType)
-      
+
   const oppGhl =
-  params && params.searchParams && params.searchParams.oppGhl
-    ? params.searchParams.oppGhl
-    : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email:emailTmp, type: paymentType, discountCode, isCrypto };
+    params && params.searchParams && params.searchParams.oppGhl
+      ? params.searchParams.oppGhl
+      : "";
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email: emailTmp, type: paymentType, discountCode, isCrypto };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -67,24 +67,24 @@ export default function CheckoutFiat(params: any) {
       }
       //console.log(validateTokenData)
       if (shouldUserPay(validateTokenData)) {
-        emailTmp =  validateTokenData.email;
+        emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
       } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
         router.push("/home");
-      } else if (shouldUserHaveAccess(validateTokenData)&& paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
-        emailTmp =  validateTokenData.email;
+      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
+        emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
       }
-      else{
+      else {
         router.push("/sign-in");
       }
       setValidated(true);
     };
 
     validateTokenTemp();
-    
+
   }, [tier, router]);
-  
+
   const steps = [
     { name: "Sign up", href: "#", status: "complete" },
     { name: "Checkout", href: "#", status: "current" },
@@ -93,15 +93,15 @@ export default function CheckoutFiat(params: any) {
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [infoModalError, setInfoModalError] = useState("");
 
-  const setShowInfoModalStripe = (e:any) => {
+  const setShowInfoModalStripe = (e: any) => {
     setShowInfoModal(true);
   }
-  
+
 
   if (!validated) {
     return <>
       <Loading />
-      {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
+      {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => { setShowInfoModal(false); }} />}
     </>;
   }
 
@@ -117,7 +117,7 @@ export default function CheckoutFiat(params: any) {
               alt="Logo Vacabee"
             />
           </div>
-         
+
           {/* <nav
             className="flex items-center flex-col justify-center"
             aria-label="Progress"
@@ -160,13 +160,13 @@ export default function CheckoutFiat(params: any) {
             </ol>
           </nav> */}
           <div className="checkout--content  mx-auto content-center  justify-center items-center ">
-          
-              <CheckoutWeb2 
-                objectIn={{...{ obj1 }}} 
-                showInfoStripeModal={setShowInfoModalStripe} 
-                setInfoStripeModalError={setInfoModalError}/>
-              {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => {setShowInfoModal(false);}}/>}
-            
+
+            <CheckoutWeb2
+              objectIn={{ ...{ obj1 } }}
+              showInfoStripeModal={setShowInfoModalStripe}
+              setInfoStripeModalError={setInfoModalError} />
+            {showInfoModal && <InfoModalStripe message={infoModalError} closeModal={() => { setShowInfoModal(false); }} />}
+
           </div>
         </div>
       </div>

@@ -6,14 +6,16 @@ import "../styles/components/_checkout-web2.scss";
 
 import "../styles/_button.scss";
 
-import React, { useEffect, useState } from "react";
+import { Switch } from '@headlessui/react'
+
+import React, {  useEffect, useState } from "react";
 import {
   Elements,
 } from "@stripe/react-stripe-js";
 
 import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import { getAxiosConfig, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import { getAxiosConfig, getPaymentUuid, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import { isMobile } from "react-device-detect";
 
@@ -37,6 +39,12 @@ let discountCodeLet = "";
 const stripeKey = process.env["NEXT_PUBLIC_STRIPE_KEY"] as string;
 const stripePromise = loadStripe(stripeKey);
 
+
+function classNames(...classes :any) {
+  return classes.filter(Boolean).join(' ')
+} 
+
+
 export const CheckoutSignUpWeb = ({objectIn, 
   showInfoStripeModal,
   setInfoStripeModalError
@@ -58,6 +66,10 @@ export const CheckoutSignUpWeb = ({objectIn,
   }
 
   const router = useRouter();
+
+  const [oneTime, setOneTime] = useState(false);
+  const [selectedPeriod, setSelectedPeriod] = useState(false);
+
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -298,23 +310,20 @@ export const CheckoutSignUpWeb = ({objectIn,
 
       setTiersLoaded(true);
 
-      try {
-        // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
-        await priceGhlOpportunity(
-          tierPrices[newTierLet]
-        );
-      } catch {}
-    };
-    getTierPricesTemp();
+      // try {
+      //   // todo: cemu ovo sluzi i koji price treba uzeti u obzir?
+      //   await priceGhlOpportunity(
+      //     tierPrices[newTierLet]
+      //   );
+      // } catch {}
+      
+      // const PRODUCT_CATEGORY = "Vacabee Membership";
 
-
-    const getClientSecretTemp = async () => {
-      const PRODUCT_CATEGORY = "Vacabee Membership";
       try{
         await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/check-discount-code`,
           {
-            discountCode,
+            discountCode:discountCodeIn,
             productCategory: PRODUCT_CATEGORY,
             currency: "USD",
           },
@@ -323,7 +332,8 @@ export const CheckoutSignUpWeb = ({objectIn,
         
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier, type: paymentType, discountCode },
+          { tier, type: paymentType, discountCode:discountCodeIn,
+            uuid: await getPaymentUuid() },
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -332,7 +342,8 @@ export const CheckoutSignUpWeb = ({objectIn,
         try{
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-            { tier, type: paymentType},
+            { tier, type: paymentType,
+              uuid: await getPaymentUuid()},
             getAxiosConfig(17000)
           );
           setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -340,10 +351,9 @@ export const CheckoutSignUpWeb = ({objectIn,
           setInfoStripeModalError(error.message);
           showInfoStripeModal(true);
         }
-      }
-    }
-    getClientSecretTemp();
-
+      }    
+    };
+    getTierPricesTemp();
   }, []);
 
   const changeStripeClientSecret = async (newDiscount:string, newTier:number = tier) => {
@@ -363,7 +373,8 @@ export const CheckoutSignUpWeb = ({objectIn,
       
       const res1 = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-        { tier: newTier, type: paymentType, discountCode: newDiscount },
+        { tier: newTier, type: paymentType, discountCode: newDiscount,
+          uuid: await getPaymentUuid() },
         getAxiosConfig(17000)
       );
       setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -371,7 +382,8 @@ export const CheckoutSignUpWeb = ({objectIn,
       try{
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier: newTier, type: paymentType},
+          { tier: newTier, type: paymentType,
+            uuid: await getPaymentUuid()},
           getAxiosConfig(17000)
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
@@ -487,14 +499,16 @@ export const CheckoutSignUpWeb = ({objectIn,
 
     await axios.post(
       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/update-normal-use-payment-intent-stripe`,
-      { email:email, intentSecret: options.clientSecret, firstName, lastName},
+      { email:email, //intentSecret: options.clientSecret, 
+        uuid: await getPaymentUuid(),
+        firstName, lastName},
       getAxiosConfig(17000)
     );
     return true;
   }
 
   useEffect(()=>{},[rerender]);
-
+  
   return (
     <>
     <div className="checkout ">
@@ -518,6 +532,42 @@ export const CheckoutSignUpWeb = ({objectIn,
           </button>
         </div>
       </div>
+      {(false && !selectedCryptoPayment) &&
+        <>
+        <div className="checkout--paymentWay flex justify-center items-center content-center">
+          <label className={oneTime ? "checkout--switchLabel": "checkout--switchLabelActive"}>One time </label>
+          <Switch
+                checked={oneTime}
+                onChange={setOneTime}
+                className={classNames(
+                  oneTime ? 'bg-yellow-300' : 'bg-gray-200',
+                  'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-1 focus:ring-yellow-200 focus:ring-offset-2'
+                )}
+                >
+                <span className="sr-only">Use setting</span>
+                <span
+                  aria-hidden="true"
+                  className={classNames(
+                    oneTime ? 'translate-x-5' : 'translate-x-0',
+                    'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'
+                  )}
+                />
+          </Switch>
+          <label className={oneTime ? "checkout--switchLabelActive": "checkout--switchLabel"}>Monthly</label>
+        </div>
+        {oneTime && 
+          <div className="checkout--monthlyPeriod">
+            <form className="max-w-sm mx-auto">
+              <select id="periods" className="bg-zinc-800 border  border-zinc-500 text-white text-sm  rounded-lg focus:ring-zinc-500 focus:border-zinc-500 block w-full p-2.5 ">
+                <option selected>Choose a period</option>
+                <option value="1">6 months</option>
+                <option value="2">12 months</option>
+              </select>
+            </form>
+          </div>
+          }
+        </>
+      }
 
       {showDiscountCode &&
         <div className="pt-8">

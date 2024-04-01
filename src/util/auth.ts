@@ -17,6 +17,52 @@ export const saveWalletConnectionType = (
   }
 };
 
+export const getPaymentUuid = async () => {
+  if (localStorage && localStorage.getItem("paymentUuid")) {
+    return localStorage.getItem("paymentUuid");
+  }
+  
+  const response = await axios.get(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-new-payment-uuid`,
+    getAxiosConfig(15000)
+  );
+
+  localStorage.setItem("paymentUuid", response.data.uuid);
+
+  return response.data.uuid;
+};
+
+export const getPaymentUuidUpgrade = async () => {
+  if (localStorage && localStorage.getItem("paymentUuidUpgrade")) {
+    return localStorage.getItem("paymentUuidUpgrade");
+  }
+  
+  const response = await axios.get(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-new-payment-uuid`,
+    getAxiosConfig(15000)
+  );
+
+  localStorage.setItem("paymentUuidUpgrade", response.data.uuid);
+
+  return response.data.uuid;
+};
+
+export const getPaymentUuidSpecial = async () => {
+  if (localStorage && localStorage.getItem("paymentUuidSpecial")) {
+    return localStorage.getItem("paymentUuidSpecial");
+  }
+  
+  const response = await axios.get(
+    `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/get-new-payment-uuid`,
+    getAxiosConfig(15000)
+  );
+
+  localStorage.setItem("paymentUuidSpecial", response.data.uuid);
+
+  return response.data.uuid;
+};
+
+
 export const getWalletConnectionType = () => {
   if (localStorage && localStorage.getItem("connectionType")) {
     return localStorage.getItem("connectionType") as ConnectionType;
@@ -86,6 +132,8 @@ type UserTokenData = {
   isWhitelisted: boolean,
   isBoomerang: boolean,
   isGuestPass: boolean
+  referralId: number,
+  tier: number
 }
 
 /**
@@ -150,14 +198,13 @@ export const getTierPrices = async (paymentType: string, currency: string) => {
   if (paymentType === "UPGRADE_TIER") {
     try {
       const response = await axios.get(
-        //`${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices/${currency}`,
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/tier/upgrade-prices`,
         getAxiosConfig(15000)
       );
-  
+
       if (response.status == 200) {
         return [response.data[0], response.data[1], response.data[2]];
-      } 
+      }
     } catch (error: any) {
       console.log(error);
     }

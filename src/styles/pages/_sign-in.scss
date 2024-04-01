@@ -150,6 +150,11 @@
     width: 100%;
     white-space: nowrap;
   }
+  &--btn:disabled, btn[disabled]{
+    background: linear-gradient(90deg, #4e4e4e 0%, #252525 100%);
+    color: #fff;
+  }
+
   &--btn:hover{
     background: linear-gradient(90deg, #fed817 0%, #f3a719 100%);
   }
