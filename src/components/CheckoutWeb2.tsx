@@ -458,6 +458,17 @@ export const CheckoutWeb2 = ({ objectIn,
     );
   };
 
+  if(!tier1price && !tier2price && !tier4price && tiersLoaded && (paymentType != "MEMBERSHIP")){
+    return(<>
+      <div className="checkout ">
+        <div className="checkout--titles ">
+          <div className="checkout--title" style={{ display: 'flex' }}>
+            <h1>You already have the best membership!</h1>
+            </div>
+          </div>
+        </div>
+    </>)
+  }
   return (
     <>
       <div className="checkout ">
