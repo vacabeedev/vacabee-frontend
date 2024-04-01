@@ -732,7 +732,7 @@ export default function Home() {
                   </div>
                   <button
                     className="btnHome mt-5 mb-10 w-full "
-                    /*disabled={!eduhiveEnabled || !isUserWhitelisted}*/
+                    disabled={!eduhiveEnabled || !isUserWhitelisted}
                     onClick={eduhiveSignOn}
                   >
                     {/* Open */}
