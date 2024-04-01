@@ -46,10 +46,11 @@ export default function CheckoutFiat(params: any) {
       ? params.searchParams.type
       : "";
 
-  const isCrypto =
-    params && params.searchParams && params.searchParams.isCrypto
+  const isCrypto =    
+    (params && params.searchParams && params.searchParams.isCrypto
       ? params.searchParams.isCrypto
-      : "";
+      : "") == 'true';
+
 
   // console.log("payment type " + paymentType)
 

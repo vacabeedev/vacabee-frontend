@@ -47,9 +47,9 @@ export default function CheckoutFiat(params: any) {
       : "";
 
   const isCrypto =
-    params && params.searchParams && params.searchParams.isCrypto
+    (params && params.searchParams && params.searchParams.isCrypto
       ? params.searchParams.isCrypto
-      : "";
+      : "") == 'true';
 
   const oppGhl =
     params && params.searchParams && params.searchParams.oppGhl
