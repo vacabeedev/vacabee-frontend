@@ -52,10 +52,9 @@ export const CheckoutWeb2 = ({ objectIn,
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
 
-  // todo
-  /*if (newTierLet < 0) {
+  if (newTierLet < 0) {
     newTierLet = tier;
-  }*/
+  }
 
   const router = useRouter();
 
