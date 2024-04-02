@@ -13,7 +13,8 @@ import eyeCrossedIcon from "../public/icons/password_eye_crossed.svg";
 import Turnstile, { useTurnstile } from "react-turnstile";
 import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 
-export const SignInWeb2 = () => {
+export const SignInWeb2 = ({ returnUrl }
+  : { returnUrl: any; }) => {
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
   const [emailResend, setEmailResend] = useState(false);
@@ -89,11 +90,15 @@ export const SignInWeb2 = () => {
 
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
-
-        if (response.data.hasNft || response.data.isBoomerang) {
-          router.push("/home");
-        } else {
-          router.push(`/checkout?type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
+        if(returnUrl){
+          const tmpUrl = decodeURIComponent(returnUrl).split("/");
+          router.push("/" + tmpUrl[tmpUrl.length-1]);
+        }else{
+          if (response.data.hasNft || response.data.isBoomerang) {
+            router.push("/home");
+          } else {
+            router.push(`/checkout?type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
+          }
         }
       } else {
         setError("An error occured. Please check credentials and try again.");

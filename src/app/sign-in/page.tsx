@@ -19,8 +19,13 @@ import { SignInWeb2 } from "@/components/SignInWeb2";
 import { SignInWeb3 } from "@/components/SignInWeb3";
 import { Loading } from "@/components/Loading";
 
-export default function SignIn() {
+export default function SignIn(params:any) {
   const router = useRouter();
+  
+  const returnUrl =    
+    (params && params.searchParams && params.searchParams.returnUrl
+      ? params.searchParams.returnUrl
+      : undefined);
 
   const [validated, setValidated] = useState(false);
 
@@ -126,7 +131,7 @@ export default function SignIn() {
             <div className="signin--form b text-left ">
               {!forgotPassword ? (
                 <>
-                  <SignInWeb2 />
+                  <SignInWeb2 returnUrl={returnUrl} />
                   <div className="signin--forgotPass">
                     <a
                       className="  hover:underline"
@@ -182,7 +187,7 @@ export default function SignIn() {
 							</Web3ContextProvider> */}
 
               {/* <Web3ContextProviderNsfw> */}
-              <SignInWeb3 />
+              <SignInWeb3 returnUrl={returnUrl}/>
               {/* </Web3ContextProviderNsfw> */}
 
               <div className="signin--withoutAcc text-center">
