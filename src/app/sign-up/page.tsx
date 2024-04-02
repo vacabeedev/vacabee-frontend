@@ -71,7 +71,7 @@ export default function CheckoutSignUp(params: any) {
       else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
         router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
       } 
-      else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+      else if (validateTokenData && shouldUserHaveAccess(validateTokenData)) { 
         router.push("/home");
       }
       setValidated(true);
