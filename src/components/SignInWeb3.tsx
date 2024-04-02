@@ -30,7 +30,8 @@ import { TurnstileIdWrapper, getVerifyCaptchaToken } from "@/captcha";
 
 let isWalletDataLoaded = false;
 
-export const SignInWeb3 = () => {
+export const SignInWeb3 = ({ returnUrl }
+  : { returnUrl: any; }) => {
   const { getSignatureTimeoutable, loading } = useSignMessage();
 
   const [loginEnabled, setLoginEnabled] = useState(true);
@@ -93,10 +94,15 @@ export const SignInWeb3 = () => {
 
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
-        if (response.data.hasNft) {
-          router.push("/home");
-        } else {
-          router.push(`/checkout?isCrypto=true&type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
+        if(returnUrl){
+          const tmpUrl = decodeURI(returnUrl).split("/");
+          router.push("/" + tmpUrl[tmpUrl.length-1]);
+        }else{
+          if (response.data.hasNft) {
+            router.push("/home");
+          } else {
+            router.push(`/checkout?isCrypto=true&type=MEMBERSHIP&${response.data.tier>-1 ? `tier=${response.data.tier}` : "tier=0"}`);
+          }
         }
       }
       //   setLoginEnabled(true);
