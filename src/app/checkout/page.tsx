@@ -62,23 +62,24 @@ export default function CheckoutFiat(params: any) {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!validateTokenData) {
-        throw new Error("Invalid token data");
-      }
+      // if (!validateTokenData) {
+      //   throw new Error("Invalid token data");
+      // }
       //console.log(validateTokenData)
-      if (shouldUserPay(validateTokenData)) {
+      if (validateTokenData && shouldUserPay(validateTokenData)) {
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
-      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+        setValidated(true);
+      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
         router.push("/home");
-      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
+      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
+        setValidated(true);
       }
       else {
-        router.push("/sign-in?returnUrl=" + encodeURI(window.location.toString()));
+        router.push("/sign-in?returnUrl=" + encodeURIComponent(window.location.toString()));
       }
-      setValidated(true);
     };
 
     validateTokenTemp();

@@ -91,7 +91,7 @@ export const SignInWeb2 = ({ returnUrl }
       if (response.status == 200) {
         saveToken(JSON.stringify(response.data));
         if(returnUrl){
-          const tmpUrl = decodeURI(returnUrl).split("/");
+          const tmpUrl = decodeURIComponent(returnUrl).split("/");
           router.push("/" + tmpUrl[tmpUrl.length-1]);
         }else{
           if (response.data.hasNft || response.data.isBoomerang) {
