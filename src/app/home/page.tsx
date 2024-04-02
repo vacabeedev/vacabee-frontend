@@ -521,8 +521,7 @@ export default function Home() {
                 <li className="py-2 font-bold ">
                   <a>
                     <Link href={
-                      `/upgrade-tier?tier=${currentTier}` +
-                      `&type=UPGRADE_TIER` +
+                      `/upgrade-tier?type=UPGRADE_TIER` +
                       (!referralId ? "" : `&ref=${referralId}`) +
                       `&isCrypto=` + isWeb3
                     }>
@@ -589,8 +588,7 @@ export default function Home() {
             </div>
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
               <Link href={
-                `/upgrade-tier?tier=${currentTier}` +
-                `&type=UPGRADE_TIER` +
+                `/upgrade-tier?type=UPGRADE_TIER`+
                 (!referralId ? "" : `&ref=${referralId}`) +
                 `&isCrypto=` + isWeb3
               }>
