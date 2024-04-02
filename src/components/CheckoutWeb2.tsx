@@ -193,12 +193,12 @@ export const CheckoutWeb2 = ({ objectIn,
 
   useEffect(() => {
     const getTierPricesTemp = async () => {
-      if (paymentType == 'MEMBERSHIP') {
+      if (paymentType != 'UPGRADE_TIER') {
         setShowDiscountCode(true);
       }
 
       let tierPrices: Array<number> | null = null;
-      if (discountCodeIn && paymentType == 'MEMBERSHIP') {
+      if (discountCodeIn && paymentType != 'UPGRADE_TIER') {
         try {
           setErrorDc("");
           setTiersLoaded(false);
@@ -236,11 +236,6 @@ export const CheckoutWeb2 = ({ objectIn,
           setTier4price(formattedPrices[3] as string);
 
           setTiersLoaded(true);
-
-          console.log(tier1price)
-          console.log(tier2price)
-          console.log(tier3price)
-          console.log(tier4price)
 
           setDiscountCode(discountCodeIn);
           discountCodeLet = discountCodeIn;
@@ -325,7 +320,7 @@ export const CheckoutWeb2 = ({ objectIn,
           showInfoStripeModal(true);
         }
       }
-      setNewTier(paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices))
+      setNewTier(paymentType != "UPGRADE_TIER" ? tier : getFirstTier(tierPrices))
     };
     getTierPricesTemp();
 
@@ -458,7 +453,7 @@ export const CheckoutWeb2 = ({ objectIn,
     );
   };
 
-  if(!tier1price && !tier2price && !tier4price && tiersLoaded && (paymentType != "MEMBERSHIP")){
+  if(!tier1price && !tier2price && !tier4price && tiersLoaded && (paymentType == "UPGRADE_TIER")){
     return(<>
       <div className="checkout ">
         <div className="checkout--titles ">
