@@ -60,9 +60,9 @@ export default function CheckoutFiat(params: any) {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!validateTokenData) {
-        throw new Error("Invalid token data");
-      }
+      // if (!validateTokenData) {
+      //   throw new Error("Invalid token data");
+      // }
 
       if (validateTokenData && shouldUserPay(validateTokenData)) {
         emailTmp = validateTokenData.email;
