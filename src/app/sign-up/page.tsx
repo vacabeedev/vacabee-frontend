@@ -73,8 +73,9 @@ export default function CheckoutSignUp(params: any) {
       } 
       else if (validateTokenData && shouldUserHaveAccess(validateTokenData)) { 
         router.push("/home");
+      }else{        
+        setValidated(true);
       }
-      setValidated(true);
     };
 
     validateTokenTemp();
