@@ -10,7 +10,7 @@ import { CheckoutSignUpWeb } from "@/components/CheckoutSignUpWeb";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
+import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, shouldUserPayUpgrade, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -67,10 +67,15 @@ export default function CheckoutSignUp(params: any) {
         emailTmp =  validateTokenData.email;
         obj1.email = emailTmp;
         router.push("/checkout");
-      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+      } 
+      else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
+      } 
+      else if (validateTokenData && shouldUserHaveAccess(validateTokenData)) { 
         router.push("/home");
+      }else{        
+        setValidated(true);
       }
-      setValidated(true);
     };
 
     validateTokenTemp();

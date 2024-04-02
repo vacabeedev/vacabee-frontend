@@ -10,7 +10,7 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
+import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, shouldUserPayUpgrade, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -25,7 +25,7 @@ export default function CheckoutFiat(params: any) {
   let tier =
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
-      : 0;
+      : -1;
 
   if (tier > 1 && tier != 3) {
     tier = 1;
@@ -70,9 +70,9 @@ export default function CheckoutFiat(params: any) {
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
         setValidated(true);
-      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         router.push("/home");
-      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
+      } else if (validateTokenData && shouldUserPayUpgrade(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
         setValidated(true);
