@@ -294,6 +294,16 @@ export function shouldUserPay(token: any): boolean {
     return false;
   }
 
-  const { tokenValid, hasNft, isBoomerang, isGuestPass } = token;
-  return tokenValid && (!hasNft && !isBoomerang && !isGuestPass);
+  const { tokenValid, hasNft, isBoomerang, isGuestPass, suspended } = token;
+  return tokenValid && ((!hasNft && !suspended) && !isBoomerang && !isGuestPass);
+}
+
+
+export function shouldUserPayUpgrade(token: any): boolean {
+  if (!token) {
+    return false;
+  }
+
+  const { tokenValid, hasNft, isBoomerang, isGuestPass, suspended } = token;
+  return tokenValid && ((!hasNft && suspended) && !isBoomerang && !isGuestPass);
 }

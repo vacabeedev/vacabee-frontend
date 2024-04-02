@@ -15,6 +15,7 @@ import {
   getAxiosConfig,
   removeToken,
   shouldUserPay,
+  shouldUserPayUpgrade,
   validateToken,
 } from "@/util/auth";
 
@@ -93,9 +94,13 @@ export default function Home() {
       const validateTokenData = await validateToken();
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
-      } else if (shouldUserPay(validateTokenData)) {
+      } else if (validateTokenData && shouldUserPay(validateTokenData)) {
         router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
-      } else {
+      }  
+      else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
+      }
+      else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
@@ -232,6 +237,9 @@ export default function Home() {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
         router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
+      } 
+      else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);

@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import {
   shouldUserHaveAccess,
   shouldUserPay,
+  shouldUserPayUpgrade,
   validateToken,
 } from "@/util/auth";
 import Web3ContextProvider from "../web3-stuff/context/Web3Context";
@@ -36,7 +37,10 @@ export default function SignIn(params:any) {
         router.push("/home");
       } else if (shouldUserPay(validateTokenData)) {
         router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
-      } else {
+      } else if (shouldUserPayUpgrade(validateTokenData)) {
+        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
+      }       
+      else {
         setValidated(true);
       }
     };
