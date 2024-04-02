@@ -13,7 +13,7 @@ import {
 
 import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import { getAxiosConfig, getPaymentUuid, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import { getAxiosConfig, getPaymentUuid, getPaymentUuidUpgrade, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import { isMobile } from "react-device-detect";
 
@@ -302,8 +302,8 @@ export const CheckoutWeb2 = ({ objectIn,
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
           {
-            tier: paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices), type: paymentType, discountCode,
-            uuid: await getPaymentUuid()
+            tier: paymentType != "UPGRADE_TIER" ? tier : getFirstTier(tierPrices), type: paymentType, discountCode,
+            uuid: paymentType != "UPGRADE_TIER" ? await getPaymentUuid() : await getPaymentUuidUpgrade()
           },
           getAxiosConfig(17000)
         );
@@ -314,8 +314,8 @@ export const CheckoutWeb2 = ({ objectIn,
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
             {
-              tier: paymentType == "MEMBERSHIP" ? tier : getFirstTier(tierPrices), type: paymentType,
-              uuid: await getPaymentUuid()
+              tier: paymentType != "UPGRADE_TIER" ? tier : getFirstTier(tierPrices), type: paymentType,
+              uuid: paymentType != "UPGRADE_TIER" ? await getPaymentUuid() : await getPaymentUuidUpgrade()
             },
             getAxiosConfig(17000)
           );
@@ -364,7 +364,7 @@ export const CheckoutWeb2 = ({ objectIn,
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
         {
           tier: newTier, type: paymentType, discountCode: newDiscount,
-          uuid: await getPaymentUuid()
+          uuid: paymentType != "UPGRADE_TIER" ? await getPaymentUuid() : await getPaymentUuidUpgrade()
         },
         getAxiosConfig(17000)
       );
@@ -373,7 +373,8 @@ export const CheckoutWeb2 = ({ objectIn,
       try {
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
-          { tier: newTier, type: paymentType, uuid: await getPaymentUuid() },
+          { tier: newTier, type: paymentType, 
+            uuid: paymentType != "UPGRADE_TIER" ? await getPaymentUuid() : await getPaymentUuidUpgrade() },
           getAxiosConfig(17000)
         );
         setOptions({ clientSecret: res1.data.clientSecret, appearance });
