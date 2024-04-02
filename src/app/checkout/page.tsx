@@ -25,7 +25,7 @@ export default function CheckoutFiat(params: any) {
   let tier =
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
-      : -1;
+      : 0;
 
   if (tier > 1 && tier != 3) {
     tier = 1;

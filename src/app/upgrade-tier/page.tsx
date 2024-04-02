@@ -10,7 +10,7 @@ import { CheckoutWeb2 } from "@/components/CheckoutWeb2";
 
 import { StripeElementsOptions, loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, validateToken } from "@/util/auth";
+import { getAxiosConfig, shouldUserHaveAccess, shouldUserPay, shouldUserPayUpgrade, validateToken } from "@/util/auth";
 import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
@@ -25,7 +25,7 @@ export default function CheckoutFiat(params: any) {
   let tier =
     params && params.searchParams && params.searchParams.tier
       ? params.searchParams.tier
-      : 0;
+      : -1;
 
   if (tier > 1 && tier != 3) {
     tier = 1;
@@ -60,21 +60,23 @@ export default function CheckoutFiat(params: any) {
   useEffect(() => {
     const validateTokenTemp = async () => {
       const validateTokenData = await validateToken();
-      if (!validateTokenData) {
-        throw new Error("Invalid token data");
-      }
-      //console.log(validateTokenData)
-      if (shouldUserPay(validateTokenData)) {
+      // if (!validateTokenData) {
+      //   throw new Error("Invalid token data");
+      // }
+
+      if (validateTokenData && shouldUserPay(validateTokenData)) {
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
-      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "MEMBERSHIP") {   // NOTE: pogledati ovo za upgrade
+        setValidated(true);
+      } else if (validateTokenData && shouldUserHaveAccess(validateTokenData) && paymentType != "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         router.push("/home");
-      } else if (shouldUserHaveAccess(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
+      } else if (validateTokenData && (shouldUserHaveAccess(validateTokenData) || shouldUserPayUpgrade(validateTokenData)) && paymentType == "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
+        setValidated(true);
       }
       else {
-        router.push("/sign-in");
+        router.push("/sign-in?returnUrl=" + encodeURIComponent(window.location.toString()));
       }
       setValidated(true);
     };
