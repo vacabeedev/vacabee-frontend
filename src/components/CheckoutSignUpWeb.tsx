@@ -60,6 +60,7 @@ export const CheckoutSignUpWeb = ({objectIn,
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
+  const showDiscountCodeIn = objectIn.obj1.showDiscountCode;
 
   if(newTierLet < 0){
     newTierLet = tier;
@@ -75,10 +76,10 @@ export const CheckoutSignUpWeb = ({objectIn,
   const [isLoading, setIsLoading] = useState(false);
   const [rerender, setRerender] = useState(false);
 
-  const [tier1price, setTier1price] = useState("670");
-  const [tier2price, setTier2price] = useState("990");
-  const [tier3price, setTier3price] = useState("1990");
-  const [tier4price, setTier4price] = useState("199");
+  const [tier1price, setTier1price] = useState("");
+  const [tier2price, setTier2price] = useState("");
+  const [tier3price, setTier3price] = useState("");
+  const [tier4price, setTier4price] = useState("");
   const [tiersLoaded, setTiersLoaded] = useState(false);
 
   let paypalIntentId = "";
@@ -154,14 +155,21 @@ export const CheckoutSignUpWeb = ({objectIn,
     setErrorDc1("");
     setDiscountCode("");
     discountCodeLet = "";
-    await changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
-    setRerender(!rerender);
 
     const tierPrices = await getTierPrices(paymentType, "USD");
-
+    
     if (!(tierPrices && tierPrices.length <= 4)) {
       return;
     }
+
+    const tmpNewTier = getFirstTier(tierPrices);
+    if(tmpNewTier != null){        
+      newTierLet = tmpNewTier;
+    }
+    setNewTier(getFirstTier(tierPrices));
+
+    await changeStripeClientSecret("",event.update ? event.newTier : newTierLet);
+    setRerender(!rerender);
 
     setTier1price(tierPrices[0]);
     setTier2price(tierPrices[1]);
@@ -211,10 +219,17 @@ export const CheckoutSignUpWeb = ({objectIn,
       setTier3price(formattedPrices[2] as string);
       setTier4price(formattedPrices[3] as string);
 
+      setNewTier(getFirstTier(tierPrices));
       setTiersLoaded(true);
 
       setStatus(`${description}`);
       discountCodeLet = discountCode;
+
+      const tmpNewTier = getFirstTier(tierPrices);
+      if(tmpNewTier != null){        
+        newTierLet = tmpNewTier;
+      }
+      setNewTier(getFirstTier(tierPrices));
 
       await changeStripeClientSecret(discountCode, e.update ? e.newTier : newTierLet);
       setRerender(!rerender);
@@ -271,6 +286,7 @@ export const CheckoutSignUpWeb = ({objectIn,
           setTier3price(formattedPrices[2] as string);
           setTier4price(formattedPrices[3] as string);
 
+          setNewTier(getFirstTier(tierPrices));
           setTiersLoaded(true);
 
           setDiscountCode(discountCodeIn);
@@ -308,6 +324,7 @@ export const CheckoutSignUpWeb = ({objectIn,
       setTier3price(formattedPrices[2] as string);
       setTier4price(formattedPrices[3] as string);
 
+      setNewTier(getFirstTier(tierPrices));
       setTiersLoaded(true);
 
       // try {
@@ -332,7 +349,7 @@ export const CheckoutSignUpWeb = ({objectIn,
         
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier, type: paymentType, discountCode:discountCodeIn,
+          { tier: getFirstTier(tierPrices), type: paymentType, discountCode:discountCodeIn,
             uuid: await getPaymentUuid() },
           getAxiosConfig(17000)
         );
@@ -342,7 +359,7 @@ export const CheckoutSignUpWeb = ({objectIn,
         try{
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-            { tier, type: paymentType,
+            { tier: getFirstTier(tierPrices), type: paymentType,
               uuid: await getPaymentUuid()},
             getAxiosConfig(17000)
           );
@@ -352,12 +369,14 @@ export const CheckoutSignUpWeb = ({objectIn,
           showInfoStripeModal(true);
         }
       }    
+      setNewTier(getFirstTier(tierPrices));
     };
     getTierPricesTemp();
   }, []);
 
   const changeStripeClientSecret = async (newDiscount:string, newTier:number = tier) => {
     const PRODUCT_CATEGORY = "Vacabee Membership";
+    newTierLet = newTier;
     
     setOptions({clientSecret:"",appearance});
     try{
@@ -507,6 +526,20 @@ export const CheckoutSignUpWeb = ({objectIn,
     return true;
   }
 
+  function getFirstTier(tierPrices: number[]) {
+    if (tierPrices[newTierLet]) {
+      return newTierLet;
+    }
+    for (let i = 0; i < tierPrices.length; i++) {
+      if (tierPrices[i]) {
+        newTierLet = i;
+        return i;
+      }
+    }
+
+    return null; // Return null if no non-empty value is found
+  }
+
   useEffect(()=>{},[rerender]);
   
   return (
@@ -569,7 +602,7 @@ export const CheckoutSignUpWeb = ({objectIn,
         </>
       }
 
-      {showDiscountCode &&
+      {(showDiscountCode && showDiscountCodeIn) &&
         <div className="pt-8">
           <form>
             <div className="checkout--discountBox flex justify-center content-center items-center">
@@ -617,7 +650,7 @@ export const CheckoutSignUpWeb = ({objectIn,
 
       <div className="checkout--tiersBox">
         
-        <div className={newTier==0 ? "checkout--tier0 checkout--tierActive" : "checkout--tier0"}
+        {tier1price && <div className={newTier==0 ? "checkout--tier0 checkout--tierActive" : "checkout--tier0"}
           onClick={()=>{
             if(showClearCode){
               setNewTier(0);
@@ -648,8 +681,8 @@ export const CheckoutSignUpWeb = ({objectIn,
             <h2> {tiersLoaded ? <>{tier1price} USD(T)</>  : <>Loading...</>}</h2>
             <p>+ 7$ processing fee | + 7% taxes</p>
           </div>
-        </div>
-        <div className={newTier==1 ? "checkout--tier1 checkout--tierActive" : "checkout--tier1"}
+        </div>}
+        {tier2price && <div className={newTier==1 ? "checkout--tier1 checkout--tierActive" : "checkout--tier1"}
           onClick={()=>{
             if(showClearCode){
               setNewTier(1);
@@ -680,8 +713,8 @@ export const CheckoutSignUpWeb = ({objectIn,
             <h2> {tiersLoaded ? <>{tier2price} USD(T)</>  : <>Loading...</>}</h2>
             <p>+ 7$ processing fee | + 7% taxes</p>
           </div>
-        </div>
-        <div className={newTier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"}
+        </div>}
+        {tier4price && <div className={newTier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"}
           onClick={()=>{
             if(showClearCode){
               setNewTier(3);
@@ -710,8 +743,7 @@ export const CheckoutSignUpWeb = ({objectIn,
             <h2> {tiersLoaded ? <>{tier4price} USD(T)</>  : <>Loading...</>}</h2>
             <p>+ 7$ processing fee | + 7% taxes</p>
           </div>
-        </div>
-        
+        </div>}        
       </div>
       <div className="checkout--formSpecial1">
         <form>

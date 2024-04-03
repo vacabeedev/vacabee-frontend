@@ -36,7 +36,7 @@ export default function CheckoutFiat(params: any) {
       ? params.searchParams.ref
       : "";
 
-  const discountCode =
+  let discountCode =
     params && params.searchParams && params.searchParams.discountCode
       ? params.searchParams.discountCode
       : "";
@@ -57,7 +57,28 @@ export default function CheckoutFiat(params: any) {
     params && params.searchParams && params.searchParams.oppGhl
       ? params.searchParams.oppGhl
       : "";
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email: emailTmp, type: paymentType, discountCode, isCrypto };
+      
+  const discountCodeEncrypted =
+    params && params.searchParams && params.searchParams.specialOffer
+      ? params.searchParams.specialOffer
+      : undefined;
+
+  let showDiscountCode = true;
+
+  if(discountCodeEncrypted){
+    const decryptedCode = atob(decodeURIComponent(discountCodeEncrypted)).split(':');
+    const parts = decryptedCode[1].split('-');
+    const mydate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2])); 
+    const todaydate = new Date();
+    if(todaydate < mydate){
+      discountCode = decryptedCode[0];
+      showDiscountCode = false;
+    }else{
+      discountCode = undefined;
+    }
+  }
+    
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email: emailTmp, type: paymentType, discountCode, isCrypto, showDiscountCode };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
