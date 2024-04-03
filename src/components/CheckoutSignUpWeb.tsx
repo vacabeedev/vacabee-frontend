@@ -294,7 +294,9 @@ export const CheckoutSignUpWeb = ({objectIn,
           setStatus(`${description}`);
           setShowClearCode(true);
         } catch {
-          setErrorDc1("The code is not active.");
+          if(showDiscountCodeIn){
+            setErrorDc1("The code is not active.");
+          }
           setStatus("");
         }
         try{
