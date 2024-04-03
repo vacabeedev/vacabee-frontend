@@ -60,7 +60,7 @@ export const CheckoutSignUpWeb = ({objectIn,
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
-  const showDiscountCodeIn = objectIn.obj1.showDiscountCode;
+  const [showDiscountCodeIn, setShowDiscountCodeIn] = useState(objectIn.obj1.showDiscountCode ? objectIn.obj1.showDiscountCode : false);
 
   if(newTierLet < 0){
     newTierLet = tier;
@@ -355,6 +355,8 @@ export const CheckoutSignUpWeb = ({objectIn,
         );
         setOptions({clientSecret:res1.data.clientSecret,appearance});
       }catch{
+        
+        setShowDiscountCodeIn(true);
 
         try{
           const res1 = await axios.post(
