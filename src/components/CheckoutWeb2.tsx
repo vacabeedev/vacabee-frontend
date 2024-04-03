@@ -51,6 +51,7 @@ export const CheckoutWeb2 = ({ objectIn,
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
   const isCrypto = objectIn.obj1.isCrypto;
+  const showDiscountCodeIn = objectIn.obj1.showDiscountCode;
 
   if (newTierLet < 0) {
     newTierLet = tier;
@@ -297,7 +298,7 @@ export const CheckoutWeb2 = ({ objectIn,
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
           {
-            tier: paymentType != "UPGRADE_TIER" ? tier : getFirstTier(tierPrices), type: paymentType, discountCode,
+            tier: getFirstTier(tierPrices), type: paymentType, discountCode,
             uuid: paymentType != "UPGRADE_TIER" ? await getPaymentUuid() : await getPaymentUuidUpgrade()
           },
           getAxiosConfig(17000)
@@ -309,7 +310,7 @@ export const CheckoutWeb2 = ({ objectIn,
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent`,
             {
-              tier: paymentType != "UPGRADE_TIER" ? tier : getFirstTier(tierPrices), type: paymentType,
+              tier: getFirstTier(tierPrices), type: paymentType,
               uuid: paymentType != "UPGRADE_TIER" ? await getPaymentUuid() : await getPaymentUuidUpgrade()
             },
             getAxiosConfig(17000)
@@ -320,14 +321,14 @@ export const CheckoutWeb2 = ({ objectIn,
           showInfoStripeModal(true);
         }
       }
-      setNewTier(paymentType != "UPGRADE_TIER" ? tier : getFirstTier(tierPrices))
+      setNewTier(getFirstTier(tierPrices))
     };
     getTierPricesTemp();
 
   }, []);
 
   function getFirstTier(tierPrices: number[]) {
-    if (newTierLet >= 0) {
+    if (tierPrices[newTierLet]) {
       return newTierLet;
     }
     for (let i = 0; i < tierPrices.length; i++) {
@@ -590,7 +591,7 @@ export const CheckoutWeb2 = ({ objectIn,
           </div>}
 
         </div>
-        {showDiscountCode &&
+        {(showDiscountCode && showDiscountCodeIn) &&
           <div className="py-1">
             <form>
               <div className="checkout--discountBox flex justify-center content-center items-center">
