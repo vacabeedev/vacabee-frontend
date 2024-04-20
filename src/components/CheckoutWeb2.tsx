@@ -606,7 +606,7 @@ export const CheckoutWeb2 = ({ objectIn,
                 </div>
               </div>
               <div className="checkout--tierPrice">
-                <h4>Monthly</h4>
+                <h4>Pay monthly</h4>
                 <h2> {tiersLoaded ? <>99.00 USD(T)</> : <>Loading...</>}</h2>
                 <p>+ 7% taxes</p>
               </div>
