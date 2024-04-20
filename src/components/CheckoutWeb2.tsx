@@ -593,10 +593,8 @@ export const CheckoutWeb2 = ({ objectIn,
             </div>
           </div>}
           {(userTier == 3 && (paymentType == "UPGRADE_TIER")) &&
-            <div className={"checkout--tier2"}
-              onClick={() => {
-                setShowModalSpiffy(true);
-              }}>
+            <a className={"checkout--tier2"}
+               href="https://vacabee.spiffy.co/checkout/trial-membership#pop">
               <div className="checkout--tierName flex items-center justify-start content-center">
                 <button className="checkout--tier2btn">Continue using Vacabee Trial</button>
                 <div className="checkout--tierBadge">
@@ -612,7 +610,7 @@ export const CheckoutWeb2 = ({ objectIn,
                 <h2> {tiersLoaded ? <>99.00 USD(T)</> : <>Loading...</>}</h2>
                 <p>+ 7% taxes</p>
               </div>
-            </div>
+            </a>
           }
 
         </div>
