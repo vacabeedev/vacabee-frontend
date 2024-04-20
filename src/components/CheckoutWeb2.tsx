@@ -47,6 +47,7 @@ export const CheckoutWeb2 = ({ objectIn,
   }) => {
 
   const tier = objectIn.obj1.tier; //TODO:
+  const userTier = objectIn.obj1.userTier; //TODO:
   const paymentType = objectIn.obj1.type;
   const referralId = objectIn.obj1.referralId; //TODO:
   const discountCodeIn = objectIn.obj1.discountCode;
@@ -454,6 +455,8 @@ export const CheckoutWeb2 = ({ objectIn,
     );
   };
 
+  const [showModalSpiffy, setShowModalSpiffy] = useState(false);
+
   if(!tier1price && !tier2price && !tier4price && tiersLoaded && (paymentType == "UPGRADE_TIER")){
     return(<>
       <div className="checkout ">
@@ -589,6 +592,26 @@ export const CheckoutWeb2 = ({ objectIn,
               <p>+ 7$ processing fee | + 7% taxes</p>
             </div>
           </div>}
+          {(userTier == 3 && (paymentType == "UPGRADE_TIER")) &&
+            <a className={"checkout--tier2"}
+               href="https://vacabee.spiffy.co/checkout/trial-membership#pop">
+              <div className="checkout--tierName flex items-center justify-start content-center">
+                <button className="checkout--tier2btn">Continue using Vacabee Trial</button>
+                <div className="checkout--tierBadge">
+
+                  <h3 className="checkout--badge">NEW</h3>
+                </div>
+                <div className="checkout--tierImg">
+
+                </div>
+              </div>
+              <div className="checkout--tierPrice">
+                <h4>Pay monthly</h4>
+                <h2> {tiersLoaded ? <>99.00 USD(T)</> : <>Loading...</>}</h2>
+                <p>+ 7% taxes</p>
+              </div>
+            </a>
+          }
 
         </div>
         {(showDiscountCode && showDiscountCodeIn) &&
@@ -774,6 +797,38 @@ export const CheckoutWeb2 = ({ objectIn,
                   <button
                     className="modalWeb3--closeBtn"
                     onClick={hideModalCoinbase}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null}
+
+      {showModalSpiffy ? (
+        <>
+          <div className="modalWeb3">
+            <div className="modalWeb3--content">
+              {/*content*/}
+              <div className="modalWeb3--header border-0 rounded-3xl items-center relative flex flex-col w-full outline-none focus:outline-none">
+                {/*header*/}
+                <div className="flex w-auto">
+                  <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
+                    <iframe
+                      src="https://vacabee.spiffy.co/checkout/trial-membership"
+                      allow="autoplay; fullscreen"
+                      style={{ width: "100%", height: "600px" }}
+                    ></iframe>
+                  </div>
+                </div>
+
+                <div className="flex items-center  mx-auto justify-cente">
+                  <button
+                    className="modalWeb3--closeBtn"
+                    onClick={()=>{setShowModalSpiffy(false);}}
                   >
                     Close
                   </button>

@@ -17,6 +17,7 @@ import { InfoModalStripe } from "@/components/InfoModalStripe";
 import axios from "axios";
 
 let emailTmp = "";
+let userTierTmp = -1;
 
 export default function CheckoutFiat(params: any) {
   const router = useRouter();
@@ -78,7 +79,7 @@ export default function CheckoutFiat(params: any) {
     }
   }
     
-  let obj1 = { tier: tier, referralId: referralId, oppGhl, email: emailTmp, type: paymentType, discountCode, isCrypto, showDiscountCode };
+  let obj1 = { tier: tier, referralId: referralId, oppGhl, email: emailTmp, type: paymentType, discountCode, isCrypto, showDiscountCode, userTier: userTierTmp };
 
   useEffect(() => {
     const validateTokenTemp = async () => {
@@ -96,6 +97,8 @@ export default function CheckoutFiat(params: any) {
       } else if (validateTokenData && shouldUserPayUpgrade(validateTokenData) && paymentType === "UPGRADE_TIER") {   // NOTE: pogledati ovo za upgrade
         emailTmp = validateTokenData.email;
         obj1.email = emailTmp;
+        userTierTmp = validateTokenData.tier
+        obj1.userTier = userTierTmp;
         setValidated(true);
       }
       else {
