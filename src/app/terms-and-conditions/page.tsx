@@ -751,6 +751,11 @@ export default function TermsAndConditions() {
             arrangements will be made to relieve you of any further obligation
             to pay the same.
           </p>
+
+          <hr />
+          <br/>
+          <h3 className="text-center text-white">MSG SOLUTIONS USA, LLC is registered with the State of Florida as a Seller of Travel. Registration No. ST44587.
+</h3>
         </div>
         <h3 className="text-white text-center font-bold underline pt-6 ">
           MEMBERSHIP FEE STATEMENT{" "}
