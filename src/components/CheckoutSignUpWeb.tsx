@@ -6,7 +6,7 @@ import "../styles/components/_checkout-web2.scss";
 
 import "../styles/_button.scss";
 
-import { Switch } from '@headlessui/react'
+import { RadioGroup } from '@headlessui/react'
 
 import React, {  useEffect, useState } from "react";
 import {
@@ -43,7 +43,11 @@ const stripePromise = loadStripe(stripeKey);
 function classNames(...classes :any) {
   return classes.filter(Boolean).join(' ')
 } 
-
+const frequencies = [
+  { value: 'oneTime', label: 'One time', priceSuffix: '/year' },
+  { value: 'monthly', label: 'Monthly', priceSuffix: '/month' },
+  
+]
 
 export const CheckoutSignUpWeb = ({objectIn, 
   showInfoStripeModal,
@@ -68,8 +72,18 @@ export const CheckoutSignUpWeb = ({objectIn,
   const router = useRouter();
 
   const [oneTime, setOneTime] = useState(false);
-  const [selectedPeriod, setSelectedPeriod] = useState(false);
+  const handleSetOneTime = () => {
+    if(frequency.value == 'monthly')
+    {
+      setOneTime(false);
+    } else if(frequency.value == 'oneTime'){
+      setOneTime(true);
+    }
+  };  
+  const [frequency, setFrequency] = useState(frequencies[0])
 
+  
+   
 
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -532,41 +546,7 @@ export const CheckoutSignUpWeb = ({objectIn,
           </button>
         </div>
       </div>
-      {!selectedCryptoPayment &&
-      <>
-      <div className="checkout--paymentWay flex justify-center items-center content-center">
-      <label className={oneTime ? "checkout--switchLabel": "checkout--switchLabelActive"}>One time </label>
-      <Switch
-            checked={oneTime}
-            onChange={setOneTime}
-            className={classNames(
-              oneTime ? 'bg-yellow-300' : 'bg-gray-200',
-              'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-1 focus:ring-yellow-200 focus:ring-offset-2'
-            )}
-            >
-            <span className="sr-only">Use setting</span>
-            <span
-              aria-hidden="true"
-              className={classNames(
-                oneTime ? 'translate-x-5' : 'translate-x-0',
-                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out'
-              )}
-            />
-      </Switch>
-     <label className={oneTime ? "checkout--switchLabelActive": "checkout--switchLabel"}>Monthly </label>
-      </div>
-     {oneTime && <div className="checkout--monthlyPeriod">
-     <form className="max-w-sm mx-auto">
-      <select id="periods" className="bg-zinc-800 border  border-zinc-500 text-white text-sm  rounded-lg focus:ring-zinc-500 focus:border-zinc-500 block w-full p-2.5 ">
-        <option selected>Choose a period</option>
-        <option value="1">6 months</option>
-        <option value="2">12 months</option>
-      </select>
-    </form>
-      </div>
-      }
-      </>
-      }
+     
 
       {showDiscountCode &&
         <div className="pt-8">
@@ -613,6 +593,36 @@ export const CheckoutSignUpWeb = ({objectIn,
           </form>
         </div>
       }
+       {!selectedCryptoPayment &&
+      <>
+      <div className="checkout--paymentWay flex justify-center">
+          <RadioGroup
+            value={frequency}
+            onChange={e => {setFrequency(e);handleSetOneTime(); console.log(oneTime)}}
+
+            className="checkout--paymentRadio grid grid-cols-2 gap-x-1  p-1 text-center text-xs font-semibold leading-5 ring-1 ring-inset ring-gray-200"
+          >
+            <RadioGroup.Label className="sr-only">Payment frequency</RadioGroup.Label>
+            {frequencies.map((option) => (
+              <RadioGroup.Option
+                key={option.value}
+                value={option}
+                className={({ checked }) =>
+                  classNames(
+                    checked ? 'bg-yellow-500 text-white' : 'text-gray-100',
+                    'checkout--paymentOption cursor-pointer px-2.5 py-1'
+                  )
+                }
+              >
+                <span>{option.label}</span>
+              </RadioGroup.Option>
+            ))}
+          </RadioGroup>
+          
+        </div>
+        {!oneTime ?  <div className="checkout--paymentMessage"><span>Save 20%</span></div> : ""}
+      </>
+      }
 
       <div className="checkout--tiersBox">
         
@@ -647,6 +657,7 @@ export const CheckoutSignUpWeb = ({objectIn,
             <h2> {tiersLoaded ? <>{tier1price} USD(T)</>  : <>Loading...</>}</h2>
             <p>+ 7$ processing fee | + 7% taxes</p>
           </div>
+          
         </div>
         <div className={newTier==1 ? "checkout--tier1 checkout--tierActive" : "checkout--tier1"}
           onClick={()=>{
@@ -675,13 +686,14 @@ export const CheckoutSignUpWeb = ({objectIn,
             </div>
           </div>
           <div className="checkout--tierPrice">
-          <h4>You are about to pay</h4>
+          <h4>You are about to pay</h4> 
             <h2> {tiersLoaded ? <>{tier2price} USD(T)</>  : <>Loading...</>}</h2>
             <p>+ 7$ processing fee | + 7% taxes</p>
           </div>
         </div>
-        <div className={newTier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"}
+        <div className={!oneTime ? (newTier==3 ? "checkout--tier2 checkout--tierActive" : "checkout--tier2"): "checkout--disabledTier"}
           onClick={()=>{
+            if(!oneTime){
             if(showClearCode){
               setNewTier(3);
               newTierLet = 3;
@@ -693,6 +705,7 @@ export const CheckoutSignUpWeb = ({objectIn,
               objectIn.obj1.tier = 3;
               clearDiscountCode({newTier:3,update:true});
             }
+          }
           }}>
           <div className="checkout--tierName flex items-center justify-start content-center">
           <button className="checkout--tier2btn">Vacabee Trial</button>
