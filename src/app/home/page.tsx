@@ -922,7 +922,7 @@ export default function Home() {
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
-                        ) : isMobile ? (
+                        ) : (isMobile || true) ? (
                           <a
                             href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                             target="_blank"
