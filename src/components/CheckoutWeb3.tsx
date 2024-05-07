@@ -550,7 +550,7 @@ export const CheckoutWeb3 = (objectIn: any) => {
                 {/*header*/}
                 <div className="flex w-auto">
                   <div className="coinbaseWrapper flex  mx-auto justify-center items-center w-full px-1 pb-2 pt-4">
-                    {isMobile ? (
+                    {(isMobile || true) ? (
                       <a
                         href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                         target="_blank"
