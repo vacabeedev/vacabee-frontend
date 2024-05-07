@@ -36,7 +36,7 @@ export default function RootLayout({
                 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
                 })(window,document,'Script','dataLayer','GTM-KX9DCSZ');`}
         </Script>
-        <Script id="spiffy-pop-up">
+        {/* <Script id="spiffy-pop-up">
           {`"use strict";!function(i,t){var f=t.spiffy=t.spiffy||[];if(!f.init){
 if(f.invoked)return void(t.console&&console.error&&console.warn("Spiffy Elements included twice."))
 ;f.invoked=!0,f.methods=["identify","config","debug","off","on"],f.factory=function(i){
@@ -51,7 +51,7 @@ spiffy.config({
     hideSidebar: false,
 })
 spiffy.load("vacabee");`}
-        </Script>
+        </Script> */}
         <Analytics /> 
     
       <body className={inter.className} >
