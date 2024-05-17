@@ -15,7 +15,7 @@ import {
 
 import { StripeElementsOptions, StripePaymentElementOptions, loadStripe } from "@stripe/stripe-js";
 import axios from "axios";
-import { getAxiosConfig, getPaymentUuid, getTierPrices, getTokenLocalStorage } from "@/util/auth";
+import { getAxiosConfig, getPaymentUuid, getTapfClickId, getTapfRefId, getTierPrices, getTokenLocalStorage } from "@/util/auth";
 
 import { isMobile } from "react-device-detect";
 
@@ -352,6 +352,7 @@ export const CheckoutSignUpWeb = ({objectIn,
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
           { tier: getFirstTier(tierPrices), type: paymentType, discountCode:discountCodeIn,
+            tapf: getTapfClickId(), tapfRef: getTapfRefId(),
             uuid: await getPaymentUuid() },
           getAxiosConfig(17000)
         );
@@ -363,7 +364,7 @@ export const CheckoutSignUpWeb = ({objectIn,
         try{
           const res1 = await axios.post(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-            { tier: getFirstTier(tierPrices), type: paymentType,
+            { tier: getFirstTier(tierPrices), type: paymentType, tapf: getTapfClickId(), tapfRef: getTapfRefId(),
               uuid: await getPaymentUuid()},
             getAxiosConfig(17000)
           );
@@ -396,7 +397,7 @@ export const CheckoutSignUpWeb = ({objectIn,
       
       const res1 = await axios.post(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-        { tier: newTier, type: paymentType, discountCode: newDiscount,
+        { tier: newTier, type: paymentType, discountCode: newDiscount, tapf: getTapfClickId(), tapfRef: getTapfRefId(),
           uuid: await getPaymentUuid() },
         getAxiosConfig(17000)
       );
@@ -405,7 +406,7 @@ export const CheckoutSignUpWeb = ({objectIn,
       try{
         const res1 = await axios.post(
           `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-payment-intent-sign-up`,
-          { tier: newTier, type: paymentType,
+          { tier: newTier, type: paymentType, tapf: getTapfClickId(), tapfRef: getTapfRefId(),
             uuid: await getPaymentUuid()},
           getAxiosConfig(17000)
         );
@@ -460,6 +461,7 @@ export const CheckoutSignUpWeb = ({objectIn,
           tier:newTierLet,
           type:paymentType,
           discountCode,
+          tapf: getTapfClickId(), tapfRef: getTapfRefId(),
           currency:"USD", email, firstName, lastName 
         },
         getAxiosConfig(15000)
@@ -836,7 +838,9 @@ export const CheckoutSignUpWeb = ({objectIn,
                     
                     const response = await axios.post(
                       `${process.env.NEXT_PUBLIC_BACKEND_URL}/payment/create-paypal-payment-intent-sign-up`,
-                      { tier:newTierLet, type: paymentType, discountCode:discountCodeLet, email, firstName, lastName },
+                      { tier:newTierLet, type: paymentType, 
+                        tapf: getTapfClickId(), tapfRef: getTapfRefId(),
+                        discountCode:discountCodeLet, email, firstName, lastName },
                       getAxiosConfig(17000)
                     );
 

@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation";
 import { Loading } from "@/components/Loading";
 import { InfoModalStripe } from "@/components/InfoModalStripe";
 import axios from "axios";
+import { getTapfClickId } from "@/util/auth";
 
 let emailTmp = "";
 
@@ -94,7 +95,32 @@ export default function CheckoutSignUp(params: any) {
       } 
       else if (validateTokenData && shouldUserHaveAccess(validateTokenData)) { 
         router.push("/home");
-      }else{        
+      }else{  
+        if (!getTapfClickId() && referralId) {
+          try{
+            const tapfResp = await axios.post(
+              `${process.env.NEXT_PUBLIC_BACKEND_URL}/user/tapfiliate-click`,
+              {
+                referral: referralId,
+              },
+              {
+                timeout: 5000,
+              }
+            );
+  
+            if (tapfResp.status == 200) {
+              try {
+                localStorage.setItem("tapf_ref_id", referralId);
+                localStorage.setItem("tapf_click_id", tapfResp.data.click_id);
+              } catch (e: any) {
+                console.log(e.message);
+              }
+            }
+          } catch (e1: any) {
+            console.log(e1.message);
+          }
+        }
+
         setValidated(true);
       }
     };

@@ -100,6 +100,15 @@ export const getTokenLocalStorage = (): string | null => {
   return null;
 };
 
+export const getTapfRefId = () => {
+  if (localStorage && localStorage.getItem("tapf_ref_id")) {
+    let tmpClick = localStorage.getItem("tapf_ref_id");
+    return tmpClick ? tmpClick : null;
+  }
+
+  return null;
+};
+
 export const getTapfClickId = () => {
   if (localStorage && localStorage.getItem("tapf_click_id")) {
     let tmpClick = localStorage.getItem("tapf_click_id");
