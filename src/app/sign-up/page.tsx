@@ -110,7 +110,7 @@ export default function CheckoutSignUp(params: any) {
   
             if (tapfResp.status == 200) {
               try {
-                localStorage.setItem("tapf_ref_id", tapfResp.data.click_id);
+                localStorage.setItem("tapf_ref_id", referralId);
                 localStorage.setItem("tapf_click_id", tapfResp.data.click_id);
               } catch (e: any) {
                 console.log(e.message);
