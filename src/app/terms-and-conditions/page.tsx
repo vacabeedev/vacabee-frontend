@@ -820,7 +820,7 @@ export default function TermsAndConditions() {
                   $99 per year after initial enrollment date
                 </td>
                 <td className="px-6 py-4 border-gray-600 border">
-                  - $970 due at initial enrollment <br /> - Renews monthly at
+                  - $3,290 due at initial enrollment <br /> - Renews monthly at
                   $9.95 per month after initial enrollment date
                 </td>
               </tr>
@@ -837,12 +837,12 @@ export default function TermsAndConditions() {
                   enrollment date
                 </td>
                 <td className="px-6 py-4 border-gray-600 border">
-                  - $990 due at initial enrollment
+                  - $1,290 due at initial enrollment
                   <br />- Renews annually at $99 per year after initial
                   enrollment date
                 </td>
                 <td className="px-6 py-4 border-gray-600 border">
-                  - 1,680 due at initial enrollment
+                  - $4,990 due at initial enrollment
                   <br />- Renews monthly at $14.95 per month after initial
                   enrollment date
                 </td>
