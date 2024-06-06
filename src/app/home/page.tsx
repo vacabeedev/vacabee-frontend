@@ -1116,7 +1116,8 @@ export default function Home() {
           message="Your membership and contracted benefits will be available before October, 31st."
         />
       )}
-      <a href="https://api.whatsapp.com/send?phone=381659942402" className="floatWA" target="_blank">
+      <a href="https://api.whatsapp.com/send?phone=17869404642" className="floatWA" target="_blank">
+    
       <Image
         src={waLogo}
         width={30}
