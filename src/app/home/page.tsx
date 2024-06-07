@@ -1116,8 +1116,10 @@ export default function Home() {
           message="Your membership and contracted benefits will be available before October, 31st."
         />
       )}
-      <a href="https://api.whatsapp.com/send?phone=17869404642" className="floatWA" target="_blank">
-    
+      <div className="float ">
+       
+       
+      <a href="https://api.whatsapp.com/send?phone=381659942402" className="floatWA" target="_blank">
       <Image
         src={waLogo}
         width={30}
@@ -1125,7 +1127,25 @@ export default function Home() {
         className="my-float"
         alt="Logo Vacabee"
       />
-</a>
+    </a>
+    <svg xmlns="http://www.w3.org/2000/svg" xmlLang="en"   xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 800">
+        <defs>
+          <path id="textcircle" d="M250,400
+                       a100,100 0 0,1 0,-300a150,150 0 0,1 0,300Z" transform="rotate(12,250,250)" />
+        </defs>
+        <g className="textcircle">
+          <text textLength="940">
+            <textPath 
+                      xlinkHref="#textcircle" 
+                      aria-label="CSS & SVG are awesome" 
+                      textLength="940">
+                        VIP Travel Concierge |&#160;
+            </textPath>
+          </text>
+        </g>
+      </svg>
+      </div>
+      
     </>
   );
 }
