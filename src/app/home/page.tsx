@@ -1138,7 +1138,9 @@ export default function Home() {
             <textPath 
                       xlinkHref="#textcircle" 
                       aria-label="CSS & SVG are awesome" 
-                      textLength="940">
+                      textLength="940"
+                      
+                      >
                         VIP Travel Concierge |&#160;
             </textPath>
           </text>
