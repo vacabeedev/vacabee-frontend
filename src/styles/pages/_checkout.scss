@@ -179,6 +179,7 @@
         bottom: 5px;
         right: 40px;
         background-color: #ffb800;
+        display: none;
     }
     &--tierPrice {
         text-align: center;
@@ -720,6 +721,7 @@
             padding: 8px 4px;
             bottom: 18px;
             right: 75px;
+        
         }
         &--formName{
             width: 70%;

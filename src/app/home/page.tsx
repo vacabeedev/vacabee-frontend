@@ -1119,7 +1119,16 @@ export default function Home() {
       <div className="float ">
        
        
-      <a href="https://api.whatsapp.com/send?phone=+17869404642" className="floatWA" target="_blank">
+      {/* <a href="https://api.whatsapp.com/send?phone=+17869404642" className="floatWA dm" target="_blank">
+      <Image
+        src={waLogo}
+        width={30}
+        height={30}
+        className="my-float"
+        alt="Logo Vacabee"
+      />
+    </a> */}
+    <a href="https://wa.me/17869404642" className="floatWA" target="_blank">
       <Image
         src={waLogo}
         width={30}
