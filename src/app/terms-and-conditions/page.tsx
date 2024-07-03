@@ -761,7 +761,7 @@ export default function TermsAndConditions() {
           MEMBERSHIP FEE STATEMENT{" "}
         </h3>
         <h3 className="text-white text-center font-bold  py-4 ">
-          Updated as of March 1, 2024
+          Updated as of July 1, 2024
         </h3>
 
         <div className="relative overflow-x-auto">
