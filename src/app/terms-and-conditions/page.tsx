@@ -196,12 +196,9 @@ export default function TermsAndConditions() {
           Current enrollment fees for each Membership tier (
           <b>"Membership Fees"</b>) shall be as set forth in the Membership Fee
           Statement provided to the Member at the time of enrollment, as the
-          same may be modified or supplemented from time to time: Standard
-          membership: Public Retail Price: $970 $9.95/monthly , Launch Price:
-          $670 $0.00/monthly, Pre-launch (IMO) $470 $0.00/monthly; Premium
-          membership: Public Retail Price: $1,680 $14.95/monthly, Launch Price:
-          $990 $0.00/monthly, Pre-launch (IMO) $790 $0.00/monthly. All
-          Membership Fees are stated and payable in U.S. Dollars. Membership
+          same may be modified or supplemented from time to time: Standard Membership: Public Retail Price: $3,290 - $9.95/monthly. Premium membership: Public Retail Price: $4,990 -
+$14.95/monthly.  All Membership Fees are stated and payable in U.S. Dollars.
+*Selected members can have a contract with a promotinal price and no additional monthly installments. In that case the renewal fee is lowered to a total of $99 per year and $0 monthly fees. Membership
           Fees are subject to change in our discretion. We will notify you of
           any changes to Membership Fees at least 30 days before these changes
           take effect.
