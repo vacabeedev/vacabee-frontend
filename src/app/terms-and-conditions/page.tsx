@@ -761,7 +761,7 @@ export default function TermsAndConditions() {
           MEMBERSHIP FEE STATEMENT{" "}
         </h3>
         <h3 className="text-white text-center font-bold  py-4 ">
-          Updated as of March 1, 2024
+          Updated as of July 1, 2024
         </h3>
 
         <div className="relative overflow-x-auto">
@@ -783,7 +783,7 @@ export default function TermsAndConditions() {
                 MEMBERSHIP FEES
               </th>
               <tr className="row-span-2">
-                <th
+                {/* <th
                   scope="col"
                   className="px-6 text-center py-4  border-slate-500 border"
                 >
@@ -794,12 +794,12 @@ export default function TermsAndConditions() {
                   className="px-6 text-center py-4  border-slate-500 border"
                 >
                   Tier 2 - Launch Phase
-                </th>
+                </th> */}
                 <th
                   scope="col"
                   className="px-6 text-center py-4  border-slate-500 border"
                 >
-                  Tier 3 - Public Retail Phase
+                   Public Retail Phase
                 </th>
               </tr>
             </thead>
@@ -807,19 +807,19 @@ export default function TermsAndConditions() {
               <tr className=" bg-gray-700 ">
                 <th
                   scope="row"
-                  className="px-6 py-4 font-bold text-white whitespace-wrap "
+                  className="px-6 py-4 text-center font-bold text-white whitespace-wrap "
                 >
                   Standard Membership
                 </th>
-                <td className="px-6 py-4 border-gray-600 border">
+                {/* <td className="px-6 py-4 border-gray-600 border">
                   - $470 due at initial enrollment <br /> - Renews annually at
                   $99 per year after initial enrollment date
                 </td>
                 <td className="px-6 py-4 border-gray-600 border">
                   - $670 due at initial enrollment <br /> - Renews annually at
                   $99 per year after initial enrollment date
-                </td>
-                <td className="px-6 py-4 border-gray-600 border">
+                </td> */}
+                <td className="px-6 py-4 border-gray-600 border text-center">
                   - $3,290 due at initial enrollment <br /> - Renews monthly at
                   $9.95 per month after initial enrollment date
                 </td>
@@ -827,11 +827,11 @@ export default function TermsAndConditions() {
               <tr className=" border-gray-600 border bg-gray-800 ">
                 <th
                   scope="row"
-                  className="px-6 py-4 font-bold  whitespace-wrap text-white"
+                  className="px-6 py-4 font-bold text-center  whitespace-wrap text-white"
                 >
                   Premium Membership
                 </th>
-                <td className="px-6 py-4 border-gray-600 border">
+                {/* <td className="px-6 py-4 border-gray-600 border">
                   - $790 due at initial enrollment
                   <br />- Renews annually at $99 per year after initial
                   enrollment date
@@ -840,8 +840,8 @@ export default function TermsAndConditions() {
                   - $1,290 due at initial enrollment
                   <br />- Renews annually at $99 per year after initial
                   enrollment date
-                </td>
-                <td className="px-6 py-4 border-gray-600 border">
+                </td> */}
+                <td className="px-6 py-4 border-gray-600 border text-center">
                   - $4,990 due at initial enrollment
                   <br />- Renews monthly at $14.95 per month after initial
                   enrollment date
