@@ -8,7 +8,7 @@ import educationImg from "../../public/images/education.png";
 import experienceImg from "../../public/images/experience-coach.png";
 import hamburgerMenu from "../../public/images/hamburger-menu.png";
 import closeIcon from "../../public/images/close-icon.png";
-import waLogo from "../../public/images/wa-logo.png"
+import waLogo from "../../public/images/wa-logo.png";
 
 import Link from "next/link";
 
@@ -64,7 +64,7 @@ export default function Home() {
     setShowModalExtractNft(true);
     setIsOpen(false);
   };
-  const walletChosenExtractNft = () => { };
+  const walletChosenExtractNft = () => {};
 
   const [isChecked, setCheckbox] = useState(false);
 
@@ -96,12 +96,18 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (validateTokenData && shouldUserPay(validateTokenData)) {
-        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
-      }  
-      else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
-        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
-      }
-      else {
+        router.push(
+          `/checkout?${
+            validateTokenData?.isWeb3 ? "isCrypto=true&" : ""
+          }type=MEMBERSHIP&tier=0`
+        );
+      } else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
+        router.push(
+          `/checkout?${
+            validateTokenData?.isWeb3 ? "isCrypto=true&" : ""
+          }type=UPGRADE_TIER`
+        );
+      } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
@@ -122,9 +128,8 @@ export default function Home() {
           setVerificationResendVisible(true);
         }
 
-        setReferralId(validateTokenData.referralId)
-        setCurrentTier(validateTokenData.tier)
-
+        setReferralId(validateTokenData.referralId);
+        setCurrentTier(validateTokenData.tier);
       }
     };
     validateTokenTemp();
@@ -134,7 +139,7 @@ export default function Home() {
     try {
       removeToken();
       router.push("/sign-in");
-    } catch { }
+    } catch {}
   };
 
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -237,16 +242,22 @@ export default function Home() {
       if (!(validateTokenData && validateTokenData.tokenValid)) {
         router.push("/sign-in");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
-      } 
-      else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
-        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
+        router.push(
+          `/checkout?${
+            validateTokenData?.isWeb3 ? "isCrypto=true&" : ""
+          }type=MEMBERSHIP&tier=0`
+        );
+      } else if (validateTokenData && shouldUserPayUpgrade(validateTokenData)) {
+        router.push(
+          `/checkout?${
+            validateTokenData?.isWeb3 ? "isCrypto=true&" : ""
+          }type=UPGRADE_TIER`
+        );
       } else {
         setIsWeb3(validateTokenData.isWeb3);
         setWalletAttached(validateTokenData.walletAttached);
         setValidated(true);
         setShowModalPhone(!validateTokenData.phoneNumberVerified);
-
       }
 
       hideModalExtractNft();
@@ -443,7 +454,7 @@ export default function Home() {
             }
             break;
         }
-      } catch { }
+      } catch {}
 
       if (!allok) {
         setTimeout(makeCoinbasePaymentStatusFetch, 3000);
@@ -481,7 +492,7 @@ export default function Home() {
             }
             break;
         }
-      } catch { }
+      } catch {}
 
       if (!allok) {
         setTimeout(makeCoinbasePaymentStatusFetch, 3000);
@@ -528,7 +539,7 @@ export default function Home() {
                 </li>
                 <hr className="h-px w-48 mx-auto my-4 bg-gray-200 border-0 dark:bg-gray-700" />
                 <li className="py-2 font-bold ">
-                  <a>
+                  {/* <a>
                     <Link href={
                       `/upgrade-tier?type=UPGRADE_TIER` +
                       (!referralId ? "" : `&ref=${referralId}`) +
@@ -538,7 +549,7 @@ export default function Home() {
                         Upgrade Membership
                       </p>
                     </Link>
-                  </a>
+                  </a> */}
                 </li>
                 <li className="py-2 font-bold">
                   <a
@@ -596,7 +607,7 @@ export default function Home() {
               </a>
             </div>
             <div className="home--actions mt-2 flex gap-x-6  justify-center items-center content-center">
-              <Link href={
+              {/* <Link href={
                 `/upgrade-tier?type=UPGRADE_TIER`+
                 (!referralId ? "" : `&ref=${referralId}`) +
                 `&isCrypto=` + isWeb3
@@ -604,7 +615,7 @@ export default function Home() {
                 <p className="home--upgradeBtn text-white   hover:text-amber-300">
                   Upgrade Membership
                 </p>
-              </Link>
+              </Link> */}
               <a
                 onClick={showShowModalRewardPoints}
                 style={{ cursor: "pointer" }}
@@ -647,9 +658,7 @@ export default function Home() {
                 </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
-                    <h5 className="home--cartTitle">
-                      Travel
-                    </h5>
+                    <h5 className="home--cartTitle">Travel</h5>
                     <p className="home--cardDesc mb-4  text-gray-300">
                       Step to a world filled with awe-inspiring and utterly
                       breathtaking destinations.
@@ -684,9 +693,7 @@ export default function Home() {
                 </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
-                    <h5 className="home--cartTitle">
-                      AI Experience coach
-                    </h5>
+                    <h5 className="home--cartTitle">AI Experience coach</h5>
                     <p className="home--cardDesc mb-4   text-gray-300">
                       Experience hassle-free travel planning with Mr. Bee, your
                       trusted AI Travel companion.
@@ -729,9 +736,7 @@ export default function Home() {
                 </div>
                 <div className="px-5 description pb-5 mb-2 text-center">
                   <div>
-                    <h5 className="home--cartTitle ">
-                      Education
-                    </h5>
+                    <h5 className="home--cartTitle ">Education</h5>
                     <p className="home--cardDesc mb-4   text-gray-300">
                       Join our learning journey to unlock a lifestyle where
                       travel and earning blend together.
@@ -909,10 +914,7 @@ export default function Home() {
                 ) : (
                   <>
                     <div className="w-full">
-                      <div
-                        className="home--rewardsCoin"
-
-                      >
+                      <div className="home--rewardsCoin">
                         {points}{" "}
                         {points == 1 ? "Reward Point" : "Reward Points"} (${" "}
                         {Number(dollars).toFixed(2)}
@@ -923,7 +925,7 @@ export default function Home() {
                           <div className="home--rewardsText text-center m-2">
                             {coinbaseStatus}
                           </div>
-                        ) : (isMobile || true) ? (
+                        ) : isMobile || true ? (
                           <a
                             href={`https://commerce.coinbase.com/charges/${coinbaseChargeId}`}
                             target="_blank"
@@ -972,7 +974,6 @@ export default function Home() {
                   <h3 className="home--extractText text-center ">
                     Please choose desired Wallet
                   </h3>
-
                 </div>
 
                 {/*body*/}
@@ -1117,9 +1118,7 @@ export default function Home() {
         />
       )}
       <div className="float ">
-       
-       
-      {/* <a href="https://api.whatsapp.com/send?phone=+17869404642" className="floatWA dm" target="_blank">
+        {/* <a href="https://api.whatsapp.com/send?phone=+17869404642" className="floatWA dm" target="_blank">
       <Image
         src={waLogo}
         width={30}
@@ -1128,35 +1127,42 @@ export default function Home() {
         alt="Logo Vacabee"
       />
     </a> */}
-    <a href="https://wa.me/17869404642" className="floatWA" target="_blank">
-      <Image
-        src={waLogo}
-        width={30}
-        height={30}
-        className="my-float"
-        alt="Logo Vacabee"
-      />
-    </a>
-    <svg xmlns="http://www.w3.org/2000/svg" xmlLang="en"   xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 800">
-        <defs>
-          <path id="textcircle" d="M250,400
-                       a100,100 0 0,1 0,-300a150,150 0 0,1 0,300Z" transform="rotate(12,250,250)" />
-        </defs>
-        <g className="textcircle">
-          <text textLength="940">
-            <textPath 
-                      xlinkHref="#textcircle" 
-                      aria-label="CSS & SVG are awesome" 
-                      textLength="940"
-                      
-                      >
-                        VIP Travel Concierge |&#160;
-            </textPath>
-          </text>
-        </g>
-      </svg>
+        <a href="https://wa.me/17869404642" className="floatWA" target="_blank">
+          <Image
+            src={waLogo}
+            width={30}
+            height={30}
+            className="my-float"
+            alt="Logo Vacabee"
+          />
+        </a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          xmlLang="en"
+          xmlnsXlink="http://www.w3.org/1999/xlink"
+          viewBox="0 0 800 800"
+        >
+          <defs>
+            <path
+              id="textcircle"
+              d="M250,400
+                       a100,100 0 0,1 0,-300a150,150 0 0,1 0,300Z"
+              transform="rotate(12,250,250)"
+            />
+          </defs>
+          <g className="textcircle">
+            <text textLength="940">
+              <textPath
+                xlinkHref="#textcircle"
+                aria-label="CSS & SVG are awesome"
+                textLength="940"
+              >
+                VIP Travel Concierge |&#160;
+              </textPath>
+            </text>
+          </g>
+        </svg>
       </div>
-      
     </>
   );
 }

@@ -20,13 +20,13 @@ import { SignInWeb2 } from "@/components/SignInWeb2";
 import { SignInWeb3 } from "@/components/SignInWeb3";
 import { Loading } from "@/components/Loading";
 
-export default function SignIn(params:any) {
+export default function SignIn(params: any) {
   const router = useRouter();
-  
-  const returnUrl =    
-    (params && params.searchParams && params.searchParams.returnUrl
+
+  const returnUrl =
+    params && params.searchParams && params.searchParams.returnUrl
       ? params.searchParams.returnUrl
-      : undefined);
+      : undefined;
 
   const [validated, setValidated] = useState(false);
 
@@ -36,11 +36,18 @@ export default function SignIn(params:any) {
       if (shouldUserHaveAccess(validateTokenData)) {
         router.push("/home");
       } else if (shouldUserPay(validateTokenData)) {
-        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=MEMBERSHIP&tier=0`);
+        router.push(
+          `/checkout?${
+            validateTokenData?.isWeb3 ? "isCrypto=true&" : ""
+          }type=MEMBERSHIP&tier=0`
+        );
       } else if (shouldUserPayUpgrade(validateTokenData)) {
-        router.push(`/checkout?${validateTokenData?.isWeb3 ? 'isCrypto=true&' : ""}type=UPGRADE_TIER`);
-      }       
-      else {
+        router.push(
+          `/checkout?${
+            validateTokenData?.isWeb3 ? "isCrypto=true&" : ""
+          }type=UPGRADE_TIER`
+        );
+      } else {
         setValidated(true);
       }
     };
@@ -110,26 +117,23 @@ export default function SignIn(params:any) {
         defer
       ></script>
       <div className="container1 w-full h-full mx-auto flex flex-col  ">
-      <div className="signin--header flex items-center content-center justify-left ">
-            <a
-              href="https://www.vacabee.com"
-            >
-              <Image
-                src={vacabeeLogo}
-                width={200}
-                height={70}
-                alt="Logo Vacabee"
-              />
-              </a>
-          </div>
+        <div className="signin--header flex items-center content-center justify-left ">
+          <a href="https://www.vacabee.com">
+            <Image
+              src={vacabeeLogo}
+              width={200}
+              height={70}
+              alt="Logo Vacabee"
+            />
+          </a>
+        </div>
         <div className="signin w-full flex content-center  justify-beetween items-center  ">
-         
           <div className="signin--content w-full flex justify-between  items-center content-center">
             <div className="signin--title">
-              <h1 >
-               Hey there!
-              </h1>
-              <h2>Welcome to <br/> Vacabee Family!</h2>
+              <h1>Hey there!</h1>
+              <h2>
+                Welcome to <br /> Vacabee Family!
+              </h2>
               <p>Your Key to Next-Level Exploration!</p>
             </div>
             <div className="signin--form b text-left ">
@@ -191,10 +195,10 @@ export default function SignIn(params:any) {
 							</Web3ContextProvider> */}
 
               {/* <Web3ContextProviderNsfw> */}
-              <SignInWeb3 returnUrl={returnUrl}/>
+              <SignInWeb3 returnUrl={returnUrl} />
               {/* </Web3ContextProviderNsfw> */}
 
-              <div className="signin--withoutAcc text-center">
+              {/* <div className="signin--withoutAcc text-center">
                 <p>Don`t have an account? </p>
                 <Link
                   href="/sign-up"
@@ -208,7 +212,7 @@ export default function SignIn(params:any) {
                   </a>
                 </Link>
                 <hr/>
-              </div>
+              </div> */}
               <div className="signin--support flex justify-center">
                 <a
                   href="mailto:support@vacabee.com"
