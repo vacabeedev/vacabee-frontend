@@ -40,7 +40,7 @@
     "ethers": "^5.7.2",
     "find-config": "^1.0.0",
     "lokijs": "^1.5.12",
-    "next": "13.3.4",
+    "next": "15.5.15",
     "openai": "^3.2.1",
     "pino-pretty": "^10.2.0",
     "postcss": "8.4.23",
